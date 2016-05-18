@@ -1,0 +1,255 @@
+@charset "UTF-8";
+
+#div_registration_clinica {
+  background: white;
+  width: 850px;
+  margin: 30px auto;
+  @include display-flex;
+  @include flex-direction(column);
+  @include justify-content(flex-start);
+
+  > div {
+    margin: 10px;
+  }
+
+  .header {
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
+
+    div {
+      width: 150px;
+    }
+
+    .comment {
+      color: $darkgreen;
+      font: 400 italic 9px $font-norm;
+    }
+
+    .title {
+      color: $green;
+      font: 900 20px $font-norm;
+    }
+
+    .logo-container {
+      @include display-flex;
+      @include flex-direction(row);
+      @include justify-content(flex-end);
+    }
+  }
+
+  .main {
+    .fill {
+      @include flex(1);
+    }
+
+    button {
+      border: none;
+      display: inline-block;
+      width: 149px;
+      height: 30px;
+      text-align: center;
+      font: 600 14px $font-norm;
+      color: white;
+      background: url(../images/button-bg.svg) no-repeat center center;
+      text-decoration: none;
+      line-height: 30px;
+    }
+
+    .upload-file {
+      label {
+        border: none;
+        display: inline-block;
+        width: 149px;
+        height: 30px;
+        text-align: center;
+        font: 600 14px $font-norm;
+        color: white;
+        background: url(../images/button-bg.svg) no-repeat center center;
+        text-decoration: none;
+        line-height: 30px;
+        overflow: hidden;
+      }
+      input {
+        visibility: hidden;
+        position: absolute;
+      }
+
+    }
+
+    > div {
+      @include display-flex;
+      @include flex-direction(row);
+      @include justify-content(flex-start);
+      @include align-items(flex-start);
+      padding: 10px 0;
+
+      > h1 {
+        color: $grey;
+        font: 600 18px $font-norm;
+        text-transform: uppercase;
+        > span {
+          text-transform: none;
+          font: 400 18px $font-norm;
+        }
+      }
+
+      > * {
+        margin-left: 10px;
+        &:first-child {
+          margin-left: 0;
+        }
+      }
+
+      label {
+        font: 300 12px $font-norm;
+        color: $green;
+        display: block;
+        width: 120px;
+        line-height: 35px;
+      }
+
+      //---------------------------------
+
+      .Select-control {
+        background-color: #fff;
+        border-color: #6bb476 #6bb476 #6bb476;
+        border-radius: 0px;
+        border: 1px solid #6bb476;
+        color: #6bb476;
+        cursor: default;
+        display: table;
+        height: 33px;
+        outline: none;
+        overflow: hidden;
+        position: relative;
+        width: 280px;
+        vertical-align: middle;
+      }
+
+      .Select-placeholder,
+      :not(.Select--multi) > .Select-control .Select-value {
+        //bottom: 0;
+        color: #aaa;
+        left: 0;
+        line-height: 30px;
+        padding-left: 10px;
+        padding-right: 10px;
+        position: absolute;
+        right: 0;
+        /*   top: 0; */
+        max-width: 245px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+
+      .Select-menu-outer {
+        border-radius: 0px;
+        width: 280px;
+
+      }
+      //---------------------------------
+
+      input[type="text"], input[type="password"] {
+        width: 275px;
+        padding: 1px;
+      }
+
+      textarea {
+        width: 275px;
+        height: 80px;
+        padding: 1px;
+      }
+
+      .selectbox {
+        border: 1px solid $green;
+        height: 33px;
+        width: 275px;
+        padding: 1px;
+        .sb-current {
+          height: 33px;
+          border-bottom: 0;
+          line-height: 33px;
+        }
+      }
+
+      .width415 {
+        width: 415px;
+      }
+
+      .info {
+        width: 380px;
+        min-height: 33px;
+        background-color: $cyan;
+        padding: 10px;
+        color: $green;
+        font: 300 12px $font-norm;
+        cursor:pointer;
+      }
+
+      .col {
+        @include display-flex;
+        @include flex-direction(column);
+        @include justify-content(flex-start);
+        @include align-items(flex-start);
+        > div {
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(flex-start);
+          @include align-items(flex-start);
+          margin-top: 10px;
+          &:first-child {
+            margin-top: 0;
+          }
+          input {
+            margin-left: 10px;
+          }
+        }
+      }
+
+      .captcha {
+        border: 1px solid $green;
+        width: 180px;
+        height: 70px;
+        margin-left: 10px;
+      }
+    }
+  }
+
+  .agree {
+    @include display-flex;
+    @include flex-direction(column);
+    @include justify-content(flex-start);
+    @include align-items(center);
+
+    div {
+      margin-bottom: 15px;
+      label {
+        font: 400 italic 9px $font-norm;
+        color: $darkgreen;
+
+        a {
+          color: $grey;
+        }
+      }
+
+      input[type="checkbox"] + label {
+        background-position: left center;
+        padding-left: 15px;
+      }
+
+    }
+
+    button {
+      border: none;
+      background: url(../images/button-agree.svg) no-repeat center center;
+      width: 294px;
+      height: 43px;
+      color: white;
+      font: 700 19px $font-norm;
+    }
+
+  }
+}

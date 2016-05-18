@@ -1,0 +1,105 @@
+export function setTabReducer(state = initialState, action = {}) {
+    switch (action.type) {
+
+        case 'TAB':
+            return {
+                ...state,
+                tab: action.data
+            };
+        case 'ADD_SPECS':
+            return {
+                ...state,
+                optionsSpec: action.data
+            };
+        case 'SPEC_NAME':
+            return {
+                ...state,
+                specName: action.data
+            };
+
+        case 'SPEC_ID':
+            return {
+                ...state,
+                specialityId: action.data
+            };
+
+        case 'ADD_DOCS':
+            return {
+                ...state,
+                optionsDoctors: action.data
+            };
+
+        case 'ADD_MY_DOCS':
+            console.log("ADD_MY_DOCS", action.data);
+            return {
+                ...state,
+                myDoctors: action.data
+            };
+
+        case 'SERVICES':
+            return {
+                ...state,
+                services: action.data
+            };
+
+        case 'SELECTED_SPECS':
+            console.log("reducer SELECTED_SPECS fired")
+            return {
+                ...state,
+                selectedSpecs: action.data
+            };
+
+        case 'DESCRIPTION':
+            return {
+                ...state,
+                description: action.data
+            };
+
+        case 'STARTED_WORKING':
+            return {
+                ...state,
+                startedWorkingWrong: action.data
+            };
+
+        case 'PRICE':
+            return {
+                ...state,
+                price: action.data
+            };
+
+        case 'ADD_DOCTOR':
+            return {
+                ...state,
+                addDoctor: action.data
+            };
+        case 'NEW_DOCTOR':
+
+            return {
+                ...state,
+                newDoctor: action.data
+            };
+
+        case 'DOCTOR_EDIT':
+
+            return {
+                ...state,
+                doctorEdit: action.data
+            };
+
+        case 'EDIT_DOCTOR_FLAG':
+
+            return {
+                ...state,
+                doctorEditFlag: action.data
+            };
+
+        case 'DOCTORS_STATE':
+            return {
+                ...state,
+                doctorsState: action.data
+            };
+
+        default:
+            return state;
+    }
+}

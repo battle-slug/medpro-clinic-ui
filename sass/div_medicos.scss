@@ -1,0 +1,505 @@
+@charset "UTF-8";
+
+#div_medicos {
+  margin: 30px auto;
+  width: 850px;
+  @include flex-grow(1);
+
+  .fill {
+    @include flex(1);
+  }
+
+  #menu {
+    width: 850px;
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(flex-start);
+    position: relative;
+
+    a {
+      width: 179px;
+      height: 42px;
+      background: url(../images/menu-button.svg) no-repeat center center;
+      text-decoration: none;
+      font: 600 20px $font-norm;
+      color: $green;
+      @include display-flex;
+      @include flex-direction(row);
+      @include justify-content(center);
+      @include align-items(center);
+      margin-left: -31px;
+    }
+
+    a.current {
+      background-image: url(../images/menu-button-current.svg);
+    }
+
+    a:first-child {
+      background-image: url(../images/menu-button-first.svg);
+      width: 253px;
+      margin: 0;
+    }
+
+    a.current:first-child {
+      background-image: url(../images/menu-button-first-current.svg);
+    }
+
+    .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px $font-norm;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: $red;
+      background-image: none;
+      display: block;
+      position: absolute;
+      bottom: 0;
+      right: 10px;
+    }
+  }
+
+  #content {
+    background: $cyan;
+    width: 820px;
+    margin: -1px auto 0 auto;
+    padding: 20px;
+    @include flex-grow(1);
+    @include display-flex;
+    @include flex-direction(column);
+    @include justify-content(flex-start);
+
+    > div {
+      margin-bottom: 10px;
+    }
+
+    #header {
+      .row1 {
+        @include display-flex;
+        @include flex-direction(row);
+        @include justify-content(space-between);
+        @include align-items(center);
+        margin-bottom: 10px;
+      }
+
+      .row2 {
+        background-color: red;
+        #search-bar {
+          height: 50px;
+          border: 1px solid $green;
+          background-color: white;
+
+          .specs {
+            width: 345px;
+            margin-top: 18px;
+            margin-left: 10px;
+          }
+
+          .location {
+            width: 345px;
+            margin-top: 18px;
+            margin-left: 10px;
+          }
+
+          .pesquisar {
+
+            color: #6bb476;
+            font: 500 14.28px Korolev;
+            border: 0;
+            background-color: white;
+            margin-top: 12px;
+            background-image: url(../images/pesquisar-icon.svg);
+            background-repeat: no-repeat;
+            background-position: center right;
+            height: 28px;
+            width: 100px;
+            line-height: 28px;
+            padding: 0;
+            text-align: left;
+            cursor: pointer;
+            vertical-align: middle;
+            display: inline-block;
+            text-decoration: none;
+          }
+        }
+      }
+    }
+
+    .main {
+      button {
+        border: none;
+        display: inline-block;
+        width: 149px;
+        height: 30px;
+        text-align: center;
+        font: 600 14px $font-norm;
+        color: white;
+        background: url(../images/button-bg.svg) no-repeat center center;
+        text-decoration: none;
+        line-height: 30px;
+        margin: 10px 0;
+      }
+
+      a.add {
+        color: black;
+        font: 500 16px $font-norm;
+        &:before {
+          content: '';
+          display: inline-block;
+          width: 10px;
+          height: 10px;
+          margin-right: 2px;
+          background: url(../images/edit-icon.svg) no-repeat center center;
+        }
+      }
+
+      .center {
+        @include display-flex;
+        @include flex-direction(row);
+        @include justify-content(center);
+      }
+      > div {
+        > div {
+          > form {
+            border-bottom: 1px solid $green;
+            > div {
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(flex-start);
+              @include align-items(center);
+              margin-bottom: 10px;
+
+              label {
+                display: block;
+                font: 500 16px $font-norm;
+                color: $darkgreen;
+                width: 150px;
+              }
+
+              input[type="text"] {
+                width: 315px;
+              }
+
+              textarea {
+                width: 565px;
+                height: 65px;
+                color: $darkgrey;
+                font: 300 9px $font-norm;
+              }
+
+              //---------------------------------
+
+              .Select-control {
+                background-color: #fff;
+                border-color: #6bb476 #6bb476 #6bb476;
+                border-radius: 0px;
+                border: 1px solid #6bb476;
+                color: #6bb476;
+                cursor: default;
+                display: table;
+                height: 33px;
+                outline: none;
+                overflow: hidden;
+                position: relative;
+                width: 280px;
+                vertical-align: middle;
+              }
+
+              .Select-placeholder,
+              :not(.Select--multi) > .Select-control .Select-value {
+                //bottom: 0;
+                color: #aaa;
+                left: 0;
+                line-height: 30px;
+                padding-left: 10px;
+                padding-right: 10px;
+                position: absolute;
+                right: 0;
+                /*   top: 0; */
+                max-width: 245px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                vertical-align: middle;
+              }
+
+              .Select-menu-outer {
+                border-radius: 0px;
+                width: 280px;
+
+              }
+              //---------------------------------
+
+              .upload-file {
+                label {
+                  border: none;
+                  display: inline-block;
+                  width: 149px;
+                  height: 30px;
+                  text-align: center;
+                  font: 600 14px $font-norm;
+                  color: white;
+                  background: url(../images/button-bg.svg) no-repeat center center;
+                  text-decoration: none;
+                  line-height: 30px;
+                  overflow: hidden;
+                }
+                input {
+                  visibility: hidden;
+                  position: absolute;
+                }
+
+              }
+
+              .selectbox {
+                width: 315px;
+                margin-right: 20px;
+                height: 33px;
+                background-color: white;
+                border: 1px solid $green;
+                .sb-current {
+                  height: 33px;
+                  line-height: 33px;
+                  border: 0;
+                }
+              }
+
+              .comment {
+                width: 380px;
+                padding: 10px;
+                cursor: pointer;
+                color: $green;
+                font: 300 12px $font-norm;
+              }
+
+            }
+
+            .center {
+              @include justify-content(center);
+            }
+
+            .edit-medic {
+              text-decoration: none;
+              color: $green;
+              font: 400 12px $font-norm;
+              align: right;
+              &:before {
+                content: '';
+                display: inline-block;
+                width: 9px;
+                height: 10px;
+                margin-right: 1px;
+                background: url(../images/edit-icon-small.svg) no-repeat center center;
+              }
+            }
+
+            .title {
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(space-between);
+              @include align-items(center);
+
+              .name {
+                color: $darkgreen;
+                font: 600 16px $font-norm;
+                width: 150px;
+              }
+
+              .edit {
+                text-decoration: none;
+                color: $green;
+                font: 400 12px $font-norm;
+                cursor: pointer;
+                &:before {
+                  content: '';
+                  display: inline-block;
+                  width: 9px;
+                  height: 10px;
+                  margin-right: 1px;
+                  background: url(../images/edit-icon-small.svg) no-repeat center center;
+                }
+              }
+
+              .rating {
+                width: 100px;
+                @include display-flex;
+                @include flex-direction(row);
+                @include justify-content(flex-end);
+                @include align-items(flex-start);
+                .title {
+                  font: 300 italic 8px $font-norm;
+                  color: $darkgrey;
+                  margin-top: 10px;
+                  margin-right: 5px;
+                }
+                .value {
+                  font: 500 italic 26px $font-norm;
+                  color: $darkgrey;
+                  right: 100px;
+                  margin-right: 2px;
+                }
+                .total {
+                  font: 500 14px $font-norm;
+                  color: $darkgrey;
+                  margin-top: 3px;
+                }
+              }
+
+              .aval {
+                margin-left: 10px;
+                @include display-flex;
+                @include flex-direction(row);
+                @include justify-content(flex-end);
+                @include align-items(flex-start);
+                .title {
+                  font: 300 italic 8px $font-norm;
+                  color: $darkgrey;
+                  margin-top: 10px;
+                  margin-right: 5px;
+                }
+                .value {
+                  font: 500 italic 26px $font-norm;
+                  color: $darkgrey;
+                }
+              }
+            }
+          }
+        }
+      }
+      .medic {
+        @include display-flex;
+        @include flex-direction(row);
+        @include justify-content(flex-start);
+        @include align-items(flex-start);
+        border-bottom: 1px solid $green;
+        margin: 10px 0;
+
+        .info_container {
+          @include flex(1);
+          @include display-flex;
+          @include flex-direction(column);
+          @include justify-content(flex-start);
+
+          > div {
+            margin-bottom: 10px;
+          }
+
+          .ratings {
+            @include display-flex;
+            @include flex-direction(row);
+            @include justify-content(space-between);
+
+            .name {
+              @include flex(1);
+              h1 {
+                color: $darkgreen;
+                font: 500 16px $font-norm;
+              }
+
+              h2 {
+                color: $green;
+                font: 300 10px $font-norm;
+              }
+            }
+
+            .rating {
+              width: 100px;
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(flex-end);
+              @include align-items(flex-start);
+              .title {
+                font: 300 italic 8px $font-norm;
+                color: $darkgrey;
+                margin-top: 10px;
+                margin-right: 5px;
+              }
+              .value {
+                font: 500 italic 26px $font-norm;
+                color: $darkgrey;
+                right: 100px;
+                margin-right: 2px;
+              }
+              .total {
+                font: 500 14px $font-norm;
+                color: $darkgrey;
+                margin-top: 3px;
+              }
+            }
+
+            .aval {
+              margin-left: 10px;
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(flex-end);
+              @include align-items(flex-start);
+              .title {
+                font: 300 italic 8px $font-norm;
+                color: $darkgrey;
+                margin-top: 10px;
+                margin-right: 5px;
+              }
+              .value {
+                font: 500 italic 26px $font-norm;
+                color: $darkgrey;
+              }
+            }
+          }
+
+          .descr {
+            width: 800px;
+            text-align: justify;
+            color: $darkgrey;
+            font: 300 9px $font-norm;
+          }
+
+          .buttons {
+            @include display-flex;
+            @include flex-direction(row);
+            @include justify-content(flex-start);
+            @include align-items(center);
+            .exper {
+              color: $darkgreen;
+              font: 600 10px $font-norm;
+            }
+
+            .price {
+              margin-left: 30px;
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(flex-start);
+              @include align-items(flex-start);
+              .title {
+                font: 300 9px $font-norm;
+                color: $grey;
+                margin-top: 3px;
+                margin-right: 5px;
+              }
+              .value {
+                font: 400 14px $font-norm;
+                color: $grey;
+              }
+            }
+
+            .edit-medic {
+              text-decoration: none;
+              color: $green;
+              font: 400 12px $font-norm;
+              &:before {
+                content: '';
+                display: inline-block;
+                width: 9px;
+                height: 10px;
+                margin-right: 1px;
+                background: url(../images/edit-icon-small.svg) no-repeat center center;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

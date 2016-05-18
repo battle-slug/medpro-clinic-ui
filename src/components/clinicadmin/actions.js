@@ -1,0 +1,111 @@
+export function tabCreator(tab) {
+    return {
+        type: 'TAB',
+        data: tab
+    }
+};
+
+export function setSpecCreator(optionsSpec) {
+    return {
+        type: 'ADD_SPECS',
+        data: optionsSpec
+    }
+};
+
+export function specNameCreator(specName) {
+    return {
+        type: 'SPEC_NAME',
+        data: specName
+    }
+};
+
+export function currentSpecIdCreator(specialityId) {
+    return {
+        type: 'SPEC_ID',
+        data: specialityId
+    }
+};
+
+export function setDocOptionsCreator(optionsDoctors) {
+    return {
+        type: 'ADD_DOCS',
+        data: optionsDoctors
+    }
+};
+
+export function setMyDocsCreator(doctors) {
+    return {
+        type: 'ADD_MY_DOCS',
+        data: doctors
+    }
+};
+
+export function setServices(services) {
+    return {
+        type: 'SERVICES',
+        data: services
+    }
+};
+
+export function setSelectedSpecs(selectedSpecs) {
+    return {
+        type: 'SELECTED_SPECS',
+        data: selectedSpecs
+    }
+};
+
+export function setDescription(description) {
+    return {
+        type: 'DESCRIPTION',
+        data: description
+    }
+};
+
+export function setStartedWorking(startedWorkingWrong) {
+    return {
+        type: 'STARTED_WORKING',
+        data: startedWorkingWrong
+    }
+};
+
+export function setPrice(price) {
+    return {
+        type: 'PRICE',
+        data: price
+    }
+};
+
+export function setAddDoctor(addDoctor) {
+    return {
+        type: 'ADD_DOCTOR',
+        data: addDoctor
+    }
+};
+
+export function setEditDoctorFlag(doctorEditFlag) {
+    return {
+        type: 'EDIT_DOCTOR_FLAG',
+        data: doctorEditFlag
+    }
+};
+
+export function setNewDoctor(newDoctor) {
+    return {
+        type: 'NEW_DOCTOR',
+        data: newDoctor
+    }
+};
+
+export function setDoctorEdit(doctorEdit) {
+    return {
+        type: 'DOCTOR_EDIT',
+        data: doctorEdit
+    }
+};
+
+export function setStoreDoctorsState(doctorsState) {
+    return {
+        type: 'DOCTORS_STATE',
+        data: doctorsState
+    }
+};
