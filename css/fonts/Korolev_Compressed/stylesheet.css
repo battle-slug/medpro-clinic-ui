@@ -1,0 +1,59 @@
+@font-face {
+    font-family: 'Korolev Compressed';
+    src: url('korolev_bold_compressed-webfont.eot');
+    src: url('korolev_bold_compressed-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_bold_compressed-webfont.woff2') format('woff2'),
+         url('korolev_bold_compressed-webfont.woff') format('woff'),
+         url('korolev_bold_compressed-webfont.ttf') format('truetype'),
+         url('korolev_bold_compressed-webfont.svg#korolev_compressedbold') format('svg');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Korolev Compressed';
+    src: url('korolev_heavy_compressed-webfont.eot');
+    src: url('korolev_heavy_compressed-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_heavy_compressed-webfont.woff2') format('woff2'),
+         url('korolev_heavy_compressed-webfont.woff') format('woff'),
+         url('korolev_heavy_compressed-webfont.ttf') format('truetype'),
+         url('korolev_heavy_compressed-webfont.svg#korolev_compressedheavy') format('svg');
+    font-weight: bolder;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Korolev Compressed';
+    src: url('korolev_light_compressed-webfont.eot');
+    src: url('korolev_light_compressed-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_light_compressed-webfont.woff2') format('woff2'),
+         url('korolev_light_compressed-webfont.woff') format('woff'),
+         url('korolev_light_compressed-webfont.ttf') format('truetype'),
+         url('korolev_light_compressed-webfont.svg#korolev_compressedlight') format('svg');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Korolev Compressed';
+    src: url('korolev_medium_compressed-webfont.eot');
+    src: url('korolev_medium_compressed-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_medium_compressed-webfont.woff2') format('woff2'),
+         url('korolev_medium_compressed-webfont.woff') format('woff'),
+         url('korolev_medium_compressed-webfont.ttf') format('truetype'),
+         url('korolev_medium_compressed-webfont.svg#korolev_compressedmedium') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Korolev Compressed';
+    src: url('korolev_thin_compressed-webfont.eot');
+    src: url('korolev_thin_compressed-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_thin_compressed-webfont.woff2') format('woff2'),
+         url('korolev_thin_compressed-webfont.woff') format('woff'),
+         url('korolev_thin_compressed-webfont.ttf') format('truetype'),
+         url('korolev_thin_compressed-webfont.svg#korolev_compressedthin') format('svg');
+    font-weight: 100;
+    font-style: normal;
+}

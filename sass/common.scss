@@ -1,26 +1,39 @@
 @charset "UTF-8";
-@import 'sass-flexbox';
+@import "flexbox";
+@import "sass-flexbox";
 
-$font-norm: "Korolev";
-$font-cond: "Korolev Condensed";
-$font-comp: "Korolev Compressed";
+// Шрифты
+$font-norm: "Korolev", Tahoma, Arial, sans-serif; //Добавила безопасные шрифты
+$font-cond: "Korolev Condensed", Tahoma, Arial, sans-serif; //Добавила безопасные шрифты
+$font-comp: "Korolev Compressed", Tahoma, Arial, sans-serif; //Добавила безопасные шрифты
 
-$cyan: #D8EBED;
+// Цвета
+$white: #FFF;
+$dark-grey: #231F20;
+$cyan: #D8ECEE; //Был указан неправильный фон
 $red: #CE3D3B;
-$green: #6BB476;
+$green: #2BB673; //Был указан неправильный цвет
 $white: #FFFFFF;
 $darkgreen: #006838;
 $grey: #A7A9AC;
 $darkgrey: #6D6E71;
+$light-grey: #939598; //Для цены и рейтинга в блоке .doctor
 $lightgreen: #C6E5CF;
+$schedule-green: #2CB673; //Цвет фона заголовка расписания
 
 .text-darkgreen { color: $darkgreen; }
 .text-green { color: $green; }
 
 .bg-lightgreen {
-background-color: $lightgreen;
+	background-color: $lightgreen;
 }
 
+// Размеры
+$content-width: 900px; //Ширина рабочей области
+$schedule-block-item-width: 60px; //Ширина блоков в строке в расписании
+$schedule-block-interval-width: 30px; //Ширина блоков интервала в строке в расписании
+
+// Рамки
 .brd { border: 1px solid $green; }
 .brd-top { border-top: 1px solid $green; }
 .brd-bottom { border-bottom: 1px solid $green; }
@@ -33,113 +46,131 @@ background-color: $lightgreen;
 .brd-cyan-left { border-left: 1px solid $cyan; }
 .brd-cyan-right { border-right: 1px solid $cyan; }
 
+// Основное
 html {
 	min-height: 100vh;
 }
 
 body {
+	position: relative;
 	min-height: 100vh;
-    background-color: white;
-    @include display-flex;
-    @include flex-direction(column);
+	background-color: white;
+	@include display-flex;
+	@include flex-direction(column);
 	@include justify-content(space-between);
 	background-image: url(../images/main_bg.png);
 }
 
 * {
-    font-family: $font-norm;
+	font-family: $font-norm;
 }
 
 .break {
-    height: 0;
-    clear: both;
+	height: 0;
+	clear: both;
+}
+
+// Для скрытия элементов
+.invisible {
+	display: none;
+}
+
+// Миксин для псевдоэлементов
+.mixin-pseudo {
+	content: "";
+	display: block;
+	position: absolute;
+}
+
+.wrapper {
+	margin: 0 30px;
 }
 
 .selectbox {
-    font: 300 14px $font-norm;
-    color: $green;
-    line-height: 16px;
-    float: left;
-    position: relative;
-    @include display-flex;
-    @include flex-flow(row, wrap);
+	font: 300 14px $font-norm;
+	color: $green;
+	line-height: 16px;
+	float: left;
+	position: relative;
+	@include display-flex;
+	@include flex-flow(row, wrap);
 
-    label {
-    }
+	label {
+	}
 
-    .sb {
-        @include flex-grow(1);
+	.sb {
+		@include flex-grow(1);
 
-        .sb-current {
-            line-height: 16px;
-            height: 14px;
-            border-bottom: 1px solid $green;
-            padding-left: 5px;
-            background: url(../images/dropdown-icon.svg) no-repeat 98% center;
-            cursor: pointer;
-        }
+		.sb-current {
+			line-height: 16px;
+			height: 14px;
+			border-bottom: 1px solid $green;
+			padding-left: 5px;
+			background: url(../images/dropdown-icon.svg) no-repeat 98% center;
+			cursor: pointer;
+		}
 
-        .sb-items {
-            background-color: white;
-            border-left: 1px solid $green;
-            border-right: 1px solid $green;
-            border-bottom: 1px solid $green;
-            padding: 5px;
-            max-height: 200px;
-            overflow-y: auto;
+		.sb-items {
+			background-color: white;
+			border-left: 1px solid $green;
+			border-right: 1px solid $green;
+			border-bottom: 1px solid $green;
+			padding: 5px;
+			max-height: 200px;
+			overflow-y: auto;
 			position: absolute;
 			width: 100%;
 
-            .sb-item {
-                height: 16px;
-                line-height: 16px;
-                margin: 1px 0;
-                cursor: pointer;
-                padding-left: 5px;
-            }
+			.sb-item {
+				height: 16px;
+				line-height: 16px;
+				margin: 1px 0;
+				cursor: pointer;
+				padding-left: 5px;
+			}
 
-            .sb-item:hover {
-                background-color: $green;
-                color: white;
-            }
+			.sb-item:hover {
+				background-color: $green;
+				color: white;
+			}
 
-            .sb-submenu {
-                padding-left: 10px;
-                background-repeat: no-repeat;
-                background-position: left 3px;
-                cursor: pointer;
+			.sb-submenu {
+				padding-left: 10px;
+				background-repeat: no-repeat;
+				background-position: left 3px;
+				cursor: pointer;
 
-                .sb-submenu-items {
-                    color: $darkgreen;
+				.sb-submenu-items {
+					color: $darkgreen;
 
-                    .sb-submenu-item {
-                        padding-left: 10px;
-                    }
+					.sb-submenu-item {
+						padding-left: 10px;
+					}
 
-                    .sb-submenu-item:hover {
-                        background-color: $green;
-                        color: white;
-                    }
-                }
-            }
+					.sb-submenu-item:hover {
+						background-color: $green;
+						color: white;
+					}
+				}
+			}
 
-            .sb-submenu.sb-close {
-                background-image: url(../images/submenu-close-icon.svg);
-            }
+			.sb-submenu.sb-close {
+				background-image: url(../images/submenu-close-icon.svg);
+			}
 
-            .sb-submenu.sb-close .sb-submenu-items {
-                display: none;
-            }
+			.sb-submenu.sb-close .sb-submenu-items {
+				display: none;
+			}
 
-            .sb-submenu.sb-open {
-                background-image: url(../images/dropdown-icon.svg);
-            }
-        }
+			.sb-submenu.sb-open {
+				background-image: url(../images/dropdown-icon.svg);
+			}
+		}
 
-        .sb-items.sb-close {
-            display: none;
-        }
-    }
+		.sb-items.sb-close {
+			display: none;
+		}
+	}
 }
 
 .logo {
@@ -250,32 +281,30 @@ body {
 				text-decoration: none;
 				line-height: 30px;
 				text-align: center;
-			    cursor: default;
+				cursor: default;
 			}
 
 			a.first {
 				width: 94px;
 				background: url(../images/search-button-first.svg);
 				color: $green;
-			  cursor: pointer;
-			    &.current {
-			            background: url(../images/search-button-first-current.svg);
-			            color: white;
-			            cursor: default;
-			    }
+				&.current {
+					background: url(../images/search-button-first-current.svg);
+					color: white;
+					cursor: pointer;
+				}
 			}
 
 			a.other {
 				width: 111px;
 				background: url(../images/search-button-other.svg);
-              color: $green;
-              margin-left: -19px;
-			  cursor: pointer;
-			  &.current {
-			  background: url(../images/search-button-other-current.svg);
-			  color: white;
-				cursor: default;
-			  }
+				color: $green;
+				margin-left: -21px;
+				&.current {
+					background: url(../images/search-button-other-current.svg);
+					color: white;
+					cursor: pointer;
+				}
 			}
 
 			span {
@@ -311,24 +340,16 @@ body {
 			}
 
 			.pesquisar {
-
-			  color: #6bb476;
-			  font: 500 14.28px Korolev;
-			  border: 0;
-			  background-color: white;
-			  margin-top: 12px;
-			  background-image: url(../images/pesquisar-icon.svg);
-			  background-repeat: no-repeat;
-			  background-position: center right;
-			  height: 28px;
-			  width: 100px;
-			  line-height: 28px;
-			  padding: 0;
-			  text-align: left;
-			  cursor: pointer;
-			  vertical-align: middle;
-			  display: inline-block;
-			  text-decoration: none;
+				font: 500 14px $font-norm;
+				color: $green;
+				height: 28px;
+				padding-right: 35px;
+				line-height: 28px;
+				text-transform: uppercase;
+				border: 0;
+				/*background: none;*/
+				background: url(../images/pesquisar-icon.svg) no-repeat right center;
+				margin-top: 11px;
 			}
 		}
 	}
@@ -359,7 +380,7 @@ input[type="radio"]:checked + label { background: url(../images/radio-on.svg) no
 		display: block;
 		width: 38px;
 		height: 38px;
-        background-image: none;
+		background-image: none;
 		background: url(../images/star-on.svg) no-repeat center center !important;
 		cursor: pointer;
 	}
@@ -381,8 +402,10 @@ input[type="password"] {
 
 input[type="text"],
 input[type="password"],
-textarea { border: 1px solid $green; }
-
+textarea {
+	border: 0;
+	box-shadow: inset 0 0 0 1px $green; //Для рамки, которая не прибавляет лишних размеров
+}
 
 textarea {
 	resize: none;
@@ -394,8 +417,6 @@ img.photo_circular {
 	width: 130px;
 	height: 130px;
 	border-radius: 50%;
-	-webkit-border-radius: 50%;
-	-moz-border-radius: 50%;
 	border: 1px solid $darkgreen;
 }
 
@@ -405,5 +426,5 @@ img.photo_small {
 }
 
 input, textarea {
-    display: block;
+	display: block;
 }
