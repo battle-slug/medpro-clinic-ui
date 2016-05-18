@@ -1,0 +1,127 @@
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_bold_italic-webfont.eot');
+    src: url('korolev_bold_italic-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_bold_italic-webfont.woff2') format('woff2'),
+         url('korolev_bold_italic-webfont.woff') format('woff'),
+         url('korolev_bold_italic-webfont.ttf') format('truetype'),
+         url('korolev_bold_italic-webfont.svg#korolevbold_italic') format('svg');
+    font-weight: bold;
+    font-style: italic;
+
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_bold-webfont.eot');
+    src: url('korolev_bold-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_bold-webfont.woff2') format('woff2'),
+         url('korolev_bold-webfont.woff') format('woff'),
+         url('korolev_bold-webfont.ttf') format('truetype'),
+         url('korolev_bold-webfont.svg#korolevbold') format('svg');
+    font-weight: bold;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_heavy_italic-webfont.eot');
+    src: url('korolev_heavy_italic-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_heavy_italic-webfont.woff2') format('woff2'),
+         url('korolev_heavy_italic-webfont.woff') format('woff'),
+         url('korolev_heavy_italic-webfont.ttf') format('truetype'),
+         url('korolev_heavy_italic-webfont.svg#korolevheavy_italic') format('svg');
+    font-weight: bolder;
+    font-style: italic;
+
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_heavy-webfont.eot');
+    src: url('korolev_heavy-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_heavy-webfont.woff2') format('woff2'),
+         url('korolev_heavy-webfont.woff') format('woff'),
+         url('korolev_heavy-webfont.ttf') format('truetype'),
+         url('korolev_heavy-webfont.svg#korolevheavy') format('svg');
+    font-weight: bolder;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_light_italic-webfont.eot');
+    src: url('korolev_light_italic-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_light_italic-webfont.woff2') format('woff2'),
+         url('korolev_light_italic-webfont.woff') format('woff'),
+         url('korolev_light_italic-webfont.ttf') format('truetype'),
+         url('korolev_light_italic-webfont.svg#korolevlight_italic') format('svg');
+    font-weight: 300;
+    font-style: italic;
+
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_light-webfont.eot');
+    src: url('korolev_light-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_light-webfont.woff2') format('woff2'),
+         url('korolev_light-webfont.woff') format('woff'),
+         url('korolev_light-webfont.ttf') format('truetype'),
+         url('korolev_light-webfont.svg#korolevlight') format('svg');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_medium_italic-webfont.eot');
+    src: url('korolev_medium_italic-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_medium_italic-webfont.woff2') format('woff2'),
+         url('korolev_medium_italic-webfont.woff') format('woff'),
+         url('korolev_medium_italic-webfont.ttf') format('truetype'),
+         url('korolev_medium_italic-webfont.svg#korolevmedium_italic') format('svg');
+    font-weight: normal;
+    font-style: italic;
+
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_medium-webfont.eot');
+    src: url('korolev_medium-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_medium-webfont.woff2') format('woff2'),
+         url('korolev_medium-webfont.woff') format('woff'),
+         url('korolev_medium-webfont.ttf') format('truetype'),
+         url('korolev_medium-webfont.svg#korolevmedium') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_thin_italic-webfont.eot');
+    src: url('korolev_thin_italic-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_thin_italic-webfont.woff2') format('woff2'),
+         url('korolev_thin_italic-webfont.woff') format('woff'),
+         url('korolev_thin_italic-webfont.ttf') format('truetype'),
+         url('korolev_thin_italic-webfont.svg#korolevthin_italic') format('svg');
+    font-weight: 100;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Korolev';
+    src: url('korolev_thin-webfont.eot');
+    src: url('korolev_thin-webfont.eot?#iefix') format('embedded-opentype'),
+         url('korolev_thin-webfont.woff2') format('woff2'),
+         url('korolev_thin-webfont.woff') format('woff'),
+         url('korolev_thin-webfont.ttf') format('truetype'),
+         url('korolev_thin-webfont.svg#korolevthin') format('svg');
+    font-weight: 100;
+    font-style: normal;
+
+}

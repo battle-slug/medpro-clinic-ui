@@ -1,19 +1,19 @@
 @charset "UTF-8";
 
+@import "reset";
 @import "common";
 
-@import "div_marcar_consulta";
-@import "div_login";
-@import "div_especialistas";
-@import "div_estatistica";
-@import "div_classificacao";
-@import "div_index";
-@import "div_especialistas_completo";
-@import "div_clinicas";
-@import "div_rating";
-@import "div_promo_pagina";
-@import "div_promocoes";
-@import "div_medicos";
-@import "div_registration_clinica";
-@import "div_marcacoes";
-@import "div_success";
+@import "marcar_consulta";
+@import "login";
+@import "especialistas";
+@import "estatistica";
+@import "classificacao";
+@import "index";
+@import "especialistas_completo";
+@import "clinicas";
+@import "rating";
+@import "promo_pagina";
+@import "promocoes";
+@import "medicos";
+@import "registration_clinica";
+@import "marcacoes";
