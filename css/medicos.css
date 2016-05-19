@@ -1,6 +1,6 @@
 /*
 Error: Undefined variable: "$schedule-green".
-        on line 13 of C:/Users/Alena/Desktop/For Sashechka/MedPro/sass/medicos.scss
+        on line 13 of C:/Users/Alena/Desktop/GitHub/medpro_clinic_ui/sass/medicos.scss
 
 8: 	height: 100%;
 9: 	background: rgba(255, 255, 255, 0.8);
@@ -15,7 +15,7 @@ Error: Undefined variable: "$schedule-green".
 18: .div_medicos {
 
 Backtrace:
-C:/Users/Alena/Desktop/For Sashechka/MedPro/sass/medicos.scss:13
+C:/Users/Alena/Desktop/GitHub/medpro_clinic_ui/sass/medicos.scss:13
 D:/Program Files (x86)/Ruby23-x64/lib/ruby/gems/2.3.0/gems/sass-3.4.22/lib/sass/script/tree/variable.rb:49:in `_perform'
 D:/Program Files (x86)/Ruby23-x64/lib/ruby/gems/2.3.0/gems/sass-3.4.22/lib/sass/script/tree/node.rb:58:in `perform'
 D:/Program Files (x86)/Ruby23-x64/lib/ruby/gems/2.3.0/gems/sass-3.4.22/lib/sass/tree/visitors/perform.rb:397:in `visit_prop'
@@ -78,4 +78,4 @@ D:/Program Files (x86)/Ruby23-x64/lib/ruby/gems/2.3.0/gems/sass-3.4.22/vendor/li
 body:before {
   white-space: pre;
   font-family: monospace;
-  content: "Error: Undefined variable: \"$schedule-green\".\A         on line 13 of C:/Users/Alena/Desktop/For Sashechka/MedPro/sass/medicos.scss\A \A 8: 	height: 100%;\A 9: 	background: rgba(255, 255, 255, 0.8);\A 10: \A 11: 	i {\A 12: 		margin: 30% 50%;\A 13: 		color: $schedule-green;\A 14: 		font-size: 100px;\A 15: 	}\A 16: }\A 17: \A 18: .div_medicos {"; }
+  content: "Error: Undefined variable: \"$schedule-green\".\A         on line 13 of C:/Users/Alena/Desktop/GitHub/medpro_clinic_ui/sass/medicos.scss\A \A 8: 	height: 100%;\A 9: 	background: rgba(255, 255, 255, 0.8);\A 10: \A 11: 	i {\A 12: 		margin: 30% 50%;\A 13: 		color: $schedule-green;\A 14: 		font-size: 100px;\A 15: 	}\A 16: }\A 17: \A 18: .div_medicos {"; }

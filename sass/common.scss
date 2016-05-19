@@ -2,36 +2,17 @@
 @import "flexbox";
 @import "sass-flexbox";
 
-// Шрифты
-$font-norm: "Korolev", Tahoma, Arial, sans-serif; //Добавила безопасные шрифты
-$font-cond: "Korolev Condensed", Tahoma, Arial, sans-serif; //Добавила безопасные шрифты
-$font-comp: "Korolev Compressed", Tahoma, Arial, sans-serif; //Добавила безопасные шрифты
+.text-darkgreen {
+	color: $darkgreen;
+}
 
-// Цвета
-$white: #FFF;
-$dark-grey: #231F20;
-$cyan: #D8ECEE; //Был указан неправильный фон
-$red: #CE3D3B;
-$green: #2BB673; //Был указан неправильный цвет
-$white: #FFFFFF;
-$darkgreen: #006838;
-$grey: #A7A9AC;
-$darkgrey: #6D6E71;
-$light-grey: #939598; //Для цены и рейтинга в блоке .doctor
-$lightgreen: #C6E5CF;
-$schedule-green: #2CB673; //Цвет фона заголовка расписания
-
-.text-darkgreen { color: $darkgreen; }
-.text-green { color: $green; }
+.text-green {
+	color: $green;
+}
 
 .bg-lightgreen {
 	background-color: $lightgreen;
 }
-
-// Размеры
-$content-width: 900px; //Ширина рабочей области
-$schedule-block-item-width: 60px; //Ширина блоков в строке в расписании
-$schedule-block-interval-width: 30px; //Ширина блоков интервала в строке в расписании
 
 // Рамки
 .brd { border: 1px solid $green; }
@@ -65,6 +46,14 @@ body {
 	font-family: $font-norm;
 }
 
+// Миксин для шрифтов
+@mixin font($weight, $size) {
+  font-weight: $weight;
+  font-size: $size;
+  font-family: $font-norm;
+}
+
+// Похоже на распорку, но фиг знает
 .break {
 	height: 0;
 	clear: both;
@@ -75,15 +64,26 @@ body {
 	display: none;
 }
 
-// Миксин для псевдоэлементов
+// Унаследовать для псевдоэлементов
 .mixin-pseudo {
 	content: "";
 	display: block;
 	position: absolute;
 }
 
+// Обертка
 .wrapper {
 	margin: 0 30px;
+}
+
+// Кнопка редактировать
+.edit {
+	font-size: 12px;
+	color: $green;
+
+	i {
+		margin-right: 5px;
+	}
 }
 
 .selectbox {
@@ -94,9 +94,6 @@ body {
 	position: relative;
 	@include display-flex;
 	@include flex-flow(row, wrap);
-
-	label {
-	}
 
 	.sb {
 		@include flex-grow(1);

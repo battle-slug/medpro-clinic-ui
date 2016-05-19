@@ -77,7 +77,6 @@
 
 	.content {
 		background: $cyan;
-		// width: 808px; И тут тоже не надо
 		margin: -1px auto 0 auto;
 		padding-top: 20px;
 		@include flex-grow(1);
@@ -88,7 +87,8 @@
 		>div { margin-bottom: 10px; }
 
 		.header {
-			margin: 0 25px; //Костыль для правильных отступов
+			margin: 20px 25px 15px;
+
 			.row1 {
 				@include display-flex;
 				@include flex-direction(row);
@@ -125,17 +125,26 @@
 		}
 
 		.main {
-			button {
-				border: none;
-				display: inline-block;
-				width: 149px;
-				height: 30px;
+			.btn {
+				width: 135px;
+				display: block;
+				line-height: 44px;
 				text-align: center;
-				font: 600 14px $font-norm;
-				color: white;
-				background: url(../images/button-bg.svg) no-repeat center center;
-				text-decoration: none;
-				line-height: 30px;
+				background: $green;
+				transform: skewX(30deg);
+				@include font($font-bold, $font-19);
+				color: $white;
+
+				button {
+					border: 0;
+					background: $green;
+					transform: skewX(-30deg);
+				}
+
+				&-confirm {
+					width: 265px;
+					margin: 0 auto;
+				}
 			}
 
 			.center {
@@ -146,11 +155,8 @@
 
 			// Форма
 			.medicos-form {
-				font-size: 16px;
-
-				.wrapper {
-					// box-shadow: 0 1px 0 0 $green; //Не забыть вынести в common!
-				}
+				position: relative;
+				@include font($font-medium, $font-16);
 
 				&__add-doctor {
 					color: $dark-grey;
@@ -161,6 +167,10 @@
 					@include align-items(center);
 					width: 100%;
 					margin-bottom: 10px;
+
+					i {
+						margin-right: 5px;
+					}
 
 					label {
 						width: 20%;
@@ -199,502 +209,394 @@
 						border-radius: 50%;
 					}
 				}
-			}
 
-			.selectbox {
-				width: 315px;
-				margin-right: 20px;
-				height: 33px;
-				background-color: white;
-				border: 1px solid $green;
+				&__name {
+					position: relative;
+				}
 
-				.sb-current {
-					height: 33px;
-					line-height: 33px;
-					border: 0;
+				&__btn {
+					position: absolute;
+					bottom: 0;
+					right: 0;
+
+					&--schedule-open {
+						position: static;
+						margin: 0 auto;
+					}
 				}
 			}
+		}
 
-			.comment {
-				color: $green;
-				font: 300 12px $font-norm;
+		.selectbox {
+			width: 315px;
+			margin-right: 20px;
+			height: 33px;
+			background-color: white;
+			border: 1px solid $green;
+
+			.sb-current {
+				height: 33px;
+				line-height: 33px;
+				border: 0;
 			}
 		}
 
-		.center {
-			@include justify-content(center);
+		.comment {
+			color: $green;
+			font: 300 12px $font-norm;
+		}
+	}
+
+	.center {
+		@include justify-content(center);
+	}
+
+	.title {
+		@include display-flex;
+		@include flex-direction(row);
+		@include justify-content(space-between);
+		@include align-items(center);
+
+		.name {
+			color: $darkgreen;
+			font: 600 16px $font-norm;
+			width: 150px;
 		}
 
-		.title {
+		.edit {
+			text-decoration: none;
+			color: $green;
+			font: 400 12px $font-norm;
+			&:before {
+				content: "";
+				display: inline-block;
+				width: 9px;
+				height: 10px;
+				margin-right: 1px;
+				background: url(../images/edit-icon-small.svg) no-repeat center center;
+			}
+		}
+
+		.rating {
+			width: 100px;
 			@include display-flex;
 			@include flex-direction(row);
-			@include justify-content(space-between);
-			@include align-items(center);
-
-			.name {
-				color: $darkgreen;
-				font: 600 16px $font-norm;
-				width: 150px;
+			@include justify-content(flex-end);
+			@include align-items(flex-start);
+			.title {
+				font: 300 italic 8px $font-norm;
+				color: $darkgrey;
+				margin-top: 10px;
+				margin-right: 5px;
 			}
-
-			.edit {
-				text-decoration: none;
-				color: $green;
-				font: 400 12px $font-norm;
-				&:before {
-					content: "";
-					display: inline-block;
-					width: 9px;
-					height: 10px;
-					margin-right: 1px;
-					background: url(../images/edit-icon-small.svg) no-repeat center center;
-				}
+			.value {
+				font: 500 italic 26px $font-norm;
+				color: $darkgrey;
+				right: 100px;
+				margin-right: 2px;
 			}
-
-			.rating {
-				width: 100px;
-				@include display-flex;
-				@include flex-direction(row);
-				@include justify-content(flex-end);
-				@include align-items(flex-start);
-				.title {
-					font: 300 italic 8px $font-norm;
-					color: $darkgrey;
-					margin-top: 10px;
-					margin-right: 5px;
-				}
-				.value {
-					font: 500 italic 26px $font-norm;
-					color: $darkgrey;
-					right: 100px;
-					margin-right: 2px;
-				}
-				.total {
-					font: 500 14px $font-norm;
-					color: $darkgrey;
-					margin-top: 3px;
-				}
-			}
-
-			.aval {
-				margin-left: 10px;
-				@include display-flex;
-				@include flex-direction(row);
-				@include justify-content(flex-end);
-				@include align-items(flex-start);
-				.title {
-					font: 300 italic 8px $font-norm;
-					color: $darkgrey;
-					margin-top: 10px;
-					margin-right: 5px;
-				}
-				.value {
-					font: 500 italic 26px $font-norm;
-					color: $darkgrey;
-				}
+			.total {
+				font: 500 14px $font-norm;
+				color: $darkgrey;
+				margin-top: 3px;
 			}
 		}
-	}
 
-	// Стили для расписания
-	.schedule {
-		@include display-flex;
-		@include flex-flow(row, wrap);
-		position: relative;
-		margin: 0 15px;
-		margin-bottom: 10px;
-		background: #fff;
-
-		& > div:not(.calendar) {
-			padding-left: 15px;
-			padding-right: 10px;
-		}
-
-		&:before {
-			@extend .mixin-pseudo;
-			width: 97%;
-			height: 2px;
-			left: 15px;
-			top: 32px + 48px - 10px;
-			background: $schedule-green;
-		}
-
-		&-info {
+		.aval {
+			margin-left: 10px;
 			@include display-flex;
-			@include justify-content(space-between);
-			@include flex(1, 0, 100%);
-			font-size: 16px;
-			line-height: 32px;
-			background: $schedule-green;
-			color: #fff;
-
-			&__text {
-				font-size: 12px;
+			@include flex-direction(row);
+			@include justify-content(flex-end);
+			@include align-items(flex-start);
+			.title {
+				font: 300 italic 8px $font-norm;
+				color: $darkgrey;
+				margin-top: 10px;
+				margin-right: 5px;
 			}
-		}
-
-		&-block {
-			width: 50%;
-			color: $darkgreen;
-
-			&-left {
-				position: relative;
-
-				&:before {
-					@extend .mixin-pseudo;
-					right: 0;
-					width: 2px;
-					height: 100%;
-					background: $schedule-green;
-				}
-
-				&:after {
-					@extend .mixin-pseudo;
-					top: 100%;
-					right: -5px;
-					width: 0;
-					height: 0;
-					border-top: 20px solid $schedule-green;
-					border-left: 6px solid transparent;
-					border-right: 6px solid transparent;
-				}
-			}
-
-			&-right {
-				padding-left: 10px !important;
-			}
-
-			&__title {
-				position: relative;
-				font-size: 16px;
-				line-height: 3;
-
-				span {
-					margin-right: 10px;
-				}
-
-				i {
-					color: $cyan;
-					cursor: pointer;
-				}
-			}
-
-			&-day, &-time, &-labels {
-				@include display-flex;
-				@include align-items(center);
-			}
-
-			&-labels {
-				@include align-items(flex-start);
-				font-size: 8px;
-			}
-
-			&-day {
-				height: 40px;
-
-				div:nth-child(2), div:nth-child(5) {
-					position: relative;
-
-					&:after {
-						@extend .mixin-pseudo;
-						content: "";
-						top: 50%;
-						left: 97%;
-						width: 4px;
-						height: 1px;
-						background: $darkgreen;
-					}
-				}
-
-				&__title {
-					width: 8%;
-					text-transform: uppercase;
-				}
-			}
-
-			&-time {
-				text-align: center;
-				font-size: 9px;
-				line-height: 25px;
-				height: 25px;
-
-				div:not(:first-child) {
-					box-shadow: 0 1px 0 0 $schedule-green;
-				}
-
-				&--no-border {
-					div:not(:first-child) {
-						box-shadow: none;
-					}
-				}
-			}
-
-			&__item, &__btn {
-				width: $schedule-block-item-width;
-				flex-grow: 1;
-			}
-
-			&__item {
-
-				input[type="text"], div {
-					width: inherit;
-					margin: auto;
-				}
-
-				input[type="text"]  {
-					line-height: 30px;
-					border: 0;
-					box-shadow: inset 0 0 0 1px $green;
-					text-align: center;
-				}
-
-				&-interval {
-					width: $schedule-block-interval-width;
-				}
-			}
-
-			&__btn {
-				font-size: 12px;
-				color: $green;
-				text-align: center;
+			.value {
+				font: 500 italic 26px $font-norm;
+				color: $darkgrey;
 			}
 		}
 	}
-	// Стили для расписания заканчиваются
+}
 
-	// Стили для календаря в форме
-	.calendar {
-		width: 360px;
-		height: 420px;
-		margin: auto;
-		margin-top: 45px;
-		margin-bottom: 15px;
-		background: $cyan;
+// Стили для расписания
+.schedule {
+	@include display-flex;
+	@include flex-flow(row, wrap);
+	position: relative;
+	margin: 0 15px;
+	margin-bottom: 10px;
+	background: #fff;
+
+	& > div:not(.calendar) {
+		padding-left: 15px;
+		padding-right: 10px;
 	}
-	// Стили для календаря в форме заканчиваются
 
-	// Блок доктора
-	.doctor {
+	&:before {
+		@extend .mixin-pseudo;
+		width: 97%;
+		height: 2px;
+		left: 15px;
+		top: 32px + 48px - 10px;
+		background: $schedule-green;
+	}
+
+	&-info {
 		@include display-flex;
-		@include align-items(center);
-		margin: 0 25px;
-		line-height: 2;
-		box-shadow:
-			inset 0 1px 0 0 $green,
-			inset 0 -1px 0 0 $green;
+		@include justify-content(space-between);
+		@include flex(1, 0, 100%);
+		font-size: 16px;
+		line-height: 32px;
+		background: $schedule-green;
+		color: #fff;
 
-		&__image {
-			width: 20%;
-			margin-right: 20px;
+		&__text {
+			font-size: 12px;
+		}
+	}
 
-			img {
-				border-radius: 50%;
+	&-block {
+		width: 50%;
+		color: $darkgreen;
+
+		&-left {
+			position: relative;
+
+			&:before {
+				@extend .mixin-pseudo;
+				right: 0;
+				width: 2px;
+				height: 100%;
+				background: $schedule-green;
+			}
+
+			&:after {
+				@extend .mixin-pseudo;
+				top: 100%;
+				right: -5px;
+				width: 0;
+				height: 0;
+				border-top: 20px solid $schedule-green;
+				border-left: 6px solid transparent;
+				border-right: 6px solid transparent;
 			}
 		}
 
-		&-block {
+		&-right {
+			padding-left: 10px !important;
+		}
+
+		&__title {
 			position: relative;
-		}
-
-		&__name {
 			font-size: 16px;
-			color: $darkgreen;
-		}
-
-		&__specs, &__experience {
-			font-size: 10px;
-		}
-
-		&__specs {
-			color: $green;
-		}
-
-		&__describe, &__price {
-			font-size: 9px;
-		}
-
-		&__describe {
-			margin: 12px 0;
-			line-height: 1;
-		}
-
-		&__experience, &__price {
-			display: inline;
-		}
-
-		&__experience {
-			margin-right: 100px;
-			color: $darkgreen;
-		}
-
-		&__price {
-			color: $light-grey;
+			line-height: 3;
 
 			span {
-				font-size: 14px;
-				margin-left: 5px;
+				margin-right: 10px;
 			}
-		}
-	}
 
-	// Рейтинг доктора
-	.rating {
-		position: absolute;
-		top: 0;
-		right: 0;
-		font-style: italic;
-		color: $light-grey;
-
-		&-block {
-			display: inline;
-
-			&:last-child{
-				margin-left: 20px;
+			i {
+				color: $cyan;
+				cursor: pointer;
 			}
 		}
 
-		&__value {
-			font-size: 26px;
+		&-day, &-time, &-labels {
+			@include display-flex;
+			@include align-items(center);
 		}
 
-		&__name {
-			top: -15px;
+		&-labels {
+			@include align-items(flex-start);
 			font-size: 8px;
 		}
 
-		&__overall {
-			top: -10px;
-			font-size: 15px;
+		&-day {
+			height: 40px;
+
+			div:nth-child(2), div:nth-child(5) {
+				position: relative;
+
+				&:after {
+					@extend .mixin-pseudo;
+					content: "";
+					top: 50%;
+					left: 97%;
+					width: 4px;
+					height: 1px;
+					background: $darkgreen;
+				}
+			}
+
+			&__title {
+				width: 8%;
+				text-transform: uppercase;
+			}
+		}
+
+		&-time {
+			text-align: center;
+			font-size: 9px;
+			line-height: 25px;
+			height: 25px;
+
+			div:not(:first-child) {
+				box-shadow: 0 1px 0 0 $schedule-green;
+			}
+
+			&--no-border {
+				div:not(:first-child) {
+					box-shadow: none;
+				}
+			}
+		}
+
+		&__item, &__btn {
+			width: $schedule-block-item-width;
+			flex-grow: 1;
+		}
+
+		&__item {
+
+			input[type="text"], div {
+				width: inherit;
+				margin: auto;
+			}
+
+			input[type="text"]  {
+				line-height: 30px;
+				border: 0;
+				box-shadow: inset 0 0 0 1px $green;
+				text-align: center;
+			}
+
+			&-interval {
+				width: $schedule-block-interval-width;
+			}
+		}
+
+		&__btn {
+			font-size: 12px;
+			color: $green;
+			text-align: center;
+		}
+	}
+}
+// Стили для расписания заканчиваются
+
+// Стили для календаря в форме
+.calendar {
+	width: 360px;
+	height: 420px;
+	margin: auto;
+	margin-top: 45px;
+	margin-bottom: 15px;
+	background: $cyan;
+}
+// Стили для календаря в форме заканчиваются
+
+// Блок доктора
+.doctor {
+	@include display-flex;
+	@include align-items(center);
+	margin: 10px 25px;
+	line-height: 2;
+	box-shadow:
+	inset 0 1px 0 0 $green,
+	inset 0 -1px 0 0 $green;
+
+	&__image {
+		width: 20%;
+		margin-right: 20px;
+
+		img {
+			border-radius: 50%;
 		}
 	}
 
-	// .medic {
-	// 	@include display-flex;
-	// 	@include flex-direction(row);
-	// 	@include justify-content(flex-start);
-	// 	@include align-items(flex-start);
-	// 	border-bottom: 1px solid $green;
-	// 	margin: 10px 0;
-	//
-	// 	.info_container {
-	// 		@include flex(1);
-	// 		@include display-flex;
-	// 		@include flex-direction(column);
-	// 		@include justify-content(flex-start);
-	//
-	// 		>div { margin-bottom: 10px; }
-	//
-	// 		.ratings {
-	// 			@include display-flex;
-	// 			@include flex-direction(row);
-	// 			@include justify-content(space-between);
-	//
-	// 			.name {
-	// 				@include flex(1);
-	// 				h1 {
-	// 					color: $darkgreen;
-	// 					font: 500 16px $font-norm;
-	// 				}
-	//
-	// 				h2 {
-	// 					color: $green;
-	// 					font: 300 10px $font-norm;
-	// 				}
-	// 			}
-	//
-	// 			.rating {
-	// 				width: 100px;
-	// 				@include display-flex;
-	// 				@include flex-direction(row);
-	// 				@include justify-content(flex-end);
-	// 				@include align-items(flex-start);
-	// 				.title {
-	// 					font: 300 italic 8px $font-norm;
-	// 					color: $darkgrey;
-	// 					margin-top: 10px;
-	// 					margin-right: 5px;
-	// 				}
-	// 				.value {
-	// 					font: 500 italic 26px $font-norm;
-	// 					color: $darkgrey;
-	// 					right: 100px;
-	// 					margin-right: 2px;
-	// 				}
-	// 				.total {
-	// 					font: 500 14px $font-norm;
-	// 					color: $darkgrey;
-	// 					margin-top: 3px;
-	// 				}
-	// 			}
-	//
-	// 			.aval {
-	// 				margin-left: 10px;
-	// 				@include display-flex;
-	// 				@include flex-direction(row);
-	// 				@include justify-content(flex-end);
-	// 				@include align-items(flex-start);
-	// 				.title {
-	// 					font: 300 italic 8px $font-norm;
-	// 					color: $darkgrey;
-	// 					margin-top: 10px;
-	// 					margin-right: 5px;
-	// 				}
-	// 				.value {
-	// 					font: 500 italic 26px $font-norm;
-	// 					color: $darkgrey;
-	// 				}
-	// 			}
-	// 		}
-	//
-	// 		.descr {
-	// 			width: 800px;
-	// 			text-align: justify;
-	// 			color: $darkgrey;
-	// 			font: 300 9px $font-norm;
-	// 		}
-	//
-	// 		.buttons {
-	// 			@include display-flex;
-	// 			@include flex-direction(row);
-	// 			@include justify-content(flex-start);
-	// 			@include align-items(center);
-	// 			.exper {
-	// 				color: $darkgreen;
-	// 				font: 600 10px $font-norm;
-	// 			}
-	//
-	// 			.price {
-	// 				margin-left: 30px;
-	// 				@include display-flex;
-	// 				@include flex-direction(row);
-	// 				@include justify-content(flex-start);
-	// 				@include align-items(flex-start);
-	// 				.title {
-	// 					font: 300 9px $font-norm;
-	// 					color: $grey;
-	// 					margin-top: 3px;
-	// 					margin-right: 5px;
-	// 				}
-	// 				.value {
-	// 					font: 400 14px $font-norm;
-	// 					color: $grey;
-	// 				}
-	// 			}
-	//
-	// 			.edit-medic {
-	// 				text-decoration: none;
-	// 				color: $green;
-	// 				font: 400 12px $font-norm;
-	// 				&:before {
-	// 					content: "";
-	// 					display: inline-block;
-	// 					width: 9px;
-	// 					height: 10px;
-	// 					margin-right: 1px;
-	// 					background: url(../images/edit-icon-small.svg) no-repeat center center;
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// }
+	&-block {
+		position: relative;
+
+		.edit {
+			position: absolute;
+			bottom: 0;
+			right: 0;
+		}
+	}
+
+	&__name {
+		font-size: 16px;
+		color: $darkgreen;
+	}
+
+	&__specs, &__experience {
+		font-size: 10px;
+	}
+
+	&__specs {
+		color: $green;
+	}
+
+	&__describe, &__price {
+		font-size: 9px;
+	}
+
+	&__describe {
+		margin: 10px 0;
+		color: $darkgrey;
+		line-height: 1.5;
+	}
+
+	&__experience, &__price {
+		display: inline;
+	}
+
+	&__experience {
+		margin-right: 100px;
+		color: $darkgreen;
+	}
+
+	&__price {
+		color: $light-grey;
+
+		span {
+			font-size: 14px;
+			margin-left: 5px;
+		}
+	}
+}
+
+// Рейтинг доктора
+.rating {
+	position: absolute;
+	top: 0;
+	right: 0;
+	font-style: italic;
+	color: $light-grey;
+
+	&-block {
+		display: inline;
+
+		&:last-child{
+			margin-left: 20px;
+		}
+	}
+
+	&__value {
+		font-size: 26px;
+	}
+
+	&__name {
+		top: -15px;
+		font-size: 8px;
+	}
+
+	&__overall {
+		top: -10px;
+		font-size: 15px;
+	}
 }

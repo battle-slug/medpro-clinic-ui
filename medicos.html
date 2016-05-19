@@ -502,11 +502,12 @@
 					</div>
 					<!-- Расписание заканчивается здесь -->
 
-					<div class="center">
+					<div class="btn medicos-form__btn medicos-form__btn--schedule-open">
 						<button>Adicionar</button>
 					</div>
 				</form>
 
+				<!-- Доктор_краткая информация -->
 				<div class="doctor">
 					<div class="doctor__image">
 						<img src="images/person/photo1.png" alt="Doctor's name" title="Doctor's name" width="90" height="90">
@@ -519,7 +520,7 @@
 							Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
 							<div class="doctor__experience">esperiência 33 anos</div>
 							<div class="doctor__price">Preço:<span>49 €</span></div>
-							<div class="edit">Editar</div>
+							<div class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</div>
 							<div class="rating">
 								<div class="rating-block">
 									<sup class="rating__name">Rating</sup>
@@ -537,18 +538,19 @@
 
 <div class="wrapper">
 	<form class="medicos-form">
-		<div class="title">
-			<div class="name">Francisco Avares</div>
-			<a href="#" class="edit">Tirar médico</a>
-			<div class="fill"></div>
+		<div class="medicos-form__item medicos-form__name">
+			<label>Francisco Avares</label>
+			<div class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</div>
 			<div class="rating">
-				<div class="title">Rating</div>
-				<div class="value">10</div>
-				<div class="total">/10</div>
-			</div>
-			<div class="aval">
-				<div class="title">Avaliações</div>
-				<div class="value">8</div>
+				<div class="rating-block">
+					<sup class="rating__name">Rating</sup>
+					<span class="rating__value">9</span>
+					<sup class="rating__overall">/10</sup>
+				</div>
+				<div class="rating-block">
+					<sup class="rating__name">Avaliações</sup>
+					<span class="rating__value">12</span>
+				</div>
 			</div>
 		</div>
 
@@ -636,13 +638,13 @@
 			</div>
 		</div>
 
-		<div class="center">
+		<div class="btn medicos-form__btn">
 			<button>Guardar</button>
 		</div>
 	</form>
 </div>
 
-<div class="center">
+<div class="btn btn-confirm">
 	<button>Confirmar e guardar</button>
 </div>
 
