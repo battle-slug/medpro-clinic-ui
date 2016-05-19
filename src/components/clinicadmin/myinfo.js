@@ -16,11 +16,17 @@ var MyInfoContainer = React.createClass({
 
     render: function () {
         return (
-            <div id="div_medicos">
+            <div className="div_medicos">
                 <Tabs history={this.context.history} {...this.props}/>
 
-                <div id="content" className="brd">
+                <div className="content brd">
+                    <div className="header">
 
+                    </div>
+
+                    <div className="main">
+
+                    </div>
                 </div>
             </div>
         );

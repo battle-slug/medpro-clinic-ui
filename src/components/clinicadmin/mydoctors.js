@@ -16,11 +16,11 @@ var MyDoctorsContainer = React.createClass({
 
     render: function () {
         return (
-            <div id="div_medicos">
+            <div className="div_medicos">
                 <Tabs history={this.context.history} {...this.props}/>
 
-                <div id="content" className="brd">
-                    <div id="header">
+                <div className="content brd">
+                    <div className="header">
                         <div className="row1">
                             <div></div>
                             <a href="#" className="logo2"></a>

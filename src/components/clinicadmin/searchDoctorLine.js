@@ -145,7 +145,7 @@ var SearchDoctorLine = React.createClass({
     render: function () {
         return (
             <div className="row2">
-                <div id="search-bar" className="brd">
+                <div className="search-bar brd">
                     <div className="selectbox specs">
                         <Select ref="stateSelect"
                                 options={this.props.optionsSpec}

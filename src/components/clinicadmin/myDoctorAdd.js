@@ -12,9 +12,13 @@ var MyDoctorAddHidden = React.createClass({
 
     render: function () {
         return (
-            <form className="add">
-                <div>
-                    <a onClick={this.props.handleAddClick} className="add">Adicionar novo promoção</a>
+            <form className="medicos-form">
+                <div className="wrapper">
+                    <div className="medicos-form__item">
+                        <i className="fa fa-pencil" aria-hidden="true"></i>
+                        <a onClick={this.props.handleAddClick} className="medicos-form__add-doctor">Adicionar novo
+                            médico</a>
+                    </div>
                 </div>
             </form>
         );
@@ -120,43 +124,46 @@ var MyDoctorAddContainer = React.createClass({
 
         };
         return (
-            this.props.addDoctor ? <div><MyDoctorAddShared handleShowClick={this.handleAddClick}
-                                                           data={this.props.newDoctor} {...this.props}
-                                                           saveButtonName="Adicionar" hideFormSign="Hide form">
+            this.props.addDoctor ?
                 <div>
-                    <label>Find nome do médico</label>
-                    <Select
-                        asyncOptions={this.getSearchResults}
-                        value={this.props.newDoctor.doctor_id > -1? this.props.newDoctor.name:""}
-                        noResultsText="No result found"
-                        clearAllText="Clear value"
-                        searchingText="searching text"
-                        searchPromptText="search propt text"
-                        placeholder="start typing"
-                        onChange={this.onChangeNewDoctorId}
-                        cacheAsyncResults={true}/>
-                </div>
-                <div>
-                    <label>OR</label>
-                </div>
-                <div>
-                    <label
-                        style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.firstName.length>0?{}:redText}
-                        >enter
-                        new first name</label>
-                    <input type="text" defaultValue={this.props.newDoctor.firstName}
-                           onChange={this.onChangeNewDoctorFirstName}/>
-                </div>
-                <div>
-                    <label
-                        style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.lastName.length>0?{}:redText}>enter
-                        new last name</label>
-                    <input type="text" defaultValue={this.props.newDoctor.lastName} placeholder="Enter new last name"
-                           onChange={this.onChangeNewDoctorLastName}/>
-                </div>
+                    <MyDoctorAddShared handleShowClick={this.handleAddClick}
+                                       data={this.props.newDoctor} {...this.props}
+                                       saveButtonName="Adicionar" hideFormSign="Hide form">
+                        <div className="medicos-form__item">
+                            <label>Find nome do médico</label>
+                            <Select
+                                asyncOptions={this.getSearchResults}
+                                value={this.props.newDoctor.doctor_id > -1? this.props.newDoctor.name:""}
+                                noResultsText="No result found"
+                                clearAllText="Clear value"
+                                searchingText="searching text"
+                                searchPromptText="search propt text"
+                                placeholder="start typing"
+                                onChange={this.onChangeNewDoctorId}
+                                cacheAsyncResults={true}/>
+                        </div>
+                        <div className="medicos-form__item">
+                            <label>OR</label>
+                        </div>
+                        <div className="medicos-form__item">
+                            <label
+                                style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.firstName.length>0?{}:redText}
+                                >enter
+                                new first name</label>
+                            <input type="text" defaultValue={this.props.newDoctor.firstName}
+                                   onChange={this.onChangeNewDoctorFirstName}/>
+                        </div>
+                        <div className="medicos-form__item">
+                            <label
+                                style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.lastName.length>0?{}:redText}>enter
+                                new last name</label>
+                            <input type="text" defaultValue={this.props.newDoctor.lastName}
+                                   placeholder="Enter new last name"
+                                   onChange={this.onChangeNewDoctorLastName}/>
+                        </div>
 
 
-            </MyDoctorAddShared></div> :
+                    </MyDoctorAddShared></div> :
                 <MyDoctorAddHidden handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }

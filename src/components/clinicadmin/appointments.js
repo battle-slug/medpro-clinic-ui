@@ -16,10 +16,10 @@ var AppointmentsContainer = React.createClass({
 
     render: function () {
         return (
-            <div id="div_medicos">
+            <div className="div_medicos">
                 <Tabs history={this.context.history} {...this.props}/>
 
-                <div id="content" className="brd">
+                <div className="content brd">
 
                 </div>
             </div>

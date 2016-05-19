@@ -173,128 +173,821 @@ var MyDoctorAddShared = React.createClass({
         };
         return (
             <div>
-                <form className="add" encType="multipart/form-data">
-                    <div>
-                        <a onClick={this.props.handleShowClick} className="add">{this.props.hideFormSign}</a>
-
-                    </div>
-
-
-                    {this.props.children}
-
-                    <div className="checks">
-                        <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.data.home}
-                               onChange={this.onChangeHome}
-                            /><label htmlFor="home">Atendimento ao
-                        domicílio</label>
-                    </div>
-
-                    <div className="checks">
-                        <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.data.kids}
-                               onChange={this.onChangeKids}
-                            /><label htmlFor="kids">Para crianças</label>
-                    </div>
-
-
-                    <div>
-                        <label
-                            style={this.props.data.specialities != undefined && this.props.data.specialities.length > 0?{}:redText}>Especialidade</label>
-                        <Select ref="stateSelect"
-                                options={this.props.optionsSpec}
-                                optionRenderer={this.renderOption}
-                                value={this.state.selectSpecValue}
-                                onChange={this.updateSpecValue}
-                                valueRenderer={this.renderSpecValue}
-                                searchable={this.state.searchable}
-                                placeholder="enter speciality"/>
-
-                        {this.props.data.specialities != undefined && this.props.data.specialities.length === 0 ?
-                            <div className="comment" style={redText}>No
-                                specialities
-                                chosen</div> : this.renderSelectedSpecs(this.props.data.specialities)}
-
-                    </div>
-
-                    <div>
-
-                        <label>Image</label>
-
-
-                        <div className="upload-file">
-
-                            <label htmlFor="files"><span>Select Image</span></label>
-                            <input id="files" type="file" name="files" onChange={this.onFileChange}
-                                   accept="image/gif, image/jpeg, image/png"/>
+                <form className="medicos-form" encType="multipart/form-data">
+                    <div className="wrapper">
+                        <div className="medicos-form__item">
+                            <a onClick={this.props.handleShowClick} className="add">{this.props.hideFormSign}</a>
 
                         </div>
 
-                        <label>{this.state.logoName}</label>
 
-                    </div>
+                        {this.props.children}
 
-                    <div>
-                        <label style={this.props.data.description.length > 0?{}:redText}>Informação</label>
+                        <div className="checks">
+                            <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.data.home}
+                                   onChange={this.onChangeHome}
+                                /><label htmlFor="home">Atendimento ao
+                            domicílio</label>
+                        </div>
+
+                        <div className="checks">
+                            <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.data.kids}
+                                   onChange={this.onChangeKids}
+                                /><label htmlFor="kids">Para crianças</label>
+                        </div>
+
+
+                        <div className="medicos-form__item">
+                            <label
+                                style={this.props.data.specialities != undefined && this.props.data.specialities.length > 0?{}:redText}>Especialidade</label>
+                            <Select ref="stateSelect"
+                                    options={this.props.optionsSpec}
+                                    optionRenderer={this.renderOption}
+                                    value={this.state.selectSpecValue}
+                                    onChange={this.updateSpecValue}
+                                    valueRenderer={this.renderSpecValue}
+                                    searchable={this.state.searchable}
+                                    placeholder="enter speciality"/>
+
+                            {this.props.data.specialities != undefined && this.props.data.specialities.length === 0 ?
+                                <div className="comment" style={redText}>No
+                                    specialities
+                                    chosen</div> : this.renderSelectedSpecs(this.props.data.specialities)}
+
+                        </div>
+
+                        <div className="medicos-form__item">
+
+                            <label>Image</label>
+
+
+                            <div className="upload-file">
+
+                                <label htmlFor="files"><span>Select Image</span></label>
+                                <input id="files" type="file" name="files" onChange={this.onFileChange}
+                                       accept="image/gif, image/jpeg, image/png"/>
+
+                            </div>
+
+                            <label>{this.state.logoName}</label>
+
+                        </div>
+
+                        <div className="medicos-form__item">
+                            <label style={this.props.data.description.length > 0?{}:redText}>Informação</label>
                         <textarea
                             defaultValue={this.props.data.description}
                             onChange={this.onChangeDescription}></textarea>
-                    </div>
+                        </div>
 
-                    <div>
-                        <label style={this.props.data.startedWorking.toString().length>0?{}:redText}>Esperiência</label>
-                        <input type="text"
-                               defaultValue={this.props.data.startedWorking} onChange={this.onChangeStartedWorking}/>
-                    </div>
+                        <div className="medicos-form__item">
+                            <label
+                                style={this.props.data.startedWorking.toString().length>0?{}:redText}>Esperiência</label>
+                            <input type="text"
+                                   defaultValue={this.props.data.startedWorking}
+                                   onChange={this.onChangeStartedWorking}/>
+                        </div>
 
-                    <div>
-                        <label style={this.props.data.services.length > 0?{}:redText}>Servicos</label>
-                        <input type="text"
-                               defaultValue={this.props.data.services} onChange={this.onChangeServices}/>
-                    </div>
+                        <div className="medicos-form__item">
+                            <label style={this.props.data.services.length > 0?{}:redText}>Servicos</label>
+                            <input type="text"
+                                   defaultValue={this.props.data.services} onChange={this.onChangeServices}/>
+                        </div>
 
-                    <div>
-                        <label style={this.props.data.education.length > 0?{}:redText}>Formação</label>
-                        <input type="text"
-                               defaultValue={this.props.data.education} onChange={this.onChangeEducation}/>
-                    </div>
+                        <div className="medicos-form__item">
+                            <label style={this.props.data.education.length > 0?{}:redText}>Formação</label>
+                            <input type="text"
+                                   defaultValue={this.props.data.education} onChange={this.onChangeEducation}/>
+                        </div>
 
-                    <div>
-                        <label>Cursos</label>
-                        <input type="text"
-                               defaultValue={this.props.data.courses} onChange={this.onChangeCourses}/>
-                    </div>
+                        <div className="medicos-form__item">
+                            <label>Cursos</label>
+                            <input type="text"
+                                   defaultValue={this.props.data.courses} onChange={this.onChangeCourses}/>
+                        </div>
 
-                    <div>
-                        <label style={this.props.data.price.toString().length > 0?{}:redText}>Preço</label>
-                        <input type="text"
-                               defaultValue={this.props.data.price} onChange={this.onChangePrice}/>
-                    </div>
+                        <div className="medicos-form__item">
+                            <label style={this.props.data.price.toString().length > 0?{}:redText}>Preço</label>
+                            <input type="text"
+                                   defaultValue={this.props.data.price} onChange={this.onChangePrice}/>
+                        </div>
 
-                    <div>
-                        <label>Hórario</label>
 
-                        <div className="selectbox horario">
-                            <input type="hidden" name="horario-val" value=""/>
-
-                            <div className="sb">
-                                <div className="sb-current"></div>
-                                <div className="sb-items sb-close">
-                                    <div className="sb-item" data-value="1"></div>
-                                    <div className="sb-item" data-value="2"></div>
-                                    <div className="sb-item" data-value="3"></div>
-                                    <div className="sb-item" data-value="4"></div>
-                                    <div className="sb-item" data-value="5"></div>
-                                </div>
-                            </div>
+                        <div className="checks">
+                            <input type="checkbox" id="show" type="checkbox"
+                                   defaultChecked={this.props.data.state ==='ACTIVE'} onChange={this.onChangeState}
+                                /><label htmlFor="show">Show in search results</label>
                         </div>
                     </div>
 
-                    <div className="checks">
-                        <input type="checkbox" id="show" type="checkbox"
-                               defaultChecked={this.props.data.state ==='ACTIVE'} onChange={this.onChangeState}
-                            /><label htmlFor="show">Show in search results</label>
+                    <div>
+                        <div className="schedule">
+                            <div className="schedule-info">
+                                <div className="schedule-info__title">Hórario</div>
+                                <div className="schedule-info__text">Hoje está quinta-feira 05 de maio 2016. Esta semama é
+                                    SEMANA IMPAR
+                                </div>
+                            </div>
+
+                            <div className="schedule-block schedule-block-left">
+                                <div className="schedule-block__title"><span>Semana par</span><i
+                                    className="fa fa-question-circle"
+                                    aria-hidden="true"></i></div>
+
+                                <div className="schedule-block-labels">
+                                    <div className="schedule-block-day__title"></div>
+                                    <div className="schedule-block__item">
+                                        <div>Inicio</div>
+                                    </div>
+                                    <div className="schedule-block__item">
+                                        <div>Fim</div>
+                                    </div>
+                                    <div className="schedule-block__item schedule-block__item-interval">
+                                        <div>Intervalo</div>
+                                    </div>
+                                    <div className="schedule-block__item">
+                                        <div>Inicio do intervalo</div>
+                                    </div>
+                                    <div className="schedule-block__item">
+                                        <div>Fim do intervalo</div>
+                                    </div>
+                                    <div className="schedule-block__btn"></div>
+                                </div>
+
+                                <div className="schedule-block-day">
+                                    <label className="schedule-block-day__title" for="seg-inicio-left">Seg</label>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="inicio" id="seg-inicio-left"/>
+                                    </div>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="fim" id="seg-fim-left"/>
+                                    </div>
+
+                                    <div className="schedule-block__item schedule-block__item-interval">
+                                        <input type="text" name="interval" id="seg-interval-left"/>
+                                    </div>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="inicio-interval"
+                                               id="seg-inicio-interval-left"/>
+                                    </div>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="fim" id="seg-fim-interval-left"/>
+                                    </div>
+                                    <a href="" className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div className="schedule-block-time">
+                                    <div className="schedule-block-day__title"></div>
+                                    <div className="schedule-block__item">8.00</div>
+                                    <div className="schedule-block__item">18.30</div>
+                                    <div className="schedule-block__item schedule-block__item-interval">
+                                        30 min
+                                    </div>
+                                    <div className="schedule-block__item">10.00</div>
+                                    <div className="schedule-block__item">10.30</div>
+                                    <a href="" className="schedule-block__btn"><i className="fa fa-trash"
+                                                                              aria-hidden="true"></i></a>
+                                </div>
+
+                                <div className="schedule-block-time">
+                                    <div className="schedule-block-day__title"></div>
+                                    <div className="schedule-block__item">8.00</div>
+                                    <div className="schedule-block__item">18.30</div>
+                                    <div className="schedule-block__item schedule-block__item-interval">
+                                        60 min
+                                    </div>
+                                    <div className="schedule-block__item">13.00</div>
+                                    <div className="schedule-block__item">14.00</div>
+                                    <a href="" className="schedule-block__btn"><i className="fa fa-trash"
+                                                                              aria-hidden="true"></i></a>
+                                </div>
+
+                                <div className="schedule-block-time schedule-block-time--no-border">
+                                    <div className="schedule-block-day__title"></div>
+                                    <div className="schedule-block__item">8.00</div>
+                                    <div className="schedule-block__item">18.30</div>
+                                    <div className="schedule-block__item schedule-block__item-interval">
+                                        60 min
+                                    </div>
+                                    <div className="schedule-block__item">13.00</div>
+                                    <div className="schedule-block__item">14.00</div>
+                                    <a href="" className="schedule-block__btn"><i className="fa fa-trash"
+                                                                              aria-hidden="true"></i></a>
+                                </div>
+
+                                <div className="schedule-block-day">
+                                    <div className="schedule-block-day__title">Ter</div>
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="inicio"/>
+                                    </div>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input type="text" name="interval"/>
+                                    </div>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="inicio-interval"/>
+                                    </div>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="fim"/>
+                                    </div>
+                                    <a href="" className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div className="schedule-block-day">
+                                    <div className="schedule-block-day__title">Qua
+                                    </div>
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="inicio"/>
+                                    </div>
+
+                                    <div className="schedule-block__item">
+                                        <input type="text" name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input type="text"
+                                               name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input type="text"
+                                               name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input type="text"
+                                               name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Qui
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input type="text"
+                                               name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Sex
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Sab
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+                            </div>
+
+                            <div
+                                className="schedule-block schedule-block-right">
+                                <div
+                                    className="schedule-block__title">
+                                    <span>Semana par</span><i
+                                    className="fa fa-question-circle"
+                                    aria-hidden="true"></i>
+                                </div>
+                                <div
+                                    className="schedule-block-labels">
+                                    <div
+                                        className="schedule-block-day__title"></div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <div>
+                                            Inicio
+                                        </div>
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <div>
+                                            Fim
+                                        </div>
+                                    </div>
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <div>
+                                            Intervalo
+                                        </div>
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <div>
+                                            Inicio
+                                            do
+                                            intervalo
+                                        </div>
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <div>
+                                            Fim
+                                            do
+                                            intervalo
+                                        </div>
+                                    </div>
+                                    <div
+                                        className="schedule-block__btn"></div>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Seg
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"
+                                            id="seg-inicio-right"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"
+                                            id="seg-fim-right"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"
+                                            id="seg-interval-right"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"
+                                            id="seg-inicio-interval-right"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"
+                                            id="seg-fim-interval-right"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__item schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-time">
+                                    <div
+                                        className="schedule-block-day__title"></div>
+                                    <div
+                                        className="schedule-block__item">
+                                        8.00
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        18.30
+                                    </div>
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        30
+                                        min
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        10.00
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        10.30
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn"><i
+                                        className="fa fa-trash"
+                                        aria-hidden="true"></i></a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-time">
+                                    <div
+                                        className="schedule-block-day__title"></div>
+                                    <div
+                                        className="schedule-block__item">
+                                        8.00
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        18.30
+                                    </div>
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        60
+                                        min
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        13.00
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        14.00
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn"><i
+                                        className="fa fa-trash"
+                                        aria-hidden="true"></i></a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-time schedule-block-time--no-border">
+                                    <div
+                                        className="schedule-block-day__title"></div>
+                                    <div
+                                        className="schedule-block__item">
+                                        8.00
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        18.30
+                                    </div>
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        30
+                                        min
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        16.00
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        16.30
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn"><i
+                                        className="fa fa-trash"
+                                        aria-hidden="true"></i></a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Ter
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Qua
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Qui
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Sex
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+
+                                <div
+                                    className="schedule-block-day">
+                                    <div
+                                        className="schedule-block-day__title">
+                                        Sab
+                                    </div>
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item schedule-block__item-interval">
+                                        <input
+                                            type="text"
+                                            name="interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="inicio-interval"/>
+                                    </div>
+
+                                    <div
+                                        className="schedule-block__item">
+                                        <input
+                                            type="text"
+                                            name="fim"/>
+                                    </div>
+                                    <a href=""
+                                       className="schedule-block__btn">Adicionar</a>
+                                </div>
+                            </div>
+
+                            <div
+                                className="calendar"></div>
+                        </div>
                     </div>
 
-                    <div className="center">
+                    <div
+                        className="center">
                         <button>{this.props.saveButtonName}</button>
                     </div>
                 </form>
@@ -303,4 +996,6 @@ var MyDoctorAddShared = React.createClass({
     }
 });
 
-module.exports = MyDoctorAddShared;
+module.exports
+    =
+    MyDoctorAddShared;

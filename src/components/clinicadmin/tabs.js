@@ -16,7 +16,7 @@ var Tabs = React.createClass({
 
     render: function () {
         return (
-            <div id="menu">
+            <div className="menu">
                 <a onClick={handleTab.bind(this, URL_MYINFO)} className={this.props.tab === URL_MYINFO? "current" : ""}>Informação do
                     clínica</a>
                 <a onClick={handleTab.bind(this, URL_MYDOCTORS)} className={this.props.tab === URL_MYDOCTORS? "current" : ""}>Médicos</a>
