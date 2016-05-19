@@ -12,7 +12,7 @@ import MyDoctorAddContainer from './myDoctorAdd.js'
 
 import {mapStateToProps} from './mapstatetoprops.js';
 
-var MyInfoContainer = React.createClass({
+var MyDoctorsContainer = React.createClass({
 
     render: function () {
         return (
@@ -27,10 +27,10 @@ var MyInfoContainer = React.createClass({
     }
 });
 
-MyInfoContainer.contextTypes = {
+MyDoctorsContainer.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
-var MyInfo = connect(mapStateToProps)(MyInfoContainer);
+var MyDoctors = connect(mapStateToProps)(MyDoctorsContainer);
 
-module.exports = MyInfo;
+module.exports = MyDoctors;
