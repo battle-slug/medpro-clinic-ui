@@ -535,122 +535,177 @@
 						</div>
 					</div>
 
+					<div class="wrapper">
+						<form class="medicos-form">
+							<div class="medicos-form__item medicos-form__name">
+								<label>Francisco Avares</label>
+								<div class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</div>
+								<div class="rating">
+									<div class="rating-block">
+										<sup class="rating__name">Rating</sup>
+										<span class="rating__value">9</span>
+										<sup class="rating__overall">/10</sup>
+									</div>
+									<div class="rating-block">
+										<sup class="rating__name">Avaliações</sup>
+										<span class="rating__value">12</span>
+									</div>
+								</div>
+							</div>
 
-<div class="wrapper">
-	<form class="medicos-form">
-		<div class="medicos-form__item medicos-form__name">
-			<label>Francisco Avares</label>
-			<div class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</div>
-			<div class="rating">
-				<div class="rating-block">
-					<sup class="rating__name">Rating</sup>
-					<span class="rating__value">9</span>
-					<sup class="rating__overall">/10</sup>
-				</div>
-				<div class="rating-block">
-					<sup class="rating__name">Avaliações</sup>
-					<span class="rating__value">12</span>
-				</div>
-			</div>
-		</div>
+							<div class="medicos-form__item medicos-form__image">
+								<label>Imagem</label>
+								<img src="images/person/photo1.png" alt="Imagem" width="70" height="70">
+								<input type="file" id="13"> <!-- Добавила id -->
+								<label for="13">Escolher imagem</label> <!-- Добавила for -->
+							</div>
 
-		<div class="medicos-form__item medicos-form__image">
-			<label>Imagem</label>
-			<img src="images/person/photo1.png" alt="Imagem" width="70" height="70">
-			<input type="file" id="13"> <!-- Добавила id -->
-			<label for="13">Escolher imagem</label> <!-- Добавила for -->
-		</div>
+							<div class="medicos-form__item">
+								<label>Especialidade</label>
+								<div class="selectbox specs">
+									<input type="hidden" name="specs-val" value="">
+									<div class="sb">
+										<div class="sb-current"></div>
+										<div class="sb-items sb-close">
+											<div class="sb-item" data-value="1">Anatomia Patológica</div>
+											<div class="sb-item" data-value="2">Angiografia</div>
+											<div class="sb-item" data-value="3">Biópsias</div>
+											<div class="sb-item" data-value="4">Cardiologia</div>
+											<div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
+										</div>
+									</div>
+								</div>
+								<div class="comment">Especialidade X, Especialidade X, Especialidade X</div>
+							</div>
 
-		<div class="medicos-form__item">
-			<label>Especialidade</label>
-			<div class="selectbox specs">
-				<input type="hidden" name="specs-val" value="">
-				<div class="sb">
-					<div class="sb-current"></div>
-					<div class="sb-items sb-close">
-						<div class="sb-item" data-value="1">Anatomia Patológica</div>
-						<div class="sb-item" data-value="2">Angiografia</div>
-						<div class="sb-item" data-value="3">Biópsias</div>
-						<div class="sb-item" data-value="4">Cardiologia</div>
-						<div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
+							<div class="medicos-form__item">
+								<label for="8">Informação</label> <!-- Добавила for -->
+								<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea> <!-- Добавила id -->
+							</div>
+
+							<div class="medicos-form__item">
+								<label for="9">Esperiência</label> <!-- Добавила for -->
+								<input type="text" id="9" placeholder="Do something">  <!-- Добавила id -->
+							</div>
+
+							<div class="medicos-form__item">
+								<label for="10">Servicos</label> <!-- Добавила for -->
+								<input type="text" id="10" placeholder="Do something">  <!-- Добавила id -->
+							</div>
+
+							<div class="medicos-form__item">
+								<label>Formação</label>
+								<div class="selectbox formacao">
+									<input type="hidden" name="formacao-val" value="">
+									<div class="sb">
+										<div class="sb-current"></div>
+										<div class="sb-items sb-close">
+											<div class="sb-item" data-value="1"></div>
+											<div class="sb-item" data-value="2"></div>
+											<div class="sb-item" data-value="3"></div>
+											<div class="sb-item" data-value="4"></div>
+											<div class="sb-item" data-value="5"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="medicos-form__item">
+								<label for="11">Cursos</label> <!-- Добавила for -->
+								<input type="text" id="11" placeholder="Do something">  <!-- Добавила id -->
+							</div>
+
+							<div class="medicos-form__item">
+								<label for="12">Preço</label> <!-- Добавила for -->
+								<input type="text" id="12" placeholder="Do something"> <!-- Добавила id -->
+							</div>
+
+							<div class="medicos-form__item">
+								<label>Hórario</label>
+								<div class="selectbox horario">
+									<input type="hidden" name="horario-val" value="">
+									<div class="sb">
+										<div class="sb-current"></div>
+										<div class="sb-items sb-close">
+											<div class="sb-item" data-value="1"></div>
+											<div class="sb-item" data-value="2"></div>
+											<div class="sb-item" data-value="3"></div>
+											<div class="sb-item" data-value="4"></div>
+											<div class="sb-item" data-value="5"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="btn medicos-form__btn">
+								<button>Guardar</button>
+							</div>
+						</form>
 					</div>
-				</div>
-			</div>
-			<div class="comment">Especialidade X, Especialidade X, Especialidade X</div>
-		</div>
 
-		<div class="medicos-form__item">
-			<label for="8">Informação</label> <!-- Добавила for -->
-			<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea> <!-- Добавила id -->
-		</div>
+					<!-- Доктор_краткая информация -->
+					<div class="doctor">
+						<div class="doctor__image">
+							<img src="images/person/photo1.png" alt="Doctor's name" title="Doctor's name" width="90" height="90">
+						</div>
+						<div class="doctor-block">
+							<h2 class="doctor__name">Tiago Pereira</h2>
+							<div class="doctor__specs">urologia, cirurgia, andrologia</div>
+							<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina,
+								adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.
+								Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+								<div class="doctor__experience">esperiência 33 anos</div>
+								<div class="doctor__price">Preço:<span>49 €</span></div>
+								<div class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</div>
+								<div class="rating">
+									<div class="rating-block">
+										<sup class="rating__name">Rating</sup>
+										<span class="rating__value">10</span>
+										<sup class="rating__overall">/10</sup>
+									</div>
+									<div class="rating-block">
+										<sup class="rating__name">Avaliações</sup>
+										<span class="rating__value">8</span>
+									</div>
+								</div>
+							</div>
+						</div>
 
-		<div class="medicos-form__item">
-			<label for="9">Esperiência</label> <!-- Добавила for -->
-			<input type="text" id="9" placeholder="Do something">  <!-- Добавила id -->
-		</div>
+						<!-- Доктор_краткая информация -->
+						<div class="doctor">
+							<div class="doctor__image">
+								<img src="images/person/photo1.png" alt="Doctor's name" title="Doctor's name" width="90" height="90">
+							</div>
+							<div class="doctor-block">
+								<h2 class="doctor__name">Tiago Pereira</h2>
+								<div class="doctor__specs">urologia, cirurgia, andrologia</div>
+								<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina,
+									adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.
+									Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+									<div class="doctor__experience">esperiência 33 anos</div>
+									<div class="doctor__price">Preço:<span>49 €</span></div>
+									<div class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</div>
+									<div class="rating">
+										<div class="rating-block">
+											<sup class="rating__name">Rating</sup>
+											<span class="rating__value">10</span>
+											<sup class="rating__overall">/10</sup>
+										</div>
+										<div class="rating-block">
+											<sup class="rating__name">Avaliações</sup>
+											<span class="rating__value">8</span>
+										</div>
+									</div>
+								</div>
+							</div>
 
-		<div class="medicos-form__item">
-			<label for="10">Servicos</label> <!-- Добавила for -->
-			<input type="text" id="10" placeholder="Do something">  <!-- Добавила id -->
-		</div>
-
-		<div class="medicos-form__item">
-			<label>Formação</label>
-			<div class="selectbox formacao">
-				<input type="hidden" name="formacao-val" value="">
-				<div class="sb">
-					<div class="sb-current"></div>
-					<div class="sb-items sb-close">
-						<div class="sb-item" data-value="1"></div>
-						<div class="sb-item" data-value="2"></div>
-						<div class="sb-item" data-value="3"></div>
-						<div class="sb-item" data-value="4"></div>
-						<div class="sb-item" data-value="5"></div>
+					<div class="btn btn-confirm">
+						<button>Confirmar e guardar</button>
 					</div>
+
 				</div>
 			</div>
 		</div>
 
-		<div class="medicos-form__item">
-			<label for="11">Cursos</label> <!-- Добавила for -->
-			<input type="text" id="11" placeholder="Do something">  <!-- Добавила id -->
-		</div>
-
-		<div class="medicos-form__item">
-			<label for="12">Preço</label> <!-- Добавила for -->
-			<input type="text" id="12" placeholder="Do something"> <!-- Добавила id -->
-		</div>
-
-		<div class="medicos-form__item">
-			<label>Hórario</label>
-			<div class="selectbox horario">
-				<input type="hidden" name="horario-val" value="">
-				<div class="sb">
-					<div class="sb-current"></div>
-					<div class="sb-items sb-close">
-						<div class="sb-item" data-value="1"></div>
-						<div class="sb-item" data-value="2"></div>
-						<div class="sb-item" data-value="3"></div>
-						<div class="sb-item" data-value="4"></div>
-						<div class="sb-item" data-value="5"></div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="btn medicos-form__btn">
-			<button>Guardar</button>
-		</div>
-	</form>
-</div>
-
-<div class="btn btn-confirm">
-	<button>Confirmar e guardar</button>
-</div>
-
-</div>
-</div>
-</div>
-
-</body>
+	</body>
 </html>
