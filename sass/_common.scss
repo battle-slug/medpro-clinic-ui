@@ -86,8 +86,7 @@ body {
 
 // Кнопка редактировать
 .edit {
-	font-size: 12px;
-	color: $green;
+	@include font-color($font-light, $font-12, $green);
 
 	i {
 		margin-right: 5px;
@@ -117,6 +116,7 @@ body {
 		}
 
 		.sb-items {
+			z-index: 10;
 			background-color: white;
 			border-left: 1px solid $green;
 			border-right: 1px solid $green;
@@ -217,13 +217,11 @@ body {
 		@include align-items(center);
 
 		&.links {
-			font: 300 12px $font-norm;
-			color: green;
+			@include font-color($font-light, $font-12, $green);
 			text-align: center;
 
 			a {
-				font: 300 12px $font-norm;
-				color: green;
+				@include font-color($font-light, $font-12, $green);
 				text-decoration: none;
 				margin: 0 10px;
 			}
@@ -236,8 +234,7 @@ body {
 		}
 
 		&.copyright {
-			font: 300 12px $font-norm;
-			color: $white;
+			@include font-color($font-light, $font-12, $white);
 			text-align: center;
 		}
 	}
@@ -346,8 +343,7 @@ body {
 			}
 
 			.pesquisar {
-				font: 500 14px $font-norm;
-				color: $green;
+				@include font-color($font-medium, $font-14, $green);
 				height: 28px;
 				padding-right: 35px;
 				line-height: 28px;
@@ -382,6 +378,7 @@ input[type="radio"]:checked + label { background: url(../images/radio-on.svg) no
 	width: 400px;
 
 	>input { display: none; }
+
 	>label {
 		display: block;
 		width: 38px;
@@ -391,8 +388,12 @@ input[type="radio"]:checked + label { background: url(../images/radio-on.svg) no
 		cursor: pointer;
 	}
 
-	>input:checked ~ label { background-image: url(../images/star-off.svg) !important ; }
-	>input:checked + label { background-image: url(../images/star-on.svg) !important; }
+	>input:checked ~ label {
+		background-image: url(../images/star-off.svg) !important ;
+	}
+	>input:checked + label {
+		background-image: url(../images/star-on.svg) !important;
+	}
 }
 
 button {
@@ -400,21 +401,21 @@ button {
 }
 
 input[type="text"],
-input[type="password"] {
-	height: 33px;
-	text-align: center;
-	font: 400 12px $font-norm;
-}
-
-input[type="text"],
 input[type="password"],
 textarea {
 	border: 0;
 	box-shadow: inset 0 0 0 1px $green; //Для рамки, которая не прибавляет лишних размеров
+	@include font-color($font-light, $font-14, $dark-grey-text);
+}
+
+input[type="text"],
+input[type="password"] {
+	height: 33px;
+	text-align: center;
 }
 
 textarea {
-	resize: none;
+	resize: vertical;
 	margin: 0;
 	padding: 5px;
 }

@@ -182,7 +182,7 @@
 						text-align: right;
 						padding-right: 10px;
 					}
-					&:nth-child(even) { color: $darkgrey; }
+					&:nth-child(even) { color: $dark-grey-text; }
 				}
 			}
 		}
@@ -223,12 +223,12 @@
 				}
 
 				.address {
-					color: $darkgrey;
+					color: $dark-grey-text;
 					font: 300 12px $font-norm;
 				}
 
 				&.description {
-					color: $darkgrey;
+					color: $dark-grey-text;
 					font: 300 9px $font-norm;
 					text-align: justify;
 					display: inline-block;

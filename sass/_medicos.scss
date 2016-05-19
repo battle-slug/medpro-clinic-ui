@@ -10,7 +10,7 @@
 
 	i {
 		margin: 30% 50%;
-		color: $schedule-green;
+		color: $green;
 		font-size: 100px;
 	}
 }
@@ -23,7 +23,6 @@
 	.fill { @include flex(1); }
 
 	.menu {
-		// width: 850px; Ширина здесь больше не нужна
 		@include display-flex;
 		@include flex-direction(row);
 		@include justify-content(flex-start);
@@ -34,8 +33,7 @@
 			height: 42px;
 			background: url(../images/menu-button.svg) no-repeat center center;
 			text-decoration: none;
-			font: 600 20px $font-norm;
-			color: $green;
+			@include font-color($font-bold, $font-20, $green);
 			@include display-flex;
 			@include flex-direction(row);
 			@include justify-content(center);
@@ -78,7 +76,6 @@
 	.content {
 		background: $cyan;
 		margin: -1px auto 0 auto;
-		padding-top: 20px;
 		@include flex-grow(1);
 		@include display-flex;
 		@include flex-direction(column);
@@ -99,7 +96,7 @@
 
 			.row2 {
 				.search-bar {
-					height: 50px;
+					// height: 50px;
 					background-color: white;
 
 					.specs, .location {
@@ -109,22 +106,22 @@
 					}
 
 					.pesquisar {
-						font: 500 14px $font-norm;
-						color: $green;
-						height: 28px;
-						padding-right: 35px;
+						@include font-color($font-medium, $font-14, $green);
+						// height: 28px;
+						// padding-right: 35px;
 						line-height: 28px;
 						text-transform: uppercase;
 						border: 0;
 						/*background: none;*/
 						background: url(../images/pesquisar-icon.svg) no-repeat right center;
-						margin-top: 11px;
+						// margin-top: 11px;
 					}
 				}
 			}
 		}
 
 		.main {
+			// Стили для кнопки общие
 			.btn {
 				width: 135px;
 				display: block;
@@ -141,16 +138,11 @@
 					transform: skewX(-30deg);
 				}
 
+				// Для кнопки подтверждения
 				&-confirm {
 					width: 265px;
 					margin: 0 auto;
 				}
-			}
-
-			.center {
-				@include display-flex;
-				@include flex-direction(row);
-				@include justify-content(center);
 			}
 
 			// Форма
@@ -159,7 +151,7 @@
 				@include font($font-medium, $font-16);
 
 				&__add-doctor {
-					color: $dark-grey;
+					color: $dark-grey-edit;
 				}
 
 				&__item {
@@ -188,17 +180,14 @@
 
 					input[type="file"] + label {
 						margin-left: 0;
-						font-size: 12px;
+						@include font-color($font-light, $font-12, $green);
 						text-decoration: underline;
-						color: $green;
 						cursor: pointer;
 					}
 
 					textarea {
 						width: 565px;
-						min-height: 65px;
-						color: $darkgrey;
-						font: 300 9px $font-norm;
+						min-height: 100px;
 					}
 				}
 
@@ -214,11 +203,13 @@
 					position: relative;
 				}
 
+				// По умолчанию кнопка в форме находится внизу справа
 				&__btn {
 					position: absolute;
 					bottom: 0;
 					right: 0;
 
+					// Но когда открыто расписание с календарем, она внизу формы по центру
 					&--schedule-open {
 						position: static;
 						margin: 0 auto;
@@ -242,82 +233,7 @@
 		}
 
 		.comment {
-			color: $green;
-			font: 300 12px $font-norm;
-		}
-	}
-
-	.center {
-		@include justify-content(center);
-	}
-
-	.title {
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
-		@include align-items(center);
-
-		.name {
-			color: $darkgreen;
-			font: 600 16px $font-norm;
-			width: 150px;
-		}
-
-		.edit {
-			text-decoration: none;
-			color: $green;
-			font: 400 12px $font-norm;
-			&:before {
-				content: "";
-				display: inline-block;
-				width: 9px;
-				height: 10px;
-				margin-right: 1px;
-				background: url(../images/edit-icon-small.svg) no-repeat center center;
-			}
-		}
-
-		.rating {
-			width: 100px;
-			@include display-flex;
-			@include flex-direction(row);
-			@include justify-content(flex-end);
-			@include align-items(flex-start);
-			.title {
-				font: 300 italic 8px $font-norm;
-				color: $darkgrey;
-				margin-top: 10px;
-				margin-right: 5px;
-			}
-			.value {
-				font: 500 italic 26px $font-norm;
-				color: $darkgrey;
-				right: 100px;
-				margin-right: 2px;
-			}
-			.total {
-				font: 500 14px $font-norm;
-				color: $darkgrey;
-				margin-top: 3px;
-			}
-		}
-
-		.aval {
-			margin-left: 10px;
-			@include display-flex;
-			@include flex-direction(row);
-			@include justify-content(flex-end);
-			@include align-items(flex-start);
-			.title {
-				font: 300 italic 8px $font-norm;
-				color: $darkgrey;
-				margin-top: 10px;
-				margin-right: 5px;
-			}
-			.value {
-				font: 500 italic 26px $font-norm;
-				color: $darkgrey;
-			}
+			@include font-color($font-light, $font-12, $green);
 		}
 	}
 }
@@ -342,7 +258,7 @@
 		height: 2px;
 		left: 15px;
 		top: 32px + 48px - 10px;
-		background: $schedule-green;
+		background: $green;
 	}
 
 	&-info {
@@ -351,7 +267,7 @@
 		@include flex(1, 0, 100%);
 		font-size: 16px;
 		line-height: 32px;
-		background: $schedule-green;
+		background: $green;
 		color: #fff;
 
 		&__text {
@@ -371,7 +287,7 @@
 				right: 0;
 				width: 2px;
 				height: 100%;
-				background: $schedule-green;
+				background: $green;
 			}
 
 			&:after {
@@ -380,7 +296,7 @@
 				right: -5px;
 				width: 0;
 				height: 0;
-				border-top: 20px solid $schedule-green;
+				border-top: 20px solid $green;
 				border-left: 6px solid transparent;
 				border-right: 6px solid transparent;
 			}
@@ -445,7 +361,7 @@
 			height: 25px;
 
 			div:not(:first-child) {
-				box-shadow: 0 1px 0 0 $schedule-green;
+				box-shadow: 0 1px 0 0 $green;
 			}
 
 			&--no-border {
@@ -547,7 +463,7 @@
 
 	&__describe {
 		margin: 10px 0;
-		color: $darkgrey;
+		color: $dark-grey-text;
 		line-height: 1.5;
 	}
 

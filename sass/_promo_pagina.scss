@@ -88,7 +88,7 @@
 			}
 
 			h2 {
-				color: $darkgrey;
+				color: $dark-grey-text;
 				font: 300 14px $font-norm;
 			}
 
@@ -121,7 +121,7 @@
 
 				.order {
 					font: 500 italic 9px $font-norm;
-					color: $darkgrey;
+					color: $dark-grey-text;
 
 					a {
 						color: $grey;
@@ -193,7 +193,7 @@
 				.description {
 					width: 630px;
 					padding-top: 10px;
-					color: $darkgrey;
+					color: $dark-grey-text;
 					font: 400 9px $font-norm;
 					text-align: justify;
 				}

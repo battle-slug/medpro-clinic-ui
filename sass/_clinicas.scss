@@ -68,14 +68,14 @@
 			}
 
 			h2 {
-				color: $darkgrey;
+				color: $dark-grey-text;
 				font: 300 14px $font-norm;
 				padding-bottom: 10px;
 			}
 
 			.note {
 				font: normal 9px $font-norm;
-				color: $darkgrey;
+				color: $dark-grey-text;
 
 				h1 {
 					font: normal 16px $font-norm;
@@ -112,7 +112,7 @@
 
 				.order {
 					font: 500 italic 9px $font-norm;
-					color: $darkgrey;
+					color: $dark-grey-text;
 
 					a {
 						color: $grey;
@@ -191,19 +191,19 @@
 							@include align-items(flex-start);
 							.title {
 								font: 300 italic 8px $font-norm;
-								color: $darkgrey;
+								color: $dark-grey-text;
 								margin-top: 10px;
 								margin-right: 5px;
 							}
 							.value {
 								font: 500 italic 26px $font-norm;
-								color: $darkgrey;
+								color: $dark-grey-text;
 								right: 100px;
 								margin-right: 2px;
 							}
 							.total {
 								font: 500 14px $font-norm;
-								color: $darkgrey;
+								color: $dark-grey-text;
 								margin-top: 3px;
 							}
 						}
@@ -216,13 +216,13 @@
 							@include align-items(flex-start);
 							.title {
 								font: 300 italic 8px $font-norm;
-								color: $darkgrey;
+								color: $dark-grey-text;
 								margin-top: 10px;
 								margin-right: 5px;
 							}
 							.value {
 								font: 500 italic 26px $font-norm;
-								color: $darkgrey;
+								color: $dark-grey-text;
 							}
 						}
 					}
@@ -230,7 +230,7 @@
 					.descr {
 						width: 480px;
 						text-align: justify;
-						color: $darkgrey;
+						color: $dark-grey-text;
 						font: 300 9px $font-norm;
 					}
 
@@ -268,7 +268,7 @@
 							@include align-items(flex-start);
 							border-bottom: 1px solid $cyan;
 							font: 300 12px $font-norm;
-							color: $darkgrey;
+							color: $dark-grey-text;
 							white-space: nowrap;
 							padding: 5px 0;
 
@@ -282,7 +282,7 @@
 
 							label {
 								font: 300 10px $font-norm;
-								color: $darkgrey;
+								color: $dark-grey-text;
 								white-space: nowrap;
 								background: none;
 								cursor: pointer;
@@ -386,19 +386,19 @@
 								@include align-items(flex-start);
 								.title {
 									font: 300 italic 8px $font-norm;
-									color: $darkgrey;
+									color: $dark-grey-text;
 									margin-top: 10px;
 									margin-right: 5px;
 								}
 								.value {
 									font: 500 italic 26px $font-norm;
-									color: $darkgrey;
+									color: $dark-grey-text;
 									right: 100px;
 									margin-right: 2px;
 								}
 								.total {
 									font: 500 14px $font-norm;
-									color: $darkgrey;
+									color: $dark-grey-text;
 									margin-top: 3px;
 								}
 							}
@@ -412,13 +412,13 @@
 								@include align-items(flex-start);
 								.title {
 									font: 300 italic 8px $font-norm;
-									color: $darkgrey;
+									color: $dark-grey-text;
 									margin-top: 10px;
 									margin-right: 5px;
 								}
 								.value {
 									font: 500 italic 26px $font-norm;
-									color: $darkgrey;
+									color: $dark-grey-text;
 								}
 							}
 						}
@@ -426,7 +426,7 @@
 						.descr {
 							width: 480px;
 							text-align: justify;
-							color: $darkgrey;
+							color: $dark-grey-text;
 							font: 300 9px $font-norm;
 						}
 
@@ -544,7 +544,7 @@
 				.description {
 					width: 630px;
 					padding-top: 10px;
-					color: $darkgrey;
+					color: $dark-grey-text;
 					font: 400 9px $font-norm;
 					text-align: justify;
 				}
