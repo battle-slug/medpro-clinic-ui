@@ -8,6 +8,9 @@ require("../sass/full.scss");
 
 import MyDoctors from './components/clinicadmin/mydoctors.js';
 import MyInfo from './components/clinicadmin/myinfo.js';
+import Appointments from './components/clinicadmin/appointments.js';
+import Promocoes from './components/clinicadmin/promocoes.js';
+import Estatistica from './components/clinicadmin/estatistica.js';
 import { hashHistory } from 'react-router';
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
@@ -113,9 +116,12 @@ function init() {
 ReactDOM.render(
     <Provider store={store}>
         <Router history={hashHistory}>
+            <Route path="/" component={MyInfo}/>
             <Route path="/mydoctors" component={MyDoctors}/>
             <Route path="/myinfo" component={MyInfo}/>
-            <Route path="/" component={MyInfo}/>
+            <Route path="/marcasoes" component={Appointments}/>
+            <Route path="/promocoes" component={Promocoes}/>
+            <Route path="/estatistica" component={Estatistica}/>
         </Router>
     </Provider>,
     document.getElementById("container")
