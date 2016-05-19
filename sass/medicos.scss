@@ -1,0 +1,700 @@
+@charset "UTF-8";
+
+// Загрузка экрана после нажатия кнопки Сохранить
+.shadow-layer {
+	position: fixed;
+	z-index: 1000;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.8);
+
+	i {
+		margin: 30% 50%;
+		color: $schedule-green;
+		font-size: 100px;
+	}
+}
+
+.div_medicos {
+	margin: 30px auto;
+	width: $content-width; //Поменяла ширину на 900px, значение переменной см. в common.scss
+	@include flex-grow(1);
+
+	.fill { @include flex(1); }
+
+	.menu {
+		// width: 850px; Ширина здесь больше не нужна
+		@include display-flex;
+		@include flex-direction(row);
+		@include justify-content(flex-start);
+		position: relative;
+
+		a {
+			width: 179px;
+			height: 42px;
+			background: url(../images/menu-button.svg) no-repeat center center;
+			text-decoration: none;
+			font: 600 20px $font-norm;
+			color: $green;
+			@include display-flex;
+			@include flex-direction(row);
+			@include justify-content(center);
+			@include align-items(center);
+			margin-left: -31px;
+		}
+
+		a.current {
+			background-image: url(../images/menu-button-current.svg);
+		}
+
+		a:first-child {
+			background-image: url(../images/menu-button-first.svg);
+			width: 253px;
+			margin: 0;
+		}
+
+		a.current:first-child {
+			background-image: url(../images/menu-button-first-current.svg);
+		}
+
+		.promocoes {
+			width: 120px;
+			height: 25px;
+			line-height: 25px;
+			text-align: center;
+			font: 700 20px $font-norm;
+			text-transform: uppercase;
+			text-decoration: none;
+			color: white;
+			background-color: $red;
+			background-image: none;
+			display: block;
+			position: absolute;
+			bottom: 0;
+			right: 10px;
+		}
+	}
+
+	.content {
+		background: $cyan;
+		// width: 808px; И тут тоже не надо
+		margin: -1px auto 0 auto;
+		padding-top: 20px;
+		@include flex-grow(1);
+		@include display-flex;
+		@include flex-direction(column);
+		@include justify-content(flex-start);
+
+		>div { margin-bottom: 10px; }
+
+		.header {
+			margin: 0 25px; //Костыль для правильных отступов
+			.row1 {
+				@include display-flex;
+				@include flex-direction(row);
+				@include justify-content(space-between);
+				@include align-items(center);
+				margin-bottom: 10px;
+			}
+
+			.row2 {
+				.search-bar {
+					height: 50px;
+					background-color: white;
+
+					.specs, .location {
+						width: 320px;
+						margin-top: 18px;
+						margin-left: 10px;
+					}
+
+					.pesquisar {
+						font: 500 14px $font-norm;
+						color: $green;
+						height: 28px;
+						padding-right: 35px;
+						line-height: 28px;
+						text-transform: uppercase;
+						border: 0;
+						/*background: none;*/
+						background: url(../images/pesquisar-icon.svg) no-repeat right center;
+						margin-top: 11px;
+					}
+				}
+			}
+		}
+
+		.main {
+			button {
+				border: none;
+				display: inline-block;
+				width: 149px;
+				height: 30px;
+				text-align: center;
+				font: 600 14px $font-norm;
+				color: white;
+				background: url(../images/button-bg.svg) no-repeat center center;
+				text-decoration: none;
+				line-height: 30px;
+			}
+
+			.center {
+				@include display-flex;
+				@include flex-direction(row);
+				@include justify-content(center);
+			}
+
+			// Форма
+			.medicos-form {
+				font-size: 16px;
+
+				.wrapper {
+					// box-shadow: 0 1px 0 0 $green; //Не забыть вынести в common!
+				}
+
+				&__add-doctor {
+					color: $dark-grey;
+				}
+
+				&__item {
+					@include display-flex;
+					@include align-items(center);
+					width: 100%;
+					margin-bottom: 10px;
+
+					label {
+						width: 20%;
+						font: 500 16px $font-norm;
+						color: $darkgreen;
+					}
+
+					input[type="text"] {
+						width: 315px;
+					}
+
+					input[type="file"] {
+						display: none;
+					}
+
+					input[type="file"] + label {
+						margin-left: 0;
+						font-size: 12px;
+						text-decoration: underline;
+						color: $green;
+						cursor: pointer;
+					}
+
+					textarea {
+						width: 565px;
+						min-height: 65px;
+						color: $darkgrey;
+						font: 300 9px $font-norm;
+					}
+				}
+
+				// Аватар профиля
+				&__image {
+					img {
+						margin-right: 20px;
+						border-radius: 50%;
+					}
+				}
+			}
+
+			.selectbox {
+				width: 315px;
+				margin-right: 20px;
+				height: 33px;
+				background-color: white;
+				border: 1px solid $green;
+
+				.sb-current {
+					height: 33px;
+					line-height: 33px;
+					border: 0;
+				}
+			}
+
+			.comment {
+				color: $green;
+				font: 300 12px $font-norm;
+			}
+		}
+
+		.center {
+			@include justify-content(center);
+		}
+
+		.title {
+			@include display-flex;
+			@include flex-direction(row);
+			@include justify-content(space-between);
+			@include align-items(center);
+
+			.name {
+				color: $darkgreen;
+				font: 600 16px $font-norm;
+				width: 150px;
+			}
+
+			.edit {
+				text-decoration: none;
+				color: $green;
+				font: 400 12px $font-norm;
+				&:before {
+					content: "";
+					display: inline-block;
+					width: 9px;
+					height: 10px;
+					margin-right: 1px;
+					background: url(../images/edit-icon-small.svg) no-repeat center center;
+				}
+			}
+
+			.rating {
+				width: 100px;
+				@include display-flex;
+				@include flex-direction(row);
+				@include justify-content(flex-end);
+				@include align-items(flex-start);
+				.title {
+					font: 300 italic 8px $font-norm;
+					color: $darkgrey;
+					margin-top: 10px;
+					margin-right: 5px;
+				}
+				.value {
+					font: 500 italic 26px $font-norm;
+					color: $darkgrey;
+					right: 100px;
+					margin-right: 2px;
+				}
+				.total {
+					font: 500 14px $font-norm;
+					color: $darkgrey;
+					margin-top: 3px;
+				}
+			}
+
+			.aval {
+				margin-left: 10px;
+				@include display-flex;
+				@include flex-direction(row);
+				@include justify-content(flex-end);
+				@include align-items(flex-start);
+				.title {
+					font: 300 italic 8px $font-norm;
+					color: $darkgrey;
+					margin-top: 10px;
+					margin-right: 5px;
+				}
+				.value {
+					font: 500 italic 26px $font-norm;
+					color: $darkgrey;
+				}
+			}
+		}
+	}
+
+	// Стили для расписания
+	.schedule {
+		@include display-flex;
+		@include flex-flow(row, wrap);
+		position: relative;
+		margin: 0 15px;
+		margin-bottom: 10px;
+		background: #fff;
+
+		& > div:not(.calendar) {
+			padding-left: 15px;
+			padding-right: 10px;
+		}
+
+		&:before {
+			@extend .mixin-pseudo;
+			width: 97%;
+			height: 2px;
+			left: 15px;
+			top: 32px + 48px - 10px;
+			background: $schedule-green;
+		}
+
+		&-info {
+			@include display-flex;
+			@include justify-content(space-between);
+			@include flex(1, 0, 100%);
+			font-size: 16px;
+			line-height: 32px;
+			background: $schedule-green;
+			color: #fff;
+
+			&__text {
+				font-size: 12px;
+			}
+		}
+
+		&-block {
+			width: 50%;
+			color: $darkgreen;
+
+			&-left {
+				position: relative;
+
+				&:before {
+					@extend .mixin-pseudo;
+					right: 0;
+					width: 2px;
+					height: 100%;
+					background: $schedule-green;
+				}
+
+				&:after {
+					@extend .mixin-pseudo;
+					top: 100%;
+					right: -5px;
+					width: 0;
+					height: 0;
+					border-top: 20px solid $schedule-green;
+					border-left: 6px solid transparent;
+					border-right: 6px solid transparent;
+				}
+			}
+
+			&-right {
+				padding-left: 10px !important;
+			}
+
+			&__title {
+				position: relative;
+				font-size: 16px;
+				line-height: 3;
+
+				span {
+					margin-right: 10px;
+				}
+
+				i {
+					color: $cyan;
+					cursor: pointer;
+				}
+			}
+
+			&-day, &-time, &-labels {
+				@include display-flex;
+				@include align-items(center);
+			}
+
+			&-labels {
+				@include align-items(flex-start);
+				font-size: 8px;
+			}
+
+			&-day {
+				height: 40px;
+
+				div:nth-child(2), div:nth-child(5) {
+					position: relative;
+
+					&:after {
+						@extend .mixin-pseudo;
+						content: "";
+						top: 50%;
+						left: 97%;
+						width: 4px;
+						height: 1px;
+						background: $darkgreen;
+					}
+				}
+
+				&__title {
+					width: 8%;
+					text-transform: uppercase;
+				}
+			}
+
+			&-time {
+				text-align: center;
+				font-size: 9px;
+				line-height: 25px;
+				height: 25px;
+
+				div:not(:first-child) {
+					box-shadow: 0 1px 0 0 $schedule-green;
+				}
+
+				&--no-border {
+					div:not(:first-child) {
+						box-shadow: none;
+					}
+				}
+			}
+
+			&__item, &__btn {
+				width: $schedule-block-item-width;
+				flex-grow: 1;
+			}
+
+			&__item {
+
+				input[type="text"], div {
+					width: inherit;
+					margin: auto;
+				}
+
+				input[type="text"]  {
+					line-height: 30px;
+					border: 0;
+					box-shadow: inset 0 0 0 1px $green;
+					text-align: center;
+				}
+
+				&-interval {
+					width: $schedule-block-interval-width;
+				}
+			}
+
+			&__btn {
+				font-size: 12px;
+				color: $green;
+				text-align: center;
+			}
+		}
+	}
+	// Стили для расписания заканчиваются
+
+	// Стили для календаря в форме
+	.calendar {
+		width: 360px;
+		height: 420px;
+		margin: auto;
+		margin-top: 45px;
+		margin-bottom: 15px;
+		background: $cyan;
+	}
+	// Стили для календаря в форме заканчиваются
+
+	// Блок доктора
+	.doctor {
+		@include display-flex;
+		@include align-items(center);
+		margin: 0 25px;
+		line-height: 2;
+		box-shadow:
+			inset 0 1px 0 0 $green,
+			inset 0 -1px 0 0 $green;
+
+		&__image {
+			width: 20%;
+			margin-right: 20px;
+
+			img {
+				border-radius: 50%;
+			}
+		}
+
+		&-block {
+			position: relative;
+		}
+
+		&__name {
+			font-size: 16px;
+			color: $darkgreen;
+		}
+
+		&__specs, &__experience {
+			font-size: 10px;
+		}
+
+		&__specs {
+			color: $green;
+		}
+
+		&__describe, &__price {
+			font-size: 9px;
+		}
+
+		&__describe {
+			margin: 12px 0;
+			line-height: 1;
+		}
+
+		&__experience, &__price {
+			display: inline;
+		}
+
+		&__experience {
+			margin-right: 100px;
+			color: $darkgreen;
+		}
+
+		&__price {
+			color: $light-grey;
+
+			span {
+				font-size: 14px;
+				margin-left: 5px;
+			}
+		}
+	}
+
+	// Рейтинг доктора
+	.rating {
+		position: absolute;
+		top: 0;
+		right: 0;
+		font-style: italic;
+		color: $light-grey;
+
+		&-block {
+			display: inline;
+
+			&:last-child{
+				margin-left: 20px;
+			}
+		}
+
+		&__value {
+			font-size: 26px;
+		}
+
+		&__name {
+			top: -15px;
+			font-size: 8px;
+		}
+
+		&__overall {
+			top: -10px;
+			font-size: 15px;
+		}
+	}
+
+	// .medic {
+	// 	@include display-flex;
+	// 	@include flex-direction(row);
+	// 	@include justify-content(flex-start);
+	// 	@include align-items(flex-start);
+	// 	border-bottom: 1px solid $green;
+	// 	margin: 10px 0;
+	//
+	// 	.info_container {
+	// 		@include flex(1);
+	// 		@include display-flex;
+	// 		@include flex-direction(column);
+	// 		@include justify-content(flex-start);
+	//
+	// 		>div { margin-bottom: 10px; }
+	//
+	// 		.ratings {
+	// 			@include display-flex;
+	// 			@include flex-direction(row);
+	// 			@include justify-content(space-between);
+	//
+	// 			.name {
+	// 				@include flex(1);
+	// 				h1 {
+	// 					color: $darkgreen;
+	// 					font: 500 16px $font-norm;
+	// 				}
+	//
+	// 				h2 {
+	// 					color: $green;
+	// 					font: 300 10px $font-norm;
+	// 				}
+	// 			}
+	//
+	// 			.rating {
+	// 				width: 100px;
+	// 				@include display-flex;
+	// 				@include flex-direction(row);
+	// 				@include justify-content(flex-end);
+	// 				@include align-items(flex-start);
+	// 				.title {
+	// 					font: 300 italic 8px $font-norm;
+	// 					color: $darkgrey;
+	// 					margin-top: 10px;
+	// 					margin-right: 5px;
+	// 				}
+	// 				.value {
+	// 					font: 500 italic 26px $font-norm;
+	// 					color: $darkgrey;
+	// 					right: 100px;
+	// 					margin-right: 2px;
+	// 				}
+	// 				.total {
+	// 					font: 500 14px $font-norm;
+	// 					color: $darkgrey;
+	// 					margin-top: 3px;
+	// 				}
+	// 			}
+	//
+	// 			.aval {
+	// 				margin-left: 10px;
+	// 				@include display-flex;
+	// 				@include flex-direction(row);
+	// 				@include justify-content(flex-end);
+	// 				@include align-items(flex-start);
+	// 				.title {
+	// 					font: 300 italic 8px $font-norm;
+	// 					color: $darkgrey;
+	// 					margin-top: 10px;
+	// 					margin-right: 5px;
+	// 				}
+	// 				.value {
+	// 					font: 500 italic 26px $font-norm;
+	// 					color: $darkgrey;
+	// 				}
+	// 			}
+	// 		}
+	//
+	// 		.descr {
+	// 			width: 800px;
+	// 			text-align: justify;
+	// 			color: $darkgrey;
+	// 			font: 300 9px $font-norm;
+	// 		}
+	//
+	// 		.buttons {
+	// 			@include display-flex;
+	// 			@include flex-direction(row);
+	// 			@include justify-content(flex-start);
+	// 			@include align-items(center);
+	// 			.exper {
+	// 				color: $darkgreen;
+	// 				font: 600 10px $font-norm;
+	// 			}
+	//
+	// 			.price {
+	// 				margin-left: 30px;
+	// 				@include display-flex;
+	// 				@include flex-direction(row);
+	// 				@include justify-content(flex-start);
+	// 				@include align-items(flex-start);
+	// 				.title {
+	// 					font: 300 9px $font-norm;
+	// 					color: $grey;
+	// 					margin-top: 3px;
+	// 					margin-right: 5px;
+	// 				}
+	// 				.value {
+	// 					font: 400 14px $font-norm;
+	// 					color: $grey;
+	// 				}
+	// 			}
+	//
+	// 			.edit-medic {
+	// 				text-decoration: none;
+	// 				color: $green;
+	// 				font: 400 12px $font-norm;
+	// 				&:before {
+	// 					content: "";
+	// 					display: inline-block;
+	// 					width: 9px;
+	// 					height: 10px;
+	// 					margin-right: 1px;
+	// 					background: url(../images/edit-icon-small.svg) no-repeat center center;
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// }
+}
