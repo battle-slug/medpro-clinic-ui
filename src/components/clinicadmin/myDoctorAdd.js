@@ -123,12 +123,13 @@ var MyDoctorAddContainer = React.createClass({
             border: '1px solid red'
 
         };
+        var isEditModule = false;
         return (
             this.props.addDoctor ?
                 <div>
                     <MyDoctorAddShared handleShowClick={this.handleAddClick}
                                        data={this.props.newDoctor} {...this.props}
-                                       saveButtonName="Adicionar" hideFormSign="Hide form">
+                                       saveButtonName="Adicionar" hideFormSign="Hide form" isEditModule={isEditModule}>
                         <div className="medicos-form__item">
                             <label>Find nome do médico</label>
                             <Select

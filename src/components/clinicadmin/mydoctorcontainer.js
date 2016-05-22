@@ -14,39 +14,36 @@ var MyDoctor = React.createClass({
 
     render: function () {
         return (
-            <div className="medic">
-                <div className="info_container">
-                    <div className="ratings">
-                        <div className="name">
-                            <h1>{this.props.data.firstName} {this.props.data.lastName}</h1>
+            <div className="doctor">
+                <div className="doctor__image">
+                    <img src={'resources/pics/' + this.props.data.image + '.png'} alt="Doctor's name"
+                         title="Doctor's name" width="90"
+                         height="90"/>
+                </div>
+                <div className="doctor-block">
 
-                            <h2>{this.props.data.specialitiesInString}</h2>
-                        </div>
-                        <div className="rating">
-                            <div className="title">Rating</div>
-                            <div className="value">{this.props.data.rating}</div>
-                            <div className="total">/10</div>
-                        </div>
-                        <div className="aval">
-                            <div className="title">Avaliações</div>
-                            <div className="value">{this.props.data.reviewsNumber}</div>
-                        </div>
+                    <h2 className="doctor__name">{this.props.data.firstName} {this.props.data.lastName}</h2>
+
+                    <div className="doctor__specs">{this.props.data.specialitiesInString}</div>
+                    <div className="doctor__describe"> {this.props.data.description}</div>
+                    <div className="doctor__experience">
+                        esperiência {new Date().getFullYear() - this.props.data.startedWorking}
+                        anos
                     </div>
-
-                    <div className="descr">
-                        {this.props.data.description}
+                    <div className="doctor__price">Preço:<span>{this.props.data.price.toFixed(2)} &euro;</span></div>
+                    <div className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
+                                                                                  aria-hidden="true"></i>Editar
                     </div>
-
-                    <div className="buttons">
-                        <div className="exper">esperiência {new Date().getFullYear() - this.props.data.startedWorking}
-                            anos
+                    <div className="rating">
+                        <div className="rating-block">
+                            <sup className="rating__name">Rating</sup>
+                            <span className="rating__value">{this.props.data.rating}</span>
+                            <sup className="rating__overall">/10</sup>
                         </div>
-                        <div className="price">
-                            <div className="title">Preço:</div>
-                            <div className="value">{this.props.data.price.toFixed(2)} &euro;</div>
+                        <div className="rating-block">
+                            <sup className="rating__name">Avaliações</sup>
+                            <span className="rating__value">{this.props.data.reviewsNumber}</span>
                         </div>
-                        <div className="fill"></div>
-                        <a onClick={this.props.handleEditClick} className="edit-medic">Editar</a>
                     </div>
                 </div>
             </div>
@@ -91,29 +88,33 @@ var MyDoctorContainer = React.createClass({
     },
 
     render: function () {
+        var isEditModule = true;
         return (
             this.props.doctorEditFlag === this.props.data.doctor_id ?
                 <MyDoctorAddShared handleShowClick={this.handleEditClick} data={this.props.doctorEdit}
                                    dispatch={this.props.dispatch} doctorEditFlag={this.props.doctorEditFlag}
                                    optionsSpec={this.props.optionsSpec} doctorEdit={this.props.doctorEdit}
                                    newDoctor={this.props.newDoctor}
-                                   saveButtonName="Guardar" hideFormSign="Hide form and reset changes">
+                                   saveButtonName="Guardar" hideFormSign="Hide form and reset changes" isEditModule={isEditModule}>
 
-                    <div className="title">
-                        <div className="name">{this.props.data.firstName} {this.props.data.lastName}</div>
-                        <a onClick={this.props.handleEditClick} className="edit">Tirar médico</a>
 
-                        <div className="fill"></div>
+
+                    <div className="medicos-form__item medicos-form__name">
+                        <label>{this.props.data.firstName} {this.props.data.lastName}</label>
+                        <div className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Tirar médico</div>
                         <div className="rating">
-                            <div className="title">Rating</div>
-                            <div className="value">{this.props.data.rating}</div>
-                            <div className="total">/10</div>
-                        </div>
-                        <div className="aval">
-                            <div className="title">Avaliações</div>
-                            <div className="value">{this.props.data.reviewsNumber}</div>
+                            <div className="rating-block">
+                                <sup className="rating__name">Rating</sup>
+                                <span className="rating__value">{this.props.data.rating}</span>
+                                <sup className="rating__overall">/10</sup>
+                            </div>
+                            <div className="rating-block">
+                                <sup className="rating__name">Avaliações</sup>
+                                <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                            </div>
                         </div>
                     </div>
+
                 </MyDoctorAddShared> :
                 <MyDoctor handleEditClick={this.handleEditClick} {...this.props}/>
         );

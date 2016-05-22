@@ -1,0 +1,360 @@
+/**
+ * Created by fps on 20/04/16.
+ */
+var React = require('react');
+var ReactDOM = require('react-dom');
+var Router = require('react-router').Router;
+var Select = require('react-select');
+var moment = require('moment');
+require('moment/locale/pt');
+import Calendar from './calendar.js'
+import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './actions.js'
+
+
+var AddedDaySchedule = React.createClass({
+    render: function () {
+
+        return (
+            <div className="schedule-block-time">
+                <div className="schedule-block-day__title"></div>
+                <div className="schedule-block__item">{this.props.dayStart}</div>
+                <div className="schedule-block__item">{this.props.dayEnd}</div>
+                <div className="schedule-block__item schedule-block__item-interval">
+                    {this.props.interval} min
+                </div>
+                <div className="schedule-block__item">{this.props.breakStart}</div>
+                <div className="schedule-block__item">{this.props.breakEnd}</div>
+                <a href="" className="schedule-block__btn"><i className="fa fa-trash"
+                                                              aria-hidden="true"></i></a>
+            </div>
+        )
+    }
+});
+
+var AddedDayScheduleList = React.createClass({
+    render: function () {
+        var dispatch = this.props.dispatch;
+        var dayScheduleNodes = this.props.data.map(function (daySchedule) {
+            return (
+                <AddedDaySchedule key={daySchedule.dayStart} data={daySchedule} dispatch={dispatch}>
+                </AddedDaySchedule>
+            );
+        });
+
+        return (
+            <div>{dayScheduleNodes}</div>
+        )
+    }
+});
+
+var IntervalLabels = React.createClass({
+    render: function () {
+        return (
+            <div className="schedule-block-labels">
+                <div className="schedule-block-day__title"></div>
+                <div className="schedule-block__item">
+                    <div>Inicio, e.g. 09:00</div>
+                </div>
+                <div className="schedule-block__item">
+                    <div>Fim, e.g. 20:00</div>
+                </div>
+                <div className="schedule-block__item schedule-block__item-interval">
+                    <div>Intervalo, minutes, e.g. 60</div>
+                </div>
+                <div className="schedule-block__item">
+                    <div>Inicio do intervalo, , e.g. 13:30</div>
+                </div>
+                <div className="schedule-block__item">
+                    <div>Fim do intervalo, e.g. 14:30</div>
+                </div>
+                <div className="schedule-block__btn"></div>
+            </div>
+        )
+    }
+});
+
+
+var DayList = React.createClass({
+    render: function () {
+        var dayNames = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
+        var dayNodes = [];
+        var dispatch = this.props.dispatch;
+        var isEditModule = this.props.isEditModule;
+        var newDoctor = this.props.newDoctor;
+        var doctorEdit = this.props.doctorEdit;
+        if (!this.props.even) {
+            for (var i = 1; i < 8; i++) {
+                dayNodes.push(<Day key={i} dayName={dayNames[i%7]} dispatch={dispatch} isEditModule={isEditModule}
+                                   newDoctor={newDoctor} doctorEdit={doctorEdit}/>);
+            }
+        } else {
+            for (var i = 8; i < 15; i++) {
+                dayNodes.push(<Day key={i} dayName={dayNames[i%7]} dispatch={dispatch} isEditModule={isEditModule}
+                                   newDoctor={newDoctor} doctorEdit={doctorEdit}/>);
+            }
+        }
+        return (
+            <div>{dayNodes}</div>
+        )
+    }
+});
+
+
+var Day = React.createClass({
+
+
+    getInitialState: function () {
+        return ({
+            addedDays: []
+        })
+    },
+
+    checkAddingInterval: function () {
+        if (this.state.inicio === undefined || this.state.inicio == '') {
+            this.setState({
+                inicioWrong: true
+            })
+        }
+        if (this.state.fim === undefined || this.state.fim == '') {
+            this.setState({
+                fimWrong: true
+            })
+        }
+        if (this.state.interval === undefined || this.state.interval == '') {
+            this.setState({
+                intervalWrong: true
+            })
+        }
+        if (this.state.inicioWrong || this.state.fimWrong || this.state.intervalWrong) return false;
+
+        var inicio = moment(this.state.inicio, 'hh:mm');
+        var fim = moment(this.state.fim, 'hh:mm');
+        if (!inicio.isBefore(fim)) {
+            this.setState({
+                fimWrong: true,
+                inicioWrong: true
+            });
+            return false;
+        }
+        var interval = fim.diff(inicio, 'minutes');
+        if (interval < this.state.interval) {
+            this.setState({
+                intervalWrong: true
+            });
+            return false;
+        }
+        if ((this.state.iniciointerval === undefined || this.state.iniciointerval == '') && (this.state.fiminterval != undefined && this.state.fiminterval != '')) {
+            this.setState({
+                iniciointervalWrong: true
+            });
+        }
+        if ((this.state.iniciointerval != undefined && this.state.iniciointerval != '') && (this.state.fiminterval === undefined || this.state.fiminterval == '')) {
+            this.setState({
+                fimintervalWrong: true
+            });
+        }
+
+        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
+            var iniciointerval = moment(this.state.iniciointerval, 'hh:mm');
+            var fiminterval = moment(this.state.fiminterval, 'hh:mm');
+            if (!iniciointerval.isBefore(fiminterval) || !inicio.isBefore(iniciointerval) || iniciointerval.isAfter(fim)) {
+                this.setState({
+                    iniciointervalWrong: true
+                });
+            }
+            if (!fiminterval.isBefore(fim) || !inicio.isBefore(fiminterval)) {
+                this.setState({
+                    fimintervalWrong: true
+                });
+            }
+
+        }
+        if (this.state.iniciointervalWrong || this.state.fimintervalWrong) return false;
+        return true;
+    },
+
+    addDay: function () {
+        if (!this.checkAddingInterval()) return;
+        var tempDoctor;
+
+
+        if (this.props.isEditModule) {
+            tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+        }
+        else {
+            tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+        }
+
+        var spans = this.getSpans();
+        var newInterval = {
+            start: this.state.inicio,
+            end: this.state.fim,
+            interval: this.state.interval,
+            startBreak: this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? null : this.state.iniciointerval,
+            endBreak: this.state.fiminterval === undefined || this.state.fiminterval == '' ? null : this.state.fiminterval,
+            spans: spans
+        };
+
+    },
+
+    getSpans: function () {
+        console.log("this.state.iniciointerval ", this.state.iniciointerval);
+        console.log("this.state.fiminterval ", this.state.fiminterval);
+        var spans = this.fillSpans(this.state.inicio, this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? this.state.fim : this.state.iniciointerval);
+        //if (this.state.iniciointerval != undefined || this.state.iniciointerval != '') {
+        //  spans = spans.concat(this.fillSpans(this.state.fiminterval, this.state.fim));
+        //}
+        return spans;
+    },
+
+    fillSpans: function (start, end) {
+        var spans = [];
+        var start = moment(start, 'hh:mm');
+        var end = moment(end, 'hh:mm');
+        while (!start.isAfter(end)) {
+            var spanEnd = moment(start).add(this.state.interval, 'minutes');
+            if (!spanEnd.isAfter(end)) {
+                var span = {
+                    start: start.format('hh:mm'),
+                    end: spanEnd.format('hh:mm')
+                }
+                console.log("span is ", span);
+                spans.push(span);
+            }
+            start = spanEnd;
+        }
+        return spans;
+    },
+
+
+    checkTimeFormat: function (fieldName, event) {
+        var tempVal = event.target.value.trim();
+        console.log(fieldName, tempVal);
+        tempVal = tempVal.trim();
+        if (fieldName != 'interval' && !/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(tempVal) && tempVal != '') {
+            this.setState({
+                [fieldName + 'Wrong']: true
+            })
+        }
+        else if (fieldName != 'interval') {
+            this.setState({
+                [fieldName + 'Wrong']: false,
+                [fieldName]: tempVal
+            })
+        } else if (!/^[1-9][0-9]$/.test(tempVal) && tempVal != '') {
+            this.setState({
+                [fieldName + 'Wrong']: true
+            })
+        }
+        else {
+            this.setState({
+                [fieldName + 'Wrong']: false,
+                [fieldName]: tempVal
+            })
+        }
+    },
+
+    render: function () {
+        var redText = {
+            color: 'red'
+        };
+
+        var redBorder = {
+            boxShadow: 'inset 0 0 0 1px red'
+        };
+        return (
+            <div>
+                <div className="schedule-block-day">
+                    <label className="schedule-block-day__title" for="seg-inicio-left">{this.props.dayName}</label>
+
+                    <div className="schedule-block__item">
+                        <input type="text" name="inicio" id="seg-inicio-left"
+                               style={this.state.inicioWrong? redBorder: {}}
+                               onChange={this.checkTimeFormat.bind(this, 'inicio')} placeholder='00:00'/>
+                    </div>
+
+                    <div className="schedule-block__item">
+                        <input type="text" name="fim" id="seg-fim-left" style={this.state.fimWrong? redBorder: {}}
+                               onChange={this.checkTimeFormat.bind(this, 'fim')} placeholder='00:00'/>
+                    </div>
+
+                    <div className="schedule-block__item schedule-block__item-interval">
+                        <input type="text" name="interval" id="seg-interval-left"
+                               style={this.state.intervalWrong? redBorder: {}}
+                               onChange={this.checkTimeFormat.bind(this, 'interval')} placeholder='00'/>
+                    </div>
+
+                    <div className="schedule-block__item">
+                        <input type="text" name="inicio-interval" id="seg-inicio-interval-left"
+                               style={this.state.iniciointervalWrong? redBorder: {}}
+                               onChange={this.checkTimeFormat.bind(this, 'iniciointerval')} placeholder='00:00'/>
+                    </div>
+
+                    <div className="schedule-block__item">
+                        <input type="text" name="fim-interval" id="seg-fim-interval-left"
+                               style={this.state.fimintervalWrong? redBorder: {}}
+                               onChange={this.checkTimeFormat.bind(this, 'fiminterval')} placeholder='00:00'/>
+                    </div>
+                    <a onClick={this.addDay} className="schedule-block__btn">Adicionar</a>
+
+                </div>
+                <AddedDayScheduleList data={this.state.addedDays} {...this.props}/>
+            </div>
+        )
+    }
+});
+
+
+var Horario = React.createClass({
+    render: function () {
+        var redText = {
+            color: 'red'
+        };
+
+        var redBorder = {
+            color: 'red',
+            border: '1px solid red'
+
+        };
+        return (
+
+
+            <div>
+                <div className="schedule">
+
+                    <div className="schedule-info">
+                        <div className="schedule-info__title">Hórario</div>
+                        <div className="schedule-info__text">Hoje está {moment().format("dddd, Do MMMM YYYY")}. Esta
+                            semama é
+                            SEMANA {moment().isoWeeksInYear() % 2 == 0 ? 'PAR' : 'IMPAR'}
+                        </div>
+                    </div>
+
+                    <div className="schedule-block schedule-block-left">
+                        <div className="schedule-block__title"><span>Semana par</span><i
+                            className="fa fa-question-circle"
+                            aria-hidden="true"></i></div>
+                        <IntervalLabels/>
+                        <DayList even={true} {...this.props}/>
+                    </div>
+
+                    <div className="schedule-block schedule-block-right">
+                        <div className="schedule-block__title"><span>Semana impar</span><i
+                            className="fa fa-question-circle"
+                            aria-hidden="true"></i></div>
+                        <IntervalLabels/>
+                        <DayList even={false} {...this.props}/>
+                    </div>
+
+                    <div className="calendar">
+                        <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
+                                  doctor_id={1} clinic_id={1}
+                                  selected={moment().startOf("day")}/>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+});
+
+module.exports = Horario;
