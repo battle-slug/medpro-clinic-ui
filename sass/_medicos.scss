@@ -426,10 +426,10 @@
 	inset 0 -1px 0 0 $green;
 
 	&__image {
-		width: 20%;
-		margin-right: 20px;
-
+		// width: 20%;
 		img {
+			max-width: 90px;
+			margin-right: 20px;
 			border-radius: 50%;
 		}
 	}
@@ -441,6 +441,7 @@
 			position: absolute;
 			bottom: 0;
 			right: 0;
+			cursor: pointer;
 		}
 	}
 

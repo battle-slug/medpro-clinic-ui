@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/jquery-ui.min.js"></script>
+	<script src="../js/selectbox.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="../css/full.css">
+	<title>MEDPRO - Marcar consulta</title>
+	<meta charset="utf-8">
+	<script>
+		$(document).ready(function() {});
+	</script>
+</head>
+<body>
+
+	<div id="div_registration_clinica" class="brd">
+		<div class="header">
+			<div class="comment"> </div>
+			<div class="title">Marcar consulta</div>
+			<div class="logo-container"><a href="/" class="logo"></a></div>
+		</div>
+
+		<div class="main">
+			<div>
+				<label>Nome completo *</label>
+				<input type="text">
+				<label>NIF *</label>
+				<input type="text">
+			</div>
+
+			<div class="brd-cyan-bottom">
+				<label>Morada</label>
+				<textarea></textarea>
+				<div class="fill col">
+					<div>
+						<label>Contacto telefónico *</label>
+						<input type="text">
+					</div>
+					<div>
+						<label>E-mail *</label>
+						<input type="text">
+					</div>
+				</div>
+			</div>
+
+			<div class="brd-cyan-bottom">
+				<label>Logotype</label>
+
+				<div class="selectbox logotype width415">
+					<input type="hidden" name="logotype-val" id="logotype-val" value="">
+					<div class="sb">
+						<div class="sb-current"></div>
+						<div class="sb-items sb-close">
+							<div class="sb-item" data-value="1"></div>
+							<div class="sb-item" data-value="2"></div>
+							<div class="sb-item" data-value="3"></div>
+							<div class="sb-item" data-value="4"></div>
+							<div class="sb-item" data-value="5"></div>
+						</div>
+					</div>
+				</div>
+
+				<button>A carregar</button>
+			</div>
+
+			<div><h1>Liste das especialidades</h1></div>
+
+			<div class="brd-cyan-bottom">
+				<label>Especialidade *</label>
+
+				<div class="selectbox specs">
+					<input type="hidden" name="specs-val" id="specs-val" value="">
+					<div class="sb">
+						<div class="sb-current"></div>
+						<div class="sb-items sb-close">
+							<div class="sb-item" data-value="1">Anatomia Patológica</div>
+							<div class="sb-item" data-value="2">Angiografia</div>
+							<div class="sb-item" data-value="3">Biópsias</div>
+							<div class="sb-item" data-value="4">Cardiologia</div>
+							<div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="info">
+					Especialidade X, Especialidade X, Especialidade X, Especialidade X,
+					Especialidade X, Especialidade X, Especialidade X, Especialidade X,
+					Especialidade X, Especialidade X, Especialidade X, Especialidade X,
+					Especialidade X, Especialidade X, Especialidade X, Especialidade X,
+					Especialidade X, Especialidade X
+				</div>
+			</div>
+
+			<div><h1>Liste das seguradores</h1></div>
+
+			<div class="brd-cyan-bottom">
+				<label>Seguro / Subsistema *</label>
+
+				<div class="selectbox seguro">
+					<input type="hidden" name="seguro-val" id="seguro-val" value="">
+					<div class="sb">
+						<div class="sb-current"></div>
+						<div class="sb-items sb-close">
+							<div class="sb-item" data-value="1"></div>
+							<div class="sb-item" data-value="2"></div>
+							<div class="sb-item" data-value="3"></div>
+							<div class="sb-item" data-value="4"></div>
+							<div class="sb-item" data-value="5"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="info">
+					Subsistema X, Subsistema X, Subsistema X, Subsistema X,
+					Subsistema X, Subsistema X, Subsistema X, Subsistema X,
+					Subsistema X, Subsistema X, Subsistema X, Subsistema X,
+					Subsistema X, Subsistema X, Subsistema X, Subsistema X,
+					Subsistema X,
+				</div>
+			</div>
+
+			<div class="brd-cyan-bottom">
+				<label>Observações</label>
+				<textarea>sdklskdl;k;l</textarea>
+			</div>
+
+			<div><h1>Confirmação <span>e outros informações</span></h1></div>
+
+			<div>
+				<div class="col">
+					<div>
+						<label>Login *</label>
+						<input type="text">
+					</div>
+					<div>
+						<label>Capcha *</label>
+						<div class="captcha">CAPTCHA</div>
+					</div>
+				</div>
+				<div class="col">
+					<div>
+						<label>Password *</label>
+						<input type="password">
+					</div>
+					<div>
+						<label>Confirme password *</label>
+						<input type="password">
+					</div>
+					<div>
+						<label>E-mail *</label>
+						<input type="text">
+					</div>
+					<div>
+						<label>Confirme E-mail *</label>
+						<input type="text">
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<div class="agree">
+			<div><input type="checkbox" id="agr"><label for="agr">Li e aceito os <a href="#">termos e condições</a> do MedPRO</label></div>
+			<button>Confirmar registracação</button>
+		</div>
+	</div>
+
+</body>
+</html>

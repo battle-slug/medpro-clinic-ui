@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/jquery-ui.min.js"></script>
+	<script src="../js/selectbox.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="../css/full.css">
+	<title>MEDPRO - Classificação</title>
+	<meta charset="utf-8">
+	<script>
+		$(document).ready(function() {});
+	</script>
+</head>
+<body>
+
+	<div id="div_classificacao" class="brd">
+		<div class="header">
+			<div class="comment">* campos obrigatorios</div>
+			<div class="title">Classifique o nosso serviço</div>
+			<div class="logo-container"><a href="/" class="logo"></a></div>
+		</div>
+
+		<div class="identificacao">
+			<h2><b>1.  Identificação</b> pessoal e contactos</h2>
+			<div>
+				<label for="name">Nome completo *</label>
+				<input type="text" name="name" id="name">
+				<label for="email">E-mail *</label>
+				<input type="text" name="email" id="email">
+			</div>
+		</div>
+
+		<div>
+			<div class="rating-stars">
+				<input type="radio" name="rating" value="1" id="stars1" checked><label for="stars1"></label>
+				<input type="radio" name="rating" value="2" id="stars2"><label for="stars2"></label>
+				<input type="radio" name="rating" value="3" id="stars3"><label for="stars3"></label>
+				<input type="radio" name="rating" value="4" id="stars4"><label for="stars4"></label>
+				<input type="radio" name="rating" value="5" id="stars5"><label for="stars5"></label>
+				<input type="radio" name="rating" value="6" id="stars6"><label for="stars6"></label>
+				<input type="radio" name="rating" value="7" id="stars7"><label for="stars7"></label>
+				<input type="radio" name="rating" value="8" id="stars8"><label for="stars8"></label>
+				<input type="radio" name="rating" value="9" id="stars9"><label for="stars9"></label>
+				<input type="radio" name="rating" value="10" id="stars10"><label for="stars10"></label>
+			</div>
+
+			<div class="comment">
+				<label for="comment">Comentario</label>
+				<textarea id="comment" name="comment"></textarea>
+			</div>
+		</div>
+
+		<div class="agree">
+			<button>Confirmar</button>
+			<h1>Muito obrigado pela sua opinião!</h1>
+		</div>
+	</div>
+
+</body>
+</html>

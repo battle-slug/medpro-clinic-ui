@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+
+    <script src="../js/jquery-1.11.3.min.js"></script>
+    <script src="../js/jquery-ui.min.js"></script>
+    <script src="../js/selectbox.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="../css/full.css">
+    <title>MEDPRO - Estatistica</title>
+    <meta charset="utf-8">
+    <script>
+        $(document).ready(function() {});
+    </script>
+</head>
+<body>
+
+    <div id="div_promocoes">
+        <div id="menu">
+            <a href="#">Informação do clínica</a>
+            <a href="#">Médicos</a>
+            <a href="#">Marcações</a>
+            <a href="#">Estatistica</a>
+
+            <a href="#" class="promocoes">Promoções</a>
+        </div>
+
+        <div id="content" class="brd">
+            <div id="header">
+                <div class="row1">
+                    <div></div>
+                    <a href="#" class="logo2"></a>
+                </div>
+            </div>
+
+            <div class="add-promo">
+                <a href="#" class="add">Adicionar novo promoção</a>
+
+                <div class="col2">
+                    <label>Nome do promoção</label>
+                    <input type="text">
+                    <label>Validade da promoção</label>
+                    <div class="date"><input type="text" name="day" placeholder="Dia">-<input type="text" name="month" placeholder="Mes">-<input type="text" name="year" placeholder="Ano"></div>
+                </div>
+
+                <div class="col2">
+                    <label>Especialidade</label>
+
+                    <div class="selectbox specs brd">
+                        <input type="hidden" name="specs-val" id="specs-val" value="">
+                        <div class="sb">
+                            <div class="sb-current"></div>
+                            <div class="sb-items sb-close">
+                                <div class="sb-item" data-value="1">Anatomia Patológica</div>
+                                <div class="sb-item" data-value="2">Angiografia</div>
+                                <div class="sb-item" data-value="3">Biópsias</div>
+                                <div class="sb-item" data-value="4">Cardiologia</div>
+                                <div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fill">
+                        Especialidade X, Especialidade X, Especialidade X
+                    </div>
+                </div>
+
+                <div class="col1">
+                    <label>Informação</label>
+                    <textarea></textarea>
+                    <div class="fill"></div>
+                </div>
+
+                <div class="col1 brd-bottom">
+                    <label>Carregar imagem</label>
+                    <div class="fill">Precisamos um banner com tamanho máximo 520x150 pix</div>
+                    <button>Adicionar</button>
+                </div>
+            </div>
+
+            <div class="promos">
+                <div class="promo">
+                    <div class="title">
+                        <h1>PROMOÇÃO 1</h1>
+                        <h2>urologia, andrologia</h2>
+                    </div>
+                    <div class="info">
+                        <div class="short">
+                            <h2>valido até</h2>
+                            <h1>12</h1>
+                            <h2>de desembro 2015</h2>
+                        </div>
+                        <div class="banner">
+                            <img src="../images/banner.svg" width="500">
+                        </div>
+                    </div>
+                    <div class="description">
+                        Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade
+                        masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+                    </div>
+                </div>
+                <div class="promo">
+                    <div class="title">
+                        <h1>PROMOÇÃO 1</h1>
+                        <h2>urologia, andrologia</h2>
+                    </div>
+                    <div class="info">
+                        <div class="short">
+                            <h2>valido até</h2>
+                            <h1>12</h1>
+                            <h2>de desembro 2015</h2>
+                        </div>
+                        <div class="banner">
+                            <img src="../images/banner.svg" width="500">
+                        </div>
+                    </div>
+                    <div class="description">
+                        Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade
+                        masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+                    </div>
+                </div>
+                <div class="promo">
+                    <div class="title">
+                        <h1>PROMOÇÃO 1</h1>
+                        <h2>urologia, andrologia</h2>
+                    </div>
+                    <div class="info">
+                        <div class="short">
+                            <h2>valido até</h2>
+                            <h1>12</h1>
+                            <h2>de desembro 2015</h2>
+                        </div>
+                        <div class="banner">
+                            <img src="../images/banner.svg" width="500">
+                        </div>
+                    </div>
+                    <div class="description">
+                        Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade
+                        masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+                    </div>
+                </div>
+
+                <div class="main-footer">
+                    <div class="pagination">
+                        <a class="first">Primeira página</a>
+                        <a class="prev">Página anterior</a>
+                        <a class="page">1</a>
+                        ...
+                        <a class="page">6</a>
+                        <a class="page">7</a>
+                        <a class="page current">8</a>
+                        <a class="page">9</a>
+                        <a class="page">10</a>
+                        ...
+                        <a class="page">12</a>
+                        <a class="next">Página seguinte</a>
+                        <a class="last">Última página</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
