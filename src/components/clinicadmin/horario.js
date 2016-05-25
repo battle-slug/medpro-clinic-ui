@@ -17,15 +17,17 @@ var AddedDaySchedule = React.createClass({
         return (
             <div className="schedule-block-time">
                 <div className="schedule-block-day__title"></div>
-                <div className="schedule-block__item">{this.props.dayStart}</div>
-                <div className="schedule-block__item">{this.props.dayEnd}</div>
+                <div className="schedule-block__item">{this.props.data.start}</div>
+                <div className="schedule-block__item">{this.props.data.end}</div>
                 <div className="schedule-block__item schedule-block__item-interval">
-                    {this.props.interval} min
+                    {this.props.data.interval} min
                 </div>
-                <div className="schedule-block__item">{this.props.breakStart}</div>
-                <div className="schedule-block__item">{this.props.breakEnd}</div>
-                <a href="" className="schedule-block__btn"><i className="fa fa-trash"
-                                                              aria-hidden="true"></i></a>
+                <div className="schedule-block__item">{this.props.data.startBreak}</div>
+                <div className="schedule-block__item">{this.props.data.endBreak}</div>
+                <a onClick={this.props.deleteDay.bind(null, this.props.data.start+this.props.data.end)}
+                   className="schedule-block__btn"><i
+                    className="fa fa-trash"
+                    aria-hidden="true"></i></a>
             </div>
         )
     }
@@ -34,9 +36,11 @@ var AddedDaySchedule = React.createClass({
 var AddedDayScheduleList = React.createClass({
     render: function () {
         var dispatch = this.props.dispatch;
+        var deleteDay = this.props.deleteDay;
         var dayScheduleNodes = this.props.data.map(function (daySchedule) {
             return (
-                <AddedDaySchedule key={daySchedule.dayStart} data={daySchedule} dispatch={dispatch}>
+                <AddedDaySchedule key={daySchedule.start+daySchedule.end} data={daySchedule} dispatch={dispatch}
+                                  deleteDay={deleteDay}>
                 </AddedDaySchedule>
             );
         });
@@ -109,23 +113,41 @@ var Day = React.createClass({
         })
     },
 
-    checkAddingInterval: function () {
+    areAllParamsSet: function () {
+        var smthWrong = false;
         if (this.state.inicio === undefined || this.state.inicio == '') {
             this.setState({
                 inicioWrong: true
-            })
+            });
+            smthWrong = true;
+        }
+        else {
+            this.setState({
+                inicioWrong: false
+            });
         }
         if (this.state.fim === undefined || this.state.fim == '') {
             this.setState({
                 fimWrong: true
-            })
+            });
+            smthWrong = true;
+        } else {
+            this.setState({
+                fimWrong: false
+            });
         }
         if (this.state.interval === undefined || this.state.interval == '') {
             this.setState({
                 intervalWrong: true
-            })
+            });
+            smthWrong = true;
+        } else {
+            this.setState({
+                intervalWrong: false
+            });
         }
-        if (this.state.inicioWrong || this.state.fimWrong || this.state.intervalWrong) return false;
+        if (smthWrong) return false;
+
 
         var inicio = moment(this.state.inicio, 'hh:mm');
         var fim = moment(this.state.fim, 'hh:mm');
@@ -134,7 +156,13 @@ var Day = React.createClass({
                 fimWrong: true,
                 inicioWrong: true
             });
+
             return false;
+        } else {
+            this.setState({
+                fimWrong: false,
+                inicioWrong: false
+            });
         }
         var interval = fim.diff(inicio, 'minutes');
         if (interval < this.state.interval) {
@@ -143,14 +171,31 @@ var Day = React.createClass({
             });
             return false;
         }
+        else {
+            this.setState({
+                intervalWrong: false
+            });
+        }
         if ((this.state.iniciointerval === undefined || this.state.iniciointerval == '') && (this.state.fiminterval != undefined && this.state.fiminterval != '')) {
             this.setState({
                 iniciointervalWrong: true
+            });
+            smthWrong = true;
+
+        }
+        else {
+            this.setState({
+                iniciointervalWrong: false
             });
         }
         if ((this.state.iniciointerval != undefined && this.state.iniciointerval != '') && (this.state.fiminterval === undefined || this.state.fiminterval == '')) {
             this.setState({
                 fimintervalWrong: true
+            });
+            smthWrong = true;
+        } else {
+            this.setState({
+                fimintervalWrong: false
             });
         }
 
@@ -161,49 +206,115 @@ var Day = React.createClass({
                 this.setState({
                     iniciointervalWrong: true
                 });
+                smthWrong = true;
+            }
+            else {
+                this.setState({
+                    iniciointervalWrong: false
+                });
             }
             if (!fiminterval.isBefore(fim) || !inicio.isBefore(fiminterval)) {
                 this.setState({
                     fimintervalWrong: true
                 });
+                smthWrong = true;
+            } else {
+                this.setState({
+                    fimintervalWrong: false
+                });
             }
-
         }
-        if (this.state.iniciointervalWrong || this.state.fimintervalWrong) return false;
-        return true;
+        if (smthWrong) {
+            return false
+        } else {
+            return true;
+        }
+    },
+
+    overlapping: function () {
+        var start = moment(this.state.inicio, 'hh:mm');
+        var end = moment(this.state.fim, 'hh:mm');
+        for (var i = 0; i < this.state.addedDays.length; i++) {
+            var startOther = moment(this.state.addedDays[i].start, 'hh:mm');
+            var endOther = moment(this.state.addedDays[i].end, 'hh:mm');
+            if ((!start.isBefore(startOther) && start.isBefore(endOther)) || (end.isAfter(startOther) && !end.isAfter(endOther)) || (start.isBefore(startOther) && end.isAfter(endOther))) {
+                return true;
+            }
+        }
+        return false;
     },
 
     addDay: function () {
-        if (!this.checkAddingInterval()) return;
-        var tempDoctor;
+        var allParamsSet = this.areAllParamsSet();
+        if (allParamsSet) {
+            var overlapping = this.overlapping();
+            if (!overlapping) {
+
+                var tempDoctor;
 
 
-        if (this.props.isEditModule) {
-            tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+                if (this.props.isEditModule) {
+                    tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+                }
+                else {
+                    tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+                }
+
+                var spans = this.getSpans();
+                var newInterval = {
+                    start: this.state.inicio,
+                    end: this.state.fim,
+                    interval: this.state.interval,
+                    startBreak: this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? null : this.state.iniciointerval,
+                    endBreak: this.state.fiminterval === undefined || this.state.fiminterval == '' ? null : this.state.fiminterval,
+                    spans: spans
+                };
+                var addedDays = (JSON.parse(JSON.stringify(this.state.addedDays)));
+                addedDays.push(newInterval);
+                this.setState({
+                    addedDays: addedDays,
+                    inicio: undefined,
+                    fim: undefined,
+                    interval: undefined,
+                    iniciointerval: undefined,
+                    fiminterval: undefined
+                });
+                ReactDOM.findDOMNode(this.refs.inicio).value = "";
+                ReactDOM.findDOMNode(this.refs.fim).value = "";
+                ReactDOM.findDOMNode(this.refs.interval).value = "";
+                ReactDOM.findDOMNode(this.refs.iniciointerval).value = "";
+                ReactDOM.findDOMNode(this.refs.fiminterval).value = "";
+            }
+            else {
+                this.setState({
+                    inicioWrong: true,
+                    fimWrong: true,
+                    intervalWrong: true,
+                    iniciointervalWrong: true,
+                    fimintervalWrong: true
+                })
+            }
         }
-        else {
-            tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+    },
+
+    deleteDay: function (key) {
+        var addedDays = (JSON.parse(JSON.stringify(this.state.addedDays)));
+        for (var i = 0; i < addedDays.length; i++) {
+            var day = addedDays[i];
+            if (day.start + day.end === key) {
+                addedDays.splice(i, 1);
+                break;
+            }
         }
-
-        var spans = this.getSpans();
-        var newInterval = {
-            start: this.state.inicio,
-            end: this.state.fim,
-            interval: this.state.interval,
-            startBreak: this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? null : this.state.iniciointerval,
-            endBreak: this.state.fiminterval === undefined || this.state.fiminterval == '' ? null : this.state.fiminterval,
-            spans: spans
-        };
-
+        this.setState({addedDays: addedDays});
     },
 
     getSpans: function () {
-        console.log("this.state.iniciointerval ", this.state.iniciointerval);
-        console.log("this.state.fiminterval ", this.state.fiminterval);
+
         var spans = this.fillSpans(this.state.inicio, this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? this.state.fim : this.state.iniciointerval);
-        //if (this.state.iniciointerval != undefined || this.state.iniciointerval != '') {
-        //  spans = spans.concat(this.fillSpans(this.state.fiminterval, this.state.fim));
-        //}
+        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
+            spans = spans.concat(this.fillSpans(this.state.fiminterval, this.state.fim));
+        }
         return spans;
     },
 
@@ -218,7 +329,6 @@ var Day = React.createClass({
                     start: start.format('hh:mm'),
                     end: spanEnd.format('hh:mm')
                 }
-                console.log("span is ", span);
                 spans.push(span);
             }
             start = spanEnd;
@@ -229,7 +339,6 @@ var Day = React.createClass({
 
     checkTimeFormat: function (fieldName, event) {
         var tempVal = event.target.value.trim();
-        console.log(fieldName, tempVal);
         tempVal = tempVal.trim();
         if (fieldName != 'interval' && !/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(tempVal) && tempVal != '') {
             this.setState({
@@ -270,35 +379,37 @@ var Day = React.createClass({
                     <div className="schedule-block__item">
                         <input type="text" name="inicio" id="seg-inicio-left"
                                style={this.state.inicioWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'inicio')} placeholder='00:00'/>
+                               onChange={this.checkTimeFormat.bind(this, 'inicio')} placeholder='00:00' ref="inicio"/>
                     </div>
 
                     <div className="schedule-block__item">
                         <input type="text" name="fim" id="seg-fim-left" style={this.state.fimWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'fim')} placeholder='00:00'/>
+                               onChange={this.checkTimeFormat.bind(this, 'fim')} placeholder='00:00' ref="fim"/>
                     </div>
 
                     <div className="schedule-block__item schedule-block__item-interval">
                         <input type="text" name="interval" id="seg-interval-left"
                                style={this.state.intervalWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'interval')} placeholder='00'/>
+                               onChange={this.checkTimeFormat.bind(this, 'interval')} placeholder='00' ref="interval"/>
                     </div>
 
                     <div className="schedule-block__item">
                         <input type="text" name="inicio-interval" id="seg-inicio-interval-left"
                                style={this.state.iniciointervalWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'iniciointerval')} placeholder='00:00'/>
+                               onChange={this.checkTimeFormat.bind(this, 'iniciointerval')} placeholder='00:00'
+                               ref="iniciointerval"/>
                     </div>
 
                     <div className="schedule-block__item">
                         <input type="text" name="fim-interval" id="seg-fim-interval-left"
                                style={this.state.fimintervalWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'fiminterval')} placeholder='00:00'/>
+                               onChange={this.checkTimeFormat.bind(this, 'fiminterval')} placeholder='00:00'
+                               ref="fiminterval"/>
                     </div>
                     <a onClick={this.addDay} className="schedule-block__btn">Adicionar</a>
 
                 </div>
-                <AddedDayScheduleList data={this.state.addedDays} {...this.props}/>
+                <AddedDayScheduleList data={this.state.addedDays} {...this.props} deleteDay={this.deleteDay}/>
             </div>
         )
     }
