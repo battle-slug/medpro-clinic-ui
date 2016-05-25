@@ -15,7 +15,9 @@
 }
 
 // Рамки
-.brd { border: 1px solid $green; }
+.brd {
+	box-shadow: inset 0 0 0 1px $green;
+}
 .brd-top { border-top: 1px solid $green; }
 .brd-bottom { border-bottom: 1px solid $green; }
 .brd-left { border-left: 1px solid $green; }
@@ -26,6 +28,23 @@
 .brd-cyan-bottom { border-bottom: 1px solid $cyan; }
 .brd-cyan-left { border-left: 1px solid $cyan; }
 .brd-cyan-right { border-right: 1px solid $cyan; }
+
+// Миксины
+
+// Миксин для шрифтов
+@mixin font($weight, $size) {
+  font-weight: $weight;
+  font-size: $size;
+  font-family: $font-norm;
+}
+
+// Миксин для шрифтов, когда еще нужен цвет
+@mixin font-color($weight, $size, $color) {
+  font-weight: $weight;
+  font-size: $size;
+  font-family: $font-norm;
+	color: $color;
+}
 
 // Основное
 html {
@@ -46,25 +65,15 @@ body {
 	font-family: $font-norm;
 }
 
-// Миксин для шрифтов
-@mixin font($weight, $size) {
-  font-weight: $weight;
-  font-size: $size;
-  font-family: $font-norm;
-}
-
-// Миксин для шрифтов, когда еще нужен цвет
-@mixin font-color($weight, $size, $color) {
-  font-weight: $weight;
-  font-size: $size;
-  font-family: $font-norm;
-	color: $color;
-}
-
 // Похоже на распорку, но фиг знает
 .break {
 	height: 0;
 	clear: both;
+}
+
+.wrapper {
+	position: relative;
+	margin: 0 30px;
 }
 
 // Для скрытия элементов
@@ -79,14 +88,16 @@ body {
 	position: absolute;
 }
 
-// Обертка
-.wrapper {
-	margin: 0 30px;
+// Унаследовать для инлайн-блоков
+.mixin-inline-block {
+	display: inline-block;
+	vertical-align: baseline;
 }
 
 // Кнопка редактировать
 .edit {
 	@include font-color($font-light, $font-12, $green);
+	cursor: pointer;
 
 	i {
 		margin-right: 5px;
@@ -358,12 +369,43 @@ body {
 	}
 }
 
-input[type="checkbox"], input[type="radio"] { display: none; }
-input[type="checkbox"] + label {
-	background: url(../images/checkbox-off.svg) no-repeat right center;
-	padding-right: 15px;
+input[type="checkbox"], input[type="radio"] {
+	@extend .invisible;
 }
-input[type="checkbox"]:checked + label { background: url(../images/checkbox-on.svg) no-repeat right center; }
+
+// Чекбоксы с кастомизацией через CSS
+input[type="checkbox"] {
+
+	& + label {
+		@extend .mixin-inline-block;
+		position: relative;
+		padding-right: 30px;
+		cursor: pointer;
+
+		&:before {
+			@extend .mixin-pseudo;
+			right: 0;
+			width: 15px;
+			height: 15px;
+			box-shadow: inset 0 0 0 1px $green;
+		}
+	}
+
+	&:checked + label:after {
+		@extend .mixin-pseudo;
+		top: (15px - 7px)/2;
+		right: (15px - 7px)/2;
+		width: 7px;
+		height: 7px;
+		background: $green;
+	}
+}
+
+// input[type="checkbox"] + label {
+// 	background: url(../images/checkbox-off.svg) no-repeat right center;
+// 	padding-right: 15px;
+// }
+// input[type="checkbox"]:checked + label { background: url(../images/checkbox-on.svg) no-repeat right center; }
 
 
 input[type="radio"] + label {
@@ -406,7 +448,7 @@ input[type="password"],
 textarea {
 	border: 0;
 	box-shadow: inset 0 0 0 1px $green; //Для рамки, которая не прибавляет лишних размеров
-	@include font-color($font-light, $font-14, $dark-grey-text);
+	@include font-color($font-light, $font-13, $dark-grey-text);
 }
 
 input[type="text"],

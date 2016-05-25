@@ -39,7 +39,7 @@
 
 				<div class="row2">
 					<div class="search-bar brd"> <!-- Заменила id на class -->
-						<div class="selectbox specs">
+						<!-- <div class="selectbox specs">
 							<input type="hidden" name="specs-val" id="specs-val" value="">
 							<label>Especialidade:&nbsp;</label>
 							<div class="sb">
@@ -50,6 +50,21 @@
 									<div class="sb-item" data-value="3">Biópsias</div>
 									<div class="sb-item" data-value="4">Cardiologia</div>
 									<div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
+								</div>
+							</div>
+						</div> -->
+
+						<div class="selectbox">
+							<div class="Select is-searchable">
+								<input type="hidden">
+								<div class="Select-control">
+									<div class="Select-placeholder"></div>
+									<div class="Select-input">
+										<input type="text">
+									</div>
+									<span class="Select-arrow-zone">
+										<span class="Select-arrow"></span>
+									</span>
 								</div>
 							</div>
 						</div>
@@ -72,18 +87,20 @@
 								</div>
 							</div>
 						</div>
+
 					</div>
 				</div>
 			</div>
 
 			<div class="main">
+
+				<div class="add-doctor">
+					<i class="fa fa-pencil" aria-hidden="true"></i>
+					<a class="add-doctor__link">Adicionar novo médico</a>
+				</div>
+
 				<form class="medicos-form">
-					<!-- Обертка для отступов wrapper, в ней содержатся поля формы, но не расписание -->
 					<div class="wrapper">
-						<div class="medicos-form__item">
-							<i class="fa fa-pencil" aria-hidden="true"></i>
-							<a href="#" class="medicos-form__add-doctor">Adicionar novo médico</a>
-						</div>
 
 						<div class="medicos-form__item">
 							<label for="1">Nome do médico</label> <!-- Добавила for -->
@@ -95,6 +112,22 @@
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
 							<input type="file" id="2"> <!-- Добавила id -->
 							<label for="2">Escolher imagem</label> <!-- Добавила for -->
+						</div>
+
+						<!-- Чекбоксы в форме -->
+						<div class="medicos-form-options">
+							<div class="medicos-form__item medicos-form-options__item">
+								<input type="checkbox" id="check1" name="medicos-form-checkbox">
+								<label for="check1">Atendimento ao domicilio</label>
+							</div>
+							<div class="medicos-form__item medicos-form-options__item">
+								<input type="checkbox" id="check2" name="medicos-form-checkbox">
+								<label for="check2">Medico para as crianças</label>
+							</div>
+							<div class="medicos-form__item medicos-form-options__item">
+								<input type="checkbox" id="check3" name="medicos-form-checkbox">
+								<label for="check3">Mostrar na perquisa</label>
+							</div>
 						</div>
 
 						<div class="medicos-form__item">
@@ -515,7 +548,7 @@
 							Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
 							<div class="doctor__experience">esperiência 33 anos</div>
 							<div class="doctor__price">Preço:<span>49 €</span></div>
-							<div class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</div>
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
 							<div class="rating">
 								<div class="rating-block">
 									<sup class="rating__name">Rating</sup>
@@ -530,11 +563,12 @@
 						</div>
 					</div>
 
-					<div class="wrapper">
-						<form class="medicos-form">
+					<form class="medicos-form">
+						<div class="wrapper">
 							<div class="medicos-form__item medicos-form__name">
 								<label>Francisco Avares</label>
-								<div class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</div>
+								<a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a>
+								<a class="close-form">Fechar forma e acabar mudanças</a>
 								<div class="rating">
 									<div class="rating-block">
 										<sup class="rating__name">Rating</sup>
@@ -553,6 +587,22 @@
 								<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
 								<input type="file" id="13"> <!-- Добавила id -->
 								<label for="13">Escolher imagem</label> <!-- Добавила for -->
+							</div>
+
+							<!-- Чекбоксы в форме -->
+							<div class="medicos-form-options">
+								<div class="medicos-form__item medicos-form-options__item">
+									<input type="checkbox" id="check1" name="medicos-form-checkbox">
+									<label for="check1">Atendimento ao domicilio</label>
+								</div>
+								<div class="medicos-form__item medicos-form-options__item">
+									<input type="checkbox" id="check2" name="medicos-form-checkbox">
+									<label for="check2">Medico para as crianças</label>
+								</div>
+								<div class="medicos-form__item medicos-form-options__item">
+									<input type="checkbox" id="check3" name="medicos-form-checkbox">
+									<label for="check3">Mostrar na perquisa</label>
+								</div>
 							</div>
 
 							<div class="medicos-form__item">
@@ -635,8 +685,8 @@
 							<div class="btn medicos-form__btn">
 								<button>Guardar</button>
 							</div>
-						</form>
-					</div>
+						</div>
+					</form>
 
 					<!-- Доктор_краткая информация -->
 					<div class="doctor">
@@ -652,7 +702,7 @@
 							</div>
 							<div class="doctor__experience">esperiência 33 anos</div>
 							<div class="doctor__price">Preço:<span>49 €</span></div>
-							<div class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</div>
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
 							<div class="rating">
 								<div class="rating-block">
 									<sup class="rating__name">Rating</sup>
@@ -681,7 +731,7 @@
 							</div>
 							<div class="doctor__experience">esperiência 33 anos</div>
 							<div class="doctor__price">Preço:<span>49 €</span></div>
-							<div class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</div>
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
 							<div class="rating">
 								<div class="rating-block">
 									<sup class="rating__name">Rating</sup>
