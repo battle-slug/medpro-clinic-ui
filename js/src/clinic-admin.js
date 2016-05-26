@@ -4,7 +4,7 @@ var Router = require('react-router').Router;
 var Route = require('react-router').Route;
 var Provider = require('react-redux').Provider;
 
-require("../sass/full.scss");
+require("../../sass/full.scss");
 
 import MyDoctors from './components/clinicadmin/mydoctors.js';
 import MyInfo from './components/clinicadmin/myinfo.js';

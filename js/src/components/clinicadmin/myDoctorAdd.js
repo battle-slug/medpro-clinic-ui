@@ -38,7 +38,10 @@ var MyDoctorAddContainer = React.createClass({
             add: false,
             searchable: true,
             multi: false,
-            doctorNames: []
+            doctorNames: [],
+            result: {
+                options: []
+            }
         })
     },
 

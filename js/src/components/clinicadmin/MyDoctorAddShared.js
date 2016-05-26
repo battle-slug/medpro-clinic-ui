@@ -106,6 +106,7 @@ var MyDoctorAddShared = React.createClass({
     },
 
     addFieldToNewDoctor(fieldName, event) {
+
         if (fieldName === 'kids' || fieldName === 'home' || fieldName === 'state') {
             var value = event.target.checked;
         }
