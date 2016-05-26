@@ -147,19 +147,30 @@ var MyDoctorAddShared = React.createClass({
 
                         {this.props.children}
 
-                        <div className="checks">
-                            <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.data.home}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'home')}
-                                /><label htmlFor="home">Atendimento ao
-                            domicílio</label>
-                        </div>
+                        <div className="medicos-form-options">
 
-                        <div className="checks">
-                            <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.data.kids}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'kids')}
-                                /><label htmlFor="kids">Para crianças</label>
-                        </div>
 
+                            <div className="medicos-form__item medicos-form-options__item">
+                                <input type="checkbox" id="check1" name="medicos-form-checkbox"
+                                       defaultChecked={this.props.data.home}
+                                       onChange={this.addFieldToNewDoctor.bind(this, 'home')}/>
+                                <label htmlFor="check1">Atendimento ao domicilio</label>
+                            </div>
+
+                            <div className="medicos-form__item medicos-form-options__item">
+                                <input type="checkbox" id="check2" name="medicos-form-checkbox"
+                                       defaultChecked={this.props.data.kids}
+                                       onChange={this.addFieldToNewDoctor.bind(this, 'kids')}/>
+                                <label htmlFor="check2">Medico para as crianças</label>
+                            </div>
+
+                            <div className="medicos-form__item medicos-form-options__item">
+                                <input type="checkbox" id="check3" name="medicos-form-checkbox"
+                                       defaultChecked={this.props.data.state ==='ACTIVE'}
+                                       onChange={this.addFieldToNewDoctor.bind(this, 'state')}/>
+                                <label htmlFor="check3">Mostrar na perquisa</label>
+                            </div>
+                        </div>
 
                         <div className="medicos-form__item">
                             <label
@@ -198,7 +209,8 @@ var MyDoctorAddShared = React.createClass({
                         </div>
 
                         <div className="medicos-form__item">
-                            <label style={this.props.data.description.length > 0?{}:redText}>Informação</label>
+                            <label
+                                style={this.props.data.description.length > 0?{}:redText}>Informação</label>
                         <textarea
                             defaultValue={this.props.data.description}
                             onChange={this.addFieldToNewDoctor.bind(this, 'description')}></textarea>
@@ -215,33 +227,32 @@ var MyDoctorAddShared = React.createClass({
                         <div className="medicos-form__item">
                             <label style={this.props.data.services.length > 0?{}:redText}>Servicos</label>
                             <input type="text"
-                                   defaultValue={this.props.data.services} onChange={this.addFieldToNewDoctor.bind(this, 'services')}/>
+                                   defaultValue={this.props.data.services}
+                                   onChange={this.addFieldToNewDoctor.bind(this, 'services')}/>
                         </div>
 
                         <div className="medicos-form__item">
                             <label style={this.props.data.education.length > 0?{}:redText}>Formação</label>
                             <input type="text"
-                                   defaultValue={this.props.data.education} onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
+                                   defaultValue={this.props.data.education}
+                                   onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
                         </div>
 
                         <div className="medicos-form__item">
                             <label>Cursos</label>
                             <input type="text"
-                                   defaultValue={this.props.data.courses} onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
+                                   defaultValue={this.props.data.courses}
+                                   onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
                         </div>
 
                         <div className="medicos-form__item">
-                            <label style={this.props.data.price.toString().length > 0?{}:redText}>Preço</label>
+                            <label
+                                style={this.props.data.price.toString().length > 0?{}:redText}>Preço</label>
                             <input type="text"
-                                   defaultValue={this.props.data.price} onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
+                                   defaultValue={this.props.data.price}
+                                   onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
                         </div>
 
-
-                        <div className="checks">
-                            <input type="checkbox" id="show" type="checkbox"
-                                   defaultChecked={this.props.data.state ==='ACTIVE'} onChange={this.addFieldToNewDoctor.bind(this, 'state')}
-                                /><label htmlFor="show">Show in search results</label>
-                        </div>
                     </div>
 
                     <Horario {...this.props}/>

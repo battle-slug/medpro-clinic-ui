@@ -5,7 +5,7 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
-import MyDoctorAddShared from './myDoctorAddShared.js'
+import MyDoctorAddShared from './MyDoctorAddShared.js'
 
 import {setEditDoctorFlag, setDoctorEdit} from './actions.js'
 
@@ -31,9 +31,9 @@ var MyDoctor = React.createClass({
                         anos
                     </div>
                     <div className="doctor__price">Preço:<span>{this.props.data.price.toFixed(2)} &euro;</span></div>
-                    <div className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
+                    <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
                                                                                   aria-hidden="true"></i>Editar
-                    </div>
+                    </a>
                     <div className="rating">
                         <div className="rating-block">
                             <sup className="rating__name">Rating</sup>
