@@ -35,14 +35,12 @@
 @mixin font($weight, $size) {
   font-weight: $weight;
   font-size: $size;
-  font-family: $font-norm;
 }
 
 // Миксин для шрифтов, когда еще нужен цвет
 @mixin font-color($weight, $size, $color) {
   font-weight: $weight;
   font-size: $size;
-  font-family: $font-norm;
 	color: $color;
 }
 
@@ -369,6 +367,15 @@ body {
 	}
 }
 
+.select-search {
+  @include display-flex;
+  @include justify-content(space-between);
+	background: $white;
+	box-shadow: 0 0 0 1px $green;
+	padding: 15px 5px;
+	@include font-color($font-bold, $font-13, $green);
+}
+
 input[type="checkbox"], input[type="radio"] {
 	@extend .invisible;
 }
@@ -400,13 +407,6 @@ input[type="checkbox"] {
 		background: $green;
 	}
 }
-
-// input[type="checkbox"] + label {
-// 	background: url(../images/checkbox-off.svg) no-repeat right center;
-// 	padding-right: 15px;
-// }
-// input[type="checkbox"]:checked + label { background: url(../images/checkbox-on.svg) no-repeat right center; }
-
 
 input[type="radio"] + label {
 	background: url(../images/radio-off.svg) no-repeat right center;
@@ -453,7 +453,7 @@ textarea {
 
 input[type="text"],
 input[type="password"] {
-	height: 33px;
+	line-height: 33px;
 	text-align: center;
 }
 
