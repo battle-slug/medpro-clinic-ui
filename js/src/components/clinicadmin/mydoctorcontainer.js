@@ -22,7 +22,22 @@ var MyDoctor = React.createClass({
                 </div>
                 <div className="doctor-block">
 
-                    <h2 className="doctor__name">{this.props.data.firstName} {this.props.data.lastName}</h2>
+                    <h2 className="doctor__name"><span>{this.props.data.firstName} {this.props.data.lastName}</span>
+
+                        <div className="rating">
+                            <div className="rating-block">
+                                <sup className="rating__name">Rating</sup>
+                                <span className="rating__value">{this.props.data.rating}</span>
+                                <sup className="rating__overall">/10</sup>
+                            </div>
+                            <div className="rating-block">
+                                <sup className="rating__name">Avaliações</sup>
+                                <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                            </div>
+                        </div>
+
+
+                    </h2>
 
                     <div className="doctor__specs">{this.props.data.specialitiesInString}</div>
                     <div className="doctor__describe"> {this.props.data.description}</div>
@@ -32,19 +47,9 @@ var MyDoctor = React.createClass({
                     </div>
                     <div className="doctor__price">Preço:<span>{this.props.data.price.toFixed(2)} &euro;</span></div>
                     <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
-                                                                                  aria-hidden="true"></i>Editar
+                                                                                aria-hidden="true"></i>Editar
                     </a>
-                    <div className="rating">
-                        <div className="rating-block">
-                            <sup className="rating__name">Rating</sup>
-                            <span className="rating__value">{this.props.data.rating}</span>
-                            <sup className="rating__overall">/10</sup>
-                        </div>
-                        <div className="rating-block">
-                            <sup className="rating__name">Avaliações</sup>
-                            <span className="rating__value">{this.props.data.reviewsNumber}</span>
-                        </div>
-                    </div>
+
                 </div>
             </div>
         );
@@ -95,12 +100,13 @@ var MyDoctorContainer = React.createClass({
                                    dispatch={this.props.dispatch} doctorEditFlag={this.props.doctorEditFlag}
                                    optionsSpec={this.props.optionsSpec} doctorEdit={this.props.doctorEdit}
                                    newDoctor={this.props.newDoctor}
-                                   saveButtonName="Guardar" hideFormSign="Hide form and reset changes" isEditModule={isEditModule}>
-
+                                   saveButtonName="Guardar" hideFormSign="Hide form and reset changes"
+                                   isEditModule={isEditModule}>
 
 
                     <div className="medicos-form__item medicos-form__name">
                         <label>{this.props.data.firstName} {this.props.data.lastName}</label>
+
                         <div className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Tirar médico</div>
                         <div className="rating">
                             <div className="rating-block">

@@ -145,71 +145,67 @@ var SearchDoctorLine = React.createClass({
     render: function () {
         return (
             <div className="row2">
-                <div className="search-bar brd">
-                    <div className="selectbox specs">
-                        <Select ref="stateSelect"
-                                options={this.props.optionsSpec}
-                                optionRenderer={this.renderOption}
-                                value={this.state.speciality_id}
-                                onChange={this.updateFilterValue.bind(this, 'speciality_id')}
-                                valueRenderer={this.renderValue}
-                                searchable={this.state.searchable}
-                                placeholder="speciality"/>
-                    </div>
-                    <div className="selectbox">
-                        <Select ref="stateSelect"
-                                options={this.props.optionsDoctors}
-                                optionRenderer={this.renderOption}
-                                value={this.state.doctor_id}
-                                onChange={this.updateFilterValue.bind(this, 'doctor_id')}
-                                valueRenderer={this.renderValue}
-                                searchable={this.state.searchable}
-                                placeholder="name"/>
-                    </div>
-                    <div className="selectbox specs">
-                        <Select ref="stateSelect"
-                                options={this.state.showedInSearchOptions}
-                                optionRenderer={this.renderOption}
-                                value={this.state.showInSearch}
-                                onChange={this.updateFilterValue.bind(this, 'showInSearch')}
-                                valueRenderer={this.renderValue}
-                                searchable={false}
-                                placeholder="showed in search"/>
-                    </div>
-                    <div className="selectbox specs">
-                        <Select ref="stateSelect"
-                                options={this.state.kidsOptions}
-                                optionRenderer={this.renderOption}
-                                value={this.state.kids}
-                                onChange={this.updateFilterValue.bind(this, 'kids')}
-                                valueRenderer={this.renderValue}
-                                searchable={false}
-                                placeholder="Para criancas"/>
-                    </div>
-                    <div className="selectbox specs">
-                        <Select ref="stateSelect"
-                                options={this.state.homeOptions}
-                                optionRenderer={this.renderOption}
-                                value={this.state.home}
-                                onChange={this.updateFilterValue.bind(this, 'home')}
-                                valueRenderer={this.renderValue}
-                                searchable={false}
-                                placeholder="para domicilio"/>
-                    </div>
+                <div className="select-search">
 
-                    <div className="selectbox specs">
-                        <Select ref="stateSelect"
-                                options={this.state.orderOptions}
-                                optionRenderer={this.renderOption}
-                                value={this.state.orderBy}
-                                onChange={this.updateFilterValue.bind(this, 'orderBy')}
-                                valueRenderer={this.renderValue}
-                                searchable={false}
-                                placeholder="order by"/>
-                    </div>
+                    <Select ref="stateSelect"
+                            options={this.props.optionsSpec}
+                            optionRenderer={this.renderOption}
+                            value={this.state.speciality_id}
+                            onChange={this.updateFilterValue.bind(this, 'speciality_id')}
+                            valueRenderer={this.renderValue}
+                            searchable={this.state.searchable}
+                            placeholder="speciality"/>
 
+
+                    <Select ref="stateSelect"
+                            options={this.props.optionsDoctors}
+                            optionRenderer={this.renderOption}
+                            value={this.state.doctor_id}
+                            onChange={this.updateFilterValue.bind(this, 'doctor_id')}
+                            valueRenderer={this.renderValue}
+                            searchable={this.state.searchable}
+                            placeholder="name"/>
+
+
+                    <Select ref="stateSelect"
+                            options={this.state.showedInSearchOptions}
+                            optionRenderer={this.renderOption}
+                            value={this.state.showInSearch}
+                            onChange={this.updateFilterValue.bind(this, 'showInSearch')}
+                            valueRenderer={this.renderValue}
+                            searchable={false}
+                            placeholder="showed in search"/>
+
+                    <Select ref="stateSelect"
+                            options={this.state.kidsOptions}
+                            optionRenderer={this.renderOption}
+                            value={this.state.kids}
+                            onChange={this.updateFilterValue.bind(this, 'kids')}
+                            valueRenderer={this.renderValue}
+                            searchable={false}
+                            placeholder="Para criancas"/>
+
+                    <Select ref="stateSelect"
+                            options={this.state.homeOptions}
+                            optionRenderer={this.renderOption}
+                            value={this.state.home}
+                            onChange={this.updateFilterValue.bind(this, 'home')}
+                            valueRenderer={this.renderValue}
+                            searchable={false}
+                            placeholder="para domicilio"/>
+
+                    <Select ref="stateSelect"
+                            options={this.state.orderOptions}
+                            optionRenderer={this.renderOption}
+                            value={this.state.orderBy}
+                            onChange={this.updateFilterValue.bind(this, 'orderBy')}
+                            valueRenderer={this.renderValue}
+                            searchable={false}
+                            placeholder="order by"/>
                 </div>
-            </div>)
+
+            </div>
+        )
     }
 });
 
