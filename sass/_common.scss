@@ -86,6 +86,10 @@ body {
 	* {
 		cursor: default;
 	}
+
+	a {
+		visibility: hidden;
+	}
 }
 
 // Унаследовать для псевдоэлементов

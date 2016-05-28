@@ -712,8 +712,12 @@ body {
 .disabled * {
   cursor: default;
 }
+/* line 90, ../sass/_common.scss */
+.disabled a {
+  visibility: hidden;
+}
 
-/* line 92, ../sass/_common.scss */
+/* line 96, ../sass/_common.scss */
 .mixin-pseudo, input[type="checkbox"] + label:before, input[type="checkbox"]:checked + label:after, .div_medicos .content .main .medicos-form .wrapper:before, .schedule:before, .schedule-block-left:before, .schedule-block-left:after, .schedule-block-day div:nth-child(2):after,
 .schedule-block-day div:nth-child(5):after, .calendar .top .month:after, .calendar .top .month:before,
 .calendar .top .year:after,
@@ -723,34 +727,34 @@ body {
   position: absolute;
 }
 
-/* line 99, ../sass/_common.scss */
+/* line 103, ../sass/_common.scss */
 .mixin-inline-block, input[type="checkbox"] + label {
   display: inline-block;
   vertical-align: baseline;
 }
 
-/* line 106, ../sass/_common.scss */
+/* line 110, ../sass/_common.scss */
 .mixin-hover-active-text:hover, .div_medicos .content .main .add-doctor:hover, .doctor__name span:hover, .doctor__name .rating:hover {
   color: #2BB673;
 }
-/* line 110, ../sass/_common.scss */
+/* line 114, ../sass/_common.scss */
 .mixin-hover-active-text:active, .div_medicos .content .main .add-doctor:active, .doctor__name span:active, .doctor__name .rating:active {
   color: #acdde0;
 }
 
-/* line 116, ../sass/_common.scss */
+/* line 120, ../sass/_common.scss */
 .edit {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   cursor: pointer;
 }
-/* line 120, ../sass/_common.scss */
+/* line 124, ../sass/_common.scss */
 .edit i {
   margin-right: 5px;
 }
 
-/* line 126, ../sass/_common.scss */
+/* line 130, ../sass/_common.scss */
 .selectbox {
   font: 300 14px "Korolev", Tahoma, Arial, sans-serif;
   color: #2BB673;
@@ -758,7 +762,7 @@ body {
   float: left;
   position: relative;
 }
-/* line 135, ../sass/_common.scss */
+/* line 139, ../sass/_common.scss */
 .selectbox .sb {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -766,7 +770,7 @@ body {
   -ms-flex-positive: 1;
   flex-grow: 1;
 }
-/* line 138, ../sass/_common.scss */
+/* line 142, ../sass/_common.scss */
 .selectbox .sb .sb-current {
   line-height: 16px;
   height: 14px;
@@ -775,7 +779,7 @@ body {
   background: url(../images/dropdown-icon.svg) no-repeat 98% center;
   cursor: pointer;
 }
-/* line 147, ../sass/_common.scss */
+/* line 151, ../sass/_common.scss */
 .selectbox .sb .sb-items {
   z-index: 10;
   background-color: white;
@@ -788,7 +792,7 @@ body {
   position: absolute;
   width: 100%;
 }
-/* line 159, ../sass/_common.scss */
+/* line 163, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-item {
   height: 16px;
   line-height: 16px;
@@ -796,49 +800,49 @@ body {
   cursor: pointer;
   padding-left: 5px;
 }
-/* line 167, ../sass/_common.scss */
+/* line 171, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-item:hover {
   background-color: #2BB673;
   color: white;
 }
-/* line 172, ../sass/_common.scss */
+/* line 176, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-submenu {
   padding-left: 10px;
   background-repeat: no-repeat;
   background-position: left 3px;
   cursor: pointer;
 }
-/* line 178, ../sass/_common.scss */
+/* line 182, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-submenu .sb-submenu-items {
   color: #006737;
 }
-/* line 181, ../sass/_common.scss */
+/* line 185, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item {
   padding-left: 10px;
 }
-/* line 185, ../sass/_common.scss */
+/* line 189, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item:hover {
   background-color: #2BB673;
   color: white;
 }
-/* line 192, ../sass/_common.scss */
+/* line 196, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-submenu.sb-close {
   background-image: url(../images/submenu-close-icon.svg);
 }
-/* line 196, ../sass/_common.scss */
+/* line 200, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-submenu.sb-close .sb-submenu-items {
   display: none;
 }
-/* line 200, ../sass/_common.scss */
+/* line 204, ../sass/_common.scss */
 .selectbox .sb .sb-items .sb-submenu.sb-open {
   background-image: url(../images/dropdown-icon.svg);
 }
-/* line 205, ../sass/_common.scss */
+/* line 209, ../sass/_common.scss */
 .selectbox .sb .sb-items.sb-close {
   display: none;
 }
 
-/* line 211, ../sass/_common.scss */
+/* line 215, ../sass/_common.scss */
 .logo {
   display: block;
   width: 95px;
@@ -846,7 +850,7 @@ body {
   background: url(../images/logo.svg) no-repeat center center;
 }
 
-/* line 218, ../sass/_common.scss */
+/* line 222, ../sass/_common.scss */
 .logo2 {
   display: block;
   margin-left: auto;
@@ -855,32 +859,32 @@ body {
   background: url(../images/logo2.svg) no-repeat center center;
 }
 
-/* line 226, ../sass/_common.scss */
+/* line 230, ../sass/_common.scss */
 #footer-container {
   width: 100%;
   color: white;
 }
-/* line 233, ../sass/_common.scss */
+/* line 237, ../sass/_common.scss */
 #footer-container .logo {
   display: block;
   width: 95px;
   height: 21px;
   margin: 20px auto;
 }
-/* line 240, ../sass/_common.scss */
+/* line 244, ../sass/_common.scss */
 #footer-container > div {
   background-color: #D1ECEE;
   height: 30px;
   line-height: 30px;
 }
-/* line 249, ../sass/_common.scss */
+/* line 253, ../sass/_common.scss */
 #footer-container > div.links {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   text-align: center;
 }
-/* line 253, ../sass/_common.scss */
+/* line 257, ../sass/_common.scss */
 #footer-container > div.links a {
   font-weight: 300;
   font-size: 12px;
@@ -888,15 +892,15 @@ body {
   text-decoration: none;
   margin: 0 10px;
 }
-/* line 260, ../sass/_common.scss */
+/* line 264, ../sass/_common.scss */
 #footer-container > div.socials {
   text-align: center;
 }
-/* line 263, ../sass/_common.scss */
+/* line 267, ../sass/_common.scss */
 #footer-container > div.socials a {
   margin: 0 10px;
 }
-/* line 266, ../sass/_common.scss */
+/* line 270, ../sass/_common.scss */
 #footer-container > div.copyright {
   font-weight: 300;
   font-size: 12px;
@@ -904,13 +908,13 @@ body {
   text-align: center;
 }
 
-/* line 273, ../sass/_common.scss */
+/* line 277, ../sass/_common.scss */
 #search {
   width: 100%;
   height: 230px;
   background-image: url(../images/main_bg.png);
 }
-/* line 278, ../sass/_common.scss */
+/* line 282, ../sass/_common.scss */
 #search #search-container {
   width: 850px;
   height: 100%;
@@ -919,7 +923,7 @@ body {
   position: relative;
   padding-top: 1px;
 }
-/* line 289, ../sass/_common.scss */
+/* line 293, ../sass/_common.scss */
 #search #search-container .promocoes {
   width: 120px;
   height: 25px;
@@ -935,7 +939,7 @@ body {
   top: 0;
   right: 0;
 }
-/* line 310, ../sass/_common.scss */
+/* line 314, ../sass/_common.scss */
 #search #search-container .buttons a {
   display: block;
   height: 30px;
@@ -945,64 +949,64 @@ body {
   text-align: center;
   cursor: default;
 }
-/* line 320, ../sass/_common.scss */
+/* line 324, ../sass/_common.scss */
 #search #search-container .buttons a.first {
   width: 94px;
   background: url(../images/search-button-first.svg);
   color: #2BB673;
 }
-/* line 324, ../sass/_common.scss */
+/* line 328, ../sass/_common.scss */
 #search #search-container .buttons a.first.current {
   background: url(../images/search-button-first-current.svg);
   color: white;
   cursor: pointer;
 }
-/* line 331, ../sass/_common.scss */
+/* line 335, ../sass/_common.scss */
 #search #search-container .buttons a.other {
   width: 111px;
   background: url(../images/search-button-other.svg);
   color: #2BB673;
   margin-left: -21px;
 }
-/* line 336, ../sass/_common.scss */
+/* line 340, ../sass/_common.scss */
 #search #search-container .buttons a.other.current {
   background: url(../images/search-button-other-current.svg);
   color: white;
   cursor: pointer;
 }
-/* line 343, ../sass/_common.scss */
+/* line 347, ../sass/_common.scss */
 #search #search-container .buttons span {
   font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
   color: #006737;
   line-height: 30px;
   margin: 0 20px;
 }
-/* line 350, ../sass/_common.scss */
+/* line 354, ../sass/_common.scss */
 #search #search-container .buttons img {
   margin-right: 3px;
   margin-top: 12px;
   width: 7px;
   height: 8px;
 }
-/* line 358, ../sass/_common.scss */
+/* line 362, ../sass/_common.scss */
 #search #search-container #search-bar {
   height: 50px;
   border: 1px solid #2BB673;
   background-color: white;
 }
-/* line 363, ../sass/_common.scss */
+/* line 367, ../sass/_common.scss */
 #search #search-container #search-bar .specs {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 369, ../sass/_common.scss */
+/* line 373, ../sass/_common.scss */
 #search #search-container #search-bar .location {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 375, ../sass/_common.scss */
+/* line 379, ../sass/_common.scss */
 #search #search-container #search-bar .pesquisar {
   font-weight: 500;
   font-size: 14px;
@@ -1017,7 +1021,7 @@ body {
   margin-top: 11px;
 }
 
-/* line 390, ../sass/_common.scss */
+/* line 394, ../sass/_common.scss */
 .select-search {
   background: #FFF;
   box-shadow: 0 0 0 1px #2BB673;
@@ -1027,20 +1031,20 @@ body {
   color: #2BB673;
 }
 
-/* line 406, ../sass/_common.scss */
+/* line 410, ../sass/_common.scss */
 input[type="checkbox"] + label {
   position: relative;
   padding-right: 30px;
   cursor: pointer;
 }
-/* line 412, ../sass/_common.scss */
+/* line 416, ../sass/_common.scss */
 input[type="checkbox"] + label:before {
   right: 0;
   width: 15px;
   height: 15px;
   box-shadow: inset 0 0 0 1px #2BB673;
 }
-/* line 421, ../sass/_common.scss */
+/* line 425, ../sass/_common.scss */
 input[type="checkbox"]:checked + label:after {
   top: 4px;
   right: 4px;
@@ -1049,26 +1053,26 @@ input[type="checkbox"]:checked + label:after {
   background: #2BB673;
 }
 
-/* line 431, ../sass/_common.scss */
+/* line 435, ../sass/_common.scss */
 input[type="radio"] + label {
   background: url(../images/radio-off.svg) no-repeat right center;
   padding-right: 15px;
 }
 
-/* line 435, ../sass/_common.scss */
+/* line 439, ../sass/_common.scss */
 input[type="radio"]:checked + label {
   background: url(../images/radio-on.svg) no-repeat right center;
 }
 
-/* line 437, ../sass/_common.scss */
+/* line 441, ../sass/_common.scss */
 .rating-stars {
   width: 400px;
 }
-/* line 443, ../sass/_common.scss */
+/* line 447, ../sass/_common.scss */
 .rating-stars > input {
   display: none;
 }
-/* line 445, ../sass/_common.scss */
+/* line 449, ../sass/_common.scss */
 .rating-stars > label {
   display: block;
   width: 38px;
@@ -1077,21 +1081,21 @@ input[type="radio"]:checked + label {
   background: url(../images/star-on.svg) no-repeat center center !important;
   cursor: pointer;
 }
-/* line 454, ../sass/_common.scss */
+/* line 458, ../sass/_common.scss */
 .rating-stars > input:checked ~ label {
   background-image: url(../images/star-off.svg) !important;
 }
-/* line 457, ../sass/_common.scss */
+/* line 461, ../sass/_common.scss */
 .rating-stars > input:checked + label {
   background-image: url(../images/star-on.svg) !important;
 }
 
-/* line 462, ../sass/_common.scss */
+/* line 466, ../sass/_common.scss */
 button {
   cursor: pointer;
 }
 
-/* line 466, ../sass/_common.scss */
+/* line 470, ../sass/_common.scss */
 input[type="text"],
 input[type="password"],
 textarea {
@@ -1102,21 +1106,21 @@ textarea {
   color: #6D6E71;
 }
 
-/* line 474, ../sass/_common.scss */
+/* line 478, ../sass/_common.scss */
 input[type="text"],
 input[type="password"] {
   line-height: 33px;
   text-align: center;
 }
 
-/* line 480, ../sass/_common.scss */
+/* line 484, ../sass/_common.scss */
 textarea {
   resize: vertical;
   margin: 0;
   padding: 5px;
 }
 
-/* line 486, ../sass/_common.scss */
+/* line 490, ../sass/_common.scss */
 img.photo_circular {
   width: 130px;
   height: 130px;
@@ -1124,13 +1128,13 @@ img.photo_circular {
   border: 1px solid #006737;
 }
 
-/* line 493, ../sass/_common.scss */
+/* line 497, ../sass/_common.scss */
 img.photo_small {
   width: 70px;
   height: 70px;
 }
 
-/* line 498, ../sass/_common.scss */
+/* line 502, ../sass/_common.scss */
 input, textarea {
   display: block;
 }
@@ -5943,20 +5947,26 @@ input, textarea {
   width: 100%;
 }
 
-/* line 126, ../sass/_selectboxes/_control.scss */
+/* line 119, ../sass/_selectboxes/_control.scss */
+.Select-input {
+  width: 100%;
+  outline: none;
+}
+/* line 128, ../sass/_selectboxes/_control.scss */
 .Select-input > input {
   max-width: 120px;
+  border: 0;
   box-shadow: none;
   line-height: 1.5;
   -webkit-appearance: none;
 }
 
-/* line 151, ../sass/_selectboxes/_control.scss */
+/* line 153, ../sass/_selectboxes/_control.scss */
 .has-value.is-pseudo-focused .Select-input {
   opacity: 0;
 }
 
-/* line 177, ../sass/_selectboxes/_control.scss */
+/* line 179, ../sass/_selectboxes/_control.scss */
 .Select-clear-zone {
   -webkit-animation: Select-animation-fadeIn 200ms;
   -o-animation: Select-animation-fadeIn 200ms;
@@ -5967,24 +5977,24 @@ input, textarea {
   width: 17px;
 }
 
-/* line 191, ../sass/_selectboxes/_control.scss */
+/* line 193, ../sass/_selectboxes/_control.scss */
 .Select-clear {
   line-height: 1;
 }
 
-/* line 196, ../sass/_selectboxes/_control.scss */
+/* line 198, ../sass/_selectboxes/_control.scss */
 .Select--multi .Select-clear-zone {
   width: 17px;
 }
 
-/* line 203, ../sass/_selectboxes/_control.scss */
+/* line 205, ../sass/_selectboxes/_control.scss */
 .Select-arrow-zone {
   position: relative;
   padding-top: 5px;
   text-align: center;
 }
 
-/* line 213, ../sass/_selectboxes/_control.scss */
+/* line 215, ../sass/_selectboxes/_control.scss */
 .Select-arrow {
   display: block;
   width: 0;
