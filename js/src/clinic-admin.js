@@ -19,8 +19,8 @@ window.onload = init;
 
 var initialState = {
     tab: 2,
-    optionsSpec: [{"value":1,"label":"Anatomia Patológica","color":"#6BB476"},{"value":2,"label":"Anestesiologia","color":"#6BB476"},{"value":3,"label":"Angiologia e Cirurgia Vascular","color":"#6BB476"},{"value":4,"label":"Cardiologia","color":"#6BB476"},{"value":5,"label":"Cardiologia Pediátrica","color":"#6BB476"},{"value":6,"label":"Cirurgia Cardiotorácica","color":"#6BB476"},{"value":7,"label":"Cirurgia Geral","color":"#6BB476"},{"value":8,"label":"Cirurgia Maxilo-Facial","color":"#6BB476"},{"value":9,"label":"Cirurgia Pediátrica","color":"#6BB476"},{"value":10,"label":"Cirurgia Plástica Reconstrutiva e Estética","color":"#6BB476"},{"value":11,"label":"Dermato-Venereologia","color":"#6BB476"},{"value":12,"label":"Doenças Infecciosas","color":"#6BB476"},{"value":13,"label":"Endocrinologia","color":"#6BB476"},{"value":14,"label":"Nutrição","color":"#6BB476"},{"value":15,"label":"Estomatologia","color":"#6BB476"},{"value":16,"label":"Gastrenterologia","color":"#6BB476"},{"value":17,"label":"Genética Médica","color":"#6BB476"},{"value":18,"label":"Ginecologia/Obstetrícia","color":"#6BB476"},{"value":19,"label":"Imunoalergologia","color":"#6BB476"},{"value":20,"label":"Imunohemoterapia","color":"#6BB476"},{"value":21,"label":"Hematologia Clínica","color":"#6BB476"},{"value":22,"label":"Medicina Desportiva","color":"#6BB476"},{"value":23,"label":"Medicina do Trabalho","color":"#6BB476"},{"value":24,"label":"Medicina Física e de Reabilitação","color":"#6BB476"},{"value":25,"label":"Medicina Geral e Familiar","color":"#6BB476"},{"value":26,"label":"Medicina Interna","color":"#6BB476"},{"value":27,"label":"Medicina Legal","color":"#6BB476"},{"value":28,"label":"Medicina Nuclear","color":"#6BB476"},{"value":29,"label":"Medicina Tropical","color":"#6BB476"},{"value":30,"label":"Nefrologia","color":"#6BB476"},{"value":31,"label":"Neurocirurgia","color":"#6BB476"},{"value":32,"label":"Neurologia","color":"#6BB476"},{"value":33,"label":"Neurorradiologia","color":"#6BB476"},{"value":34,"label":"Oftalmologia","color":"#6BB476"},{"value":35,"label":"Oncologia Médica","color":"#6BB476"},{"value":36,"label":"Ortopedia","color":"#6BB476"},{"value":37,"label":"Otorrinolaringologia","color":"#6BB476"},{"value":38,"label":"Patologia Clínica","color":"#6BB476"},{"value":39,"label":"Pediatria","color":"#6BB476"},{"value":40,"label":"Pneumologia","color":"#6BB476"},{"value":41,"label":"Psiquiatria","color":"#6BB476"},{"value":42,"label":"Psiquiatria da Infância e da Adolescência","color":"#6BB476"},{"value":43,"label":"Radiologia","color":"#6BB476"},{"value":44,"label":"Radioncologia","color":"#6BB476"},{"value":45,"label":"Reumatologia","color":"#6BB476"},{"value":46,"label":"Urologia","color":"#6BB476"},{"value":47,"label":"Medicina Dentária","color":"#6BB476"}],
-    optionsDoctors: [{"value":2,"label":"2 Pereira","color":"#6BB476"},{"value":3,"label":"3 Pereira","color":"#6BB476"},{"value":1,"label":"1 Pereira","color":"#6BB476"}],
+    optionsSpec: [{"value":1,"label":"Anatomia Patológica"},{"value":2,"label":"Anestesiologia"},{"value":3,"label":"Angiologia e Cirurgia Vascular"},{"value":4,"label":"Cardiologia"},{"value":5,"label":"Cardiologia Pediátrica"},{"value":6,"label":"Cirurgia Cardiotorácica"},{"value":7,"label":"Cirurgia Geral"},{"value":8,"label":"Cirurgia Maxilo-Facial"},{"value":9,"label":"Cirurgia Pediátrica"},{"value":10,"label":"Cirurgia Plástica Reconstrutiva e Estética"},{"value":11,"label":"Dermato-Venereologia"},{"value":12,"label":"Doenças Infecciosas"},{"value":13,"label":"Endocrinologia"},{"value":14,"label":"Nutrição"},{"value":15,"label":"Estomatologia"},{"value":16,"label":"Gastrenterologia"},{"value":17,"label":"Genética Médica"},{"value":18,"label":"Ginecologia/Obstetrícia"},{"value":19,"label":"Imunoalergologia"},{"value":20,"label":"Imunohemoterapia"},{"value":21,"label":"Hematologia Clínica"},{"value":22,"label":"Medicina Desportiva"},{"value":23,"label":"Medicina do Trabalho"},{"value":24,"label":"Medicina Física e de Reabilitação"},{"value":25,"label":"Medicina Geral e Familiar"},{"value":26,"label":"Medicina Interna"},{"value":27,"label":"Medicina Legal"},{"value":28,"label":"Medicina Nuclear"},{"value":29,"label":"Medicina Tropical"},{"value":30,"label":"Nefrologia"},{"value":31,"label":"Neurocirurgia"},{"value":32,"label":"Neurologia"},{"value":33,"label":"Neurorradiologia"},{"value":34,"label":"Oftalmologia"},{"value":35,"label":"Oncologia Médica"},{"value":36,"label":"Ortopedia"},{"value":37,"label":"Otorrinolaringologia"},{"value":38,"label":"Patologia Clínica"},{"value":39,"label":"Pediatria"},{"value":40,"label":"Pneumologia"},{"value":41,"label":"Psiquiatria"},{"value":42,"label":"Psiquiatria da Infância e da Adolescência"},{"value":43,"label":"Radiologia"},{"value":44,"label":"Radioncologia"},{"value":45,"label":"Reumatologia"},{"value":46,"label":"Urologia"},{"value":47,"label":"Medicina Dentária"}],
+    optionsDoctors: [{"value":2,"label":"2 Pereira"},{"value":3,"label":"3 Pereira"},{"value":1,"label":"1 Pereira"}],
     newDoctor: {
         specialities: [],
         firstName: "",
@@ -63,10 +63,9 @@ function loadSpecialitiesFromServer(callback) {
         success: function (data) {
             var optionsSpec = [];
             for (var i = 0; i < data.length; i++) {
-                optionsSpec.push(new option(data[i].speciality_id, data[i].specName, '#6BB476'))
+                optionsSpec.push(new option(data[i].speciality_id, data[i].specName))
             }
             ;
-            console.log(JSON.stringify(optionsSpec));
             callback(optionsSpec);
         }.bind(this),
         error: function (xhr, status, err) {
@@ -90,11 +89,9 @@ function loadMyDocsFromServer(callback1, callback2) {
         success: function (data) {
             var optionsDoctors = [];
             for (var i = 0; i < data.length; i++) {
-                optionsDoctors.push(new option(data[i].doctor_id, data[i].firstName + " " + data[i].lastName, '#6BB476'))
+                optionsDoctors.push(new option(data[i].doctor_id, data[i].firstName + " " + data[i].lastName))
             }
             ;
-            console.log(JSON.stringify(optionsDoctors));
-            console.log(JSON.stringify(data));
             callback1(data);
             callback2(optionsDoctors);
         }.bind(this),

@@ -193,7 +193,7 @@ var ClinDocList = React.createClass({
 
 
     renderSpecValue: function (option) {
-        return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        return <span style={{ color: '#add2af' }}>{option.label}</span>;
     },
 
 

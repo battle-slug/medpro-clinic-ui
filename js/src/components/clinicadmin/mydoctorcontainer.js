@@ -81,6 +81,22 @@ var MyDoctorContainer = React.createClass({
         });
     },
 
+    getCurrentSchedule: function () {
+        $.ajax({
+            url: "/api/getIntervalsByDoctorId?doctor_id=" + this.props.data.doctor_id,
+            dataType: 'json',
+            cache: false,
+            success: function (data) {
+                var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.data)));
+                tempEditDoctor.currentSchedule = data;
+                this.props.dispatch(setDoctorEdit(tempEditDoctor));
+            }.bind(this),
+            error: function (xhr, status, err) {
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
+    },
+
     handleEditClick: function () {
         if (this.props.doctorEditFlag === this.props.data.doctor_id) {
             this.props.dispatch(setEditDoctorFlag(-1));
@@ -89,6 +105,7 @@ var MyDoctorContainer = React.createClass({
             this.props.dispatch(setEditDoctorFlag(this.props.data.doctor_id));
             this.props.dispatch(setDoctorEdit(this.props.data));
             this.getDoctorSpecialities();
+            this.getCurrentSchedule();
         }
     },
 

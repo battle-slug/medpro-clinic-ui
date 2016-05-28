@@ -64,11 +64,11 @@ var SearchDoctorLine = React.createClass({
     },
 
     renderOption: function (option) {
-        return <span style={{ color: option.color }}>{option.label} </span>;
+        return <span>{option.label} </span>;
     },
 
     renderValue: function (option) {
-        return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        return <span>{option.label}</span>;
     },
 
     updateFilterValue (fieldName, newValue) {
