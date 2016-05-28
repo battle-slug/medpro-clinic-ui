@@ -79,6 +79,15 @@ body {
 	display: none;
 }
 
+// Для недоступных элементов
+.disabled {
+	opacity: 0.5;
+
+	* {
+		cursor: default;
+	}
+}
+
 // Унаследовать для псевдоэлементов
 .mixin-pseudo {
 	content: "";
@@ -90,6 +99,17 @@ body {
 .mixin-inline-block {
 	display: inline-block;
 	vertical-align: baseline;
+}
+
+// Унаследовать состояния при наведении и нажатии на элемент
+.mixin-hover-active-text {
+	&:hover {
+		color: $green;
+	}
+
+	&:active {
+		color: darken($cyan, 10%);
+	}
 }
 
 // Кнопка редактировать

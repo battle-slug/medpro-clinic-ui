@@ -207,23 +207,23 @@
 					@include justify-content(space-between);
 					margin-bottom: 15px;
 					.title { font: 300 12px $font-norm; }
-					.outobro, .year {
+					.month, .year {
 						font: 700 14px $font-norm;
 						position: relative;
 					}
 					.year { margin-right: 25px; }
-					.outobro:before, .year:before, .outobro:after, .year:after {
+					.month:before, .year:before, .month:after, .year:after {
 						content: '';
 						width: 10px;
 						height: 10px;
 						position: absolute;
 						top: 4px;
 					}
-					.outobro:before, .year:before {
+					.month:before, .year:before {
 						left: -20px;
 						background: url(../images/arrow-left.svg) no-repeat center center;
 					}
-					.outobro:after, .year:after {
+					.month:after, .year:after {
 						right: -20px;
 						background: url(../images/arrow-right.svg) no-repeat center center;
 					}

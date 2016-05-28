@@ -139,10 +139,10 @@
 
 			<div class="main">
 
-				<div class="add-doctor">
+				<a class="add-doctor">
 					<i class="fa fa-pencil" aria-hidden="true"></i>
-					<a class="add-doctor__link">Adicionar novo médico</a>
-				</div>
+					<span>Adicionar novo médico</span>
+				</a>
 
 				<form class="medicos-form">
 					<div class="wrapper">
@@ -302,7 +302,8 @@
 								<a href="" class="schedule-block__btn">Adicionar</a>
 							</div>
 							<!-- Время_строка-1 -->
-							<div class="schedule-block-time">
+							<div class="schedule-block-time disabled">
+								<!-- Добавлен класс для недоступной строки -->
 								<div class="schedule-block-day__title"></div>
 								<div class="schedule-block__item">8.00</div>
 								<div class="schedule-block__item">18.30</div>
@@ -606,7 +607,77 @@
 							</div>
 						</div>
 						<!-- Для календаря -->
-						<div class="calendar"></div>
+						<div class="calendar">
+							<div class="describe-top">o seu calendário terá este aspeto</div>
+							<div class="top">
+								<div class="title">Calendário</div>
+								<div class="month">Outobro</div>
+								<div class="year">2015</div>
+							</div>
+
+							<div class="days">
+								<div class="day">1</div>
+								<div class="day">2</div>
+								<div class="day red">3</div>
+								<div class="day red">4</div>
+								<div class="day red">5</div>
+								<div class="day red">6</div>
+								<div class="day red">7</div>
+								<div class="day red">8</div>
+								<div class="day red">9</div>
+								<div class="day red">10</div>
+								<div class="day red">11</div>
+								<div class="day red">12</div>
+								<div class="day">13</div>
+								<div class="day red">14</div>
+								<div class="day">15</div>
+								<div class="day red">16</div>
+								<div class="day red">17</div>
+								<div class="day red">18</div>
+								<div class="day green">19</div>
+								<div class="day red">20</div>
+								<div class="day">21</div>
+								<div class="day">22</div>
+								<div class="day">23</div>
+								<div class="day red">24</div>
+								<div class="day red">25</div>
+								<div class="day red">26</div>
+								<div class="day red">27</div>
+								<div class="day">28</div>
+								<div class="day">29</div>
+								<div class="day red">30</div>
+								<div class="day red">31</div>
+								<div class="day red">1</div>
+								<div class="day red">2</div>
+								<div class="day red">3</div>
+								<div class="day red">4</div>
+							</div>
+
+							<div class="times">
+								<div class="title">Horário</div>
+
+								<div class="times-container">
+									<div class="time">8.00-9.00</div>
+									<div class="time bred">9.00-10.00</div>
+									<div class="time bred">10.00-11.00</div>
+									<div class="time">11.00-12.00</div>
+									<div class="time">12.00-13.00</div>
+									<div class="time bred">14.00-15.00</div>
+									<div class="time">15.00-16.00</div>
+									<div class="time bred">16.00-17.00</div>
+									<div class="time">17.00-18.00</div>
+									<div class="time bred">18.00-19.00</div>
+									<div class="time">19.00-20.00</div>
+									<div class="time">20.00-20.30</div>
+								</div>
+							</div>
+
+							<div class="legend">
+								<!-- <span class="marca">A sua marcação</span> -->
+								<span class="ocupado">Ocupado</span>
+								<span class="vasio">Vasio</span>
+							</div>
+						</div>
 					</div>
 					<!-- Расписание заканчивается здесь -->
 
@@ -637,7 +708,8 @@
 							</div>
 						</h2>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
@@ -804,7 +876,8 @@
 							</div>
 						</h2>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
@@ -833,7 +906,8 @@
 							</div>
 						</h2>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>

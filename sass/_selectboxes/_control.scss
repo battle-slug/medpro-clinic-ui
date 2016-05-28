@@ -7,6 +7,8 @@
 
 .Select {
 	position: relative;
+	min-width: 120px; //Костыль
+	cursor: pointer;
 
 	// handle disabled state
 	&.is-disabled > .Select-control {
@@ -25,10 +27,8 @@
 
 .Select-control {
 	position: relative;
-	display: flex;
-	width: 100%;
+	@include display-flex;
 	box-shadow: 0 1px 0 0 $cyan;
-	cursor: pointer;
 	// border-color: lighten($select-input-border-color, 5%) $select-input-border-color darken($select-input-border-color, 10%);
 	// border-radius: $select-input-border-radius;
 	// border: $select-input-border-width solid $select-input-border-color;
@@ -75,7 +75,7 @@
 
 // placeholder
 .Select-placeholder,
-.Select--single > .Select-control .Select-value {
+.Select > .Select-control .Select-value {
 	position: absolute;
 	bottom: 0;
 	left: 0;
@@ -91,6 +91,10 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+.Select-value {
+	width: 100%;
 }
 
 .has-value.Select--single:not(.is-focused) > .Select-control > .Select-value,
@@ -113,6 +117,8 @@
 // the <input> element users type in
 
 .Select-input {
+	width: 100%;
+	outline: none;
 	// inherits `display: inline-block` from "react-input-autosize"
 	// height: $select-input-internal-height;
 	// padding-left: $select-padding-horizontal;
@@ -122,7 +128,7 @@
 	> input {
 		// display: inline-block;
 		max-width: 120px;
-		// border: 0;
+		border: 0;
 		box-shadow: none;
 		line-height: 1.5;
 		// background: lightgray;
@@ -173,7 +179,7 @@
 .Select-clear-zone {
 	@include animation( Select-animation-fadeIn 200ms );
 	color: $select-clear-color;
-	cursor: pointer;
+	// cursor: pointer;
 	// display: table-cell;
 	position: relative;
 	text-align: center;
@@ -199,7 +205,6 @@
 .Select-arrow-zone {
 	position: relative;
 	padding-top: 5px;
-	cursor: pointer;
 	// display: table-cell;
 	text-align: center;
 	// vertical-align: middle;
