@@ -122,8 +122,8 @@ var Day = React.createClass({
     },
 
     componentWillReceiveProps: function (nextProps) {
-        if (nextProps.doctorEdit.currentSchedule != undefined) {
-            var days = nextProps.doctorEdit.currentSchedule;
+        if (nextProps.doctorEdit.allIntervals != undefined) {
+            var days = nextProps.doctorEdit.allIntervals;
             var addedDays = [];
             for (var i = 0; i < days.length; i++) {
 

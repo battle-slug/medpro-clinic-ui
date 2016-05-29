@@ -173,7 +173,7 @@ var SearchDoctorLine = React.createClass({
                             value={this.state.showInSearch}
                             onChange={this.updateFilterValue.bind(this, 'showInSearch')}
                             valueRenderer={this.renderValue}
-                            searchable={false}
+                            searchable={this.state.searchable}
                             placeholder="showed in search"/>
 
                     <Select ref="stateSelect"
@@ -182,7 +182,7 @@ var SearchDoctorLine = React.createClass({
                             value={this.state.kids}
                             onChange={this.updateFilterValue.bind(this, 'kids')}
                             valueRenderer={this.renderValue}
-                            searchable={false}
+                            searchable={this.state.searchable}
                             placeholder="Para criancas"/>
 
                     <Select ref="stateSelect"
@@ -191,7 +191,7 @@ var SearchDoctorLine = React.createClass({
                             value={this.state.home}
                             onChange={this.updateFilterValue.bind(this, 'home')}
                             valueRenderer={this.renderValue}
-                            searchable={false}
+                            searchable={this.state.searchable}
                             placeholder="para domicilio"/>
 
                     <Select ref="stateSelect"
@@ -200,7 +200,7 @@ var SearchDoctorLine = React.createClass({
                             value={this.state.orderBy}
                             onChange={this.updateFilterValue.bind(this, 'orderBy')}
                             valueRenderer={this.renderValue}
-                            searchable={false}
+                            searchable={this.state.searchable}
                             placeholder="order by"/>
                 </div>
 
