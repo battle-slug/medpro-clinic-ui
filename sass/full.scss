@@ -1,9 +1,11 @@
 @charset "UTF-8";
 
+// Общие, утилиты, переменные, настройки
 @import "reset";
 @import "variables";
 @import "common";
 
+// Страницы
 @import "marcar_consulta";
 @import "login";
 @import "especialistas";
@@ -20,11 +22,4 @@
 @import "marcacoes";
 
 // Селектбоксы
-@import "_selectboxes/select";
-@import "_selectboxes/components";
-@import "_selectboxes/control";
-@import "_selectboxes/default";
-@import "_selectboxes/menu";
-@import "_selectboxes/mixins";
-@import "_selectboxes/multi";
-@import "_selectboxes/spinner";
+@import "_selectboxes";

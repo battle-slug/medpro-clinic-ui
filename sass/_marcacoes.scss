@@ -192,139 +192,139 @@
 				font: 500 23px $font-norm;
 			}
 
-			.calendar {
-				width: 300px;
-				color: $green;
-				@include display-flex;
-				@include flex-direction(column);
-				@include justify-content(space-between);
-
-				>div { width: 100%; }
-
-				.top {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(space-between);
-					margin-bottom: 15px;
-					.title { font: 300 12px $font-norm; }
-					.month, .year {
-						font: 700 14px $font-norm;
-						position: relative;
-					}
-					.year { margin-right: 25px; }
-					.month:before, .year:before, .month:after, .year:after {
-						content: '';
-						width: 10px;
-						height: 10px;
-						position: absolute;
-						top: 4px;
-					}
-					.month:before, .year:before {
-						left: -20px;
-						background: url(../images/arrow-left.svg) no-repeat center center;
-					}
-					.month:after, .year:after {
-						right: -20px;
-						background: url(../images/arrow-right.svg) no-repeat center center;
-					}
-				}
-
-				.days {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(flex-start);
-					@include flex-wrap(wrap);
-					@supports not (flex-wrap: wrap) {
-						& { display: block !important; }
-					}
-					.day {
-						@include flex(0, 0, auto);
-						display: inline-block;
-						width: 35px;
-						height: 42px;
-						color: white;
-						font: 700 14px $font-norm;
-						background-color: $grey;
-						margin: 0 1px 1px 0;
-						line-height: 55px;
-						text-align: right;
-						padding-right: 6px;
-						cursor: pointer;
-						&.red { background-color: $red !important; }
-						&.green { background-color: $darkgreen !important; }
-					}
-				}
-
-				.times {
-					@include display-flex;
-					@include flex-direction(column);
-
-					.title {
-						font: 300 12px $font-norm;
-						margin: 10px 0;
-						width: 100%;
-					}
-
-					.times-container {
-						width: 100%;
-						@include display-flex;
-						@include flex-direction(row);
-						@include justify-content(flex-start);
-						@include flex-wrap(wrap);
-						@supports not (flex-wrap: wrap) {
-							& { display: block !important; }
-						}
-						.time {
-							@include flex(0, 0, auto);
-							display: inline-block;
-							color: black;
-							font: 400 7px $font-norm;
-							width: 41px;
-							height: 32px;
-							line-height: 45px;
-							cursor: pointer;
-							position: relative;
-							margin: 0 1px 1px 0;
-							padding: 0 !important;
-							&:before {
-								content: '';
-								height: 16px;
-								width: 41px;
-								background-color: $grey;
-								position: absolute;
-								top: 0;
-								left: 0;
-							}
-							&.bred:before { background-color: $red !important; }
-						}
-					}
-				}
-
-				.legend {
-					margin-top: 10px;
-					text-align: right;
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(flex-end);
-					span {
-						font: 400 12px $font-norm;
-						margin-left: 25px;
-						position: relative;
-						padding-right: 15px;
-					}
-					span:after {
-						content: '';
-						position: absolute;
-						right: 0;
-						width: 7px;
-						height: 7px;
-						top: 5px;
-					}
-					.marca:after { background-color: $darkgreen; }
-					.ocupado:after { background-color: $red; }
-					.vasio:after { background-color: $grey; }
-				}
-			}
+			// .calendar {
+			// 	width: 300px;
+			// 	color: $green;
+			// 	@include display-flex;
+			// 	@include flex-direction(column);
+			// 	@include justify-content(space-between);
+			//
+			// 	>div { width: 100%; }
+			//
+			// 	.top {
+			// 		@include display-flex;
+			// 		@include flex-direction(row);
+			// 		@include justify-content(space-between);
+			// 		margin-bottom: 15px;
+			// 		.title { font: 300 12px $font-norm; }
+			// 		.month, .year {
+			// 			font: 700 14px $font-norm;
+			// 			position: relative;
+			// 		}
+			// 		.year { margin-right: 25px; }
+			// 		.month:before, .year:before, .month:after, .year:after {
+			// 			content: '';
+			// 			width: 10px;
+			// 			height: 10px;
+			// 			position: absolute;
+			// 			top: 4px;
+			// 		}
+			// 		.month:before, .year:before {
+			// 			left: -20px;
+			// 			background: url(../images/arrow-left.svg) no-repeat center center;
+			// 		}
+			// 		.month:after, .year:after {
+			// 			right: -20px;
+			// 			background: url(../images/arrow-right.svg) no-repeat center center;
+			// 		}
+			// 	}
+			//
+			// 	.days {
+			// 		@include display-flex;
+			// 		@include flex-direction(row);
+			// 		@include justify-content(flex-start);
+			// 		@include flex-wrap(wrap);
+			// 		@supports not (flex-wrap: wrap) {
+			// 			& { display: block !important; }
+			// 		}
+			// 		.day {
+			// 			@include flex(0, 0, auto);
+			// 			display: inline-block;
+			// 			width: 35px;
+			// 			height: 42px;
+			// 			color: white;
+			// 			font: 700 14px $font-norm;
+			// 			background-color: $grey;
+			// 			margin: 0 1px 1px 0;
+			// 			line-height: 55px;
+			// 			text-align: right;
+			// 			padding-right: 6px;
+			// 			cursor: pointer;
+			// 			&.red { background-color: $red !important; }
+			// 			&.green { background-color: $darkgreen !important; }
+			// 		}
+			// 	}
+			//
+			// 	.times {
+			// 		@include display-flex;
+			// 		@include flex-direction(column);
+			//
+			// 		.title {
+			// 			font: 300 12px $font-norm;
+			// 			margin: 10px 0;
+			// 			width: 100%;
+			// 		}
+			//
+			// 		.times-container {
+			// 			width: 100%;
+			// 			@include display-flex;
+			// 			@include flex-direction(row);
+			// 			@include justify-content(flex-start);
+			// 			@include flex-wrap(wrap);
+			// 			@supports not (flex-wrap: wrap) {
+			// 				& { display: block !important; }
+			// 			}
+			// 			.time {
+			// 				@include flex(0, 0, auto);
+			// 				display: inline-block;
+			// 				color: black;
+			// 				font: 400 7px $font-norm;
+			// 				width: 41px;
+			// 				height: 32px;
+			// 				line-height: 45px;
+			// 				cursor: pointer;
+			// 				position: relative;
+			// 				margin: 0 1px 1px 0;
+			// 				padding: 0 !important;
+			// 				&:before {
+			// 					content: '';
+			// 					height: 16px;
+			// 					width: 41px;
+			// 					background-color: $grey;
+			// 					position: absolute;
+			// 					top: 0;
+			// 					left: 0;
+			// 				}
+			// 				&.bred:before { background-color: $red !important; }
+			// 			}
+			// 		}
+			// 	}
+			//
+			// 	.legend {
+			// 		margin-top: 10px;
+			// 		text-align: right;
+			// 		@include display-flex;
+			// 		@include flex-direction(row);
+			// 		@include justify-content(flex-end);
+			// 		span {
+			// 			font: 400 12px $font-norm;
+			// 			margin-left: 25px;
+			// 			position: relative;
+			// 			padding-right: 15px;
+			// 		}
+			// 		span:after {
+			// 			content: '';
+			// 			position: absolute;
+			// 			right: 0;
+			// 			width: 7px;
+			// 			height: 7px;
+			// 			top: 5px;
+			// 		}
+			// 		.marca:after { background-color: $darkgreen; }
+			// 		.ocupado:after { background-color: $red; }
+			// 		.vasio:after { background-color: $grey; }
+			// 	}
+			// }
 
 			.de-marcar {
 				color: $red;

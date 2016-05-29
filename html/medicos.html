@@ -46,11 +46,14 @@
 				<div class="row2">
 					<div class="select-search">
 						<!-- Селект-1 -->
+						<!-- Закрыт, нет значения -->
 						<div class="Select Select--single is-searchable">
 							<div class="Select-control">
-								<div class="Select-placeholder">Tiago Pereira</div>
-								<div class="Select-input">
-									<input type="text">
+								<div class="Select-placeholder">Select...</div>
+								<div class="Select-input" style="display: inline-block;">
+									<input style="width: 5px; box-sizing: content-box;">
+
+									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 								</div>
 								<span class="Select-arrow-zone">
 									<span class="Select-arrow"></span>
@@ -58,47 +61,78 @@
 							</div>
 						</div>
 						<!-- Селект-2 -->
-						<div class="Select Select--single is-searchable">
+						<!-- Закрыт, есть значение -->
+						<div class="Select Select--single is-focused is-pseudo-focused is-searchable has-value">
+							<input type="hidden" name="selected-state" value="victoria">
+
 							<div class="Select-control">
-								<div class="Select-placeholder">Especialidade</div>
-								<div class="Select-input">
-									<input type="text">
+								<div class="Select-value State-Vic"><span class="Select-value-label">Victoria</span></div>
+								<div class="Select-input" style="display: inline-block;">
+									<input style="width: 5px; box-sizing: content-box;">
+
+									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 								</div>
-								<span class="Select-arrow-zone">
-									<span class="Select-arrow"></span>
-								</span>
+								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value"><span class="Select-clear">×</span></span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
 							</div>
 						</div>
 						<!-- Селект-3 -->
-						<div class="Select Select--single is-searchable">
+						<!-- Открыт, нет значения -->
+						<div class="Select Select--single is-focused is-open is-searchable">
 							<div class="Select-control">
-								<div class="Select-placeholder">Para as crianças</div>
-								<div class="Select-input">
-									<input type="text">
+								<div class="Select-placeholder">Select...</div>
+								<div class="Select-input" style="display: inline-block;">
+									<input style="width: 5px; box-sizing: content-box;">
+
+									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 								</div>
-								<span class="Select-arrow-zone">
-									<span class="Select-arrow"></span>
-								</span>
+								<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
 							</div>
+							<!-- <div class="Select-menu-outer">
+								<div class="Select-menu">
+									<div class="Select-option State-ACT">Australian Capital Territory</div>
+									<div class="Select-option State-NSW">New South Wales</div>
+									<div class="Select-option State-Vic">Victoria</div>
+									<div class="Select-option is-focused State-Qld">Queensland</div>
+									<div class="Select-option State-WA">Western Australia</div>
+									<div class="Select-option State-SA">South Australia</div>
+									<div class="Select-option State-Tas">Tasmania</div>
+									<div class="Select-option State-NT">Northern Territory</div>
+								</div>
+							</div> -->
 						</div>
 						<!-- Селект-4 -->
-						<div class="Select Select--single is-searchable">
+						<!-- Открыт, есть значение -->
+						<div class="Select Select--single is-focused is-open is-searchable has-value">
+							<input type="hidden" name="selected-state" value="victoria">
+
 							<div class="Select-control">
-								<div class="Select-placeholder">Para domicilio</div>
-								<div class="Select-input">
-									<input type="text">
+								<div class="Select-value State-Vic"><span class="Select-value-label">Victoria</span></div>
+								<div class="Select-input" style="display: inline-block;">
+									<input style="width: 5px; box-sizing: content-box;">
+
+									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 								</div>
-								<span class="Select-arrow-zone">
-									<span class="Select-arrow"></span>
-								</span>
+								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value"><span class="Select-clear">×</span></span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
 							</div>
+							<!-- <div class="Select-menu-outer">
+								<div class="Select-menu">
+									<div class="Select-option State-ACT">Australian Capital Territory</div>
+									<div class="Select-option State-NSW">New South Wales</div>
+									<div class="Select-option is-selected is-focused State-Vic">Victoria</div>
+									<div class="Select-option State-Qld">Queensland</div>
+									<div class="Select-option State-WA">Western Australia</div>
+									<div class="Select-option State-SA">South Australia</div>
+									<div class="Select-option State-Tas">Tasmania</div>
+									<div class="Select-option State-NT">Northern Territory</div>
+								</div>
+							</div> -->
 						</div>
 						<!-- Селект-5 -->
 						<div class="Select Select--single is-searchable">
 							<div class="Select-control">
 								<div class="Select-placeholder">Visivel na pesquisa</div>
 								<div class="Select-input">
-									<input type="text">
+									<input>
 								</div>
 								<span class="Select-arrow-zone">
 									<span class="Select-arrow"></span>
@@ -110,7 +144,7 @@
 							<div class="Select-control">
 								<div class="Select-placeholder">Ordenar por</div>
 								<div class="Select-input">
-									<input type="text">
+									<input>
 								</div>
 								<span class="Select-arrow-zone">
 									<span class="Select-arrow"></span>
@@ -708,8 +742,8 @@
 							</div>
 						</h2>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
@@ -739,9 +773,7 @@
 							<label>Imagem</label>
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
 							<input type="file" id="13">
-							<!-- Добавила id -->
 							<label for="13">Escolher imagem</label>
-							<!-- Добавила for -->
 						</div>
 
 						<!-- Чекбоксы в форме -->
@@ -819,16 +851,12 @@
 
 						<div class="medicos-form__item">
 							<label for="11">Cursos</label>
-							<!-- Добавила for -->
 							<input type="text" id="11" placeholder="Do something">
-							<!-- Добавила id -->
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="12">Preço</label>
-							<!-- Добавила for -->
 							<input type="text" id="12" placeholder="Do something">
-							<!-- Добавила id -->
 						</div>
 
 						<div class="medicos-form__item">
@@ -876,8 +904,8 @@
 							</div>
 						</h2>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
@@ -906,8 +934,8 @@
 							</div>
 						</h2>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<div class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</div>
+						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>

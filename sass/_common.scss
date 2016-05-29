@@ -44,6 +44,22 @@
 	color: $color;
 }
 
+// Миксин для иконочного шрифта, который вставляется в css, но не в разметку
+@mixin pseudo-icon($code) {
+	font-family: "FontAwesome";
+	content: $code;
+	display: block;
+	position: absolute;
+}
+
+// Защита от переполнения текстовым контентом
+@mixin overflow($max-width) {
+	max-width: $max-width;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 // Основное
 html {
 	min-height: 100vh;
@@ -396,7 +412,7 @@ body {
   @include justify-content(space-between);
 	background: $white;
 	box-shadow: 0 0 0 1px $green;
-	padding: 15px 5px;
+	padding: 15px 10px;
 	@include font-color($font-bold, $font-13, $green);
 }
 
