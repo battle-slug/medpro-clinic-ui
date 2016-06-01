@@ -290,7 +290,6 @@
 						@include font-color($font-bold, $font-13, $darkgreen);
 					}
 					.rating {
-						display: block;
 						margin-left: auto;
 					}
 				}
@@ -652,17 +651,17 @@
 			right: 0;
 		}
 	}
+	&-title {
+		@include display-flex;
+		@include justify-content(space-between);
+		line-height: 1.5;
+	}
+
 	&__name {
 		@include display-flex;
 		@include justify-content(space-between);
 		@include align-items(center);
-		font-size: 16px;
-		line-height: 1.6; //Подгонка, чтобы смотрелось относительно адекватно
-		color: $darkgreen;
-		.rating,
-		span {
-			@extend .mixin-hover-active-text;
-		}
+		@include font-color($font-medium, $font-16, $darkgreen);
 	}
 	&__experience,
 	&__specs {
@@ -718,5 +717,8 @@
 	&__overall {
 		top: -10px;
 		font-size: 15px;
+	}
+	&:hover {
+		@extend .mixin-hover-active-text;
 	}
 }
