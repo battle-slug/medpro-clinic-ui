@@ -1,9 +1,15 @@
 @charset "UTF-8";
 
+@import "flexbox";
+@import "sass-flexbox";
+
 // Общие, утилиты, переменные, настройки
 @import "reset";
 @import "variables";
+@import "mixins";
 @import "common";
+// Селектбоксы
+@import "_selectboxes";
 
 // Страницы
 @import "marcar_consulta";
@@ -20,6 +26,3 @@
 @import "medicos";
 @import "registration_clinica";
 @import "marcacoes";
-
-// Селектбоксы
-@import "_selectboxes";

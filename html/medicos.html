@@ -52,7 +52,6 @@
 								<div class="Select-placeholder">Select...</div>
 								<div class="Select-input" style="display: inline-block;">
 									<input style="width: 5px; box-sizing: content-box;">
-
 									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 								</div>
 								<span class="Select-arrow-zone">
@@ -72,7 +71,12 @@
 
 									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 								</div>
-								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value"><span class="Select-clear">×</span></span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value">
+									<span class="Select-clear">×</span>
+								</span>
+								<span class="Select-arrow-zone">
+										<span class="Select-arrow"></span>
+								</span>
 							</div>
 						</div>
 						<!-- Селект-3 -->
@@ -112,7 +116,9 @@
 
 									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 								</div>
-								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value"><span class="Select-clear">×</span></span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value">
+									<span class="Select-clear">×</span>
+								</span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
 							</div>
 							<!-- <div class="Select-menu-outer">
 								<div class="Select-menu">
@@ -183,18 +189,16 @@
 
 						<div class="medicos-form__item">
 							<label for="1">Nome do médico</label>
-							<!-- Добавила for -->
+
 							<input type="text" id="1" placeholder="Do something">
-							<!-- Добавила id -->
+
 						</div>
 
 						<div class="medicos-form__item medicos-form__image">
 							<label>Imagem</label>
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
 							<input type="file" id="2">
-							<!-- Добавила id -->
 							<label for="2">Escolher imagem</label>
-							<!-- Добавила for -->
 						</div>
 
 						<!-- Чекбоксы в форме -->
@@ -215,73 +219,107 @@
 
 						<div class="medicos-form__item">
 							<label>Especialidade</label>
-							<div class="selectbox specs">
-								<input type="hidden" name="specs-val" value="">
-								<div class="sb">
-									<div class="sb-current"></div>
-									<div class="sb-items sb-close">
-										<div class="sb-item" data-value="1">Anatomia Patológica</div>
-										<div class="sb-item" data-value="2">Angiografia</div>
-										<div class="sb-item" data-value="3">Biópsias</div>
-										<div class="sb-item" data-value="4">Cardiologia</div>
-										<div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
+							<!-- Селект -->
+							<div class="Select Select--single is-focused is-open is-searchable">
+								<div class="Select-control">
+									<div class="Select-placeholder">Select...</div>
+									<div class="Select-input" style="display: inline-block;">
+										<input style="width: 5px; box-sizing: content-box;">
+
+										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 									</div>
+									<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+								</div>
+								<!-- <div class="Select-menu-outer">
+									<div class="Select-menu">
+										<div class="Select-option State-ACT">Australian Capital Territory</div>
+										<div class="Select-option State-NSW">New South Wales</div>
+										<div class="Select-option State-Vic">Victoria</div>
+										<div class="Select-option is-focused State-Qld">Queensland</div>
+										<div class="Select-option State-WA">Western Australia</div>
+										<div class="Select-option State-SA">South Australia</div>
+										<div class="Select-option State-Tas">Tasmania</div>
+										<div class="Select-option State-NT">Northern Territory</div>
+									</div>
+								</div> -->
+							</div>
+							<div class="chosen-specs">
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
 								</div>
 							</div>
-							<div class="comment">Especialidade X, Especialidade X, Especialidade X</div>
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="3">Informação</label>
-							<!-- Добавила for -->
 							<textarea id="3" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
 								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
-							<!-- Добавила id -->
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="4">Esperiência</label>
-							<!-- Добавила for -->
 							<input type="text" id="4" placeholder="Do something">
-							<!-- Добавила id -->
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="5">Servicos</label>
-							<!-- Добавила for -->
 							<input type="text" id="5" placeholder="Do something">
-							<!-- Добавила id -->
 						</div>
 
-						<div class="medicos-form__item medicos-form__select">
+						<div class="medicos-form__item">
 							<label>Formação</label>
-							<div class="selectbox formacao">
-								<input type="hidden" name="formacao-val" value="">
-								<div class="sb">
-									<div class="sb-current"></div>
-									<div class="sb-items sb-close">
-										<div class="sb-item" data-value="1"></div>
-										<div class="sb-item" data-value="2"></div>
-										<div class="sb-item" data-value="3"></div>
-										<div class="sb-item" data-value="4"></div>
-										<div class="sb-item" data-value="5"></div>
+							<!-- Селект -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<div class="Select-placeholder">Select...</div>
+									<div class="Select-input" style="display: inline-block;">
+										<input style="width: 5px; box-sizing: content-box;">
+										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 									</div>
+									<span class="Select-arrow-zone">
+										<span class="Select-arrow"></span>
+									</span>
 								</div>
 							</div>
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="6">Cursos</label>
-							<!-- Добавила for -->
+
 							<input type="text" id="6" placeholder="Do something">
-							<!-- Добавила id -->
+
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="7">Preço</label>
-							<!-- Добавила for -->
 							<input type="text" id="7" placeholder="Do something">
-							<!-- Добавила id -->
 						</div>
 					</div>
 
@@ -643,11 +681,11 @@
 						<!-- Для календаря -->
 						<div class="calendar">
 							<div class="describe-top">o seu calendário terá este aspeto</div>
-							<div class="top">
-								<div class="title">Calendário</div>
-								<div class="month">Outobro</div>
-								<div class="year">2015</div>
-							</div>
+							<!-- <div class="top"> -->
+								<!-- <div class="title">Calendário</div> -->
+							<div class="month">Outobro</div>
+								<!-- <div class="year">2015</div> -->
+							<!-- </div> -->
 
 							<div class="days">
 								<div class="day">1</div>
@@ -707,9 +745,9 @@
 							</div>
 
 							<div class="legend">
-								<!-- <span class="marca">A sua marcação</span> -->
-								<span class="ocupado">Ocupado</span>
-								<span class="vasio">Vasio</span>
+								<span class="chosen">A sua marcação</span>
+								<span class="busy">Ocupado</span>
+								<span class="empty">Vasio</span>
 							</div>
 						</div>
 					</div>
@@ -794,57 +832,84 @@
 
 						<div class="medicos-form__item">
 							<label>Especialidade</label>
-							<div class="selectbox specs">
-								<input type="hidden" name="specs-val" value="">
-								<div class="sb">
-									<div class="sb-current"></div>
-									<div class="sb-items sb-close">
-										<div class="sb-item" data-value="1">Anatomia Patológica</div>
-										<div class="sb-item" data-value="2">Angiografia</div>
-										<div class="sb-item" data-value="3">Biópsias</div>
-										<div class="sb-item" data-value="4">Cardiologia</div>
-										<div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
+							<!-- Селект -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<div class="Select-placeholder">Select...</div>
+									<div class="Select-input" style="display: inline-block;">
+										<input style="width: 5px; box-sizing: content-box;">
+										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 									</div>
+									<span class="Select-arrow-zone">
+										<span class="Select-arrow"></span>
+									</span>
 								</div>
 							</div>
-							<div class="comment">Especialidade X, Especialidade X, Especialidade X</div>
+							<div class="chosen-specs">
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+							</div>
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="8">Informação</label>
-							<!-- Добавила for -->
+
 							<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
 								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
-							<!-- Добавила id -->
+
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="9">Esperiência</label>
-							<!-- Добавила for -->
 							<input type="text" id="9" placeholder="Do something">
-							<!-- Добавила id -->
 						</div>
 
 						<div class="medicos-form__item">
 							<label for="10">Servicos</label>
-							<!-- Добавила for -->
 							<input type="text" id="10" placeholder="Do something">
-							<!-- Добавила id -->
 						</div>
 
 						<div class="medicos-form__item">
 							<label>Formação</label>
-							<div class="selectbox formacao">
-								<input type="hidden" name="formacao-val" value="">
-								<div class="sb">
-									<div class="sb-current"></div>
-									<div class="sb-items sb-close">
-										<div class="sb-item" data-value="1"></div>
-										<div class="sb-item" data-value="2"></div>
-										<div class="sb-item" data-value="3"></div>
-										<div class="sb-item" data-value="4"></div>
-										<div class="sb-item" data-value="5"></div>
+							<!-- Селект -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<div class="Select-placeholder">Select...</div>
+									<div class="Select-input" style="display: inline-block;">
+										<input style="width: 5px; box-sizing: content-box;">
+										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 									</div>
+									<span class="Select-arrow-zone">
+										<span class="Select-arrow"></span>
+									</span>
 								</div>
 							</div>
 						</div>
@@ -861,17 +926,16 @@
 
 						<div class="medicos-form__item">
 							<label>Hórario</label>
-							<div class="selectbox horario">
-								<input type="hidden" name="horario-val" value="">
-								<div class="sb">
-									<div class="sb-current"></div>
-									<div class="sb-items sb-close">
-										<div class="sb-item" data-value="1"></div>
-										<div class="sb-item" data-value="2"></div>
-										<div class="sb-item" data-value="3"></div>
-										<div class="sb-item" data-value="4"></div>
-										<div class="sb-item" data-value="5"></div>
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<div class="Select-placeholder">Select...</div>
+									<div class="Select-input" style="display: inline-block;">
+										<input style="width: 5px; box-sizing: content-box;">
+										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 									</div>
+									<span class="Select-arrow-zone">
+										<span class="Select-arrow"></span>
+									</span>
 								</div>
 							</div>
 						</div>

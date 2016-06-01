@@ -1,22 +1,24 @@
+
 // Селекты
 .Select {
 	position: relative;
-	min-width: 110px;
-	line-height: 1.5;
-	margin-right: 10px;
+	// min-width: 110px;
+	// line-height: 1.5;
+	// margin-right: 10px;
 	background: $white;
+	@include font-color($font-bold, $font-13, $green);
 	cursor: pointer;
-	&:first-child,
-	&:nth-child(2) {
-		@include flex-grow(1);
-	}
-	&:last-child {
-		margin-right: 0;
-
-		.Select-menu-outer {
-			width: 100%;
-		}
-	}
+	// &:first-child,
+	// &:nth-child(2) {
+	// 	@include flex-grow(1);
+	// }
+	// &:last-child {
+	// 	margin-right: 0;
+	//
+	// 	.Select-menu-outer {
+	// 		width: 100%;
+	// 	}
+	// }
 	// handle disabled state
 	&.is-disabled > .Select-control {
 		// background-color: $select-input-bg-disabled;
@@ -31,9 +33,9 @@
 	&-control {
 		position: relative;
 		@include display-flex;
-		box-shadow: 0 1px 0 0 $cyan;
+		// box-shadow: 0 1px 0 0 $cyan;
 		&:hover {
-			box-shadow: 0 1px 0 0 $green;
+			// box-shadow: 0 1px 0 0 $green;
 		}
 	}
 	// placeholder
@@ -43,7 +45,7 @@
 		bottom: 0;
 		left: 0;
 		right: 0;
-		@include overflow(140px);
+		// @include overflow(140px);
 	}
 	&-placeholder {
 		color: $light-grey;
@@ -104,7 +106,7 @@
 	// arrow indicator
 	&-arrow-zone {
 		// background: red;
-		padding-top: 2px; //Подгонка
+		// padding-top: 2px; //Подгонка
 	}
 	&-arrow {
 		display: block;
@@ -121,7 +123,7 @@
 		position: absolute;
 		margin-top: -1px;
 		top: 100%;
-		width: 150%;
+		width: 100%;
 		z-index: 100;
 		border: 1px solid $green;
 		border-top: 1px solid $cyan;

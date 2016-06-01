@@ -1,0 +1,30 @@
+// Миксины
+
+// Миксин для шрифтов
+@mixin font($weight, $size) {
+  font-weight: $weight;
+  font-size: $size;
+}
+
+// Миксин для шрифтов, когда еще нужен цвет
+@mixin font-color($weight, $size, $color) {
+  font-weight: $weight;
+  font-size: $size;
+	color: $color;
+}
+
+// Миксин для иконочного шрифта, который вставляется в css, но не в разметку
+@mixin pseudo-icon($code) {
+	font-family: "FontAwesome";
+	content: $code;
+	display: block;
+	position: absolute;
+}
+
+// Защита от переполнения текстовым контентом
+@mixin overflow($max-width) {
+	max-width: $max-width;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
