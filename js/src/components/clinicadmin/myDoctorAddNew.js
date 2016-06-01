@@ -5,10 +5,10 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
-import MyDoctorAddShared from './MyDoctorAddShared.js'
+import MyDoctorAddShared from './MyDoctorEditSharedComponent.js'
 import {setAddDoctor, setNewDoctor} from './actions.js'
 
-var MyDoctorAddHidden = React.createClass({
+var MyDoctorAddNewHidden = React.createClass({
 
     render: function () {
         return (
@@ -25,7 +25,7 @@ var MyDoctorAddHidden = React.createClass({
     }
 });
 
-var MyDoctorAddContainer = React.createClass({
+var MyDoctorAddNew = React.createClass({
 
     propTypes: {
         label: React.PropTypes.string,
@@ -168,9 +168,9 @@ var MyDoctorAddContainer = React.createClass({
 
 
                     </MyDoctorAddShared></div> :
-                <MyDoctorAddHidden handleAddClick={this.handleAddClick} {...this.props}/>
+                <MyDoctorAddNewHidden handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }
 });
 
-module.exports = MyDoctorAddContainer;
+module.exports = MyDoctorAddNew;

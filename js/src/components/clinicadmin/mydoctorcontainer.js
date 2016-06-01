@@ -5,7 +5,7 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
-import MyDoctorAddShared from './MyDoctorAddShared.js'
+import MyDoctorAddShared from './MyDoctorEditSharedComponent.js'
 
 import {setEditDoctorFlag, setDoctorEdit} from './actions.js'
 
@@ -113,18 +113,44 @@ var MyDoctorContainer = React.createClass({
         });
     },
 
+    getDoctorProfileDetails: function () {
+        $.ajax({
+            url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id,
+            dataType: 'json',
+            cache: false,
+            success: function (data) {
+                this.props.dispatch(setDoctorEdit(data));
+                var el = document.getElementById("spinner");
+                el.classList.add("invisible");
+            }.bind(this),
+            error: function (xhr, status, err) {
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
+    },
+
     handleEditClick: function () {
-        if (this.props.doctorEditFlag === this.props.data.doctor_id) {
+        if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
             this.props.dispatch(setEditDoctorFlag(-1));
-            this.props.dispatch(setDoctorEdit({}));
+            this.props.dispatch(setDoctorEdit({
+                specialities: [],
+                doctorprofile_id: "",
+                firstName: "",
+                lastName: "",
+                courses: "",
+                education: "",
+                services: "",
+                startedWorking: "",
+                description: "",
+                price: "",
+                stateName: ""
+            }));
         } else {
+
             var el = document.getElementById("spinner");
             el.classList.remove("invisible");
-            this.props.dispatch(setEditDoctorFlag(this.props.data.doctor_id));
-            this.props.dispatch(setDoctorEdit(this.props.data));
-            this.getDoctorSpecialities();
-            this.getAllIntervals();
-            this.getSchedule();
+            this.props.dispatch(setEditDoctorFlag(this.props.data.doctorprofile_id));
+            this.getDoctorProfileDetails();
             el.classList.add("invisible");
         }
     },
@@ -132,7 +158,7 @@ var MyDoctorContainer = React.createClass({
     render: function () {
         var isEditModule = true;
         return (
-            this.props.doctorEditFlag === this.props.data.doctor_id ?
+            this.props.doctorEditFlag === this.props.data.doctorprofile_id ?
                 <MyDoctorAddShared handleShowClick={this.handleEditClick} data={this.props.doctorEdit}
                                    dispatch={this.props.dispatch} doctorEditFlag={this.props.doctorEditFlag}
                                    optionsSpec={this.props.optionsSpec} doctorEdit={this.props.doctorEdit}

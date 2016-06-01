@@ -41,10 +41,11 @@ var AddedDayScheduleList = React.createClass({
         var dispatch = this.props.dispatch;
         var deleteDay = this.props.deleteDay;
         var doctorEdit = this.props.doctorEdit;
+        var newDoctor = this.props.newDoctor;
         var dayScheduleNodes = this.props.data.map(function (daySchedule) {
             return (
                 <AddedDaySchedule key={daySchedule.start+daySchedule.end} data={daySchedule} dispatch={dispatch}
-                                  doctorEdit={doctorEdit}
+                                  doctorEdit={doctorEdit} newDoctor={newDoctor}
                                   deleteDay={deleteDay}>
                 </AddedDaySchedule>
             );
@@ -112,26 +113,24 @@ var DayList = React.createClass({
 
 
 var Day = React.createClass({
-
-
+    
     getInitialState: function () {
 
         return ({
-            addedDays: []
+            addedIntervals: []
         })
     },
 
     componentWillReceiveProps: function (nextProps) {
-        if (nextProps.doctorEdit.allIntervals != undefined) {
+        if (nextProps.doctorEdit.allIntervals != undefined && this.state.addedIntervals != undefined && this.state.addedIntervals.length === 0) {
             var days = nextProps.doctorEdit.allIntervals;
-            var addedDays = [];
+            var addedIntervals = [];
             for (var i = 0; i < days.length; i++) {
-
                 if (days[i].dayNumber === this.props.dayNumber) {
-                    addedDays = addedDays.concat(days[i].intervals);
+                    addedIntervals = addedIntervals.concat(days[i].intervals);
                 }
             }
-            this.setState({addedDays: addedDays});
+            this.setState({addedIntervals: addedIntervals});
         }
     },
 
@@ -256,9 +255,9 @@ var Day = React.createClass({
     overlapping: function () {
         var start = moment(this.state.inicio, 'hh:mm');
         var end = moment(this.state.fim, 'hh:mm');
-        for (var i = 0; i < this.state.addedDays.length; i++) {
-            var startOther = moment(this.state.addedDays[i].start, 'hh:mm');
-            var endOther = moment(this.state.addedDays[i].end, 'hh:mm');
+        for (var i = 0; i < this.state.addedIntervals.length; i++) {
+            var startOther = moment(this.state.addedIntervals[i].start, 'hh:mm');
+            var endOther = moment(this.state.addedIntervals[i].end, 'hh:mm');
             if ((!start.isBefore(startOther) && start.isBefore(endOther)) || (end.isAfter(startOther) && !end.isAfter(endOther)) || (start.isBefore(startOther) && end.isAfter(endOther))) {
                 return true;
             }
@@ -272,18 +271,6 @@ var Day = React.createClass({
             var overlapping = this.overlapping();
             if (!overlapping) {
 
-                var tempDoctor;
-
-
-                if (this.props.isEditModule) {
-                    tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
-                }
-                else {
-                    tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
-                }
-
-
-
                 var spans = this.getSpans();
                 var newInterval = {
                     start: this.state.inicio,
@@ -294,15 +281,14 @@ var Day = React.createClass({
                     spans: spans,
                     doctorprofile_id: this.props.doctorEdit.doctorprofile_id
                 };
-                var addedDays = (JSON.parse(JSON.stringify(this.state.addedDays)));
-                addedDays.push(newInterval);
+                var addedIntervals = (JSON.parse(JSON.stringify(this.state.addedIntervals)));
+                addedIntervals.push(newInterval);
                 this.setState({
-                    addedDays: addedDays,
                     inicio: undefined,
                     fim: undefined,
                     interval: undefined,
                     iniciointerval: undefined,
-                    fiminterval: undefined,
+                    fiminterval: undefined
 
                 });
                 ReactDOM.findDOMNode(this.refs.inicio).value = "";
@@ -310,6 +296,7 @@ var Day = React.createClass({
                 ReactDOM.findDOMNode(this.refs.interval).value = "";
                 ReactDOM.findDOMNode(this.refs.iniciointerval).value = "";
                 ReactDOM.findDOMNode(this.refs.fiminterval).value = "";
+                this.updateDoctorWithIntervals(addedIntervals);
             }
             else {
                 this.setState({
@@ -324,16 +311,55 @@ var Day = React.createClass({
     },
 
     deleteDay: function (key) {
-        console.log("deleteDay: ", key);
-        var addedDays = (JSON.parse(JSON.stringify(this.state.addedDays)));
-        for (var i = 0; i < addedDays.length; i++) {
-            var day = addedDays[i];
+        var addedIntervals = (JSON.parse(JSON.stringify(this.state.addedIntervals)));
+        for (var i = 0; i < addedIntervals.length; i++) {
+            var day = addedIntervals[i];
             if (day.start + day.end === key) {
-                addedDays.splice(i, 1);
+                addedIntervals.splice(i, 1);
                 break;
             }
         }
-        this.setState({addedDays: addedDays});
+        this.updateDoctorWithIntervals(addedIntervals);
+    },
+
+    updateDoctorWithIntervals(newIntervals) {
+        var tempDay = {dayNumber: this.props.dayNumber, intervals: newIntervals};
+        var tempDoctor;
+        if (this.props.isEditModule) {
+            tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+        }
+        else {
+            tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+        }
+        if (tempDoctor.schedule === "" || tempDoctor.schedule === undefined || tempDoctor.schedule === null) {
+            var schedule = {days: []};
+            schedule.days.push(tempDay);
+            tempDoctor.schedule = schedule;
+        }
+        else {
+            var days = tempDoctor.schedule.days;
+            for (var j = 0; j < days.length; j++) {
+                if (days[j].dayNumber === this.props.dayNumber) {
+                    days.splice(j, 1, tempDay);
+                    break;
+                }
+            }
+        }
+        for (var i = tempDoctor.allIntervals.length - 1; i >= 0; i--) {
+            console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
+            if (tempDoctor.allIntervals[i].dayNumber == this.props.dayNumber) {
+                tempDoctor.allIntervals.splice(i, 1);
+            }
+        }
+        tempDoctor.allIntervals.push(tempDay);
+
+        if (this.props.isEditModule) {
+            this.props.dispatch(setDoctorEdit(tempDoctor))
+        }
+        else {
+            this.props.dispatch(setNewDoctor(tempDoctor))
+        }
+        this.setState({addedIntervals: newIntervals});
     },
 
     getSpans: function () {
@@ -436,7 +462,7 @@ var Day = React.createClass({
                     <a onClick={this.addDay} className="schedule-block__btn">Adicionar</a>
 
                 </div>
-                <AddedDayScheduleList data={this.state.addedDays} {...this.props} deleteDay={this.deleteDay}/>
+                <AddedDayScheduleList data={this.state.addedIntervals} {...this.props} deleteDay={this.deleteDay}/>
             </div>
         )
     }

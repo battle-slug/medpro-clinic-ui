@@ -9,7 +9,7 @@ var moment = require('moment');
 import Horario from './horario.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './actions.js'
 
-var MyDoctorAddShared = React.createClass({
+var MyDoctorEditSharedComponent = React.createClass({
 
     getInitialState: function () {
         return ({
@@ -25,17 +25,20 @@ var MyDoctorAddShared = React.createClass({
 
     updateSpecValue: function (newValue) {
         var tempValue = newValue == "" ? 'all' : newValue;
+        console.log("updateSpecValue, this.props.data.specialities: ", this.props.data.specialities);
         if (tempValue === 'all' || this.valueExists(this.props.data.specialities, tempValue)) {
-
+            this.setState(this.state);
         } else {
             var specName = this.getSpecName(tempValue);
             var newSpec = {speciality_id: tempValue, specName: specName};
-            var selectedSpecs = this.props.data.specialities;
-            var tempData = this.props.data;
-            selectedSpecs.push(newSpec);
-            tempData.specialities = selectedSpecs;
-            this.props.data.doctorprofile_id == undefined ? this.props.dispatch(setNewDoctor(tempData)) : this.props.dispatch(setDoctorEdit(tempData));
-            this.setState(this.state);
+            if (this.props.data.doctorprofile_id == undefined) {
+                var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+            }
+            else {
+                var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+            }
+            tempNewDoctor.specialities.push(newSpec);
+            this.props.data.doctorprofile_id == undefined ? this.props.dispatch(setNewDoctor(tempNewDoctor)) : this.props.dispatch(setDoctorEdit(tempNewDoctor));
         }
     },
 
@@ -48,10 +51,10 @@ var MyDoctorAddShared = React.createClass({
     },
 
     deleteSelectedSpec: function (id) {
-        var toDelete = this.props.data.specialities;
+        var toDelete = (JSON.parse(JSON.stringify(this.props.data.specialities)));
         var selectedSpecs = this.deleteFromSpecsArrayById(toDelete, id);
         selectedSpecs.length == 0 ? this.setState({selectedSpecsEmpty: true}) : this.setState({selectedSpecsEmpty: false});
-        var tempData = this.props.data;
+        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.specialities = selectedSpecs;
         this.props.data.doctorprofile_id == undefined ? this.props.dispatch(setNewDoctor(tempData)) : this.props.dispatch(setDoctorEdit(tempData));
     },
@@ -79,10 +82,12 @@ var MyDoctorAddShared = React.createClass({
         if (specs === undefined || specs === null) return;
         var deleteSelectedSpec = this.deleteSelectedSpec;
         var specNodes = specs.map(function (spec) {
-            return (<span key={spec.speciality_id}
-                          onClick={deleteSelectedSpec.bind(null, spec.speciality_id)}>{spec.specName + ' X '}</span>);
+            return (<div className="chosen-specs__item" key={spec.speciality_id}>
+                <span>{spec.specName}</span><span className="Select-clear-zone"
+                                                  onClick={deleteSelectedSpec.bind(null, spec.speciality_id)}></span>
+            </div>);
         });
-        return <div className="comment">{specNodes}</div>;
+        return <div className="chosen-specs">{specNodes}</div>;
     },
 
     onFileChange: function (e) {
@@ -107,7 +112,7 @@ var MyDoctorAddShared = React.createClass({
 
     addFieldToNewDoctor(fieldName, event) {
 
-        if (fieldName === 'kids' || fieldName === 'home' || fieldName === 'state') {
+        if (fieldName === 'kids' || fieldName === 'home' || fieldName === 'stateName') {
             var value = event.target.checked;
         }
         else {
@@ -121,8 +126,33 @@ var MyDoctorAddShared = React.createClass({
         else {
             var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
             tempEditDoctor[fieldName] = value;
+
             this.props.dispatch(setDoctorEdit(tempEditDoctor));
         }
+    },
+
+
+    handleSaveButtonClick: function () {
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        console.log("handleSaveButtonClick ", JSON.stringify(this.props.data));
+        $.ajax({
+            url: "/api/saveDoctor",
+            dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            },
+            type: 'POST',
+            data: JSON.stringify(this.props.data),
+            cache: false,
+            success: function (data) {
+
+            }.bind(this),
+            error: function (xhr, status, err) {
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
     },
 
 
@@ -136,6 +166,7 @@ var MyDoctorAddShared = React.createClass({
             border: '1px solid red'
 
         };
+        console.log("render, this.props.data: ", this.props.data);
         return (
             <div>
                 <form className="medicos-form" encType="multipart/form-data">
@@ -152,40 +183,44 @@ var MyDoctorAddShared = React.createClass({
 
 
                             <div className="medicos-form__item medicos-form-options__item">
-                                <input type="checkbox" id="check1" name="medicos-form-checkbox"
+                                <input type="checkbox" id={"check1"+this.props.data.doctorprofile_id}
+                                       name="medicos-form-checkbox"
                                        defaultChecked={this.props.data.home}
                                        onChange={this.addFieldToNewDoctor.bind(this, 'home')}/>
-                                <label htmlFor="check1">Atendimento ao domicilio</label>
+                                <label htmlFor={"check1"+this.props.data.doctorprofile_id}>Atendimento ao
+                                    domicilio</label>
                             </div>
 
                             <div className="medicos-form__item medicos-form-options__item">
-                                <input type="checkbox" id="check2" name="medicos-form-checkbox"
-                                       defaultChecked={this.props.data.kids}
+                                <input type="checkbox" id={"check2"+this.props.data.doctorprofile_id}
+                                       name="medicos-form-checkbox"
+                                       сhecked={this.props.data.kids}
                                        onChange={this.addFieldToNewDoctor.bind(this, 'kids')}/>
-                                <label htmlFor="check2">Medico para as crianças</label>
+                                <label htmlFor={"check2"+this.props.data.doctorprofile_id}>Medico para as
+                                    crianças</label>
                             </div>
 
                             <div className="medicos-form__item medicos-form-options__item">
-                                <input type="checkbox" id="check3" name="medicos-form-checkbox"
-                                       defaultChecked={this.props.data.state ==='ACTIVE'}
-                                       onChange={this.addFieldToNewDoctor.bind(this, 'state')}/>
-                                <label htmlFor="check3">Mostrar na perquisa</label>
+                                <input type="checkbox" id={"check3"+this.props.data.doctorprofile_id}
+                                       name="medicos-form-checkbox"
+                                       сhecked={this.props.data.stateName ==='ACTIVE'}
+                                       onChange={this.addFieldToNewDoctor.bind(this, 'stateName')}/>
+                                <label htmlFor={"check3"+this.props.data.doctorprofile_id}>Mostrar na perquisa</label>
+
                             </div>
                         </div>
 
                         <div className="medicos-form__item">
                             <label
-                                style={this.props.data.specialities != undefined && this.props.data.specialities.length > 0?{}:redText}>Especialidade</label>
+                                style={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?redText:{}}>Especialidade</label>
                             <Select ref="stateSelect"
+                                    value={undefined}
                                     options={this.props.optionsSpec}
-                                    optionRenderer={this.renderOption}
-                                    value={this.state.selectSpecValue}
                                     onChange={this.updateSpecValue}
-                                    valueRenderer={this.renderSpecValue}
                                     searchable={this.state.searchable}
                                     placeholder="enter speciality"/>
 
-                            {this.props.data.specialities != undefined && this.props.data.specialities.length === 0 ?
+                            {this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length === 0 ?
                                 <div className="comment" style={redText}>No
                                     specialities
                                     chosen</div> : this.renderSelectedSpecs(this.props.data.specialities)}
@@ -213,7 +248,7 @@ var MyDoctorAddShared = React.createClass({
                             <label
                                 style={this.props.data.description.length > 0?{}:redText}>Informação</label>
                         <textarea
-                            defaultValue={this.props.data.description}
+                            value={this.props.data.description}
                             onChange={this.addFieldToNewDoctor.bind(this, 'description')}></textarea>
                         </div>
 
@@ -221,28 +256,28 @@ var MyDoctorAddShared = React.createClass({
                             <label
                                 style={this.props.data.startedWorking.toString().length>0?{}:redText}>Esperiência</label>
                             <input type="text"
-                                   defaultValue={this.props.data.startedWorking}
+                                   value={this.props.data.startedWorking}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'startedWorking')}/>
                         </div>
 
                         <div className="medicos-form__item">
                             <label style={this.props.data.services.length > 0?{}:redText}>Servicos</label>
                             <input type="text"
-                                   defaultValue={this.props.data.services}
+                                   value={this.props.data.services}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'services')}/>
                         </div>
 
                         <div className="medicos-form__item">
                             <label style={this.props.data.education.length > 0?{}:redText}>Formação</label>
                             <input type="text"
-                                   defaultValue={this.props.data.education}
+                                   value={this.props.data.education}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
                         </div>
 
                         <div className="medicos-form__item">
                             <label>Cursos</label>
                             <input type="text"
-                                   defaultValue={this.props.data.courses}
+                                   value={this.props.data.courses}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
                         </div>
 
@@ -250,7 +285,7 @@ var MyDoctorAddShared = React.createClass({
                             <label
                                 style={this.props.data.price.toString().length > 0?{}:redText}>Preço</label>
                             <input type="text"
-                                   defaultValue={this.props.data.price}
+                                   value={this.props.data.price}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
                         </div>
 
@@ -260,7 +295,7 @@ var MyDoctorAddShared = React.createClass({
 
                     <div
                         className="btn medicos-form__btn medicos-form__btn--schedule-open">
-                        <button>{this.props.saveButtonName}</button>
+                        <button onClick={this.handleSaveButtonClick}>{this.props.saveButtonName}</button>
                     </div>
                 </form>
             </div>
@@ -270,4 +305,4 @@ var MyDoctorAddShared = React.createClass({
 
 module.exports
     =
-    MyDoctorAddShared;
+    MyDoctorEditSharedComponent;

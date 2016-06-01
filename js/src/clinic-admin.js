@@ -6,8 +6,8 @@ var Provider = require('react-redux').Provider;
 
 require("../../sass/full.scss");
 
-import MyDoctors from './components/clinicadmin/mydoctors.js';
-import MyInfo from './components/clinicadmin/myinfo.js';
+import MyDoctors from './components/clinicadmin/myDoctorsPage.js';
+import MyInfo from './components/clinicadmin/myInfo.js';
 import { hashHistory } from 'react-router';
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
@@ -33,7 +33,17 @@ var initialState = {
         price: ""
     },
     myDoctors: [{"doctor_id":2,"firstName":"2","lastName":"Pereira","startedWorking":1962,"image":"test","rating":0,"services":"adfaf","courses":"al;kdfja;lkdfj","reviewsNumber":0,"description":"t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is","education":"adfadf","kids":false,"home":false,"price":100,"doctorprofile_id":3,"reviews":null,"created":1461587533000,"specialities":null,"specialitiesInString":"Anotomia Patologica","clinics":[{"id":{"clinic_id":1,"doctor_id":2},"commercial_name":"1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd","address":"Braga,Avenida General Norton de Matos, 13-2º","image":"sony","price":100}],"state":"ACTIVE","regions":null},{"doctor_id":3,"firstName":"3","lastName":"Pereira","startedWorking":1962,"image":"test","rating":0,"services":"adfadfa","courses":"al;kdfja;lkdfj","reviewsNumber":0,"description":"t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is","education":"sfgsfg","kids":false,"home":true,"price":132,"doctorprofile_id":1,"reviews":null,"created":1461587533000,"specialities":null,"specialitiesInString":"Anotomia Patologica","clinics":[{"id":{"clinic_id":1,"doctor_id":3},"commercial_name":"1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd","address":"Braga,Avenida General Norton de Matos, 13-2º","image":"sony","price":132}],"state":"ACTIVE","regions":null},{"doctor_id":1,"firstName":"1","lastName":"Pereira","startedWorking":1962,"image":"test","rating":0,"services":"adfafd","courses":"al;kdfja;lkdfj","reviewsNumber":0,"description":"t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is","education":"adfaf","kids":false,"home":false,"price":100,"doctorprofile_id":4,"reviews":null,"created":1461587533000,"specialities":null,"specialitiesInString":"Anotomia Patologica","clinics":[{"id":{"clinic_id":67,"doctor_id":1},"commercial_name":"67 67 Cliave","address":"Braga,Vila Nova de Famalicão,Avenida 25 de Abril, 601","image":"null","price":100},{"id":{"clinic_id":1,"doctor_id":1},"commercial_name":"1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd","address":"Braga,Avenida General Norton de Matos, 13-2º","image":"sony","price":100}],"state":"ACTIVE","regions":null}],
-    doctorEdit: {},
+    doctorEdit: {specialities: [],
+        doctorprofile_id:"",
+        firstName: "",
+        lastName: "",
+        courses: "",
+        education: "",
+        services: "",
+        startedWorking: "",
+        description: "",
+        price: "",
+        stateName: ""},
     doctorEditFlag: false,
     addDoctor: false,
     doctorsState: {

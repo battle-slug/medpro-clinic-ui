@@ -6,9 +6,9 @@ var Link = require('react-router').Link;
 var connect = require('react-redux').connect;
 import Tabs from './tabs.js';
 import SearchDoctorLine from './searchDoctorLine.js';
-import MyDoctor from './mydoctorcontainer.js';
-import MyDoctorsList from './mydoctorslist.js';
-import MyDoctorAddContainer from './myDoctorAdd.js'
+import MyDoctor from './myDoctorContainer.js';
+import MyDoctorsList from './myDoctorsList.js';
+import MyDoctorAddContainer from './myDoctorAddNew.js'
 
 import {mapStateToProps} from './mapstatetoprops.js';
 

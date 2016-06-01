@@ -7,7 +7,7 @@ var Router = require('react-router').Router;
 var Select = require('react-select');
 
 
-var MyDoctorEdit = React.createClass({
+var MyDoctorEditExisting = React.createClass({
 
     render: function () {
         return (
@@ -112,4 +112,4 @@ var MyDoctorEdit = React.createClass({
     }
 });
 
-module.exports = MyDoctorEdit;
+module.exports = MyDoctorEditExisting;
