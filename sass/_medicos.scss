@@ -625,6 +625,7 @@
 .doctor {
 	@include display-flex;
 	@include align-items(center);
+	position: relative;
 	margin: 10px 25px 0;
 	line-height: 2;
 	// Костыли для зеленой линии
@@ -632,6 +633,7 @@
 		@extend .mixin-pseudo;
 		width: $content-width - 25px * 2;
 		height: 1px;
+		top: 0;
 		background: $green;
 	}
 	&__image {

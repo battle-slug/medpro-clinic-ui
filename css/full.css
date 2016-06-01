@@ -4918,22 +4918,24 @@ img.photo_small {
 
 /* line 625, ../sass/_medicos.scss */
 .doctor {
+  position: relative;
   margin: 10px 25px 0;
   line-height: 2;
 }
-/* line 631, ../sass/_medicos.scss */
+/* line 632, ../sass/_medicos.scss */
 .doctor:before {
   width: 850px;
   height: 1px;
+  top: 0;
   background: #2BB673;
 }
-/* line 638, ../sass/_medicos.scss */
+/* line 640, ../sass/_medicos.scss */
 .doctor__image img {
   max-width: 90px;
   margin-right: 20px;
   border-radius: 50%;
 }
-/* line 644, ../sass/_medicos.scss */
+/* line 646, ../sass/_medicos.scss */
 .doctor-block {
   position: relative;
   -webkit-flex-grow: 1;
@@ -4942,80 +4944,80 @@ img.photo_small {
   -ms-flex-positive: 1;
   flex-grow: 1;
 }
-/* line 647, ../sass/_medicos.scss */
+/* line 649, ../sass/_medicos.scss */
 .doctor-block .edit {
   position: absolute;
   bottom: 0;
   right: 0;
 }
-/* line 653, ../sass/_medicos.scss */
+/* line 655, ../sass/_medicos.scss */
 .doctor__name {
   font-size: 16px;
   line-height: 1.6;
   color: #006737;
 }
-/* line 665, ../sass/_medicos.scss */
+/* line 667, ../sass/_medicos.scss */
 .doctor__experience, .doctor__specs {
   font-size: 10px;
 }
-/* line 669, ../sass/_medicos.scss */
+/* line 671, ../sass/_medicos.scss */
 .doctor__specs {
   width: 50%;
   line-height: 1.2;
   color: #2BB673;
 }
-/* line 674, ../sass/_medicos.scss */
+/* line 676, ../sass/_medicos.scss */
 .doctor__describe, .doctor__price {
   font-size: 9px;
 }
-/* line 678, ../sass/_medicos.scss */
+/* line 680, ../sass/_medicos.scss */
 .doctor__describe {
   margin: 10px 0;
   color: #6D6E71;
   line-height: 1.5;
 }
-/* line 683, ../sass/_medicos.scss */
+/* line 685, ../sass/_medicos.scss */
 .doctor__experience, .doctor__price {
   display: inline;
 }
-/* line 687, ../sass/_medicos.scss */
+/* line 689, ../sass/_medicos.scss */
 .doctor__experience {
   margin-right: 100px;
   color: #006737;
 }
-/* line 691, ../sass/_medicos.scss */
+/* line 693, ../sass/_medicos.scss */
 .doctor__price {
   color: #939598;
 }
-/* line 693, ../sass/_medicos.scss */
+/* line 695, ../sass/_medicos.scss */
 .doctor__price span {
   font-size: 14px;
   margin-left: 5px;
 }
 
-/* line 700, ../sass/_medicos.scss */
+/* line 702, ../sass/_medicos.scss */
 .rating {
   font-style: italic;
   color: #939598;
 }
-/* line 703, ../sass/_medicos.scss */
+/* line 705, ../sass/_medicos.scss */
 .rating-block {
   display: inline;
 }
-/* line 705, ../sass/_medicos.scss */
+/* line 707, ../sass/_medicos.scss */
 .rating-block:last-child {
   margin-left: 20px;
 }
-/* line 709, ../sass/_medicos.scss */
+/* line 711, ../sass/_medicos.scss */
 .rating__value {
   font-size: 26px;
 }
-/* line 712, ../sass/_medicos.scss */
+/* line 714, ../sass/_medicos.scss */
 .rating__name {
   top: -15px;
   font-size: 8px;
 }
-/* line 716, ../sass/_medicos.scss */
+/* line 718, ../sass/_medicos.scss */
 .rating__overall {
   top: -10px;
   font-size: 15px;
