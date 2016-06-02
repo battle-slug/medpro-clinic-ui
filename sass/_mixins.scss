@@ -28,3 +28,14 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+
+// Состояния при наведении и клике
+@mixin hover-active-text($color) {
+	&:hover {
+		color: $color;
+	}
+
+	&:active {
+		color: darken($cyan, 10%);
+	}
+}

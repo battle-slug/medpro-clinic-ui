@@ -1,7 +1,7 @@
 @charset "UTF-8"; // Загрузка экрана после нажатия кнопки Сохранить
 .shadow-layer {
 	position: fixed;
-	z-index: 1000;
+	z-index: 99999;
 	width: 100%;
 	height: 100%;
 	background: rgba(255, 255, 255, 0.8);
@@ -127,11 +127,11 @@
 			}
 		}
 		.main {
-			.add-doctor {
+			.add-edit {
 				display: block;
 				margin: 0 30px;
 				@include font-color($font-medium, $font-16, $dark-grey-edit);
-				@extend .mixin-hover-active-text;
+				@include hover-active-text($green);
 			}
 			// Стили для кнопки общие
 			.btn {
@@ -169,6 +169,12 @@
 						background: $green;
 						top: 0;
 						right: -5px; //Костыль
+					}
+
+					.add-edit {
+						margin: 0;
+						margin-bottom: 10px; //Подгонка по макету
+						@include hover-active-text($red);
 					}
 				}
 				&__item {
@@ -386,18 +392,46 @@
 		&-right {
 			padding-left: 10px !important;
 		}
-		&__title {
-			position: relative;
+		&-title {
+			// position: relative;
 			font-size: 16px;
 			line-height: 3;
-			span {
-				margin-right: 10px;
-			}
-			i {
-				color: $cyan;
-				cursor: pointer;
-				&:hover {
-					color: $green;
+			// Подсказка по наведению на знак вопроса
+			.tip {
+				position: relative;
+				i {
+					position: relative; //Нужно только, чтобы задать элементу z-index повыше
+					z-index: 110;
+					color: $cyan;
+					cursor: pointer;
+					margin-left: 3px; //Немного костыль, чтобы кружок в подсказке выглядел хорошо
+					&:hover {
+						color: $green;
+					}
+				}
+
+				&__text {
+					position: absolute;
+					z-index: 100;
+					width: 300px;
+					padding: 20px 12px 15px;
+					top: 0;
+					left: 0;
+					background: $cyan;
+					border-radius: 5px;
+					line-height: 1.5;
+					@include font-color($font-light, $font-13, $dark-grey-text);
+					display: none;
+				}
+				// При нажатии на знак вопроса показываем подсказку
+				&:focus{
+					outline: none;
+					i {
+						color: $green;
+					}
+					.tip__text {
+						display: block;
+					}
 				}
 			}
 		}
@@ -718,7 +752,5 @@
 		top: -10px;
 		font-size: 15px;
 	}
-	&:hover {
-		@extend .mixin-hover-active-text;
-	}
+	@include hover-active-text($green);
 }

@@ -179,7 +179,7 @@
 
 			<div class="main">
 
-				<a class="add-doctor">
+				<a class="add-edit">
 					<i class="fa fa-pencil" aria-hidden="true"></i>
 					<span>Adicionar novo médico</span>
 				</a>
@@ -189,9 +189,7 @@
 
 						<div class="medicos-form__item">
 							<label for="1">Nome do médico</label>
-
 							<input type="text" id="1" placeholder="Do something">
-
 						</div>
 
 						<div class="medicos-form__item medicos-form__image">
@@ -279,8 +277,7 @@
 
 						<div class="medicos-form__item">
 							<label for="3">Informação</label>
-							<textarea id="3" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
+							<textarea id="3" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
 						</div>
 
 						<div class="medicos-form__item">
@@ -332,7 +329,15 @@
 						</div>
 						<!-- Левый блок -->
 						<div class="schedule-block schedule-block-left">
-							<div class="schedule-block__title"><span>Semana par</span><i class="fa fa-question-circle" aria-hidden="true"></i></div>
+							<div class="schedule-block-title">
+								<span>Semana par</span>
+								<!-- Прописываем tabindex, чтобы работал focus на элементе -->
+								<a class="tip" tabindex="0">
+									<i class="fa fa-question-circle" aria-hidden="true"></i>
+									<span class="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+								</a>
+
+							</div>
 							<!-- Строка с подписями к input -->
 							<div class="schedule-block-labels">
 								<div class="schedule-block-day__title"></div>
@@ -507,7 +512,14 @@
 						</div>
 						<!-- Правый блок -->
 						<div class="schedule-block schedule-block-right">
-							<div class="schedule-block__title"><span>Semana par</span><i class="fa fa-question-circle" aria-hidden="true"></i></div>
+							<div class="schedule-block-title">
+								<span>Semana par</span>
+								<!-- Прописываем tabindex, чтобы работал focus на элементе -->
+								<a class="tip" tabindex="0">
+									<i class="fa fa-question-circle" aria-hidden="true"></i>
+									<span class="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+								</a>
+							</div>
 							<div class="schedule-block-labels">
 								<div class="schedule-block-day__title"></div>
 								<div class="schedule-block__item">
@@ -782,8 +794,7 @@
 							</div>
 						</div>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
+						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
@@ -792,10 +803,15 @@
 
 				<form class="medicos-form">
 					<div class="wrapper">
+
+						<a class="add-edit">
+							<i class="fa fa-close" aria-hidden="true"></i>
+							<span>Fechar forma e acabar mudanças</span>
+						</a>
+
 						<div class="medicos-form__item medicos-form__name">
 							<label>Francisco Avares</label>
 							<a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a>
-							<a class="close-form">Fechar forma e acabar mudanças</a>
 							<div class="rating">
 								<div class="rating-block">
 									<sup class="rating__name">Rating</sup>
@@ -883,8 +899,7 @@
 
 						<div class="medicos-form__item">
 							<label for="8">Informação</label>
-							<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
+							<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
 						</div>
 
 						<div class="medicos-form__item">

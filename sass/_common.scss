@@ -88,17 +88,6 @@ body {
 	vertical-align: baseline;
 }
 
-// Унаследовать состояния при наведении и нажатии на элемент
-.mixin-hover-active-text {
-	&:hover {
-		color: $green;
-	}
-
-	&:active {
-		color: darken($cyan, 10%);
-	}
-}
-
 // Кнопка редактировать
 .edit {
 	@include font-color($font-light, $font-12, $green);

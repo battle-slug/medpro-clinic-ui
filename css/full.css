@@ -731,28 +731,19 @@ body {
   vertical-align: baseline;
 }
 
-/* line 93, ../sass/_common.scss */
-.mixin-hover-active-text:hover, .div_medicos .content .main .add-doctor:hover, .rating:hover {
-  color: #2BB673;
-}
-/* line 97, ../sass/_common.scss */
-.mixin-hover-active-text:active, .div_medicos .content .main .add-doctor:active, .rating:active:hover {
-  color: #acdde0;
-}
-
-/* line 103, ../sass/_common.scss */
+/* line 92, ../sass/_common.scss */
 .edit {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   cursor: pointer;
 }
-/* line 107, ../sass/_common.scss */
+/* line 96, ../sass/_common.scss */
 .edit i {
   margin-right: 5px;
 }
 
-/* line 112, ../sass/_common.scss */
+/* line 101, ../sass/_common.scss */
 .logo {
   display: block;
   width: 95px;
@@ -760,7 +751,7 @@ body {
   background: url(../images/logo.svg) no-repeat center center;
 }
 
-/* line 119, ../sass/_common.scss */
+/* line 108, ../sass/_common.scss */
 .logo2 {
   display: block;
   margin-left: auto;
@@ -769,32 +760,32 @@ body {
   background: url(../images/logo2.svg) no-repeat center center;
 }
 
-/* line 127, ../sass/_common.scss */
+/* line 116, ../sass/_common.scss */
 #footer-container {
   width: 100%;
   color: white;
 }
-/* line 134, ../sass/_common.scss */
+/* line 123, ../sass/_common.scss */
 #footer-container .logo {
   display: block;
   width: 95px;
   height: 21px;
   margin: 20px auto;
 }
-/* line 141, ../sass/_common.scss */
+/* line 130, ../sass/_common.scss */
 #footer-container > div {
   background-color: #D1ECEE;
   height: 30px;
   line-height: 30px;
 }
-/* line 150, ../sass/_common.scss */
+/* line 139, ../sass/_common.scss */
 #footer-container > div.links {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   text-align: center;
 }
-/* line 154, ../sass/_common.scss */
+/* line 143, ../sass/_common.scss */
 #footer-container > div.links a {
   font-weight: 300;
   font-size: 12px;
@@ -802,15 +793,15 @@ body {
   text-decoration: none;
   margin: 0 10px;
 }
-/* line 161, ../sass/_common.scss */
+/* line 150, ../sass/_common.scss */
 #footer-container > div.socials {
   text-align: center;
 }
-/* line 164, ../sass/_common.scss */
+/* line 153, ../sass/_common.scss */
 #footer-container > div.socials a {
   margin: 0 10px;
 }
-/* line 167, ../sass/_common.scss */
+/* line 156, ../sass/_common.scss */
 #footer-container > div.copyright {
   font-weight: 300;
   font-size: 12px;
@@ -818,13 +809,13 @@ body {
   text-align: center;
 }
 
-/* line 174, ../sass/_common.scss */
+/* line 163, ../sass/_common.scss */
 #search {
   width: 100%;
   height: 230px;
   background-image: url(../images/main_bg.png);
 }
-/* line 179, ../sass/_common.scss */
+/* line 168, ../sass/_common.scss */
 #search #search-container {
   width: 850px;
   height: 100%;
@@ -833,7 +824,7 @@ body {
   position: relative;
   padding-top: 1px;
 }
-/* line 190, ../sass/_common.scss */
+/* line 179, ../sass/_common.scss */
 #search #search-container .promocoes {
   width: 120px;
   height: 25px;
@@ -849,7 +840,7 @@ body {
   top: 0;
   right: 0;
 }
-/* line 211, ../sass/_common.scss */
+/* line 200, ../sass/_common.scss */
 #search #search-container .buttons a {
   display: block;
   height: 30px;
@@ -859,64 +850,64 @@ body {
   text-align: center;
   cursor: default;
 }
-/* line 221, ../sass/_common.scss */
+/* line 210, ../sass/_common.scss */
 #search #search-container .buttons a.first {
   width: 94px;
   background: url(../images/search-button-first.svg);
   color: #2BB673;
 }
-/* line 225, ../sass/_common.scss */
+/* line 214, ../sass/_common.scss */
 #search #search-container .buttons a.first.current {
   background: url(../images/search-button-first-current.svg);
   color: white;
   cursor: pointer;
 }
-/* line 232, ../sass/_common.scss */
+/* line 221, ../sass/_common.scss */
 #search #search-container .buttons a.other {
   width: 111px;
   background: url(../images/search-button-other.svg);
   color: #2BB673;
   margin-left: -21px;
 }
-/* line 237, ../sass/_common.scss */
+/* line 226, ../sass/_common.scss */
 #search #search-container .buttons a.other.current {
   background: url(../images/search-button-other-current.svg);
   color: white;
   cursor: pointer;
 }
-/* line 244, ../sass/_common.scss */
+/* line 233, ../sass/_common.scss */
 #search #search-container .buttons span {
   font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
   color: #006737;
   line-height: 30px;
   margin: 0 20px;
 }
-/* line 251, ../sass/_common.scss */
+/* line 240, ../sass/_common.scss */
 #search #search-container .buttons img {
   margin-right: 3px;
   margin-top: 12px;
   width: 7px;
   height: 8px;
 }
-/* line 259, ../sass/_common.scss */
+/* line 248, ../sass/_common.scss */
 #search #search-container #search-bar {
   height: 50px;
   border: 1px solid #2BB673;
   background-color: white;
 }
-/* line 264, ../sass/_common.scss */
+/* line 253, ../sass/_common.scss */
 #search #search-container #search-bar .specs {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 270, ../sass/_common.scss */
+/* line 259, ../sass/_common.scss */
 #search #search-container #search-bar .location {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 276, ../sass/_common.scss */
+/* line 265, ../sass/_common.scss */
 #search #search-container #search-bar .pesquisar {
   font-weight: 500;
   font-size: 14px;
@@ -931,20 +922,20 @@ body {
   margin-top: 11px;
 }
 
-/* line 463, ../sass/_common.scss */
+/* line 452, ../sass/_common.scss */
 input[type="checkbox"] + label {
   position: relative;
   padding-right: 30px;
   cursor: pointer;
 }
-/* line 469, ../sass/_common.scss */
+/* line 458, ../sass/_common.scss */
 input[type="checkbox"] + label:before {
   right: 0;
   width: 15px;
   height: 15px;
   box-shadow: inset 0 0 0 1px #2BB673;
 }
-/* line 478, ../sass/_common.scss */
+/* line 467, ../sass/_common.scss */
 input[type="checkbox"]:checked + label:after {
   top: 4px;
   right: 4px;
@@ -953,26 +944,26 @@ input[type="checkbox"]:checked + label:after {
   background: #2BB673;
 }
 
-/* line 488, ../sass/_common.scss */
+/* line 477, ../sass/_common.scss */
 input[type="radio"] + label {
   background: url(../images/radio-off.svg) no-repeat right center;
   padding-right: 15px;
 }
 
-/* line 492, ../sass/_common.scss */
+/* line 481, ../sass/_common.scss */
 input[type="radio"]:checked + label {
   background: url(../images/radio-on.svg) no-repeat right center;
 }
 
-/* line 494, ../sass/_common.scss */
+/* line 483, ../sass/_common.scss */
 .rating-stars {
   width: 400px;
 }
-/* line 500, ../sass/_common.scss */
+/* line 489, ../sass/_common.scss */
 .rating-stars > input {
   display: none;
 }
-/* line 502, ../sass/_common.scss */
+/* line 491, ../sass/_common.scss */
 .rating-stars > label {
   display: block;
   width: 38px;
@@ -981,26 +972,26 @@ input[type="radio"]:checked + label {
   background: url(../images/star-on.svg) no-repeat center center !important;
   cursor: pointer;
 }
-/* line 511, ../sass/_common.scss */
+/* line 500, ../sass/_common.scss */
 .rating-stars > input:checked ~ label {
   background-image: url(../images/star-off.svg) !important;
 }
-/* line 514, ../sass/_common.scss */
+/* line 503, ../sass/_common.scss */
 .rating-stars > input:checked + label {
   background-image: url(../images/star-on.svg) !important;
 }
 
-/* line 519, ../sass/_common.scss */
+/* line 508, ../sass/_common.scss */
 button {
   cursor: pointer;
 }
 
-/* line 524, ../sass/_common.scss */
+/* line 513, ../sass/_common.scss */
 input, textarea {
   display: block;
 }
 
-/* line 528, ../sass/_common.scss */
+/* line 517, ../sass/_common.scss */
 input[type="text"],
 input[type="password"],
 textarea {
@@ -1012,21 +1003,21 @@ textarea {
   color: #6D6E71;
 }
 
-/* line 537, ../sass/_common.scss */
+/* line 526, ../sass/_common.scss */
 input[type="text"],
 input[type="password"] {
   line-height: 33px;
   text-align: center;
 }
 
-/* line 543, ../sass/_common.scss */
+/* line 532, ../sass/_common.scss */
 textarea {
   resize: vertical;
   margin: 0;
   padding: 10px;
 }
 
-/* line 549, ../sass/_common.scss */
+/* line 538, ../sass/_common.scss */
 img.photo_circular {
   width: 130px;
   height: 130px;
@@ -1034,7 +1025,7 @@ img.photo_circular {
   border: 1px solid #006737;
 }
 
-/* line 556, ../sass/_common.scss */
+/* line 545, ../sass/_common.scss */
 img.photo_small {
   width: 70px;
   height: 70px;
@@ -4236,7 +4227,7 @@ img.photo_small {
 /* line 2, ../sass/_medicos.scss */
 .shadow-layer {
   position: fixed;
-  z-index: 1000;
+  z-index: 99999;
   width: 100%;
   height: 100%;
   background: rgba(255, 255, 255, 0.8);
@@ -4395,12 +4386,20 @@ img.photo_small {
   width: 150%;
 }
 /* line 130, ../sass/_medicos.scss */
-.div_medicos .content .main .add-doctor {
+.div_medicos .content .main .add-edit {
   display: block;
   margin: 0 30px;
   font-weight: 500;
   font-size: 16px;
   color: #221E1F;
+}
+/* line 34, ../sass/_mixins.scss */
+.div_medicos .content .main .add-edit:hover {
+  color: #2BB673;
+}
+/* line 38, ../sass/_mixins.scss */
+.div_medicos .content .main .add-edit:active {
+  color: #acdde0;
 }
 /* line 137, ../sass/_medicos.scss */
 .div_medicos .content .main .btn {
@@ -4445,14 +4444,27 @@ img.photo_small {
   right: -5px;
 }
 /* line 174, ../sass/_medicos.scss */
+.div_medicos .content .main .medicos-form .wrapper .add-edit {
+  margin: 0;
+  margin-bottom: 10px;
+}
+/* line 34, ../sass/_mixins.scss */
+.div_medicos .content .main .medicos-form .wrapper .add-edit:hover {
+  color: #EE1D24;
+}
+/* line 38, ../sass/_mixins.scss */
+.div_medicos .content .main .medicos-form .wrapper .add-edit:active {
+  color: #acdde0;
+}
+/* line 180, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item {
   margin-bottom: 10px;
 }
-/* line 178, ../sass/_medicos.scss */
+/* line 184, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item i {
   margin-right: 5px;
 }
-/* line 181, ../sass/_medicos.scss */
+/* line 187, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item label {
   min-width: 20%;
   font-weight: 500;
@@ -4460,15 +4472,15 @@ img.photo_small {
   color: #006737;
   line-height: 1;
 }
-/* line 186, ../sass/_medicos.scss */
+/* line 192, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item input[type="text"] {
   width: 315px;
 }
-/* line 189, ../sass/_medicos.scss */
+/* line 195, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item input[type="file"] {
   display: none;
 }
-/* line 191, ../sass/_medicos.scss */
+/* line 197, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item input[type="file"] + label {
   margin-left: 0;
   font-weight: 300;
@@ -4477,7 +4489,7 @@ img.photo_small {
   text-decoration: underline;
   cursor: pointer;
 }
-/* line 198, ../sass/_medicos.scss */
+/* line 204, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item textarea {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -4486,43 +4498,43 @@ img.photo_small {
   flex-grow: 1;
   min-height: 100px;
 }
-/* line 203, ../sass/_medicos.scss */
+/* line 209, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .Select {
   min-width: 315px;
   line-height: 33px;
   margin-right: 40px;
   padding: 0 10px;
 }
-/* line 210, ../sass/_medicos.scss */
+/* line 216, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .Select-placeholder {
   font-weight: 300;
   font-size: 13px;
   color: #6D6E71;
 }
-/* line 215, ../sass/_medicos.scss */
+/* line 221, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .Select-input > input {
   line-height: inherit;
   box-shadow: inset 0 1px 0 0 #2BB673, inset 0 -1px 0 0 #2BB673;
 }
-/* line 220, ../sass/_medicos.scss */
+/* line 226, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .Select-arrow-zone {
   padding-top: 12.5px;
 }
-/* line 224, ../sass/_medicos.scss */
+/* line 230, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .Select-clear-zone:before {
   top: 10px;
 }
-/* line 228, ../sass/_medicos.scss */
+/* line 234, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .Select-menu-outer {
   left: 0;
 }
-/* line 233, ../sass/_medicos.scss */
+/* line 239, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .chosen-specs {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
 }
-/* line 237, ../sass/_medicos.scss */
+/* line 243, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .chosen-specs__item {
   line-height: 2;
   padding-left: 5px;
@@ -4531,87 +4543,87 @@ img.photo_small {
   margin-bottom: 10px;
   cursor: pointer;
 }
-/* line 246, ../sass/_medicos.scss */
+/* line 252, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .chosen-specs__item:last-child {
   margin-right: 0;
 }
-/* line 250, ../sass/_medicos.scss */
+/* line 256, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .chosen-specs__item:hover {
   box-shadow: inset 0 0 0 1px #EE1D24;
   color: #EE1D24;
 }
-/* line 255, ../sass/_medicos.scss */
+/* line 261, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .chosen-specs__item:hover .Select-clear-zone:before {
   color: #EE1D24;
 }
-/* line 261, ../sass/_medicos.scss */
+/* line 267, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .chosen-specs__item span:not(.Select-clear-zone) {
   padding-right: 5px;
 }
-/* line 266, ../sass/_medicos.scss */
+/* line 272, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__item .chosen-specs__item .Select-clear-zone:before {
   color: #2BB673;
   top: 1px;
 }
-/* line 274, ../sass/_medicos.scss */
+/* line 280, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form-options {
   margin: 20px 0 10px;
 }
-/* line 281, ../sass/_medicos.scss */
+/* line 287, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__image img {
   margin-right: 20px;
   border-radius: 50%;
 }
-/* line 286, ../sass/_medicos.scss */
+/* line 292, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__name {
   position: relative;
 }
-/* line 288, ../sass/_medicos.scss */
+/* line 294, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__name .close-form {
   margin-left: 100px;
   font-weight: 600;
   font-size: 13px;
   color: #006737;
 }
-/* line 292, ../sass/_medicos.scss */
+/* line 298, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__name .rating {
   margin-left: auto;
 }
-/* line 297, ../sass/_medicos.scss */
+/* line 303, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__btn {
   position: absolute;
   bottom: 0;
   right: 10px;
   cursor: pointer;
 }
-/* line 303, ../sass/_medicos.scss */
+/* line 309, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form__btn--schedule-open {
   position: static;
   margin: 0 auto;
 }
-/* line 309, ../sass/_medicos.scss */
+/* line 315, ../sass/_medicos.scss */
 .div_medicos .content .main .medicos-form .calendar {
   margin: 50px auto 15px;
 }
-/* line 327, ../sass/_medicos.scss */
+/* line 333, ../sass/_medicos.scss */
 .div_medicos .content .comment {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
 }
 
-/* line 333, ../sass/_medicos.scss */
+/* line 339, ../sass/_medicos.scss */
 .schedule {
   position: relative;
   margin: 0 15px 10px;
   background: #fff;
 }
-/* line 339, ../sass/_medicos.scss */
+/* line 345, ../sass/_medicos.scss */
 .schedule > div:not(.calendar) {
   padding-left: 15px;
   padding-right: 10px;
 }
-/* line 343, ../sass/_medicos.scss */
+/* line 349, ../sass/_medicos.scss */
 .schedule:before {
   width: 97%;
   height: 2px;
@@ -4619,7 +4631,7 @@ img.photo_small {
   top: 70px;
   background: #2BB673;
 }
-/* line 351, ../sass/_medicos.scss */
+/* line 357, ../sass/_medicos.scss */
 .schedule-info {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -4640,27 +4652,27 @@ img.photo_small {
   background: #2BB673;
   color: #fff;
 }
-/* line 359, ../sass/_medicos.scss */
+/* line 365, ../sass/_medicos.scss */
 .schedule-info__text {
   font-size: 12px;
 }
-/* line 363, ../sass/_medicos.scss */
+/* line 369, ../sass/_medicos.scss */
 .schedule-block {
   width: 50%;
   color: #006737;
 }
-/* line 366, ../sass/_medicos.scss */
+/* line 372, ../sass/_medicos.scss */
 .schedule-block-left {
   position: relative;
 }
-/* line 368, ../sass/_medicos.scss */
+/* line 374, ../sass/_medicos.scss */
 .schedule-block-left:before {
   right: 0;
   width: 2px;
   height: 100%;
   background: #2BB673;
 }
-/* line 375, ../sass/_medicos.scss */
+/* line 381, ../sass/_medicos.scss */
 .schedule-block-left:after {
   top: 100%;
   right: -5px;
@@ -4670,43 +4682,73 @@ img.photo_small {
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
 }
-/* line 386, ../sass/_medicos.scss */
+/* line 392, ../sass/_medicos.scss */
 .schedule-block-right {
   padding-left: 10px !important;
 }
-/* line 389, ../sass/_medicos.scss */
-.schedule-block__title {
-  position: relative;
+/* line 395, ../sass/_medicos.scss */
+.schedule-block-title {
   font-size: 16px;
   line-height: 3;
 }
-/* line 393, ../sass/_medicos.scss */
-.schedule-block__title span {
-  margin-right: 10px;
+/* line 400, ../sass/_medicos.scss */
+.schedule-block-title .tip {
+  position: relative;
 }
-/* line 396, ../sass/_medicos.scss */
-.schedule-block__title i {
+/* line 402, ../sass/_medicos.scss */
+.schedule-block-title .tip i {
+  position: relative;
+  z-index: 110;
   color: #D1ECEE;
   cursor: pointer;
+  margin-left: 3px;
 }
-/* line 399, ../sass/_medicos.scss */
-.schedule-block__title i:hover {
+/* line 408, ../sass/_medicos.scss */
+.schedule-block-title .tip i:hover {
   color: #2BB673;
 }
-/* line 410, ../sass/_medicos.scss */
+/* line 413, ../sass/_medicos.scss */
+.schedule-block-title .tip__text {
+  position: absolute;
+  z-index: 100;
+  width: 300px;
+  padding: 20px 12px 15px;
+  top: 0;
+  left: 0;
+  background: #D1ECEE;
+  border-radius: 5px;
+  line-height: 1.5;
+  font-weight: 300;
+  font-size: 13px;
+  color: #6D6E71;
+  display: none;
+}
+/* line 427, ../sass/_medicos.scss */
+.schedule-block-title .tip:focus {
+  outline: none;
+}
+/* line 429, ../sass/_medicos.scss */
+.schedule-block-title .tip:focus i {
+  color: #2BB673;
+}
+/* line 432, ../sass/_medicos.scss */
+.schedule-block-title .tip:focus .tip__text {
+  display: block;
+}
+/* line 444, ../sass/_medicos.scss */
 .schedule-block-labels {
   font-size: 8px;
 }
-/* line 414, ../sass/_medicos.scss */
+/* line 448, ../sass/_medicos.scss */
 .schedule-block-day {
   height: 40px;
 }
-/* line 416, ../sass/_medicos.scss */
+/* line 450, ../sass/_medicos.scss */
 .schedule-block-day div:nth-child(2),
 .schedule-block-day div:nth-child(5) {
   position: relative;
 }
-/* line 419, ../sass/_medicos.scss */
+/* line 453, ../sass/_medicos.scss */
 .schedule-block-day div:nth-child(2):after,
 .schedule-block-day div:nth-child(5):after {
   top: 50%;
@@ -4715,49 +4757,49 @@ img.photo_small {
   height: 1px;
   background: #006737;
 }
-/* line 428, ../sass/_medicos.scss */
+/* line 462, ../sass/_medicos.scss */
 .schedule-block-day__title {
   width: 8%;
   text-transform: uppercase;
 }
-/* line 433, ../sass/_medicos.scss */
+/* line 467, ../sass/_medicos.scss */
 .schedule-block-time {
   text-align: center;
   font-size: 9px;
   line-height: 25px;
   height: 25px;
 }
-/* line 438, ../sass/_medicos.scss */
+/* line 472, ../sass/_medicos.scss */
 .schedule-block-time div:not(:first-child) {
   box-shadow: 0 1px 0 0 #2BB673;
 }
-/* line 442, ../sass/_medicos.scss */
+/* line 476, ../sass/_medicos.scss */
 .schedule-block-time--no-border div:not(:first-child) {
   box-shadow: none;
 }
-/* line 447, ../sass/_medicos.scss */
+/* line 481, ../sass/_medicos.scss */
 .schedule-block__btn, .schedule-block__item {
   width: 60px;
   flex-grow: 1;
 }
-/* line 453, ../sass/_medicos.scss */
+/* line 487, ../sass/_medicos.scss */
 .schedule-block__item div,
 .schedule-block__item input[type="text"] {
   width: inherit;
   margin: auto;
 }
-/* line 458, ../sass/_medicos.scss */
+/* line 492, ../sass/_medicos.scss */
 .schedule-block__item input[type="text"] {
   line-height: 30px;
   border: 0;
   box-shadow: inset 0 0 0 1px #2BB673;
   text-align: center;
 }
-/* line 464, ../sass/_medicos.scss */
+/* line 498, ../sass/_medicos.scss */
 .schedule-block__item-interval {
   width: 30px;
 }
-/* line 468, ../sass/_medicos.scss */
+/* line 502, ../sass/_medicos.scss */
 .schedule-block__btn {
   font-weight: 300;
   font-size: 12px;
@@ -4765,7 +4807,7 @@ img.photo_small {
   text-align: center;
 }
 
-/* line 476, ../sass/_medicos.scss */
+/* line 510, ../sass/_medicos.scss */
 .calendar {
   width: 360px;
   padding: 10px;
@@ -4774,7 +4816,7 @@ img.photo_small {
   font-size: 14px;
   box-shadow: 0 0 0 1px #D1ECEE;
 }
-/* line 485, ../sass/_medicos.scss */
+/* line 519, ../sass/_medicos.scss */
 .calendar .describe-top {
   font-weight: 500;
   font-size: 16px;
@@ -4782,19 +4824,19 @@ img.photo_small {
   text-transform: uppercase;
   text-align: center;
 }
-/* line 490, ../sass/_medicos.scss */
+/* line 524, ../sass/_medicos.scss */
 .calendar .legend > span,
 .calendar .month,
 .calendar .title {
   color: #2BB673;
 }
-/* line 495, ../sass/_medicos.scss */
+/* line 529, ../sass/_medicos.scss */
 .calendar .legend > span,
 .calendar .title {
   font-weight: 300;
   font-size: 12px;
 }
-/* line 499, ../sass/_medicos.scss */
+/* line 533, ../sass/_medicos.scss */
 .calendar .month {
   position: relative;
   min-width: 30%;
@@ -4803,7 +4845,7 @@ img.photo_small {
   line-height: 3;
   cursor: pointer;
 }
-/* line 506, ../sass/_medicos.scss */
+/* line 540, ../sass/_medicos.scss */
 .calendar .month:after, .calendar .month:before {
   width: 0;
   height: 0;
@@ -4812,17 +4854,17 @@ img.photo_small {
   border-bottom: 6px solid transparent;
   cursor: pointer;
 }
-/* line 516, ../sass/_medicos.scss */
+/* line 550, ../sass/_medicos.scss */
 .calendar .month:before {
   left: 0;
   border-right: 7px solid #2BB673;
 }
-/* line 520, ../sass/_medicos.scss */
+/* line 554, ../sass/_medicos.scss */
 .calendar .month:after {
   right: 0;
   border-left: 7px solid #2BB673;
 }
-/* line 529, ../sass/_medicos.scss */
+/* line 563, ../sass/_medicos.scss */
 .calendar .days .day {
   width: 47px;
   height: 40px;
@@ -4834,19 +4876,19 @@ img.photo_small {
   padding-top: 21px;
   cursor: pointer;
 }
-/* line 539, ../sass/_medicos.scss */
+/* line 573, ../sass/_medicos.scss */
 .calendar .days .day.red {
   background-color: #EE1D24;
 }
-/* line 542, ../sass/_medicos.scss */
+/* line 576, ../sass/_medicos.scss */
 .calendar .days .day.green {
   background-color: #006737;
 }
-/* line 550, ../sass/_medicos.scss */
+/* line 584, ../sass/_medicos.scss */
 .calendar .times .title {
   margin: 10px 0;
 }
-/* line 558, ../sass/_medicos.scss */
+/* line 592, ../sass/_medicos.scss */
 .calendar .times .times-container .time {
   position: relative;
   font-weight: 300;
@@ -4858,7 +4900,7 @@ img.photo_small {
   cursor: pointer;
   margin-right: 1.5px;
 }
-/* line 566, ../sass/_medicos.scss */
+/* line 600, ../sass/_medicos.scss */
 .calendar .times .times-container .time:before {
   height: 15px;
   width: inherit;
@@ -4866,73 +4908,73 @@ img.photo_small {
   top: 0;
   left: 0;
 }
-/* line 574, ../sass/_medicos.scss */
+/* line 608, ../sass/_medicos.scss */
 .calendar .times .times-container .time.bred:before {
   background-color: #EE1D24;
 }
-/* line 580, ../sass/_medicos.scss */
+/* line 614, ../sass/_medicos.scss */
 .calendar .legend {
   margin-top: 10px;
   text-align: right;
 }
-/* line 586, ../sass/_medicos.scss */
+/* line 620, ../sass/_medicos.scss */
 .calendar .legend span {
   margin-left: 25px;
   position: relative;
   padding-right: 15px;
 }
-/* line 592, ../sass/_medicos.scss */
+/* line 626, ../sass/_medicos.scss */
 .calendar .legend .chosen {
   color: #006737;
 }
-/* line 596, ../sass/_medicos.scss */
+/* line 630, ../sass/_medicos.scss */
 .calendar .legend .busy {
   color: #EE1D24;
 }
-/* line 600, ../sass/_medicos.scss */
+/* line 634, ../sass/_medicos.scss */
 .calendar .legend .empty {
   color: #A6A9AB;
 }
-/* line 604, ../sass/_medicos.scss */
+/* line 638, ../sass/_medicos.scss */
 .calendar .legend span:after {
   right: 0;
   width: 7px;
   height: 7px;
   top: 5px;
 }
-/* line 611, ../sass/_medicos.scss */
+/* line 645, ../sass/_medicos.scss */
 .calendar .legend .chosen:after {
   background-color: #006737;
 }
-/* line 614, ../sass/_medicos.scss */
+/* line 648, ../sass/_medicos.scss */
 .calendar .legend .busy:after {
   background-color: #EE1D24;
 }
-/* line 617, ../sass/_medicos.scss */
+/* line 651, ../sass/_medicos.scss */
 .calendar .legend .empty:after {
   background-color: #A6A9AB;
 }
 
-/* line 624, ../sass/_medicos.scss */
+/* line 658, ../sass/_medicos.scss */
 .doctor {
   position: relative;
   margin: 10px 25px 0;
   line-height: 2;
 }
-/* line 631, ../sass/_medicos.scss */
+/* line 665, ../sass/_medicos.scss */
 .doctor:before {
   width: 850px;
   height: 1px;
   top: 0;
   background: #2BB673;
 }
-/* line 639, ../sass/_medicos.scss */
+/* line 673, ../sass/_medicos.scss */
 .doctor__image img {
   max-width: 90px;
   margin-right: 20px;
   border-radius: 50%;
 }
-/* line 645, ../sass/_medicos.scss */
+/* line 679, ../sass/_medicos.scss */
 .doctor-block {
   position: relative;
   -webkit-flex-grow: 1;
@@ -4941,87 +4983,95 @@ img.photo_small {
   -ms-flex-positive: 1;
   flex-grow: 1;
 }
-/* line 648, ../sass/_medicos.scss */
+/* line 682, ../sass/_medicos.scss */
 .doctor-block .edit {
   position: absolute;
   bottom: 0;
   right: 0;
 }
-/* line 654, ../sass/_medicos.scss */
+/* line 688, ../sass/_medicos.scss */
 .doctor-title {
   line-height: 1.5;
 }
-/* line 660, ../sass/_medicos.scss */
+/* line 694, ../sass/_medicos.scss */
 .doctor__name {
   font-weight: 500;
   font-size: 16px;
   color: #006737;
 }
-/* line 666, ../sass/_medicos.scss */
+/* line 700, ../sass/_medicos.scss */
 .doctor__experience, .doctor__specs {
   font-size: 10px;
 }
-/* line 670, ../sass/_medicos.scss */
+/* line 704, ../sass/_medicos.scss */
 .doctor__specs {
   width: 50%;
   line-height: 1.2;
   color: #2BB673;
 }
-/* line 675, ../sass/_medicos.scss */
+/* line 709, ../sass/_medicos.scss */
 .doctor__describe, .doctor__price {
   font-size: 9px;
 }
-/* line 679, ../sass/_medicos.scss */
+/* line 713, ../sass/_medicos.scss */
 .doctor__describe {
   margin: 10px 0;
   color: #6D6E71;
   line-height: 1.5;
 }
-/* line 684, ../sass/_medicos.scss */
+/* line 718, ../sass/_medicos.scss */
 .doctor__experience, .doctor__price {
   display: inline;
 }
-/* line 688, ../sass/_medicos.scss */
+/* line 722, ../sass/_medicos.scss */
 .doctor__experience {
   margin-right: 100px;
   color: #006737;
 }
-/* line 692, ../sass/_medicos.scss */
+/* line 726, ../sass/_medicos.scss */
 .doctor__price {
   color: #939598;
 }
-/* line 694, ../sass/_medicos.scss */
+/* line 728, ../sass/_medicos.scss */
 .doctor__price span {
   font-size: 14px;
   margin-left: 5px;
 }
 
-/* line 701, ../sass/_medicos.scss */
+/* line 735, ../sass/_medicos.scss */
 .rating {
   font-style: italic;
   color: #939598;
 }
-/* line 704, ../sass/_medicos.scss */
+/* line 738, ../sass/_medicos.scss */
 .rating-block {
   display: inline;
 }
-/* line 706, ../sass/_medicos.scss */
+/* line 740, ../sass/_medicos.scss */
 .rating-block:last-child {
   margin-left: 20px;
 }
-/* line 710, ../sass/_medicos.scss */
+/* line 744, ../sass/_medicos.scss */
 .rating__value {
   font-size: 26px;
 }
-/* line 713, ../sass/_medicos.scss */
+/* line 747, ../sass/_medicos.scss */
 .rating__name {
   top: -15px;
   font-size: 8px;
 }
-/* line 717, ../sass/_medicos.scss */
+/* line 751, ../sass/_medicos.scss */
 .rating__overall {
   top: -10px;
   font-size: 15px;
+}
+/* line 34, ../sass/_mixins.scss */
+.rating:hover {
+  color: #2BB673;
+}
+/* line 38, ../sass/_mixins.scss */
+.rating:active {
+  color: #acdde0;
 }
 
 /* line 3, ../sass/_registration_clinica.scss */
