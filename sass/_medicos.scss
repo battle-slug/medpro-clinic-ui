@@ -135,8 +135,8 @@
 			}
 			// Стили для кнопки общие
 			.btn {
-				width: 135px;
 				display: block;
+				width: 135px;
 				line-height: 44px;
 				text-align: center;
 				background: $green;
@@ -149,9 +149,25 @@
 					transform: skewX(-30deg);
 				}
 				// Для кнопки подтверждения
-				&-confirm {
-					width: 265px;
-					margin: 0 auto;
+				// &-confirm {
+				// 	width: 265px;
+				// 	margin: 0 auto;
+				// }
+				// Адская кривота и костыль
+				&:hover {
+					background: $darkgreen;
+
+					button {
+						background: $darkgreen;
+					}
+				}
+
+				&:active {
+					background: darken($cyan, 10%);
+
+					button {
+						background: darken($cyan, 10%);
+					}
 				}
 			}
 			// Форма
@@ -291,10 +307,10 @@
 				}
 				&__name {
 					position: relative;
-					.close-form {
-						margin-left: 100px;
-						@include font-color($font-bold, $font-13, $darkgreen);
-					}
+					// .close-form {
+					// 	margin-left: 100px;
+					// 	@include font-color($font-bold, $font-13, $darkgreen);
+					// }
 					.rating {
 						margin-left: auto;
 					}
@@ -316,22 +332,6 @@
 					margin: 50px auto 15px;
 				}
 			}
-		}
-		.selectbox {
-			// // @include flex-grow(1);
-			// width: $medicos-form-input-width;
-			// margin-right: 20px;
-			// // height: 33px;
-			// background-color: white;
-			// border: 1px solid $green;
-			// .sb-current {
-			// 	height: 33px;
-			// 	line-height: 33px;
-			// 	border: 0;
-			// }
-		}
-		.comment {
-			@include font-color($font-light, $font-12, $green);
 		}
 	}
 }
@@ -696,6 +696,7 @@
 		@include justify-content(space-between);
 		@include align-items(center);
 		@include font-color($font-medium, $font-16, $darkgreen);
+		cursor: pointer;
 	}
 	&__experience,
 	&__specs {
@@ -735,6 +736,7 @@
 .rating {
 	font-style: italic;
 	color: $light-grey;
+	cursor: pointer;
 	&-block {
 		display: inline;
 		&:last-child {

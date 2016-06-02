@@ -277,171 +277,6 @@ body {
 	}
 }
 
-// Поле с селектами-фильтрами
-// .select-search {
-//   @include display-flex;
-//   @include justify-content(space-between);
-// 	background: $white;
-// 	box-shadow: 0 0 0 1px $green;
-// 	padding: 15px 10px;
-// 	@include font-color($font-bold, $font-13, $green);
-//
-// 	.Select {
-// 		position: relative;
-// 		min-width: 110px;
-// 		line-height: 1.5;
-// 		margin-right: 10px;
-// 		background: $white;
-// 		cursor: pointer;
-// 		&:first-child,
-// 		&:nth-child(2) {
-// 			@include flex-grow(1);
-// 		}
-// 		&:last-child {
-// 			margin-right: 0;
-//
-// 			.Select-menu-outer {
-// 				width: 100%;
-// 			}
-// 		}
-// 		// handle disabled state
-// 		&.is-disabled > .Select-control {
-// 			// background-color: $select-input-bg-disabled;
-// 			// &:hover {
-// 			// 	box-shadow: none;
-// 			// }
-// 		}
-// 		&.is-disabled .Select-arrow-zone {
-// 			// cursor: default;
-// 			// pointer-events: none;
-// 		}
-// 		&-control {
-// 			position: relative;
-// 			@include display-flex;
-// 			box-shadow: 0 1px 0 0 $cyan;
-// 			&:hover {
-// 				box-shadow: 0 1px 0 0 $green;
-// 			}
-// 		}
-// 		// placeholder
-// 		& > &-control &-value,
-// 		&-placeholder {
-// 			position: absolute;
-// 			bottom: 0;
-// 			left: 0;
-// 			right: 0;
-// 			@include overflow(140px);
-// 		}
-// 		&-placeholder {
-// 			color: $light-grey;
-// 		}
-// 		// the <input> element users type in
-// 		&-input {
-// 			width: 100%;
-// 			outline: none;
-// 			& > input {
-// 				border: 0;
-// 				box-shadow: none;
-// 			}
-// 		}
-// 		// fake input
-// 		&-control:not(.is-searchable) > .Select-input {
-// 			// outline: none;
-// 		}
-// 		// loading indicator
-// 		&-loading-zone {
-//
-// 		}
-// 		&-loading {
-// 			// @include Select-spinner($select-loading-size, $select-loading-color-bg, $select-loading-color);
-// 			// vertical-align: middle;
-// 		}
-// 		&-arrow-zone,
-// 		&-clear-zone {
-// 			position: relative;
-// 			text-align: center;
-// 		}
-// 		// the little cross that clears the field
-// 		&-clear-zone {
-// 			// @include animation( Select-animation-fadeIn 200ms );
-// 			width: 15px; //Подгонка
-// 			&:hover:before {
-// 				color: $red;
-// 			}
-// 			&:before {
-// 				@include pseudo-icon("\f00d");
-// 				@include font($font-light, $font-12);
-// 				line-height: 1;
-// 				color: $light-grey;
-// 				top: 0;
-// 				left: 0;
-// 			}
-// 		}
-// 		&-clear {
-// 			display: none;
-// 		}
-// 		&--multi &-clear-zone {
-// 			// width: $select-clear-width;
-// 		}
-// 		// arrow indicator
-// 		&-arrow-zone {
-// 			// background: red;
-// 			padding-top: 2px; //Подгонка
-// 		}
-// 		&-arrow {
-// 			display: block;
-// 			width: 0;
-// 			height: 0;
-// 			border-top: 8px solid $green;
-// 			border-left: 4px solid transparent;
-// 			border-right: 4px solid transparent;
-// 		}
-// 		&-arrow-zone:hover > &-arrow,
-// 		.is-open &-arrow {}
-// 		// wrapper around the menu
-// 		&-menu-outer {
-// 			position: absolute;
-// 			margin-top: -1px;
-// 			top: 100%;
-// 			width: 150%;
-// 			z-index: 100;
-// 			border: 1px solid $green;
-// 			border-top: 1px solid $cyan;
-// 			background: $white;
-// 		}
-// 		// wrapper
-// 		&-menu {
-// 			max-height: 300px;
-// 			overflow-y: auto;
-// 		}
-// 		// options
-// 		&-noresults,
-// 		&-option {
-// 			color: $dark-grey-text;
-// 			padding: 5px 10px;
-// 		}
-// 		&-option {
-// 			cursor: pointer;
-// 			&.is-selected {
-// 				color: $green;
-// 			}
-// 			&.is-focused {
-// 				background-color: $green;
-// 				color: $white;
-// 			}
-// 			&.is-disabled {
-// 				// color: $select-option-disabled-color;
-// 				// cursor: default;
-// 			}
-// 		}
-// 		// no results
-// 		&-noresults {
-// 			color: lighten($light-grey, 10%); //Подгонка-эксперимент
-// 			cursor: default;
-// 		}
-// 	}
-// }
-
 input[type="checkbox"], input[type="radio"] {
 	@extend .invisible;
 }
@@ -521,6 +356,14 @@ textarea {
 	border: 0;
 	box-shadow: inset 0 0 0 1px $green; //Для рамки, которая не прибавляет лишних размеров
 	@include font-color($font-light, $font-13, $dark-grey-text);
+
+	&:hover {
+		box-shadow: inset 0 0 0 2px $green;
+	}
+
+	&:focus {
+		box-shadow: inset 0 0 0 2px $green;
+	}
 }
 
 input[type="text"],
