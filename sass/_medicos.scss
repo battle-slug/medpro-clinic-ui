@@ -143,9 +143,8 @@
 				transform: skewX(30deg);
 				@include font($font-bold, $font-19);
 				color: $white;
-				button {
-					border: 0;
-					background: $green;
+				border: 0;
+				div {
 					transform: skewX(-30deg);
 				}
 				// Для кнопки подтверждения
@@ -156,18 +155,9 @@
 				// Адская кривота и костыль
 				&:hover {
 					background: $darkgreen;
-
-					button {
-						background: $darkgreen;
-					}
 				}
-
 				&:active {
 					background: darken($cyan, 10%);
-
-					button {
-						background: darken($cyan, 10%);
-					}
 				}
 			}
 			// Форма
@@ -186,10 +176,8 @@
 						top: 0;
 						right: -5px; //Костыль
 					}
-
 					.add-edit {
-						margin: 0;
-						margin-bottom: 10px; //Подгонка по макету
+						margin: 0 0 10px; //Подгонка по макету
 						@include hover-active-text($red);
 					}
 				}
@@ -228,11 +216,9 @@
 						margin-right: 40px;
 						padding: 0 10px;
 						@extend .brd;
-
 						&-placeholder {
 							@include font-color($font-light, $font-13, $dark-grey-text);
 						}
-
 						&-input {
 							& > input {
 								line-height: inherit;
@@ -250,6 +236,14 @@
 						&-menu-outer {
 							left: 0;
 						}
+						&:hover {
+							box-shadow: inset 0 0 0 2px $green;
+							.Select-input {
+								& > input {
+									box-shadow: inset 0 2px 0 0 $green, inset 0 -2px 0 0 $green;
+								}
+							}
+						}
 					}
 					// Выбранные из селектбокса значения
 					.chosen-specs {
@@ -264,26 +258,21 @@
 							margin-bottom: 10px;
 							@extend .brd;
 							cursor: pointer;
-
 							&:last-child {
 								margin-right: 0;
 							}
-
 							&:hover {
 								box-shadow: inset 0 0 0 1px $red;
 								color: $red;
-
-								.Select-clear-zone{
+								.Select-clear-zone {
 									&:before {
 										color: $red;
 									}
 								}
 							}
-
 							span:not(.Select-clear-zone) {
 								padding-right: 5px;
 							}
-
 							.Select-clear-zone {
 								&:before {
 									color: $green;
@@ -399,17 +388,17 @@
 			// Подсказка по наведению на знак вопроса
 			.tip {
 				position: relative;
+				margin-left: 5px; //Подгонка, чтобы вопросик не прижимался к названию блока
 				i {
 					position: relative; //Нужно только, чтобы задать элементу z-index повыше
 					z-index: 110;
 					color: $cyan;
 					cursor: pointer;
-					margin-left: 3px; //Немного костыль, чтобы кружок в подсказке выглядел хорошо
+					margin-left: 5px; //Немного костыль, чтобы кружок в подсказке выглядел хорошо
 					&:hover {
 						color: $green;
 					}
 				}
-
 				&__text {
 					position: absolute;
 					z-index: 100;
@@ -424,7 +413,7 @@
 					display: none;
 				}
 				// При нажатии на знак вопроса показываем подсказку
-				&:focus{
+				&:focus {
 					outline: none;
 					i {
 						color: $green;
@@ -505,41 +494,51 @@
 		}
 	}
 }
-// Стили для расписания заканчиваются
+
 // Стили для календаря в форме
 .calendar {
 	@include display-flex;
 	@include flex-direction(column);
 	@include justify-content(space-between);
-	width: 360px;
+	width: $calendar-width;
 	padding: 10px;
 	background: $white;
 	@include font($font-bold, $font-14);
 	box-shadow: 0 0 0 1px $cyan;
-	.describe-top {
+	// Фон для занятого дня
+	.busy {
+		background-color: $red;
+		cursor: default;
+	}
+	// Фон для выбранного дня
+	.chosen {
+		background-color: $darkgreen;
+	}
+	&__title {
 		@include font-color($font-medium, $font-16, $darkgreen);
 		text-transform: uppercase;
 		text-align: center;
 	}
-	.legend > span,
-	.month,
-	.title {
+	&-legend > span,
+	&-month,
+	&__caption {
 		color: $green;
 	}
-	.legend > span,
-	.title {
+	&-legend > span,
+	&__caption {
 		@include font($font-light, $font-12);
 	}
-	.month {
+	&-month {
 		position: relative;
 		min-width: 30%;
 		margin: 0 auto;
 		text-align: center;
 		line-height: 3;
 		cursor: pointer;
-		&:after,
-		&:before {
-			@extend .mixin-pseudo;
+		&__arrow-left,
+		&__arrow-right {
+			display: block;
+			position: absolute;
 			width: 0;
 			height: 0;
 			top: 15px; //Подгонка
@@ -547,94 +546,84 @@
 			border-bottom: 6px solid transparent;
 			cursor: pointer;
 		}
-		&:before {
+		&__arrow-left {
 			left: 0;
 			border-right: 7px solid $green;
 		}
-		&:after {
+		&__arrow-right {
 			right: 0;
 			border-left: 7px solid $green;
 		}
 	}
-	.days {
+	&-week {
 		@include display-flex;
 		@include justify-content(space-between);
 		@include flex-wrap(wrap);
-		.day {
-			width: 47px;
+		&__day {
+			width: $calendar-item-width;
 			height: 40px;
-			color: $white;
-			background-color: $grey;
-			margin-bottom: 2px; //Подгонка для красивых внешних отступов каждой ячейки
-			text-align: right;
+			margin-bottom: ($calendar-width - 10*2 - $calendar-item-width*7)/6; //Расчет ниже
 			padding-right: 5px;
 			padding-top: 40px - $font-14 - 5px; //Из высоты блока вычитаем размер шрифта и отступ снизу
+			text-align: right;
+			color: $white;
+			background: $grey;
 			cursor: pointer;
-			&.red {
-				background-color: $red;
-			}
-			&.green {
-				background-color: $darkgreen;
-			}
 		}
 	}
-	.times {
+	&__caption {
+		line-height: 3;
+	}
+	&-times {
 		@include display-flex;
-		@include flex-direction(column);
-		.title {
-			margin: 10px 0;
+		@include flex-wrap(wrap);
+		&.block-1 {
+			@include justify-content(space-between);
+			width: 100%;
 		}
-		.times-container {
-			@include display-flex;
-			@include justify-content(flex-start);
-			@include flex-wrap(wrap);
-			//Почти ничего не исправляла тут, поэтому адовые костыли, надо всю логику переделать в этом блоке
-			.time {
-				position: relative;
-				@include font-color($font-light, $font-8, $black);
-				width: 47px; //Исправлена ширина
-				height: 32px;
-				line-height: 45px;
-				cursor: pointer;
-				margin-right: 1.5px; //Подгонка
-				&:before {
-					@extend .mixin-pseudo;
-					height: 15px;
-					width: inherit;
-					background-color: $grey;
-					top: 0;
-					left: 0;
+		&.block-2 {
+			.calendar-times__time {
+				//Чтобы получить правильный отступ справа, вычитаем из ширины календаря внутренние отступы, затем сумму ширин всех элементов внутри таблицы и делим на кол-во промежутков
+				margin-right: ($calendar-width - 10*2 - $calendar-item-width*7)/6;
+			}
+		}
+		&__time {
+			margin-bottom: 5px;
+			.status {
+				width: $calendar-item-width;
+				height: 15px;
+				background: $grey;
+
+				// Кривота
+				&.busy {
+					@extend .busy;
 				}
-				&.bred:before {
-					background-color: $red;
-				}
+			}
+			.period {
+				@include font-color($font-light, $font-8, $dark-grey-edit);
+				line-height: 2;
 			}
 		}
 	}
-	.legend {
+	&-legend {
+		@include display-flex;
+		@include justify-content(flex-end);
 		margin-top: 10px;
 		text-align: right;
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(flex-end);
 		span {
 			margin-left: 25px;
 			position: relative;
 			padding-right: 15px;
 		}
-
-		.chosen {
+		&__chosen {
 			color: $darkgreen;
 		}
-
-		.busy {
+		&__busy {
 			color: $red;
 		}
-
-		.empty {
+		&__empty {
 			color: $grey;
 		}
-
 		span:after {
 			@extend .mixin-pseudo;
 			right: 0;
@@ -642,18 +631,17 @@
 			height: 7px;
 			top: 5px;
 		}
-		.chosen:after {
+		&__chosen:after {
 			background-color: $darkgreen;
 		}
-		.busy:after {
+		&__busy:after {
 			background-color: $red;
 		}
-		.empty:after {
+		&__empty:after {
 			background-color: $grey;
 		}
 	}
 }
-// Стили для календаря в форме заканчиваются
 // Блок доктора
 .doctor {
 	@include display-flex;
@@ -690,7 +678,6 @@
 		@include justify-content(space-between);
 		line-height: 1.5;
 	}
-
 	&__name {
 		@include display-flex;
 		@include justify-content(space-between);

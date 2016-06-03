@@ -285,7 +285,8 @@
 
 						<div class="medicos-form__item">
 							<label for="3">Informação</label>
-							<textarea id="3" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
+							<textarea id="3" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
 						</div>
 
 						<div class="medicos-form__item">
@@ -521,7 +522,7 @@
 						<!-- Правый блок -->
 						<div class="schedule-block schedule-block-right">
 							<div class="schedule-block-title">
-								<span>Semana par</span>
+								<span>Semana impar</span>
 								<!-- Прописываем tabindex, чтобы работал focus на элементе -->
 								<a class="tip" tabindex="0">
 									<i class="fa fa-question-circle" aria-hidden="true"></i>
@@ -700,82 +701,132 @@
 						</div>
 						<!-- Для календаря -->
 						<div class="calendar">
-							<div class="describe-top">o seu calendário terá este aspeto</div>
-							<!-- <div class="top"> -->
-							<!-- <div class="title">Calendário</div> -->
-							<div class="month">Outobro</div>
-							<!-- <div class="year">2015</div> -->
-							<!-- </div> -->
-
-							<div class="days">
-								<div class="day">1</div>
-								<div class="day">2</div>
-								<div class="day red">3</div>
-								<div class="day red">4</div>
-								<div class="day red">5</div>
-								<div class="day red">6</div>
-								<div class="day red">7</div>
-								<div class="day red">8</div>
-								<div class="day red">9</div>
-								<div class="day red">10</div>
-								<div class="day red">11</div>
-								<div class="day red">12</div>
-								<div class="day">13</div>
-								<div class="day red">14</div>
-								<div class="day">15</div>
-								<div class="day red">16</div>
-								<div class="day red">17</div>
-								<div class="day red">18</div>
-								<div class="day green">19</div>
-								<div class="day red">20</div>
-								<div class="day">21</div>
-								<div class="day">22</div>
-								<div class="day">23</div>
-								<div class="day red">24</div>
-								<div class="day red">25</div>
-								<div class="day red">26</div>
-								<div class="day red">27</div>
-								<div class="day">28</div>
-								<div class="day">29</div>
-								<div class="day red">30</div>
-								<div class="day red">31</div>
-								<div class="day red">1</div>
-								<div class="day red">2</div>
-								<div class="day red">3</div>
-								<div class="day red">4</div>
+							<div class="calendar__title">o seu calendário terá este aspeto</div>
+							<div class="calendar-month">
+								<span class="calendar-month__arrow-left"></span>
+								<span class="calendar-month__value">Outobro</span>
+								<span class="calendar-month__arrow-right"></span>
 							</div>
 
-							<div class="times">
-								<div class="title">Horário</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">Seg</div>
+								<div class="calendar-week__day">Ter</div>
+								<div class="calendar-week__day">Qua</div>
+								<div class="calendar-week__day">Qui</div>
+								<div class="calendar-week__day">Sex</div>
+								<div class="calendar-week__day">Sáb</div>
+								<div class="calendar-week__day">Dom</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">1</div>
+								<div class="calendar-week__day">2</div>
+								<div class="calendar-week__day busy">3</div>
+								<div class="calendar-week__day busy">4</div>
+								<div class="calendar-week__day busy">5</div>
+								<div class="calendar-week__day busy">6</div>
+								<div class="calendar-week__day busy">7</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day busy">8</div>
+								<div class="calendar-week__day busy">9</div>
+								<div class="calendar-week__day busy">10</div>
+								<div class="calendar-week__day busy">11</div>
+								<div class="calendar-week__day busy">12</div>
+								<div class="calendar-week__day chosen">13</div>
+								<div class="calendar-week__day busy">14</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">15</div>
+								<div class="calendar-week__day busy">16</div>
+								<div class="calendar-week__day busy">17</div>
+								<div class="calendar-week__day busy">18</div>
+								<div class="calendar-week__day busy">19</div>
+								<div class="calendar-week__day busy">20</div>
+								<div class="calendar-week__day">21</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">22</div>
+								<div class="calendar-week__day">23</div>
+								<div class="calendar-week__day busy">24</div>
+								<div class="calendar-week__day busy">25</div>
+								<div class="calendar-week__day busy">26</div>
+								<div class="calendar-week__day busy">27</div>
+								<div class="calendar-week__day">28</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">29</div>
+								<div class="calendar-week__day busy">30</div>
+								<div class="calendar-week__day busy">31</div>
+								<div class="calendar-week__day busy">1</div>
+								<div class="calendar-week__day busy">2</div>
+								<div class="calendar-week__day busy">3</div>
+								<div class="calendar-week__day busy">4</div>
+							</div>
 
-								<div class="times-container">
-									<div class="time">8.00-9.00</div>
-									<div class="time bred">9.00-10.00</div>
-									<div class="time bred">10.00-11.00</div>
-									<div class="time">11.00-12.00</div>
-									<div class="time">12.00-13.00</div>
-									<div class="time bred">14.00-15.00</div>
-									<div class="time">15.00-16.00</div>
-									<div class="time bred">16.00-17.00</div>
-									<div class="time">17.00-18.00</div>
-									<div class="time bred">18.00-19.00</div>
-									<div class="time">19.00-20.00</div>
-									<div class="time">20.00-20.30</div>
+							<div class="calendar__caption">Horário</div>
+							<div class="calendar-times">
+								<div class="calendar-times block-1">
+									<div class="calendar-times__time">
+										<div class="status"></div>
+										<div class="period">8.00-9.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status busy"></div>
+										<div class="period">9.00-10.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status busy"></div>
+										<div class="period">10.00-11.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status"></div>
+										<div class="period">11.00-12.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status"></div>
+										<div class="period">12.00-13.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status busy"></div>
+										<div class="period">14.00-15.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status"></div>
+										<div class="period">15.00-16.00</div>
+									</div>
+								</div>
+								<div class="calendar-times block-2">
+									<div class="calendar-times__time">
+										<div class="status busy"></div>
+										<div class="period">16.00-17.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status"></div>
+										<div class="period">17.00-18.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status busy"></div>
+										<div class="period">18.00-19.00</div>
+									</div>
+									<div class="calendar-times__time">
+										<div class="status"></div>
+										<div class="period">19.00-20.00</div>
+									</div>
 								</div>
 							</div>
 
-							<div class="legend">
-								<span class="chosen">A sua marcação</span>
-								<span class="busy">Ocupado</span>
-								<span class="empty">Vasio</span>
+							<div class="calendar-legend">
+								<span class="calendar-legend__chosen">A sua marcação</span>
+								<span class="calendar-legend__busy">Ocupado</span>
+								<span class="calendar-legend__empty">Vasio</span>
 							</div>
 						</div>
 					</div>
 					<!-- Расписание заканчивается здесь -->
 
-					<a class="btn medicos-form__btn medicos-form__btn--schedule-open">
-						<button>Adicionar</button>
-					</a>
+					<button class="btn medicos-form__btn medicos-form__btn--schedule-open">
+						<div>Adicionar</div>
+					</button>
 				</form>
 
 				<!-- Доктор_краткая информация -->
@@ -802,7 +853,8 @@
 							</div>
 						</div>
 						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
+						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
 						<div class="doctor__experience">esperiência 33 anos</div>
 						<div class="doctor__price">Preço:<span>49 €</span></div>
 						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
@@ -928,7 +980,8 @@
 
 						<div class="medicos-form__item">
 							<label for="8">Informação</label>
-							<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
+							<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
 						</div>
 
 						<div class="medicos-form__item">
@@ -984,9 +1037,9 @@
 							</div>
 						</div>
 
-						<a class="btn medicos-form__btn">
-							<button>Guardar</button>
-						</a>
+						<button class="btn medicos-form__btn">
+							<div>Guardar</div>
+						</button>
 					</div>
 				</form>
 
