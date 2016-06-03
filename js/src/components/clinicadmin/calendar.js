@@ -91,8 +91,9 @@ var Calendar = React.createClass({
             leftArr = <LeftArrowEmpty />
         }
 
-        return <div id="calendar">
-            <div className="top">
+        return <div className="calendar">
+            <div className="describe-top">o seu calendário terá este aspeto</div>
+            <div className="month">
                 {leftArr}
                 <span className="outobro">{this.renderMonthLabel()}</span>
                 <span className="outobro_after" onClick={this.next}></span>
@@ -107,9 +108,9 @@ var Calendar = React.createClass({
                    selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
 
             <div className="legend">
-                <span className="marca">A sua marcação</span>
-                <span className="ocupado">Ocupado</span>
-                <span className="vasio">Vasio</span>
+                <span className="chosen">A sua marcação</span>
+                <span className="busy">Ocupado</span>
+                <span className="empty">Vasio</span>
             </div>
         </div>;
     },
@@ -173,9 +174,7 @@ var Times = React.createClass({
                 <span className="title">Horário</span>
 
                 <div className="times-container">
-                    <div className="row">
                         {hourNodes}
-                    </div>
                 </div>
             </div>
         );

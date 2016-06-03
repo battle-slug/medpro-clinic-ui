@@ -113,7 +113,7 @@ var DayList = React.createClass({
 
 
 var Day = React.createClass({
-    
+
     getInitialState: function () {
 
         return ({
@@ -495,17 +495,19 @@ var Horario = React.createClass({
                     </div>
 
                     <div className="schedule-block schedule-block-left">
-                        <div className="schedule-block__title"><span>Semana par</span><i
-                            className="fa fa-question-circle"
-                            aria-hidden="true"></i></div>
+                        <div className="schedule-block-title"><span>Semana par</span><a className="tip" tabIndex="0">
+                            <i className="fa fa-question-circle" aria-hidden="true"></i>
+                            <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+                        </a></div>
                         <IntervalLabels/>
                         <DayList even={true} {...this.props}/>
                     </div>
 
                     <div className="schedule-block schedule-block-right">
-                        <div className="schedule-block__title"><span>Semana impar</span><i
-                            className="fa fa-question-circle"
-                            aria-hidden="true"></i></div>
+                        <div className="schedule-block-title"><span>Semana impar</span><a className="tip" tabIndex="0">
+                            <i className="fa fa-question-circle" aria-hidden="true"></i>
+                            <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+                        </a></div>
                         <IntervalLabels/>
                         <DayList even={false} {...this.props}/>
                     </div>

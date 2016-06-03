@@ -181,11 +181,10 @@ var MyDoctorEditSharedComponent = React.createClass({
 
                         <div className="medicos-form-options">
 
-
                             <div className="medicos-form__item medicos-form-options__item">
                                 <input type="checkbox" id={"check1"+this.props.data.doctorprofile_id}
                                        name="medicos-form-checkbox"
-                                       defaultChecked={this.props.data.home}
+                                       checked={this.props.data.home}
                                        onChange={this.addFieldToNewDoctor.bind(this, 'home')}/>
                                 <label htmlFor={"check1"+this.props.data.doctorprofile_id}>Atendimento ao
                                     domicilio</label>
@@ -203,7 +202,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                             <div className="medicos-form__item medicos-form-options__item">
                                 <input type="checkbox" id={"check3"+this.props.data.doctorprofile_id}
                                        name="medicos-form-checkbox"
-                                       сhecked={this.props.data.stateName ==='ACTIVE'}
+                                       checked={this.props.data.stateName ==='ACTIVE'}
                                        onChange={this.addFieldToNewDoctor.bind(this, 'stateName')}/>
                                 <label htmlFor={"check3"+this.props.data.doctorprofile_id}>Mostrar na perquisa</label>
 
