@@ -512,11 +512,9 @@ var Horario = React.createClass({
                         <DayList even={false} {...this.props}/>
                     </div>
 
-                    <div className="calendar">
                         <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
                                   doctor_id={1} clinic_id={1}
                                   selected={moment().startOf("day")}/>
-                    </div>
                 </div>
             </div>
         );
