@@ -505,6 +505,10 @@
 	background: $white;
 	@include font($font-bold, $font-14);
 	box-shadow: 0 0 0 1px $cyan;
+	// Оформление сегодняшнего дня
+	.today {
+		box-shadow: inset 0 0 0 2px $darkgreen;
+	}
 	// Фон для занятого дня
 	.busy {
 		background-color: $red;
@@ -513,7 +517,18 @@
 	// Фон для выбранного дня
 	.chosen {
 		background-color: $darkgreen;
+
+		&.today {
+			box-shadow: inset 0 0 0 2px darken($grey, 60%);
+		}
 	}
+
+	// Дни предыдущего или следующего месяца
+	.another-month {
+		opacity: 0.5;
+		cursor: default;
+	}
+
 	&__title {
 		@include font-color($font-medium, $font-16, $darkgreen);
 		text-transform: uppercase;
@@ -530,7 +545,7 @@
 	}
 	&-month {
 		position: relative;
-		min-width: 30%;
+		min-width: 40%;
 		margin: 0 auto;
 		text-align: center;
 		line-height: 3;
@@ -562,7 +577,7 @@
 		&__day {
 			width: $calendar-item-width;
 			height: 40px;
-			margin-bottom: ($calendar-width - 10*2 - $calendar-item-width*7)/6; //Расчет ниже
+			margin-bottom: ($calendar-width - 10*2 - $calendar-item-width*7)/6; //Для равномерных отступов по бокам каждого дня
 			padding-right: 5px;
 			padding-top: 40px - $font-14 - 5px; //Из высоты блока вычитаем размер шрифта и отступ снизу
 			text-align: right;
@@ -572,23 +587,17 @@
 		}
 	}
 	&__caption {
+		text-align: center;
 		line-height: 3;
 	}
 	&-times {
 		@include display-flex;
 		@include flex-wrap(wrap);
-		&.block-1 {
-			@include justify-content(space-between);
-			width: 100%;
-		}
-		&.block-2 {
-			.calendar-times__time {
-				//Чтобы получить правильный отступ справа, вычитаем из ширины календаря внутренние отступы, затем сумму ширин всех элементов внутри таблицы и делим на кол-во промежутков
-				margin-right: ($calendar-width - 10*2 - $calendar-item-width*7)/6;
-			}
-		}
+		@include justify-content(center);
 		&__time {
 			margin-bottom: 5px;
+			margin-right: ($calendar-width - 10*2 - $calendar-item-width*7)/6;
+			cursor: pointer;
 			.status {
 				width: $calendar-item-width;
 				height: 15px;
