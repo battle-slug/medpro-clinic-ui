@@ -158,21 +158,6 @@
 							</div>
 						</div>
 
-						<!-- <div class="selectbox specs">
-						<input type="hidden" name="specs-val" id="specs-val" value="">
-						<label>Especialidade:&nbsp;</label>
-						<div class="sb">
-						<div class="sb-current"></div>
-						<div class="sb-items sb-close">
-						<div class="sb-item" data-value="1">Anatomia Patológica</div>
-						<div class="sb-item" data-value="2">Angiografia</div>
-						<div class="sb-item" data-value="3">Biópsias</div>
-						<div class="sb-item" data-value="4">Cardiologia</div>
-						<div class="sb-item" data-value="5">Cardiologia Pediátrica</div>
-					</div>
-				</div>
-			</div> -->
-
 					</div>
 				</div>
 			</div>
@@ -203,6 +188,10 @@
 						</div>
 
 						<div class="medicos-form__item">
+							<label class="or">ou</label>
+						</div>
+
+						<div class="medicos-form__item">
 							<label for="111">Escreve o nome</label>
 							<input type="text" id="111" placeholder="Do something">
 						</div>
@@ -215,8 +204,11 @@
 						<div class="medicos-form__item medicos-form__image">
 							<label>Imagem</label>
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
-							<input type="file" id="2">
-							<label for="2">Escolher imagem</label>
+							<div class="upload-image">
+								<input type="file" id="2">
+								<label for="2">Escolher imagem</label>
+								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
+							</div>
 						</div>
 
 						<!-- Чекбоксы в форме -->
@@ -328,6 +320,10 @@
 							<input type="text" id="7" placeholder="Do something">
 						</div>
 					</div>
+
+					<!-- По клику на ссылку показываем расписание -->
+					<input type="checkbox" id="show-schedule" class="show-schedule-input">
+					<label for="show-schedule" class="show-schedule-label"></label>
 
 					<!-- Расписание начинается тут -->
 					<div class="schedule">
@@ -820,7 +816,7 @@
 					</div>
 					<!-- Расписание заканчивается здесь -->
 
-					<button class="btn medicos-form__btn medicos-form__btn--schedule-open">
+					<button class="btn medicos-form__btn">
 						<div>Adicionar</div>
 					</button>
 				</form>
@@ -866,19 +862,8 @@
 						</a>
 
 						<div class="medicos-form__item medicos-form__name">
-							<!-- <a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a> -->
-							<label>Escolher nome</label>
-							<!-- Селект -->
-							<div class="Select Select--single is-focused is-open is-searchable">
-								<div class="Select-control">
-									<div class="Select-placeholder">Select...</div>
-									<div class="Select-input" style="display: inline-block;">
-										<input style="width: 5px; box-sizing: content-box;">
-										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-									</div>
-									<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
-								</div>
-							</div>
+							<label>Tiago Pereira</label>
+							<a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a>
 							<div class="rating">
 								<div class="rating-block">
 									<sup class="rating__name">Rating</sup>
@@ -892,21 +877,14 @@
 							</div>
 						</div>
 
-						<div class="medicos-form__item">
-							<label for="111">Escreve o nome</label>
-							<input type="text" id="111" placeholder="Do something">
-						</div>
-
-						<div class="medicos-form__item">
-							<label for="121">Escreve o apelido</label>
-							<input type="text" id="121" placeholder="Do something">
-						</div>
-
 						<div class="medicos-form__item medicos-form__image">
 							<label>Imagem</label>
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
-							<input type="file" id="13">
-							<label for="13">Escolher imagem</label>
+							<div class="upload-image">
+								<input type="file" id="13">
+								<label for="13">Escolher imagem</label>
+								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
+							</div>
 						</div>
 
 						<!-- Чекбоксы в форме -->
@@ -1016,8 +994,503 @@
 							<label for="12">Preço</label>
 							<input type="text" id="12" placeholder="Do something">
 						</div>
+					</div>
 
-						<div class="medicos-form__item">
+					<!-- По клику на ссылку показываем расписание -->
+					<input type="checkbox" id="show-schedule-edit" class="show-schedule-input">
+					<label for="show-schedule-edit" class="show-schedule-label"></label>
+
+					<!-- Расписание начинается тут -->
+					<div class="schedule">
+						<!-- Блок инфо -->
+						<div class="schedule-info">
+							<div class="schedule-info__title">Hórario</div>
+							<div class="schedule-info__text">Hoje está quinta-feira 05 de maio 2016. Esta semama é SEMANA IMPAR</div>
+						</div>
+						<!-- Левый блок -->
+						<div class="schedule-block schedule-block-left">
+							<div class="schedule-block-title">
+								<span>Semana par</span>
+								<!-- Прописываем tabindex, чтобы работал focus на элементе -->
+								<a class="tip" tabindex="0">
+									<i class="fa fa-question-circle" aria-hidden="true"></i>
+									<span class="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+								</a>
+
+							</div>
+							<!-- Строка с подписями к input -->
+							<div class="schedule-block-labels">
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">
+									<div>Inicio</div>
+								</div>
+								<div class="schedule-block__item">
+									<div>Fim</div>
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<div>Intervalo</div>
+								</div>
+								<div class="schedule-block__item">
+									<div>Inicio do intervalo</div>
+								</div>
+								<div class="schedule-block__item">
+									<div>Fim do intervalo</div>
+								</div>
+								<div class="schedule-block__btn"></div>
+							</div>
+							<!-- Первый день недели -->
+							<div class="schedule-block-day">
+								<label class="schedule-block-day__title" for="seg-inicio-left">Seg</label>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio" id="seg-inicio-left">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim" id="seg-fim-left">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval" id="seg-interval-left">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval" id="seg-inicio-interval-left">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim" id="seg-fim-interval-left">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Время_строка-1 -->
+							<div class="schedule-block-time disabled">
+								<!-- Добавлен класс для недоступной строки -->
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">8.00</div>
+								<div class="schedule-block__item">18.30</div>
+								<div class="schedule-block__item schedule-block__item-interval">30 min</div>
+								<div class="schedule-block__item">10.00</div>
+								<div class="schedule-block__item">10.30</div>
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+							<!-- Время_строка-2 -->
+							<div class="schedule-block-time">
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">8.00</div>
+								<div class="schedule-block__item">18.30</div>
+								<div class="schedule-block__item schedule-block__item-interval">60 min</div>
+								<div class="schedule-block__item">13.00</div>
+								<div class="schedule-block__item">14.00</div>
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+							<!-- Время_строка-3 -->
+							<div class="schedule-block-time schedule-block-time--no-border">
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">8.00</div>
+								<div class="schedule-block__item">18.30</div>
+								<div class="schedule-block__item schedule-block__item-interval">60 min</div>
+								<div class="schedule-block__item">13.00</div>
+								<div class="schedule-block__item">14.00</div>
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+							<!-- Второй день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Ter</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Третий день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Qua</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Четвертый день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Qui</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Пятый день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Sex</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Шестой день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Sab</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+						</div>
+						<!-- Правый блок -->
+						<div class="schedule-block schedule-block-right">
+							<div class="schedule-block-title">
+								<span>Semana impar</span>
+								<!-- Прописываем tabindex, чтобы работал focus на элементе -->
+								<a class="tip" tabindex="0">
+									<i class="fa fa-question-circle" aria-hidden="true"></i>
+									<span class="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+								</a>
+							</div>
+							<div class="schedule-block-labels">
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">
+									<div>Inicio</div>
+								</div>
+								<div class="schedule-block__item">
+									<div>Fim</div>
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<div>Intervalo</div>
+								</div>
+								<div class="schedule-block__item">
+									<div>Inicio do intervalo</div>
+								</div>
+								<div class="schedule-block__item">
+									<div>Fim do intervalo</div>
+								</div>
+								<div class="schedule-block__btn"></div>
+							</div>
+							<!-- Первый день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Seg</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio" id="seg-inicio-right">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim" id="seg-fim-right">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval" id="seg-interval-right">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval" id="seg-inicio-interval-right">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim" id="seg-fim-interval-right">
+								</div>
+								<a href="" class="schedule-block__item schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Время_строка-1 -->
+							<div class="schedule-block-time">
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">8.00</div>
+								<div class="schedule-block__item">18.30</div>
+								<div class="schedule-block__item schedule-block__item-interval">30 min</div>
+								<div class="schedule-block__item">10.00</div>
+								<div class="schedule-block__item">10.30</div>
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+							<!-- Время_строка-2 -->
+							<div class="schedule-block-time">
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">8.00</div>
+								<div class="schedule-block__item">18.30</div>
+								<div class="schedule-block__item schedule-block__item-interval">60 min</div>
+								<div class="schedule-block__item">13.00</div>
+								<div class="schedule-block__item">14.00</div>
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+							<!-- Время_строка-3 -->
+							<div class="schedule-block-time schedule-block-time--no-border">
+								<div class="schedule-block-day__title"></div>
+								<div class="schedule-block__item">8.00</div>
+								<div class="schedule-block__item">18.30</div>
+								<div class="schedule-block__item schedule-block__item-interval">30 min</div>
+								<div class="schedule-block__item">16.00</div>
+								<div class="schedule-block__item">16.30</div>
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+							<!-- Второй день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Ter</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Третий день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Qua</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Четвертый день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Qui</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Пятый день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Sex</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Шестой день недели -->
+							<div class="schedule-block-day">
+								<div class="schedule-block-day__title">Sab</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<div class="schedule-block__item schedule-block__item-interval">
+									<input type="text" name="interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="inicio-interval">
+								</div>
+								<div class="schedule-block__item">
+									<input type="text" name="fim">
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+						</div>
+						<!-- Для календаря -->
+						<div class="calendar">
+							<div class="calendar__title">o seu calendário terá este aspeto</div>
+							<div class="calendar-month">
+								<span class="calendar-month__arrow-left"></span>
+								<span class="calendar-month__value">Outobro</span>
+								<span class="calendar-month__arrow-right"></span>
+							</div>
+
+							<div class="calendar-week">
+								<div class="calendar-week__day">Seg</div>
+								<div class="calendar-week__day">Ter</div>
+								<div class="calendar-week__day">Qua</div>
+								<div class="calendar-week__day">Qui</div>
+								<div class="calendar-week__day">Sex</div>
+								<div class="calendar-week__day">Sáb</div>
+								<div class="calendar-week__day">Dom</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day today">1</div>
+								<div class="calendar-week__day">2</div>
+								<div class="calendar-week__day busy">3</div>
+								<div class="calendar-week__day busy">4</div>
+								<div class="calendar-week__day busy">5</div>
+								<div class="calendar-week__day busy">6</div>
+								<div class="calendar-week__day busy">7</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day busy">8</div>
+								<div class="calendar-week__day busy">9</div>
+								<div class="calendar-week__day busy">10</div>
+								<div class="calendar-week__day busy">11</div>
+								<div class="calendar-week__day busy">12</div>
+								<div class="calendar-week__day chosen today">13</div>
+								<div class="calendar-week__day busy">14</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">15</div>
+								<div class="calendar-week__day busy">16</div>
+								<div class="calendar-week__day busy">17</div>
+								<div class="calendar-week__day busy">18</div>
+								<div class="calendar-week__day busy">19</div>
+								<div class="calendar-week__day busy">20</div>
+								<div class="calendar-week__day">21</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">22</div>
+								<div class="calendar-week__day">23</div>
+								<div class="calendar-week__day busy">24</div>
+								<div class="calendar-week__day busy">25</div>
+								<div class="calendar-week__day busy">26</div>
+								<div class="calendar-week__day busy">27</div>
+								<div class="calendar-week__day">28</div>
+							</div>
+							<div class="calendar-week">
+								<div class="calendar-week__day">29</div>
+								<div class="calendar-week__day busy today">30</div>
+								<div class="calendar-week__day busy">31</div>
+								<div class="calendar-week__day busy another-month">1</div>
+								<div class="calendar-week__day busy another-month">2</div>
+								<div class="calendar-week__day busy another-month">3</div>
+								<div class="calendar-week__day busy another-month">4</div>
+							</div>
+
+							<div class="calendar__caption">Horário</div>
+							<div class="calendar-times">
+								<div class="calendar-times__time">
+									<div class="status"></div>
+									<div class="period">8.00-9.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status busy"></div>
+									<div class="period">9.00-10.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status busy"></div>
+									<div class="period">10.00-11.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status"></div>
+									<div class="period">11.00-12.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status"></div>
+									<div class="period">12.00-13.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status busy"></div>
+									<div class="period">14.00-15.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status"></div>
+									<div class="period">15.00-16.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status busy"></div>
+									<div class="period">16.00-17.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status"></div>
+									<div class="period">17.00-18.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status busy"></div>
+									<div class="period">18.00-19.00</div>
+								</div>
+								<div class="calendar-times__time">
+									<div class="status"></div>
+									<div class="period">19.00-20.00</div>
+								</div>
+							</div>
+
+							<div class="calendar-legend">
+								<span class="calendar-legend__chosen">A sua marcação</span>
+								<span class="calendar-legend__busy">Ocupado</span>
+								<span class="calendar-legend__empty">Vasio</span>
+							</div>
+						</div>
+					</div>
+
+					<!-- <div class="medicos-form__item">
 							<label>Hórario</label>
 							<div class="Select Select--single is-searchable">
 								<div class="Select-control">
@@ -1031,12 +1504,11 @@
 									</span>
 								</div>
 							</div>
-						</div>
+						</div> -->
 
-						<button class="btn medicos-form__btn">
-							<div>Guardar</div>
-						</button>
-					</div>
+					<button class="btn medicos-form__btn">
+						<div>Guardar</div>
+					</button>
 				</form>
 
 				<!-- Доктор_краткая информация -->
