@@ -18,8 +18,8 @@ var MyDoctorsContainer = React.createClass({
         return (
 
             <div className="div_medicos">
-                <div className="shadow-layer invisible" id="spinner"><i className="fa fa-spinner fa-pulse fa-3x fa-fw"></i></div>
                 <Tabs history={this.context.history} {...this.props}/>
+
                 <div className="content brd">
                     <div className="header">
                         <div className="row1">

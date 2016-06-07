@@ -111,9 +111,13 @@ var MyDoctorEditSharedComponent = React.createClass({
     },
 
     addFieldToNewDoctor(fieldName, event) {
-
-        if (fieldName === 'kids' || fieldName === 'home' || fieldName === 'stateName') {
+        console.log("addFieldToNewDoctor event: ", event);
+        if (fieldName === 'kids' || fieldName === 'home') {
             var value = event.target.checked;
+        }
+        else if (fieldName === 'stateName') {
+            var value;
+            event.target.checked ? value = 'ACTIVE' : 'inactive'
         }
         else {
             var value = event.target.value.trim();
@@ -133,8 +137,10 @@ var MyDoctorEditSharedComponent = React.createClass({
 
 
     handleSaveButtonClick: function () {
+        var el = document.getElementById("spinner");
+        el.classList.remove("invisible");
         var tokenValue = $("meta[name='_csrf']").attr("content");
-        console.log("handleSaveButtonClick ", JSON.stringify(this.props.data));
+        //console.log("handleSaveButtonClick ", JSON.stringify(this.props.data));
         $.ajax({
             url: "/api/saveDoctor",
             dataType: 'json',
@@ -148,9 +154,12 @@ var MyDoctorEditSharedComponent = React.createClass({
             cache: false,
             success: function (data) {
 
+                el.classList.add("invisible");
+                console.log("Save doctor success!", data)
             }.bind(this),
             error: function (xhr, status, err) {
-                console.error(this.props.url, status, err.toString());
+                el.classList.add("invisible");
+                console.error(this.url, status, err.toString(), xhr);
             }.bind(this)
         });
     },
@@ -169,10 +178,11 @@ var MyDoctorEditSharedComponent = React.createClass({
         console.log("render, this.props.data: ", this.props.data);
         return (
             <div>
-                <form className="medicos-form" encType="multipart/form-data">
+                <div className="medicos-form">
                     <div className="wrapper">
-                        <div className="medicos-form__item">
-                            <a onClick={this.props.handleShowClick} className="add">{this.props.hideFormSign}</a>
+                        <div className="add-edit">
+                            <i className="fa fa-pencil" aria-hidden="true"></i>
+                            <span onClick={this.props.handleShowClick} className="add">{this.props.hideFormSign}</span>
 
                         </div>
 
@@ -217,7 +227,9 @@ var MyDoctorEditSharedComponent = React.createClass({
                                     options={this.props.optionsSpec}
                                     onChange={this.updateSpecValue}
                                     searchable={this.state.searchable}
-                                    placeholder="enter speciality"/>
+                                    placeholder="enter speciality"
+
+                                />
 
                             {this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length === 0 ?
                                 <div className="comment" style={redText}>No
@@ -226,21 +238,18 @@ var MyDoctorEditSharedComponent = React.createClass({
 
                         </div>
 
-                        <div className="medicos-form__item">
 
-                            <label>Image</label>
+                        <div className="medicos-form__item medicos-form__image">
+                            <label>Imagem</label>
+                            <img src={'resources/pics/' + this.props.data.image + '.png'} alt="Imagem" width="70" height="70"/>
 
-
-                            <div className="upload-file">
-
-                                <label htmlFor="files"><span>Select Image</span></label>
-                                <input id="files" type="file" name="files" onChange={this.onFileChange}
-                                       accept="image/gif, image/jpeg, image/png"/>
-
+                            <div className="upload-image">
+                                <input type="file" id="2" accept="image/gif, image/jpeg, image/png"
+                                       onChange={this.onFileChange}/>
+                                <label htmlFor="2">Escolher imagem</label>
+                                    <span className="upload-image__file-name"><i className="fa fa-picture-o"
+                                                                                 aria-hidden="true"></i>{this.state.logoName}</span>
                             </div>
-
-                            <label>{this.state.logoName}</label>
-
                         </div>
 
                         <div className="medicos-form__item">
@@ -289,14 +298,17 @@ var MyDoctorEditSharedComponent = React.createClass({
                         </div>
 
                     </div>
-
+                    <input type="checkbox" id="show-schedule" className="show-schedule-input"/>
+                    <label htmlFor="show-schedule" className="show-schedule-label"></label>
                     <Horario {...this.props}/>
 
-                    <div
-                        className="btn medicos-form__btn medicos-form__btn--schedule-open">
-                        <button onClick={this.handleSaveButtonClick}>{this.props.saveButtonName}</button>
-                    </div>
-                </form>
+
+                    <button className="btn medicos-form__btn medicos-form__btn--schedule-open"
+                            onClick={this.handleSaveButtonClick}>
+                        <div>{this.props.saveButtonName}</div>
+                    </button>
+
+                </div>
             </div>
         );
     }

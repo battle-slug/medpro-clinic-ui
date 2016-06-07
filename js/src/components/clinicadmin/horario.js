@@ -323,6 +323,7 @@ var Day = React.createClass({
     },
 
     updateDoctorWithIntervals(newIntervals) {
+        console.log("updateDoctorWithIntervals", newIntervals);
         var tempDay = {dayNumber: this.props.dayNumber, intervals: newIntervals};
         var tempDoctor;
         if (this.props.isEditModule) {
@@ -332,18 +333,25 @@ var Day = React.createClass({
             tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
         }
         if (tempDoctor.schedule === "" || tempDoctor.schedule === undefined || tempDoctor.schedule === null) {
+            console.log("schedule is emptly, creating new");
             var schedule = {days: []};
             schedule.days.push(tempDay);
             tempDoctor.schedule = schedule;
         }
         else {
             var days = tempDoctor.schedule.days;
+            var changed = false;
             for (var j = 0; j < days.length; j++) {
                 if (days[j].dayNumber === this.props.dayNumber) {
-                    days.splice(j, 1, tempDay);
+                    tempDay.intervals.length == 0 ? days.splice(j, 1) : days.splice(j, 1, tempDay);
+                    changed = true;
                     break;
                 }
             }
+            if (!changed) {
+                days.push(tempDay);
+            }
+            console.log("schedule is not empty, putting new intervals to the current day");
         }
         for (var i = tempDoctor.allIntervals.length - 1; i >= 0; i--) {
             console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
@@ -427,7 +435,7 @@ var Day = React.createClass({
         return (
             <div>
                 <div className="schedule-block-day">
-                    <label className="schedule-block-day__title" for="seg-inicio-left">{this.props.dayName}</label>
+                    <label className="schedule-block-day__title" htmlFor="seg-inicio-left">{this.props.dayName}</label>
 
                     <div className="schedule-block__item">
                         <input type="text" name="inicio" id="seg-inicio-left"
@@ -483,40 +491,44 @@ var Horario = React.createClass({
         return (
 
 
-            <div>
-                <div className="schedule">
 
-                    <div className="schedule-info">
-                        <div className="schedule-info__title">Hórario</div>
-                        <div className="schedule-info__text">Hoje está {moment().format("dddd, Do MMMM YYYY")}. Esta
-                            semama é
-                            SEMANA {moment().isoWeeksInYear() % 2 == 0 ? 'PAR' : 'IMPAR'}
-                        </div>
+
+
+            <div className="schedule">
+
+                <div className="schedule-info">
+                    <div className="schedule-info__title">Hórario</div>
+                    <div className="schedule-info__text">Hoje está {moment().format("dddd, Do MMMM YYYY")}. Esta
+                        semama é
+                        SEMANA {moment().isoWeeksInYear() % 2 == 0 ? 'PAR' : 'IMPAR'}
                     </div>
-
-                    <div className="schedule-block schedule-block-left">
-                        <div className="schedule-block-title"><span>Semana par</span><a className="tip" tabIndex="0">
-                            <i className="fa fa-question-circle" aria-hidden="true"></i>
-                            <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
-                        </a></div>
-                        <IntervalLabels/>
-                        <DayList even={true} {...this.props}/>
-                    </div>
-
-                    <div className="schedule-block schedule-block-right">
-                        <div className="schedule-block-title"><span>Semana impar</span><a className="tip" tabIndex="0">
-                            <i className="fa fa-question-circle" aria-hidden="true"></i>
-                            <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
-                        </a></div>
-                        <IntervalLabels/>
-                        <DayList even={false} {...this.props}/>
-                    </div>
-
-                        <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
-                                  doctor_id={1} clinic_id={1}
-                                  selected={moment().startOf("day")}/>
                 </div>
+
+                <div className="schedule-block schedule-block-left">
+                    <div className="schedule-block-title"><span>Semana par</span><a className="tip"
+                                                                                    tabIndex="0">
+                        <i className="fa fa-question-circle" aria-hidden="true"></i>
+                        <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+                    </a></div>
+                    <IntervalLabels/>
+                    <DayList even={true} {...this.props}/>
+                </div>
+
+                <div className="schedule-block schedule-block-right">
+                    <div className="schedule-block-title"><span>Semana impar</span><a className="tip"
+                                                                                      tabIndex="0">
+                        <i className="fa fa-question-circle" aria-hidden="true"></i>
+                        <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
+                    </a></div>
+                    <IntervalLabels/>
+                    <DayList even={false} {...this.props}/>
+                </div>
+
+                <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
+                          doctor_id={1} clinic_id={1}
+                          selected={moment().startOf("day")}/>
             </div>
+
         );
     }
 });

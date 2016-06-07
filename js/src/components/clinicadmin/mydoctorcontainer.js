@@ -147,11 +147,10 @@ var MyDoctorContainer = React.createClass({
             }));
         } else {
 
-            var el = document.getElementById("spinner");
-            el.classList.remove("invisible");
+
             this.props.dispatch(setEditDoctorFlag(this.props.data.doctorprofile_id));
             this.getDoctorProfileDetails();
-            el.classList.add("invisible");
+
         }
     },
 

@@ -12,15 +12,14 @@ var MyDoctorAddNewHidden = React.createClass({
 
     render: function () {
         return (
-            <form className="medicos-form" onClick={this.props.handleAddClick} className="medicos-form__add-doctor">
-                <div className="wrapper">
-                    <div className="medicos-form__item">
+
+                <div className="main">
+                    <a className="add-edit" onClick={this.props.handleAddClick}>
                         <i className="fa fa-pencil" aria-hidden="true"></i>
-                        <a>Adicionar novo
-                            médico</a>
-                    </div>
+                        <span>Adicionar novo médico</span>
+                    </a>
                 </div>
-            </form>
+
         );
     }
 });
