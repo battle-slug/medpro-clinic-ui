@@ -25,6 +25,7 @@ $font-8: 8px;
 $white: #FFF;
 $black: #000;
 $cyan: #D1ECEE;
+// $cyan: lighten(#D1ECEE, 5%);
 $red: #EE1D24;
 $green: #2BB673;
 $darkgreen: #006737;
@@ -43,5 +44,5 @@ $medicos-form-input-height: 33px;//Высота инпута в форме medic
 $schedule-block-item-width: 60px; //Ширина полей в строке в расписании
 $schedule-block-interval-width: 30px; //Ширина полей интервала в строке в расписании
 
-$calendar-width: 360px;
-$calendar-item-width: 47px;
+$calendar-width: 360px; //Ширина календаря
+$calendar-item-width: 47px; //Ширина каждого дня в календаре

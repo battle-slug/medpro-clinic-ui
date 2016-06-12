@@ -1,133 +1,193 @@
 @charset "UTF-8";
-
-.text-darkgreen {
-	color: $darkgreen;
-}
-
-.text-green {
-	color: $green;
-}
-
-.bg-lightgreen {
-	background-color: $lightgreen;
-}
-
-// Рамки
-.brd {
-	box-shadow: inset 0 0 0 1px $green;
-}
-.brd-top { border-top: 1px solid $green; }
-.brd-bottom { border-bottom: 1px solid $green; }
-.brd-left { border-left: 1px solid $green; }
-.brd-right { border-right: 1px solid $green; }
-
-.brd-cyan { border: 1px solid $cyan; }
-.brd-cyan-top { border-top: 1px solid $cyan; }
-.brd-cyan-bottom { border-bottom: 1px solid $cyan; }
-.brd-cyan-left { border-left: 1px solid $cyan; }
-.brd-cyan-right { border-right: 1px solid $cyan; }
-
 // Основное
 html {
-	min-height: 100vh;
+	// min-height: 100vh;
 }
-
 body {
 	position: relative;
-	min-height: 100vh;
+	// min-height: 100vh;
 	background-color: white;
-	@include display-flex;
-	@include flex-direction(column);
-	@include justify-content(space-between);
-	background-image: url(../images/main_bg.png);
+	// @include display-flex;
+	// @include flex-direction(column);
+	// @include justify-content(space-between);
+	background-image: url("../images/main_bg.png");
 }
-
 * {
 	font-family: $font-norm;
 }
-
+// Общий контейнер для всех страниц админки
+.container {
+	margin: 30px auto;
+	width: $content-width;
+	@include flex-grow(1);
+}
+.main {
+	padding-top: 20px;
+	background: $cyan;
+	@extend .brd;
+	&-header {
+		margin: 0 25px 15px;
+		// Селекты в поле поиска
+		.select-search {
+			@include display-flex;
+			@include justify-content(space-between);
+			background: $white;
+			box-shadow: 0 0 0 1px $green;
+			padding: 15px 10px;
+			.Select {
+				min-width: 110px;
+				line-height: 1.5;
+				margin-right: 10px;
+				&:first-child,
+				&:nth-child(2) {
+					@include flex-grow(1);
+				}
+				&:last-child {
+					margin-right: 0;
+					.Select-menu-outer {
+						width: 100%;
+					}
+				}
+				&.is-disabled > .Select-control {}
+				&.is-disabled .Select-arrow-zone {}
+				&-control {
+					box-shadow: 0 1px 0 0 $cyan;
+					&:hover {
+						box-shadow: 0 1px 0 0 $green;
+					}
+				}
+				&-placeholder,
+				&-value {
+					@include overflow(140px);
+				}
+				&-arrow-zone {
+					padding-top: 2px; //Подгонка
+				}
+				&-menu-outer {
+					width: 150%;
+				}
+			}
+		}
+	}
+}
+// Рамки
+.brd {
+	box-shadow: inset 0 0 0 1px $green;
+	&-top {
+		box-shadow: inset 0 1px 0 0 $green;
+	}
+	&-bottom {
+		box-shadow: inset 0 -1px 0 0 $green;
+	}
+	&-left {
+		box-shadow: inset 1px 0 0 0 $green;
+	}
+	&-right {
+		box-shadow: inset -1px 0 0 0 $green;
+	}
+}
+.brd-cyan {
+	box-shadow: inset 0 0 0 1px $cyan;
+	&-top {
+		box-shadow: inset 0 1px 0 0 $cyan;
+	}
+	&-bottom {
+		box-shadow: inset 0 -1px 0 0 $cyan;
+	}
+	&-left {
+		box-shadow: inset 1px 0 0 0 $cyan;
+	}
+	&-right {
+		box-shadow: inset -1px 0 0 0 $cyan;
+	}
+}
+// Цвета
+.text-darkgreen {
+	color: $darkgreen;
+}
+.text-green {
+	color: $green;
+}
+.bg-lightgreen {
+	background-color: $lightgreen;
+}
+// Ссылка добавить-редактировать-закрыть форму без изменений
+.add-edit {
+	@extend .mixin-inline-block;
+	margin: 0 30px;
+	@include font-color($font-medium, $font-16, $dark-grey-edit);
+	@include hover-active-text($green);
+}
 // Похоже на распорку, но фиг знает
 .break {
 	height: 0;
 	clear: both;
 }
-
 .wrapper {
 	position: relative;
 	margin: 0 30px;
 }
-
 // Для скрытия элементов
 .invisible {
 	display: none;
 }
-
 // Для недоступных элементов
 .disabled {
 	opacity: 0.5;
-
 	* {
 		cursor: default;
 	}
-
 	a {
 		visibility: hidden;
 	}
 }
-
 // Унаследовать для псевдоэлементов
 .mixin-pseudo {
 	content: "";
 	display: block;
 	position: absolute;
 }
-
 // Унаследовать для инлайн-блоков
 .mixin-inline-block {
 	display: inline-block;
 	vertical-align: baseline;
 }
-
 // Кнопка редактировать
 .edit {
 	@include font-color($font-light, $font-12, $green);
 	cursor: pointer;
-
 	i {
 		margin-right: 5px;
 	}
+	@include hover-active-text($darkgreen);
 }
-
 .logo {
 	display: block;
 	width: 95px;
 	height: 21px;
-	background: url(../images/logo.svg) no-repeat center center;
+	background: url("../images/logo.svg") no-repeat center center;
 }
-
-.logo2 {
+.logo-admin {
 	display: block;
 	margin-left: auto;
+	margin-bottom: 15px;
 	width: 95px;
 	height: 21px;
-	background: url(../images/logo2.svg) no-repeat center center;
+	background: url("../images/logo2.svg") no-repeat center center;
 }
-
 #footer-container {
 	width: 100%;
 	@include display-flex;
 	@include flex-direction(column);
 	@include justify-content(flex-start);
 	color: white;
-
 	.logo {
 		display: block;
 		width: 95px;
 		height: 21px;
 		margin: 20px auto;
 	}
-
-	>div {
+	> div {
 		background-color: $cyan;
 		height: 30px;
 		line-height: 30px;
@@ -135,36 +195,31 @@ body {
 		@include flex-direction(row);
 		@include justify-content(center);
 		@include align-items(center);
-
 		&.links {
 			@include font-color($font-light, $font-12, $green);
 			text-align: center;
-
 			a {
 				@include font-color($font-light, $font-12, $green);
 				text-decoration: none;
 				margin: 0 10px;
 			}
 		}
-
 		&.socials {
 			text-align: center;
-
-			a { margin: 0 10px; }
+			a {
+				margin: 0 10px;
+			}
 		}
-
 		&.copyright {
 			@include font-color($font-light, $font-12, $white);
 			text-align: center;
 		}
 	}
 }
-
 #search {
 	width: 100%;
 	height: 230px;
-	background-image: url(../images/main_bg.png);
-
+	background-image: url("../images/main_bg.png");
 	#search-container {
 		@include display-flex;
 		@include flex-direction(column);
@@ -175,7 +230,6 @@ body {
 		margin-right: auto;
 		position: relative;
 		padding-top: 1px;
-
 		.promocoes {
 			width: 120px;
 			height: 25px;
@@ -191,12 +245,10 @@ body {
 			top: 0;
 			right: 0;
 		}
-
 		.buttons {
 			@include display-flex;
 			@include flex-direction(row);
 			@include justify-content(flex-start);
-
 			a {
 				display: block;
 				height: 30px;
@@ -206,37 +258,33 @@ body {
 				text-align: center;
 				cursor: default;
 			}
-
 			a.first {
 				width: 94px;
-				background: url(../images/search-button-first.svg);
+				background: url("../images/search-button-first.svg");
 				color: $green;
 				&.current {
-					background: url(../images/search-button-first-current.svg);
+					background: url("../images/search-button-first-current.svg");
 					color: white;
 					cursor: pointer;
 				}
 			}
-
 			a.other {
 				width: 111px;
-				background: url(../images/search-button-other.svg);
+				background: url("../images/search-button-other.svg");
 				color: $green;
 				margin-left: -21px;
 				&.current {
-					background: url(../images/search-button-other-current.svg);
+					background: url("../images/search-button-other-current.svg");
 					color: white;
 					cursor: pointer;
 				}
 			}
-
 			span {
 				font: 700 17px $font-norm;
 				color: $darkgreen;
 				line-height: 30px;
 				margin: 0 20px;
 			}
-
 			img {
 				margin-right: 3px;
 				margin-top: 12px;
@@ -244,24 +292,20 @@ body {
 				height: 8px;
 			}
 		}
-
 		#search-bar {
 			height: 50px;
 			border: 1px solid $green;
 			background-color: white;
-
 			.specs {
 				width: 345px;
 				margin-top: 18px;
 				margin-left: 10px;
 			}
-
 			.location {
 				width: 345px;
 				margin-top: 18px;
 				margin-left: 10px;
 			}
-
 			.pesquisar {
 				@include font-color($font-medium, $font-14, $green);
 				height: 28px;
@@ -270,17 +314,16 @@ body {
 				text-transform: uppercase;
 				border: 0;
 				/*background: none;*/
-				background: url(../images/pesquisar-icon.svg) no-repeat right center;
+				background: url("../images/pesquisar-icon.svg") no-repeat right center;
 				margin-top: 11px;
 			}
 		}
 	}
 }
-
-input[type="checkbox"], input[type="radio"] {
+input[type="checkbox"],
+input[type="radio"] {
 	@extend .invisible;
 }
-
 // Чекбоксы с кастомизацией через CSS
 // input[type="checkbox"] {
 //
@@ -308,83 +351,74 @@ input[type="checkbox"], input[type="radio"] {
 // 		background: $green;
 // 	}
 // }
-
 input[type="radio"] + label {
-	background: url(../images/radio-off.svg) no-repeat right center;
+	background: url("../images/radio-off.svg") no-repeat right center;
 	padding-right: 15px;
 }
-input[type="radio"]:checked + label { background: url(../images/radio-on.svg) no-repeat right center; }
-
+input[type="radio"]:checked + label {
+	background: url("../images/radio-on.svg") no-repeat right center;
+}
 .rating-stars {
 	@include display-flex;
 	@include flex-direction(row);
 	@include justify-content(space-between);
 	width: 400px;
-
-	>input { display: none; }
-
-	>label {
+	> input {
+		display: none;
+	}
+	> label {
 		display: block;
 		width: 38px;
 		height: 38px;
 		background-image: none;
-		background: url(../images/star-on.svg) no-repeat center center !important;
+		background: url("../images/star-on.svg") no-repeat center center !important;
 		cursor: pointer;
 	}
-
-	>input:checked ~ label {
-		background-image: url(../images/star-off.svg) !important ;
+	> input:checked ~ label {
+		background-image: url("../images/star-off.svg") !important;
 	}
-	>input:checked + label {
-		background-image: url(../images/star-on.svg) !important;
+	> input:checked + label {
+		background-image: url("../images/star-on.svg") !important;
 	}
 }
-
 button {
 	cursor: pointer;
 }
-
 // Базовое оформление текстовых полей
-input, textarea {
+input,
+textarea {
 	display: block;
 }
-
-input[type="text"],
 input[type="password"],
+input[type="text"],
 textarea {
 	background: $white;
 	border: 0;
-	box-shadow: inset 0 0 0 1px $green; //Для рамки, которая не прибавляет лишних размеров
+	@extend .brd;
 	@include font-color($font-light, $font-13, $dark-grey-text);
-
 	&:hover {
 		box-shadow: inset 0 0 0 2px $green;
 	}
-
 	&:focus {
 		box-shadow: inset 0 0 0 2px $green;
 	}
 }
-
-input[type="text"],
-input[type="password"] {
+input[type="password"],
+input[type="text"] {
 	line-height: $medicos-form-input-height;
 	text-align: center;
 }
-
 textarea {
 	resize: vertical;
 	margin: 0;
 	padding: 10px; //По макету
 }
-
 img.photo_circular {
 	width: 130px;
 	height: 130px;
 	border-radius: 50%;
 	border: 1px solid $darkgreen;
 }
-
 img.photo_small {
 	width: 70px;
 	height: 70px;

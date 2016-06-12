@@ -1,25 +1,38 @@
 @charset "UTF-8";
-@import "flexbox";
-@import "sass-flexbox";
 // Общие, утилиты, переменные, настройки
-@import "reset";
-@import "variables";
-@import "mixins";
-@import "common";
+// Приблуда для флексбоксов
+@import "utils/flexbox";
+@import "utils/sass-flexbox";
+// Сброс настроек браузеров по умолчанию
+@import "utils/reset";
+// Переменные
+@import "utils/variables";
+// Примеси, часто используемые формулы
+@import "utils/mixins";
+// Общие стили
+@import "utils/common";
 // Селектбоксы
-@import "_selectboxes";
+@import "components/selectboxes";
+// Загрузка экрана
+@import "components/shadow-layer";
+// Навигация в хэдере
+@import "components/header-navigation";
+// Кнопка общая
+@import "components/btn";
+// Календарь
+@import "components/calendar";
 // Страницы
-@import "marcar_consulta";
-@import "login";
-@import "especialistas";
-@import "estatistica";
-@import "classificacao";
-@import "index";
-@import "especialistas_completo";
-@import "clinicas";
-@import "rating";
-@import "promo_pagina";
-@import "promocoes";
-@import "medicos";
-@import "registration_clinica";
-@import "marcacoes";
+@import "pages/marcar_consulta";
+@import "pages/login";
+@import "pages/especialistas";
+@import "pages/estatistica";
+@import "pages/classificacao";
+@import "pages/index";
+@import "pages/especialistas_completo";
+@import "pages/clinicas";
+@import "pages/rating";
+@import "pages/promo_pagina";
+@import "pages/promocoes";
+@import "pages/medicos";
+@import "pages/registration_clinica";
+@import "pages/marcacoes";

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
 <head>
 	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
 	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
@@ -19,79 +18,85 @@
 		$(document).ready(function() {});
 	</script>
 </head>
-
 <body>
 
-	<div class="shadow-layer invisible"><i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i></div>
-	<div class="div_medicos">
-		<!-- Заменила id на class -->
-		<div class="menu">
-			<!-- Заменила id на class -->
-			<a href="#">Informação do clínica</a>
-			<a href="#" class="current">Médicos</a>
-			<a href="#">Marcações</a>
-			<a href="#">Estatistica</a>
+	<div class="shadow-layer invisible">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+	<div class="container">
+		<header class="page-header">
+			<!-- Меню в хэдере -->
+			<nav class="header-nav">
+				<ul class="header-nav-list">
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Informação do clínica</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item active" href="#"><span>Médicos</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Marcações</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Estatistica</span></a>
+					</li>
+				</ul>
+				<a class="header-nav__promo" href="#">Promoções</a>
+			</nav>
+		</header>
 
-			<a href="#" class="promocoes">Promoções</a>
-		</div>
+		<section class="main">
 
-		<div class="content brd">
-			<!-- Заменила id на class -->
-			<div class="header">
-				<!-- Заменила id на class -->
-				<div class="row1">
-					<a href="#" class="logo2"></a>
-				</div>
-
-				<div class="row2">
-					<div class="select-search">
-						<!-- Селект-1 -->
-						<!-- Закрыт, нет значения -->
-						<div class="Select Select--single is-searchable">
-							<div class="Select-control">
-								<div class="Select-placeholder">Select...</div>
-								<div class="Select-input" style="display: inline-block;">
-									<input style="width: 5px; box-sizing: content-box;">
-									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-								</div>
-								<span class="Select-arrow-zone">
+			<section class="main-header">
+				<a href="#" class="logo-admin"></a>
+				<div class="select-search">
+					<!-- Селект-1 -->
+					<!-- Закрыт, нет значения -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Select...</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
 									<span class="Select-arrow"></span>
-								</span>
-							</div>
+							</span>
 						</div>
-						<!-- Селект-2 -->
-						<!-- Закрыт, есть значение -->
-						<div class="Select Select--single is-focused is-pseudo-focused is-searchable has-value">
-							<input type="hidden" name="selected-state" value="victoria">
+					</div>
+					<!-- Селект-2 -->
+					<!-- Закрыт, есть значение -->
+					<div class="Select Select--single is-focused is-pseudo-focused is-searchable has-value">
+						<input type="hidden" name="selected-state" value="victoria">
 
-							<div class="Select-control">
-								<div class="Select-value State-Vic"><span class="Select-value-label">Victoria</span></div>
-								<div class="Select-input" style="display: inline-block;">
-									<input style="width: 5px; box-sizing: content-box;">
+						<div class="Select-control">
+							<div class="Select-value State-Vic"><span class="Select-value-label">Victoria</span></div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
 
-									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-								</div>
-								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-clear-zone" title="Clear value" aria-label="Clear value">
 									<span class="Select-clear">×</span>
-								</span>
-								<span class="Select-arrow-zone">
+							</span>
+							<span class="Select-arrow-zone">
 										<span class="Select-arrow"></span>
-								</span>
-							</div>
+							</span>
 						</div>
-						<!-- Селект-3 -->
-						<!-- Открыт, нет значения -->
-						<div class="Select Select--single is-focused is-open is-searchable">
-							<div class="Select-control">
-								<div class="Select-placeholder">Select...</div>
-								<div class="Select-input" style="display: inline-block;">
-									<input style="width: 5px; box-sizing: content-box;">
+					</div>
+					<!-- Селект-3 -->
+					<!-- Открыт, нет значения -->
+					<div class="Select Select--single is-focused is-open is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Select...</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
 
-									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-								</div>
-								<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 							</div>
-							<!-- <div class="Select-menu-outer">
+							<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+						</div>
+						<!-- <div class="Select-menu-outer">
 								<div class="Select-menu">
 									<div class="Select-option State-ACT">Australian Capital Territory</div>
 									<div class="Select-option State-NSW">New South Wales</div>
@@ -103,24 +108,24 @@
 									<div class="Select-option State-NT">Northern Territory</div>
 								</div>
 							</div> -->
-						</div>
-						<!-- Селект-4 -->
-						<!-- Открыт, есть значение -->
-						<div class="Select Select--single is-focused is-open is-searchable has-value">
-							<input type="hidden" name="selected-state" value="victoria">
+					</div>
+					<!-- Селект-4 -->
+					<!-- Открыт, есть значение -->
+					<div class="Select Select--single is-focused is-open is-searchable has-value">
+						<input type="hidden" name="selected-state" value="victoria">
 
-							<div class="Select-control">
-								<div class="Select-value State-Vic"><span class="Select-value-label">Victoria</span></div>
-								<div class="Select-input" style="display: inline-block;">
-									<input style="width: 5px; box-sizing: content-box;">
+						<div class="Select-control">
+							<div class="Select-value State-Vic"><span class="Select-value-label">Victoria</span></div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
 
-									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-								</div>
-								<span class="Select-clear-zone" title="Clear value" aria-label="Clear value">
-									<span class="Select-clear">×</span>
-								</span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 							</div>
-							<!-- <div class="Select-menu-outer">
+							<span class="Select-clear-zone" title="Clear value" aria-label="Clear value">
+									<span class="Select-clear">×</span>
+							</span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+						</div>
+						<!-- <div class="Select-menu-outer">
 								<div class="Select-menu">
 									<div class="Select-option State-ACT">Australian Capital Territory</div>
 									<div class="Select-option State-NSW">New South Wales</div>
@@ -132,37 +137,37 @@
 									<div class="Select-option State-NT">Northern Territory</div>
 								</div>
 							</div> -->
-						</div>
-						<!-- Селект-5 -->
-						<div class="Select Select--single is-searchable">
-							<div class="Select-control">
-								<div class="Select-placeholder">Visivel na pesquisa</div>
-								<div class="Select-input">
-									<input>
-								</div>
-								<span class="Select-arrow-zone">
-									<span class="Select-arrow"></span>
-								</span>
-							</div>
-						</div>
-						<!-- Селект-6 -->
-						<div class="Select Select--single is-searchable">
-							<div class="Select-control">
-								<div class="Select-placeholder">Ordenar por</div>
-								<div class="Select-input">
-									<input>
-								</div>
-								<span class="Select-arrow-zone">
-									<span class="Select-arrow"></span>
-								</span>
-							</div>
-						</div>
-
 					</div>
-				</div>
-			</div>
+					<!-- Селект-5 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Visivel na pesquisa</div>
+							<div class="Select-input">
+								<input>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Селект-6 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Ordenar por</div>
+							<div class="Select-input">
+								<input>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
 
-			<div class="main">
+				</div>
+				<!-- </div> -->
+			</section>
+
+			<section class="main-content">
 
 				<a class="add-edit">
 					<i class="fa fa-pencil" aria-hidden="true"></i>
@@ -184,6 +189,11 @@
 									</div>
 									<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
 								</div>
+								<!-- <div class="Select-menu-outer">
+									<div class="Select-menu">
+										<div class="Select-search-prompt">start typing to search</div>
+									</div>
+								</div> -->
 							</div>
 						</div>
 
@@ -310,7 +320,6 @@
 
 						<div class="medicos-form__item">
 							<label for="6">Cursos</label>
-
 							<input type="text" id="6" placeholder="Do something">
 
 						</div>
@@ -365,21 +374,21 @@
 							</div>
 							<!-- Первый день недели -->
 							<div class="schedule-block-day">
-								<label class="schedule-block-day__title" for="seg-inicio-left">Seg</label>
+								<div class="schedule-block-day__title">Seg</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio" id="seg-inicio-left">
+									<input type="text" name="inicio" id="seg-inicio-left-1">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-left">
+									<input type="text" name="fim" id="seg-fim-left-1">
 								</div>
 								<div class="schedule-block__item schedule-block__item-interval">
-									<input type="text" name="interval" id="seg-interval-left">
+									<input type="text" name="interval" id="seg-interval-left-1">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio-interval" id="seg-inicio-interval-left">
+									<input type="text" name="inicio-interval" id="seg-inicio-interval-left-1">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-interval-left">
+									<input type="text" name="fim" id="seg-fim-interval-left-1">
 								</div>
 								<a href="" class="schedule-block__btn">Adicionar</a>
 							</div>
@@ -548,19 +557,19 @@
 							<div class="schedule-block-day">
 								<div class="schedule-block-day__title">Seg</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio" id="seg-inicio-right">
+									<input type="text" name="inicio">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-right">
+									<input type="text" name="fim">
 								</div>
 								<div class="schedule-block__item schedule-block__item-interval">
-									<input type="text" name="interval" id="seg-interval-right">
+									<input type="text" name="interval">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio-interval" id="seg-inicio-interval-right">
+									<input type="text" name="inicio-interval">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-interval-right">
+									<input type="text" name="fim">
 								</div>
 								<a href="" class="schedule-block__item schedule-block__btn">Adicionar</a>
 							</div>
@@ -696,7 +705,7 @@
 							</div>
 						</div>
 						<!-- Для календаря -->
-						<div class="calendar">
+						<article class="calendar">
 							<div class="calendar__title">o seu calendário terá este aspeto</div>
 							<div class="calendar-month">
 								<span class="calendar-month__arrow-left"></span>
@@ -812,12 +821,12 @@
 								<span class="calendar-legend__busy">Ocupado</span>
 								<span class="calendar-legend__empty">Vasio</span>
 							</div>
-						</div>
+						</article>
 					</div>
 					<!-- Расписание заканчивается здесь -->
 
 					<button class="btn medicos-form__btn">
-						<div>Adicionar</div>
+						<span>Adicionar</span>
 					</button>
 				</form>
 
@@ -1001,7 +1010,7 @@
 					<label for="show-schedule-edit" class="show-schedule-label"></label>
 
 					<!-- Расписание начинается тут -->
-					<div class="schedule">
+					<section class="schedule">
 						<!-- Блок инфо -->
 						<div class="schedule-info">
 							<div class="schedule-info__title">Hórario</div>
@@ -1016,7 +1025,6 @@
 									<i class="fa fa-question-circle" aria-hidden="true"></i>
 									<span class="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
 								</a>
-
 							</div>
 							<!-- Строка с подписями к input -->
 							<div class="schedule-block-labels">
@@ -1040,21 +1048,21 @@
 							</div>
 							<!-- Первый день недели -->
 							<div class="schedule-block-day">
-								<label class="schedule-block-day__title" for="seg-inicio-left">Seg</label>
+								<div class="schedule-block-day__title">Seg</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio" id="seg-inicio-left">
+									<input type="text" name="inicio">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-left">
+									<input type="text" name="fim">
 								</div>
 								<div class="schedule-block__item schedule-block__item-interval">
-									<input type="text" name="interval" id="seg-interval-left">
+									<input type="text" name="interval">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio-interval" id="seg-inicio-interval-left">
+									<input type="text" name="inicio-interval">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-interval-left">
+									<input type="text" name="fim">
 								</div>
 								<a href="" class="schedule-block__btn">Adicionar</a>
 							</div>
@@ -1223,19 +1231,19 @@
 							<div class="schedule-block-day">
 								<div class="schedule-block-day__title">Seg</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio" id="seg-inicio-right">
+									<input type="text" name="inicio">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-right">
+									<input type="text" name="fim">
 								</div>
 								<div class="schedule-block__item schedule-block__item-interval">
-									<input type="text" name="interval" id="seg-interval-right">
+									<input type="text" name="interval">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="inicio-interval" id="seg-inicio-interval-right">
+									<input type="text" name="inicio-interval">
 								</div>
 								<div class="schedule-block__item">
-									<input type="text" name="fim" id="seg-fim-interval-right">
+									<input type="text" name="fim">
 								</div>
 								<a href="" class="schedule-block__item schedule-block__btn">Adicionar</a>
 							</div>
@@ -1488,26 +1496,10 @@
 								<span class="calendar-legend__empty">Vasio</span>
 							</div>
 						</div>
-					</div>
-
-					<!-- <div class="medicos-form__item">
-							<label>Hórario</label>
-							<div class="Select Select--single is-searchable">
-								<div class="Select-control">
-									<div class="Select-placeholder">Select...</div>
-									<div class="Select-input" style="display: inline-block;">
-										<input style="width: 5px; box-sizing: content-box;">
-										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-									</div>
-									<span class="Select-arrow-zone">
-										<span class="Select-arrow"></span>
-									</span>
-								</div>
-							</div>
-						</div> -->
+					</section>
 
 					<button class="btn medicos-form__btn">
-						<div>Guardar</div>
+						<span>Guardar</span>
 					</button>
 				</form>
 
@@ -1579,8 +1571,8 @@
 				<button>Confirmar e guardar</button>
 			</div> -->
 
-			</div>
-		</div>
+			</section>
+		</section>
 	</div>
 
 </body>

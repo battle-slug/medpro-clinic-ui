@@ -1,0 +1,29 @@
+// Стили для кнопки общие
+.btn {
+	display: block;
+	max-width: 25%;
+	line-height: 44px;
+	padding: 0 30px;
+	background: $green;
+	transform: skewX(30deg);
+	@include font($font-bold, $font-19);
+	color: $white;
+	border: 0;
+	& > * {
+		display: block;
+		transform: skewX(-30deg);
+		@include overflow(100%);
+		text-overflow: clip;
+	}
+	// Для кнопки подтверждения
+	// &-confirm {
+	// 	width: 265px;
+	// 	margin: 0 auto;
+	// }
+	&:hover {
+		background: $darkgreen;
+	}
+	&:active {
+		background: darken($cyan, 10%);
+	}
+}
