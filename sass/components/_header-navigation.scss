@@ -8,7 +8,7 @@
 		&__item {
 			display: block;
 			width: 100%;
-			padding: 0 25px;
+			padding: 0 15px;
 			line-height: 40px;
 			background: $white;
 			box-shadow:
@@ -33,6 +33,7 @@
 			}
 		}
 		li {
+			max-width: 130px;
 			&.active {
 				.header-nav-list__item {
 					background: $cyan;
@@ -60,6 +61,7 @@
 				padding-left: 12px; //Подгонка
 				background: $white;
 				box-shadow: inset 1px 0 0 0 $green;
+				max-width: 220px; //По макету
 				&.active {
 					background: $cyan;
 					box-shadow:
@@ -116,28 +118,4 @@
 			background: $cyan;
 		}
 	}
-	// .active {
-	// 	position: relative;
-	// 	background: $cyan;
-	// 	&:after {
-	// 		@extend .mixin-pseudo;
-	// 		left: 0;
-	// 		width: 100%;
-	// 		height: 2px;
-	// 		background: $cyan;
-	// 	}
-	// 	&:hover {
-	// 		background: $darkgreen;
-	// 		&:after {
-	// 			background: $darkgreen;
-	// 		}
-	// 	}
-	// 	&:active {
-	// 		background: $cyan;
-	// 		&:after {
-	// 			height: 1px;
-	// 			background: $green;
-	// 		}
-	// 	}
-	// }
 }

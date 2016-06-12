@@ -36,6 +36,9 @@
 						<a class="header-nav-list__item" href="#"><span>Marcações</span></a>
 					</li>
 					<li>
+						<a class="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
+					</li>
+					<li>
 						<a class="header-nav-list__item" href="#"><span>Estatistica</span></a>
 					</li>
 				</ul>
@@ -195,6 +198,25 @@
 						</div>
 
 						<div class="medicos-form__item">
+							<label>Escolher NIF</label>
+							<div class="Select Select--single is-focused is-open is-searchable">
+								<div class="Select-control">
+									<div class="Select-placeholder">Select...</div>
+									<div class="Select-input" style="display: inline-block;">
+										<input style="width: 5px; box-sizing: content-box;">
+										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+									</div>
+									<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+								</div>
+								<!-- <div class="Select-menu-outer">
+									<div class="Select-menu">
+										<div class="Select-search-prompt">start typing to search</div>
+									</div>
+								</div> -->
+							</div>
+						</div>
+
+						<div class="medicos-form__item">
 							<label class="or">ou</label>
 						</div>
 
@@ -208,12 +230,19 @@
 							<input type="text" id="121" placeholder="Do something">
 						</div>
 
+						<div class="medicos-form__item">
+							<label for="131">Escreve o NIF</label>
+							<input type="text" id="131" placeholder="Do something">
+						</div>
+
 						<div class="medicos-form__item medicos-form__image">
 							<label>Imagem</label>
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
 							<div class="upload-image">
 								<input type="file" id="2">
-								<label for="2">Escolher imagem</label>
+								<label for="2">
+									<i class="fa fa-pencil" aria-hidden="true"></i>
+									Escolher imagem</label>
 								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
 							</div>
 						</div>
