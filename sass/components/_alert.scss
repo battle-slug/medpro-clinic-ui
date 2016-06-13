@@ -1,0 +1,33 @@
+// Сообщение об удачном или неудачном сохранении формы
+.alert {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  & > * {
+    position: relative;
+    top: 50%;
+    width: 30%;
+    padding: 20px 10px;
+    margin: 0 auto;
+    @include font-color($font-medium, $font-16, $dark-grey-edit);
+    line-height: 1.5;
+    text-align: center;
+    background: $white;
+  }
+  &-success {
+    box-shadow: inset 0 0 0 2px $green;
+  }
+  &-fail {
+    box-shadow: inset 0 0 0 2px $red;
+  }
+  &__close {
+    position: absolute;
+    line-height: 1;
+    top: 5px;
+    right: 5px;
+    @include hover-active-text($red);
+  }
+}
