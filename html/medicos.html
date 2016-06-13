@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 	<meta charset="utf-8">
 	<title>Médicos | MEDPRO</title>
@@ -14,12 +15,31 @@
 	<script src="../js/jquery-1.11.3.min.js"></script>
 	<script src="../js/jquery-ui.min.js"></script>
 	<script src="../js/selectbox.js"></script>
-
 </head>
+
 <body>
 
 	<div class="shadow-layer invisible">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+	<!-- Сообщение об удачном сохранении формы -->
+	<div class="alert">
+		<div class="alert-success">
+			<span>Everything is ok, dude! ;)</span>
+			<a class="alert__close">
+				<i class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Сообщение об ошибке -->
+	<div class="alert invisible">
+		<div class="alert-fail">
+			<span>Something went wrong... :(</span>
+			<a class="alert__close">
+				<i class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
 	</div>
 	<div class="container">
 		<header class="page-header">
@@ -241,8 +261,7 @@
 							<div class="upload-image">
 								<input type="file" id="2">
 								<label for="2">
-									<i class="fa fa-pencil" aria-hidden="true"></i>
-									Escolher imagem</label>
+									<i class="fa fa-pencil" aria-hidden="true"></i>Escolher imagem</label>
 								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
 							</div>
 						</div>
@@ -917,7 +936,7 @@
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
 							<div class="upload-image">
 								<input type="file" id="13">
-								<label for="13">Escolher imagem</label>
+								<label for="13"><i class="fa fa-pencil" aria-hidden="true"></i>Escolher imagem</label>
 								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
 							</div>
 						</div>
@@ -1524,6 +1543,26 @@
 						</div>
 					</section>
 
+					<!-- Сообщение об удачном сохранении формы -->
+					<!-- <div class="alert">
+						<div class="alert-success">
+							<span>Everything is ok, dude! ;)</span>
+							<a class="alert__close">
+								<i class="fa fa-close" aria-hidden="true"></i>
+							</a>
+						</div>
+					</div> -->
+
+					<!-- Сообщение об ошибке -->
+					<!-- <div class="alert">
+						<div class="alert-fail">
+							<span>Something went wrong... :(</span>
+							<a class="alert__close">
+								<i class="fa fa-close" aria-hidden="true"></i>
+							</a>
+						</div>
+					</div> -->
+
 					<button class="btn medicos-form__btn">
 						<span>Guardar</span>
 					</button>
@@ -1602,5 +1641,4 @@
 	</div>
 
 </body>
-
 </html>
