@@ -16,6 +16,8 @@ export function mapStateToProps(state) {
         doctorEdit: state.doctorEdit,
         newDoctor: state.newDoctor,
         doctorEditFlag: state.doctorEditFlag,
-        doctorsState: state.doctorsState
+        doctorsState: state.doctorsState,
+        wrongFieldsInEditDoctor: state.wrongFieldsInEditDoctor,
+        wrongFieldsInNewDoctor: state.wrongFieldsInNewDoctor
     };
 };

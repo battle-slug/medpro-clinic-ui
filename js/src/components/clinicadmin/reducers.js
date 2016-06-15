@@ -80,7 +80,6 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'DOCTOR_EDIT':
-
             return {
                 ...state,
                 doctorEdit: action.data
@@ -97,6 +96,18 @@ export function setTabReducer(state = initialState, action = {}) {
             return {
                 ...state,
                 doctorsState: action.data
+            };
+
+        case 'WRONG_FIELDS_IN_NEW_DOCTOR':
+            return {
+                ...state,
+                wrongFieldsInNewDoctor: action.data
+            };
+
+        case 'WRONG_FIELDS_IN_EDIT_DOCTOR':
+            return {
+                ...state,
+                wrongFieldsInEditDoctor: action.data
             };
 
         default:

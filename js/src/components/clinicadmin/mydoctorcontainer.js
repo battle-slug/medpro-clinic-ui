@@ -7,7 +7,7 @@ var Router = require('react-router').Router;
 var Select = require('react-select');
 import MyDoctorAddShared from './MyDoctorEditSharedComponent.js'
 
-import {setEditDoctorFlag, setDoctorEdit} from './actions.js'
+import {setEditDoctorFlag, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
 
 
 var MyDoctor = React.createClass({
@@ -16,7 +16,7 @@ var MyDoctor = React.createClass({
         return (
             <div className="doctor">
                 <div className="doctor__image">
-                    <img src={'resources/pics/' + this.props.data.image + '.png'} alt="Doctor's name"
+                    <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Doctor's name"
                          title="Doctor's name" width="90"
                          height="90"/>
                 </div>
@@ -42,8 +42,7 @@ var MyDoctor = React.createClass({
                     <div className="doctor__specs">{this.props.data.specialitiesInString}</div>
                     <div className="doctor__describe"> {this.props.data.description}</div>
                     <div className="doctor__experience">
-                        esperiência {new Date().getFullYear() - this.props.data.startedWorking}
-                        anos
+                        esperiência {new Date().getFullYear() - this.props.data.startedWorking} anos
                     </div>
                     <div className="doctor__price">Preço:<span>{this.props.data.price.toFixed(2)} &euro;</span></div>
                     <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
@@ -56,137 +55,198 @@ var MyDoctor = React.createClass({
     }
 });
 
+var DeleteResultMessage = React.createClass({
+    render: function () {
+        return (
+            !this.props.justDeleted ? <div></div> : !this.props.deletedError ?
+                <div className="medicos-form__item"><label>deleted successfully</label></div> :
+                <DeleteResultMessages deletedMessages={this.props.deletedMessages}/>
+        )
+    }
+});
+
+var DeleteResultMessages = React.createClass({
+    render: function () {
+        var errorNodes = this.props.deletedMessages.map(function (message) {
+            return (
+                <div key={message} className="medicos-form__item" style="color: red"><label>{message}</label>
+                </div>
+            );
+        });
+
+        return <div>{errorNodes}</div>
+    }
+});
+
 
 var MyDoctorContainer = React.createClass({
 
-    getInitialState: function () {
-        return ({
-            edit: false
-        })
-    },
+        getInitialState: function () {
+            return ({
+                edit: false,
+                justDeleted: false,
+                deletedError: false,
+                deletedMessages: []
+            })
+        },
+        getDoctorProfileDetails: function () {
+            $.ajax({
+                url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id,
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    this.props.dispatch(setDoctorEdit(data));
+                    var el = document.getElementById("spinner");
+                    el.classList.add("invisible");
+                }.bind(this),
+                error: function (xhr, status, err) {
+                    console.error(this.props.url, status, err.toString());
+                }.bind(this)
+            });
+        },
 
-    getDoctorSpecialities: function () {
-        $.ajax({
-            url: "/api/getDoctorSpecialitiesList?doctorProfile_id=" + this.props.data.doctorprofile_id,
-            dataType: 'json',
-            cache: false,
-            success: function (data) {
-                var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.data)));
-                tempEditDoctor.specialities = data;
-                this.props.dispatch(setDoctorEdit(tempEditDoctor));
-            }.bind(this),
-            error: function (xhr, status, err) {
-                console.error(this.props.url, status, err.toString());
-            }.bind(this)
-        });
-    },
+        handleEditClick: function () {
+            if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
+                this.props.dispatch(setEditDoctorFlag(-1));
+                this.props.dispatch(setDoctorEdit({
+                    specialities: [],
+                    doctorprofile_id: "",
+                    firstName: "",
+                    lastName: "",
+                    courses: "",
+                    education: "",
+                    services: "",
+                    startedWorking: "",
+                    description: "",
+                    price: "",
+                    stateName: ""
+                }));
+            } else {
+                this.props.dispatch(setEditDoctorFlag(this.props.data.doctorprofile_id));
+                this.getDoctorProfileDetails();
 
-    getAllIntervals: function () {
-        $.ajax({
-            url: "/api/getIntervalsByDoctorId?doctor_id=" + this.props.data.doctor_id,
-            dataType: 'json',
-            cache: false,
-            success: function (data) {
-                var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.data)));
-                tempEditDoctor.allIntervals = data;
-                this.props.dispatch(setDoctorEdit(tempEditDoctor));
-            }.bind(this),
-            error: function (xhr, status, err) {
-                console.error(this.props.url, status, err.toString());
-            }.bind(this)
-        });
-    },
+            }
+        },
 
-    getSchedule: function () {
-        $.ajax({
-            url: "/api/getProfileSchedule?doctor_id=" + this.props.data.doctor_id,
-            dataType: 'json',
-            cache: false,
-            success: function (data) {
-                var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.data)));
-                tempEditDoctor.schedule = data;
-                this.props.dispatch(setDoctorEdit(tempEditDoctor));
-            }.bind(this),
-            error: function (xhr, status, err) {
-                console.error(this.props.url, status, err.toString());
-            }.bind(this)
-        });
-    },
+        removeDeletedFromList: function (doctor_id) {
+            var tempDocOptions = (JSON.parse(JSON.stringify(this.props.optionsDoctors)));
+            var tempDoctors = (JSON.parse(JSON.stringify(this.props.myDoctors)));
+            console.log("tempDocOptions", tempDocOptions);
+            console.log("tempDoctors", tempDoctors);
+            for (var i = tempDoctors.length-1; i >= 0; i--) {
+                console.log("tempDoctors[i] ", i, " ", tempDoctors[i]);
+                if (tempDoctors[i].doctor_id == doctor_id) {
+                    tempDoctors.splice(i, 1);
+                    break;
+                }
+            }
+            for (var i = tempDocOptions.length-1; i >= 0; i--) {
+                console.log("tempDocOptions[i] ", i, " ", tempDocOptions[i]);
+                if (tempDocOptions[i].value == doctor_id) {
+                    tempDocOptions.splice(i, 1);
+                    break;
+                }
+            }
+            this.props.dispatch(setDocOptionsCreator(tempDocOptions));
+            this.props.dispatch(setMyDocsCreator(tempDoctors));
+        },
 
-    getDoctorProfileDetails: function () {
-        $.ajax({
-            url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id,
-            dataType: 'json',
-            cache: false,
-            success: function (data) {
-                this.props.dispatch(setDoctorEdit(data));
-                var el = document.getElementById("spinner");
-                el.classList.add("invisible");
-            }.bind(this),
-            error: function (xhr, status, err) {
-                console.error(this.props.url, status, err.toString());
-            }.bind(this)
-        });
-    },
+        handleDeleteClick: function () {
+            var el = document.getElementById("spinner");
+            el.classList.remove("invisible");
+            var tokenValue = $("meta[name='_csrf']").attr("content");
+            $.ajax({
+                url: "/api/deleteDoctor?doctorProfile_id=" + this.props.data.doctorprofile_id,
+                dataType: 'json',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': tokenValue
+                },
+                type: 'DELETE',
+                cache: false,
+                success: function (data) {
+                    el.classList.add("invisible");
+                    for (var key in data) {
+                        var node = document.createElement("LI");
+                        var textnode = document.createTextNode(data[key]);
+                        node.appendChild(textnode);
+                        document.getElementById("alert-success-messages").appendChild(node);
+                    }
+                    var alertElement = document.getElementById("alert-success");
+                    alertElement.classList.remove("invisible");
+                    this.setState({
+                        saveError: false,
+                        justSaved: true,
+                        saveMessages: data
+                    });
+                    this.setState({
+                        deletedError: false,
+                        justDeleted: true,
+                        deletedMessages: data
+                    });
+                    this.removeDeletedFromList(this.props.data.doctor_id)
+                }.bind(this),
+                error: function (xhr, status, err) {
+                    el.classList.add("invisible");
+                    for (var key in err) {
+                        var node = document.createElement("LI");
+                        var textnode = document.createTextNode(err[key]);
+                        node.appendChild(textnode);
+                        document.getElementById("alert-fail-messages").appendChild(node);
+                    }
+                    var alertElement = document.getElementById("alert-fail");
+                    alertElement.classList.remove("invisible");
+                    console.log(xhr, status, err);
+                    this.setState({
+                        deletedError: true,
+                        justDeleted: true,
+                        deletedMessages: err
+                    });
+                    console.error(this.props.url, status, err.toString());
+                }.bind(this)
+            });
+        },
 
-    handleEditClick: function () {
-        if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
-            this.props.dispatch(setEditDoctorFlag(-1));
-            this.props.dispatch(setDoctorEdit({
-                specialities: [],
-                doctorprofile_id: "",
-                firstName: "",
-                lastName: "",
-                courses: "",
-                education: "",
-                services: "",
-                startedWorking: "",
-                description: "",
-                price: "",
-                stateName: ""
-            }));
-        } else {
+        render: function () {
+            var isEditModule = true;
+            return (
+                this.props.doctorEditFlag === this.props.data.doctorprofile_id ?
+                    <MyDoctorAddShared handleShowClick={this.handleEditClick} data={this.props.doctorEdit}
+                                       dispatch={this.props.dispatch} doctorEditFlag={this.props.doctorEditFlag}
+                                       optionsSpec={this.props.optionsSpec} doctorEdit={this.props.doctorEdit}
+                                       newDoctor={this.props.newDoctor}
+                                       saveButtonName="Guardar" hideFormSign="Hide form and reset changes"
+                                       isEditModule={isEditModule}
+                                       wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
+                                       wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
 
 
-            this.props.dispatch(setEditDoctorFlag(this.props.data.doctorprofile_id));
-            this.getDoctorProfileDetails();
+                        <div className="medicos-form__item medicos-form__name">
+                            <label>{this.props.data.firstName} {this.props.data.lastName}</label>
 
-        }
-    },
-
-    render: function () {
-        var isEditModule = true;
-        return (
-            this.props.doctorEditFlag === this.props.data.doctorprofile_id ?
-                <MyDoctorAddShared handleShowClick={this.handleEditClick} data={this.props.doctorEdit}
-                                   dispatch={this.props.dispatch} doctorEditFlag={this.props.doctorEditFlag}
-                                   optionsSpec={this.props.optionsSpec} doctorEdit={this.props.doctorEdit}
-                                   newDoctor={this.props.newDoctor}
-                                   saveButtonName="Guardar" hideFormSign="Hide form and reset changes"
-                                   isEditModule={isEditModule}>
-
-
-                    <div className="medicos-form__item medicos-form__name">
-                        <label>{this.props.data.firstName} {this.props.data.lastName}</label>
-
-                        <div className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Tirar médico</div>
-                        <div className="rating">
-                            <div className="rating-block">
-                                <sup className="rating__name">Rating</sup>
-                                <span className="rating__value">{this.props.data.rating}</span>
-                                <sup className="rating__overall">/10</sup>
+                            <div className="edit" onClick={this.handleDeleteClick}><i className="fa fa-trash"
+                                                                                      aria-hidden="true"></i>Tirar
+                                médico
                             </div>
-                            <div className="rating-block">
-                                <sup className="rating__name">Avaliações</sup>
-                                <span className="rating__value">{this.props.data.reviewsNumber}</span>
+
+                            <div className="rating">
+                                <div className="rating-block">
+                                    <sup className="rating__name">Rating</sup>
+                                    <span className="rating__value">{this.props.data.rating}</span>
+                                    <sup className="rating__overall">/10</sup>
+                                </div>
+                                <div className="rating-block">
+                                    <sup className="rating__name">Avaliações</sup>
+                                    <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                </MyDoctorAddShared> :
-                <MyDoctor handleEditClick={this.handleEditClick} {...this.props}/>
-        );
-    }
-});
+                    </MyDoctorAddShared> :
+                    <MyDoctor handleEditClick={this.handleEditClick} {...this.props}/>
+            );
+        }
+    })
+    ;
 
 module.exports = MyDoctorContainer;

@@ -144,7 +144,7 @@ var SearchDoctorLine = React.createClass({
 
     render: function () {
         return (
-            <div className="row2">
+
                 <div className="select-search">
 
                     <Select ref="stateSelect"
@@ -204,7 +204,6 @@ var SearchDoctorLine = React.createClass({
                             placeholder="order by"/>
                 </div>
 
-            </div>
         )
     }
 });

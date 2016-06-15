@@ -6,19 +6,18 @@ var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
 import MyDoctorAddShared from './MyDoctorEditSharedComponent.js'
-import {setAddDoctor, setNewDoctor} from './actions.js'
+import {setAddDoctor, setNewDoctor, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './actions.js'
 
 var MyDoctorAddNewHidden = React.createClass({
 
     render: function () {
         return (
 
-                <div className="main">
-                    <a className="add-edit" onClick={this.props.handleAddClick}>
-                        <i className="fa fa-pencil" aria-hidden="true"></i>
-                        <span>Adicionar novo médico</span>
-                    </a>
-                </div>
+            <a className="add-edit" onClick={this.props.handleAddClick}>
+                <i className="fa fa-pencil" aria-hidden="true"></i>
+                <span>Adicionar novo médico</span>
+            </a>
+
 
         );
     }
@@ -49,25 +48,90 @@ var MyDoctorAddNew = React.createClass({
         var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
         if (value == undefined || value === '') {
             tempNewDoctor.doctor_id = -1
+            tempNewDoctor.name = "";
+            tempNewDoctor.image = null;
         } else {
-            var name = this.findNameById(this.props.newDoctor.doctor_id);
+            var name = this.findNameById(value);
+            var image = this.findImageById(value);
             tempNewDoctor.doctor_id = value;
             tempNewDoctor.name = name;
+            tempNewDoctor.image = image;
         }
         this.props.dispatch(setNewDoctor(tempNewDoctor));
     },
 
-    onChangeNewDoctorFirstName (event) {
-        var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
-        tempNewDoctor.firstName = event.target.value.trim();
-        this.props.dispatch(setNewDoctor(tempNewDoctor));
+    addFieldToNewDoctor(fieldName, event) {
+        if (fieldName === 'kids' || fieldName === 'home') {
+            var value = event.target.checked;
+        }
+        else if (fieldName === 'stateName') {
+            var value;
+            event.target.checked ? value = 'ACTIVE' : 'inactive'
+        }
+        else {
+            var value = event.target.value;
+            this.checkValue(fieldName, event.target.value.trim());
+        }
+
+        if (this.props.newDoctor.doctorprofile_id == undefined) {
+            var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+            tempNewDoctor[fieldName] = value;
+            this.props.dispatch(setNewDoctor(tempNewDoctor));
+        }
+        else {
+            var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+            tempEditDoctor[fieldName] = value;
+
+            this.props.dispatch(setDoctorEdit(tempEditDoctor));
+        }
     },
 
-    onChangeNewDoctorLastName (event) {
-        var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
-        tempNewDoctor.lastName = event.target.value.trim();
-        this.props.dispatch(setNewDoctor(tempNewDoctor));
-
+    checkValue: function (fieldName, value) {
+        if (this.props.newDoctor.doctorprofile_id == undefined) {
+            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
+        }
+        else {
+            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
+        }
+        if ((fieldName === "firstName" || fieldName === "lastName" || fieldName === "nif") && this.props.newDoctor.doctor_id == -1 || fieldName === "description" ||
+            fieldName === "services" || fieldName === "startedWorking" || fieldName === "education"
+        ) {
+            if (value == undefined || value.length === 0) {
+                console.log(fieldName, true);
+                tempFieldsState[fieldName + 'Wrong'] = true;
+                //this.setState({
+                //    [fieldName + 'Wrong']: true
+                //})
+            }
+            else {
+                console.log(fieldName, false);
+                tempFieldsState[fieldName + 'Wrong'] = false;
+                //this.setState({
+                //    [fieldName + 'Wrong']: false
+                //})
+            }
+        }
+        else if (fieldName === 'price') {
+            var pattern = /^\d+(.\d{1,2})?$/;
+            if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
+                tempFieldsState[fieldName + 'Wrong'] = true;
+                //this.setState({
+                //    [fieldName + 'Wrong']: true
+                //})
+            }
+            else {
+                tempFieldsState[fieldName + 'Wrong'] = false;
+                //this.setState({
+                //    [fieldName + 'Wrong']: false
+                //})
+            }
+        }
+        if (this.props.newDoctor.doctorprofile_id == undefined) {
+            this.props.dispatch(setWrongFieldsInNewDoctor(tempFieldsState));
+        }
+        else {
+            this.props.dispatch(setWrongFieldsInEditDoctor(tempFieldsState));
+        }
     },
 
     getSearchResults (input, callback) {
@@ -82,7 +146,7 @@ var MyDoctorAddNew = React.createClass({
                 cache: false,
                 success: function (data) {
                     result.options = data;
-                    this.setState({result: result});
+                    this.setState({resultOfNameSearch: result});
                     callback(null, result);
                 }.bind(this),
                 error: function (xhr, status, err) {
@@ -95,7 +159,9 @@ var MyDoctorAddNew = React.createClass({
     },
 
     storeChosenDoctorName: function () {
-        var name = this.findNameById(this.props.newDoctor.doctor_id);
+        if (this.props.newDoctor.doctor_id > -1) {
+            var name = this.findNameById(this.props.newDoctor.doctor_id);
+        }
         var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
         tempNewDoctor.name == undefined || tempNewDoctor == '' ? tempNewDoctor.name = name : {};
         this.props.dispatch(setNewDoctor(tempNewDoctor));
@@ -103,16 +169,32 @@ var MyDoctorAddNew = React.createClass({
     },
 
     findNameById(id) {
-        var options = this.state.result.options;
+        var options = this.state.resultOfNameSearch.options;
         for (var i = 0; i < options.length; i++) {
-            if (options[i].id === id) {
+            if (options[i].value == id) {
                 return options[i].label
             }
         }
     },
 
+    findImageById(id) {
+        var options = this.state.resultOfNameSearch.options;
+        for (var i = 0; i < options.length; i++) {
+            if (options[i].value == id) {
+                return options[i].image
+            }
+        }
+    },
+
     handleAddClick: function () {
-        this.props.addDoctor ? this.storeChosenDoctorName() : this.props.dispatch(setAddDoctor(true))
+        if (this.props.addDoctor) {
+            this.storeChosenDoctorName();
+            this.props.dispatch(setAddDoctor(false))
+        }
+        else {
+            this.props.dispatch(setAddDoctor(true))
+        }
+
     },
 
     render: function () {
@@ -131,20 +213,23 @@ var MyDoctorAddNew = React.createClass({
                 <div>
                     <MyDoctorAddShared handleShowClick={this.handleAddClick}
                                        data={this.props.newDoctor} {...this.props}
-                                       saveButtonName="Adicionar" hideFormSign="Hide form" isEditModule={isEditModule}>
+                                       saveButtonName="Adicionar" hideFormSign="Hide form" isEditModule={isEditModule}
+                                       wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
+                                       wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
                         <div className="medicos-form__item">
-                            <label>Find nome do médico</label>
+                            <label>Find nome or NIF</label>
                             <Select
                                 asyncOptions={this.getSearchResults}
                                 value={this.props.newDoctor.doctor_id > -1? this.props.newDoctor.name:""}
                                 noResultsText="No result found"
                                 clearAllText="Clear value"
                                 searchingText="searching text"
-                                searchPromptText="search propt text"
+                                searchPromptText="start typing to search"
                                 placeholder="start typing"
                                 onChange={this.onChangeNewDoctorId}
                                 cacheAsyncResults={true}/>
                         </div>
+
                         <div className="medicos-form__item">
                             <label>OR</label>
                         </div>
@@ -154,7 +239,7 @@ var MyDoctorAddNew = React.createClass({
                                 >enter
                                 new first name</label>
                             <input type="text" defaultValue={this.props.newDoctor.firstName}
-                                   onChange={this.onChangeNewDoctorFirstName}/>
+                                   onChange={this.addFieldToNewDoctor.bind(this, 'firstName')}/>
                         </div>
                         <div className="medicos-form__item">
                             <label
@@ -162,7 +247,16 @@ var MyDoctorAddNew = React.createClass({
                                 new last name</label>
                             <input type="text" defaultValue={this.props.newDoctor.lastName}
                                    placeholder="Enter new last name"
-                                   onChange={this.onChangeNewDoctorLastName}/>
+                                   onChange={this.addFieldToNewDoctor.bind(this, 'lastName')}/>
+                        </div>
+
+                        <div className="medicos-form__item">
+                            <label
+                                style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.nif.length>0?{}:redText}>enter
+                                new NIF</label>
+                            <input type="text" defaultValue={this.props.newDoctor.nif}
+                                   placeholder="Enter new NIF"
+                                   onChange={this.addFieldToNewDoctor.bind(this, 'nif')}/>
                         </div>
 
 

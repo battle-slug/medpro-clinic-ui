@@ -16,15 +16,31 @@ var Tabs = React.createClass({
 
     render: function () {
         return (
-            <div className="menu">
-                <a onClick={handleTab.bind(this, URL_MYINFO)} className={this.props.tab === URL_MYINFO? "current" : ""}>Informação do
-                    clínica</a>
-                <a onClick={handleTab.bind(this, URL_MYDOCTORS)} className={this.props.tab === URL_MYDOCTORS? "current" : ""}>Médicos</a>
-                <a onClick={handleTab.bind(this, 3)} className={this.props.tab === 3? "current" : ""}>Marcações</a>
-                <a onClick={handleTab.bind(this, 4)} className={this.props.tab === 4? "current" : ""}>Estatistica</a>
-                <a onClick={handleTab.bind(this, 5)}
-                   className={this.props.tab === 5? "current" : "promocoes"}>Promoções</a>
-            </div>
+            <header className="page-header">
+                <nav className="header-nav">
+                    <ul className="header-nav-list">
+                        <li className={this.props.tab === URL_MYINFO? "active" : ""}>
+                            <a onClick={handleTab.bind(this, URL_MYINFO)}
+                               className="header-nav-list__item"><span>Informação do
+                                clínica</span></a>
+                        </li>
+                        <li className={this.props.tab === URL_MYDOCTORS? "active" : ""}>
+                            <a onClick={handleTab.bind(this, URL_MYDOCTORS)}
+                               className="header-nav-list__item"><span>Médicos</span></a>
+                        </li>
+                        <li className={this.props.tab === URL_MYINFO? "active" : ""}>
+                            <a onClick={handleTab.bind(this, 3)}
+                               className="header-nav-list__item"><span>Marcações</span></a>
+                        </li>
+                        <li className={this.props.tab === URL_MYINFO? "active" : ""}>
+                            <a onClick={handleTab.bind(this, 4)}
+                               className="header-nav-list__item"><span>Estatistica</span></a>
+                        </li>
+                    </ul>
+                    <a onClick={handleTab.bind(this, 5)}
+                       className={this.props.tab === 5? "current" : "header-nav__promo"}>Promoções</a>
+                </nav>
+            </header>
         )
     }
 });

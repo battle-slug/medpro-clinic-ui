@@ -109,3 +109,17 @@ export function setStoreDoctorsState(doctorsState) {
         data: doctorsState
     }
 };
+
+export function setWrongFieldsInNewDoctor(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_NEW_DOCTOR',
+        data: fields
+    }
+};
+
+export function setWrongFieldsInEditDoctor(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_EDIT_DOCTOR',
+        data: fields
+    }
+};

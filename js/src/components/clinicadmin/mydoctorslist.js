@@ -11,10 +11,19 @@ var MyDoctorsList = React.createClass({
             var doctorEditFlag = this.props.doctorEditFlag;
             var doctorEdit = this.props.doctorEdit;
             var newDoctor = this.props.newDoctor;
+            var wrongFieldsInEditDoctor = this.props.wrongFieldsInEditDoctor;
+            var wrongFieldsInNewDoctor = this.props.wrongFieldsInNewDoctor;
+            var optionsDoctors = this.props.optionsDoctors;
+            var myDoctors = this.props.myDoctors;
             var doctorNodes = this.props.myDoctors.map(function (doctor) {
                 return (
                     <MyDoctorContainer key={doctor.doctor_id} data={doctor} optionsSpec={optionsSpec}
-                                       dispatch={dispatch} doctorEditFlag={doctorEditFlag} newDoctor={newDoctor} doctorEdit={doctorEdit}>
+                                       dispatch={dispatch} doctorEditFlag={doctorEditFlag} newDoctor={newDoctor}
+                                       doctorEdit={doctorEdit}
+                                       wrongFieldsInEditDoctor={wrongFieldsInEditDoctor}
+                                       wrongFieldsInNewDoctor={wrongFieldsInNewDoctor}
+                                       optionsDoctors={optionsDoctors} myDoctors={myDoctors}
+                        >
                     </MyDoctorContainer>
                 );
             });

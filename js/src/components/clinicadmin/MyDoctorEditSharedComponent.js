@@ -7,9 +7,46 @@ var Router = require('react-router').Router;
 var Select = require('react-select');
 var moment = require('moment');
 import Horario from './horario.js'
-import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './actions.js'
+import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './actions.js'
+
+var ImageName = React.createClass({
+    render: function () {
+        return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
+                                                             aria-hidden="true"></i>{this.props.logoName}</span>)
+    }
+
+});
+
+var SaveResultMessage = React.createClass({
+    render: function () {
+        return (
+            !this.props.justSaved ? <div></div> : !this.props.saveError ?
+                <div className="medicos-form__item"><label>saved successfully</label></div> :
+                <SaveResultMessages saveMessages={this.props.saveMessages}/>
+        )
+    }
+});
+
+var SaveResultMessages = React.createClass({
+
+
+    render: function () {
+        var redText = {
+            color: 'red'
+        };
+        var errorNodes = this.props.saveMessages.map(function (message) {
+            return (
+                <div key={message} className="medicos-form__item" style={redText}><label>{message}</label>
+                </div>
+            );
+        });
+
+        return <div>{errorNodes}</div>
+    }
+});
 
 var MyDoctorEditSharedComponent = React.createClass({
+
 
     getInitialState: function () {
         return ({
@@ -18,14 +55,18 @@ var MyDoctorEditSharedComponent = React.createClass({
             multi: true,
             selectedSpecs: [],
             insCompList: [],
-            selectedIns: []
+            selectedIns: [],
+            priceWrong: true,
+            firstNameWrong: true,
+            lastNameWrong: true,
+            nifWrong: true,
+            saveMessages:[]
         })
     },
 
 
     updateSpecValue: function (newValue) {
         var tempValue = newValue == "" ? 'all' : newValue;
-        console.log("updateSpecValue, this.props.data.specialities: ", this.props.data.specialities);
         if (tempValue === 'all' || this.valueExists(this.props.data.specialities, tempValue)) {
             this.setState(this.state);
         } else {
@@ -33,12 +74,22 @@ var MyDoctorEditSharedComponent = React.createClass({
             var newSpec = {speciality_id: tempValue, specName: specName};
             if (this.props.data.doctorprofile_id == undefined) {
                 var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
             }
             else {
                 var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
             }
+            tempFieldsState.specialitiesWrong = false;
             tempNewDoctor.specialities.push(newSpec);
-            this.props.data.doctorprofile_id == undefined ? this.props.dispatch(setNewDoctor(tempNewDoctor)) : this.props.dispatch(setDoctorEdit(tempNewDoctor));
+            if (this.props.data.doctorprofile_id == undefined) {
+                this.props.dispatch(setWrongFieldsInNewDoctor(tempFieldsState));
+                this.props.dispatch(setNewDoctor(tempNewDoctor))
+            }
+            else {
+                this.props.dispatch(setWrongFieldsInEditDoctor(tempFieldsState));
+                this.props.dispatch(setDoctorEdit(tempNewDoctor))
+            }
         }
     },
 
@@ -57,6 +108,22 @@ var MyDoctorEditSharedComponent = React.createClass({
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.specialities = selectedSpecs;
         this.props.data.doctorprofile_id == undefined ? this.props.dispatch(setNewDoctor(tempData)) : this.props.dispatch(setDoctorEdit(tempData));
+        if (selectedSpecs.length === 0) {
+            if (this.props.data.doctorprofile_id == undefined) {
+                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
+            }
+            else {
+                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
+            }
+            tempFieldsState.specialitiesWrong = true;
+            if (this.props.data.doctorprofile_id == undefined) {
+                this.props.dispatch(setWrongFieldsInNewDoctor(tempFieldsState));
+            }
+            else {
+                this.props.dispatch(setWrongFieldsInEditDoctor(tempFieldsState));
+            }
+
+        }
     },
 
     deleteFromSpecsArrayById: function (array, id) {
@@ -111,7 +178,7 @@ var MyDoctorEditSharedComponent = React.createClass({
     },
 
     addFieldToNewDoctor(fieldName, event) {
-        console.log("addFieldToNewDoctor event: ", event);
+        console.log(fieldName, event.target.value);
         if (fieldName === 'kids' || fieldName === 'home') {
             var value = event.target.checked;
         }
@@ -120,8 +187,11 @@ var MyDoctorEditSharedComponent = React.createClass({
             event.target.checked ? value = 'ACTIVE' : 'inactive'
         }
         else {
-            var value = event.target.value.trim();
+            console.log("else", fieldName, event.target.value);
+            var value = event.target.value;
+            this.checkValue(fieldName, event.target.value.trim());
         }
+
         if (this.props.data.doctorprofile_id == undefined) {
             var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
             tempNewDoctor[fieldName] = value;
@@ -135,14 +205,95 @@ var MyDoctorEditSharedComponent = React.createClass({
         }
     },
 
+    checkValue: function (fieldName, value) {
+        if (this.props.data.doctorprofile_id == undefined) {
+            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
+        }
+        else {
+            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
+        }
+        if ((fieldName === "firstName" || fieldName === "lastName" ) && this.props.data.doctor_id == -1 || fieldName === "description" ||
+            fieldName === "services" || fieldName === "startedWorking" || fieldName === "education"
+        ) {
+            if (value == undefined || value.length === 0) {
+
+                tempFieldsState[fieldName + 'Wrong'] = true;
+                //this.setState({
+                //    [fieldName + 'Wrong']: true
+                //})
+            }
+            else {
+                tempFieldsState[fieldName + 'Wrong'] = false;
+                //this.setState({
+                //    [fieldName + 'Wrong']: false
+                //})
+            }
+        }
+        else if (fieldName === 'price') {
+            if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
+                tempFieldsState[fieldName + 'Wrong'] = true;
+                //this.setState({
+                //    [fieldName + 'Wrong']: true
+                //})
+            }
+            else {
+                tempFieldsState[fieldName + 'Wrong'] = false;
+                //this.setState({
+                //    [fieldName + 'Wrong']: false
+                //})
+            }
+        }
+        if (this.props.data.doctorprofile_id == undefined) {
+            this.props.dispatch(setWrongFieldsInNewDoctor(tempFieldsState));
+        }
+        else {
+            this.props.dispatch(setWrongFieldsInEditDoctor(tempFieldsState));
+        }
+    },
+
+
+    checkBeforeSave: function () {
+        if (this.props.data.doctorprofile_id == undefined) {
+            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
+        }
+        else {
+            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
+        }
+        for (var key in tempFieldsState) {
+            console.log("Current key ", key, tempFieldsState[key]);
+            if (tempFieldsState[key]) {
+                console.log("Found wrong key", key, tempFieldsState[key]);
+                return false;
+            }
+        }
+        return true;
+    },
+
 
     handleSaveButtonClick: function () {
+        if (!this.checkBeforeSave()) {
+            var node = document.createElement("LI");
+            var textnode = document.createTextNode("Error, please check entered data");
+            node.appendChild(textnode);
+            document.getElementById("alert-fail-messages").appendChild(node);
+
+            var alertElement = document.getElementById("alert-fail");
+            alertElement.classList.remove("invisible");
+            this.setState({
+                saveError: true,
+                justSaved: true,
+                saveMessages: ["Error, please check entered data"]
+            });
+            return;
+        }
+
+
         var el = document.getElementById("spinner");
         el.classList.remove("invisible");
         var tokenValue = $("meta[name='_csrf']").attr("content");
-        //console.log("handleSaveButtonClick ", JSON.stringify(this.props.data));
+
         $.ajax({
-            url: "/api/saveDoctor",
+            url: this.props.data.doctorprofile_id == undefined ? "/api/createDoctor" : "/api/saveDoctor",
             dataType: 'json',
             headers: {
                 'Accept': 'application/json',
@@ -153,13 +304,38 @@ var MyDoctorEditSharedComponent = React.createClass({
             data: JSON.stringify(this.props.data),
             cache: false,
             success: function (data) {
-
                 el.classList.add("invisible");
-                console.log("Save doctor success!", data)
+                console.log(data);
+                for (var key in data) {
+                    var node = document.createElement("LI");
+                    var textnode = document.createTextNode(data[key]);
+                    node.appendChild(textnode);
+                    document.getElementById("alert-success-messages").appendChild(node);
+                }
+                var alertElement = document.getElementById("alert-success");
+                alertElement.classList.remove("invisible");
+                this.setState({
+                    saveError: false,
+                    justSaved: true,
+                    saveMessages: data
+                });
             }.bind(this),
             error: function (xhr, status, err) {
                 el.classList.add("invisible");
-                console.error(this.url, status, err.toString(), xhr);
+                for (var key in err) {
+                    var node = document.createElement("LI");
+                    var textnode = document.createTextNode(err[key]);
+                    node.appendChild(textnode);
+                    document.getElementById("alert-fail-messages").appendChild(node);
+                }
+                var alertElement = document.getElementById("alert-fail");
+                alertElement.classList.remove("invisible");
+                console.log(xhr, status, err);
+                this.setState({
+                    saveError: true,
+                    justSaved: true,
+                    saveMessages: err
+                });
             }.bind(this)
         });
     },
@@ -175,7 +351,7 @@ var MyDoctorEditSharedComponent = React.createClass({
             border: '1px solid red'
 
         };
-        console.log("render, this.props.data: ", this.props.data);
+
         return (
             <div>
                 <div className="medicos-form">
@@ -241,14 +417,15 @@ var MyDoctorEditSharedComponent = React.createClass({
 
                         <div className="medicos-form__item medicos-form__image">
                             <label>Imagem</label>
-                            <img src={'resources/pics/' + this.props.data.image + '.png'} alt="Imagem" width="70" height="70"/>
+                            <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem" width="70"
+                                 height="70"/>
 
                             <div className="upload-image">
                                 <input type="file" id="2" accept="image/gif, image/jpeg, image/png"
                                        onChange={this.onFileChange}/>
-                                <label htmlFor="2">Escolher imagem</label>
-                                    <span className="upload-image__file-name"><i className="fa fa-picture-o"
-                                                                                 aria-hidden="true"></i>{this.state.logoName}</span>
+                                <label htmlFor="2"><i className="fa fa-pencil" aria-hidden="true"></i>Escolher
+                                    imagem</label>
+                                {this.state.logoName === undefined ? "" : <ImageName logoName={this.state.logoName}/>}
                             </div>
                         </div>
 
@@ -291,7 +468,7 @@ var MyDoctorEditSharedComponent = React.createClass({
 
                         <div className="medicos-form__item">
                             <label
-                                style={this.props.data.price.toString().length > 0?{}:redText}>Preço</label>
+                                style={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?redText:{}}>Preço</label>
                             <input type="text"
                                    value={this.props.data.price}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
@@ -301,7 +478,6 @@ var MyDoctorEditSharedComponent = React.createClass({
                     <input type="checkbox" id="show-schedule" className="show-schedule-input"/>
                     <label htmlFor="show-schedule" className="show-schedule-label"></label>
                     <Horario {...this.props}/>
-
 
                     <button className="btn medicos-form__btn medicos-form__btn--schedule-open"
                             onClick={this.handleSaveButtonClick}>

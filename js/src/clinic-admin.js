@@ -3,12 +3,12 @@ var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Route = require('react-router').Route;
 var Provider = require('react-redux').Provider;
-
+var createBrowserHistory = require('history/lib/createBrowserHistory');
 require("../../sass/full.scss");
 
 import MyDoctors from './components/clinicadmin/myDoctorsPage.js';
 import MyInfo from './components/clinicadmin/myInfo.js';
-import { hashHistory } from 'react-router';
+
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_MYINFO, URL_MYDOCTORS} from './components/clinicadmin/constants.js'
@@ -19,22 +19,198 @@ window.onload = init;
 
 var initialState = {
     tab: 2,
-    optionsSpec: [{"value":1,"label":"Anatomia Patológica"},{"value":2,"label":"Anestesiologia"},{"value":3,"label":"Angiologia e Cirurgia Vascular"},{"value":4,"label":"Cardiologia"},{"value":5,"label":"Cardiologia Pediátrica"},{"value":6,"label":"Cirurgia Cardiotorácica"},{"value":7,"label":"Cirurgia Geral"},{"value":8,"label":"Cirurgia Maxilo-Facial"},{"value":9,"label":"Cirurgia Pediátrica"},{"value":10,"label":"Cirurgia Plástica Reconstrutiva e Estética"},{"value":11,"label":"Dermato-Venereologia"},{"value":12,"label":"Doenças Infecciosas"},{"value":13,"label":"Endocrinologia"},{"value":14,"label":"Nutrição"},{"value":15,"label":"Estomatologia"},{"value":16,"label":"Gastrenterologia"},{"value":17,"label":"Genética Médica"},{"value":18,"label":"Ginecologia/Obstetrícia"},{"value":19,"label":"Imunoalergologia"},{"value":20,"label":"Imunohemoterapia"},{"value":21,"label":"Hematologia Clínica"},{"value":22,"label":"Medicina Desportiva"},{"value":23,"label":"Medicina do Trabalho"},{"value":24,"label":"Medicina Física e de Reabilitação"},{"value":25,"label":"Medicina Geral e Familiar"},{"value":26,"label":"Medicina Interna"},{"value":27,"label":"Medicina Legal"},{"value":28,"label":"Medicina Nuclear"},{"value":29,"label":"Medicina Tropical"},{"value":30,"label":"Nefrologia"},{"value":31,"label":"Neurocirurgia"},{"value":32,"label":"Neurologia"},{"value":33,"label":"Neurorradiologia"},{"value":34,"label":"Oftalmologia"},{"value":35,"label":"Oncologia Médica"},{"value":36,"label":"Ortopedia"},{"value":37,"label":"Otorrinolaringologia"},{"value":38,"label":"Patologia Clínica"},{"value":39,"label":"Pediatria"},{"value":40,"label":"Pneumologia"},{"value":41,"label":"Psiquiatria"},{"value":42,"label":"Psiquiatria da Infância e da Adolescência"},{"value":43,"label":"Radiologia"},{"value":44,"label":"Radioncologia"},{"value":45,"label":"Reumatologia"},{"value":46,"label":"Urologia"},{"value":47,"label":"Medicina Dentária"}],
-    optionsDoctors: [{"value":2,"label":"2 Pereira"},{"value":3,"label":"3 Pereira"},{"value":1,"label":"1 Pereira"}],
+    optionsSpec: [{"value": 1, "label": "Anatomia Patológica"}, {"value": 2, "label": "Anestesiologia"}, {
+        "value": 3,
+        "label": "Angiologia e Cirurgia Vascular"
+    }, {"value": 4, "label": "Cardiologia"}, {"value": 5, "label": "Cardiologia Pediátrica"}, {
+        "value": 6,
+        "label": "Cirurgia Cardiotorácica"
+    }, {"value": 7, "label": "Cirurgia Geral"}, {"value": 8, "label": "Cirurgia Maxilo-Facial"}, {
+        "value": 9,
+        "label": "Cirurgia Pediátrica"
+    }, {"value": 10, "label": "Cirurgia Plástica Reconstrutiva e Estética"}, {
+        "value": 11,
+        "label": "Dermato-Venereologia"
+    }, {"value": 12, "label": "Doenças Infecciosas"}, {"value": 13, "label": "Endocrinologia"}, {
+        "value": 14,
+        "label": "Nutrição"
+    }, {"value": 15, "label": "Estomatologia"}, {"value": 16, "label": "Gastrenterologia"}, {
+        "value": 17,
+        "label": "Genética Médica"
+    }, {"value": 18, "label": "Ginecologia/Obstetrícia"}, {"value": 19, "label": "Imunoalergologia"}, {
+        "value": 20,
+        "label": "Imunohemoterapia"
+    }, {"value": 21, "label": "Hematologia Clínica"}, {"value": 22, "label": "Medicina Desportiva"}, {
+        "value": 23,
+        "label": "Medicina do Trabalho"
+    }, {"value": 24, "label": "Medicina Física e de Reabilitação"}, {
+        "value": 25,
+        "label": "Medicina Geral e Familiar"
+    }, {"value": 26, "label": "Medicina Interna"}, {"value": 27, "label": "Medicina Legal"}, {
+        "value": 28,
+        "label": "Medicina Nuclear"
+    }, {"value": 29, "label": "Medicina Tropical"}, {"value": 30, "label": "Nefrologia"}, {
+        "value": 31,
+        "label": "Neurocirurgia"
+    }, {"value": 32, "label": "Neurologia"}, {"value": 33, "label": "Neurorradiologia"}, {
+        "value": 34,
+        "label": "Oftalmologia"
+    }, {"value": 35, "label": "Oncologia Médica"}, {"value": 36, "label": "Ortopedia"}, {
+        "value": 37,
+        "label": "Otorrinolaringologia"
+    }, {"value": 38, "label": "Patologia Clínica"}, {"value": 39, "label": "Pediatria"}, {
+        "value": 40,
+        "label": "Pneumologia"
+    }, {"value": 41, "label": "Psiquiatria"}, {
+        "value": 42,
+        "label": "Psiquiatria da Infância e da Adolescência"
+    }, {"value": 43, "label": "Radiologia"}, {"value": 44, "label": "Radioncologia"}, {
+        "value": 45,
+        "label": "Reumatologia"
+    }, {"value": 46, "label": "Urologia"}, {"value": 47, "label": "Medicina Dentária"}],
+    optionsDoctors: [{"value": 2, "label": "2 Pereira"}, {"value": 3, "label": "3 Pereira"}, {
+        "value": 1,
+        "label": "1 Pereira"
+    }],
     newDoctor: {
-        specialities: [],
-        firstName: "",
-        lastName: "",
-        courses: "",
-        education: "",
-        services: "",
-        startedWorking: "",
-        description: "",
-        price: ""
+        "doctorprofile_id": null,
+        "startedWorking": "",
+        "image": null,
+        "rating": null,
+        "services": "",
+        "courses": "",
+        "nif": "",
+        "reviewsNumber": null,
+        "description": "",
+        "education": "",
+        "kids": false,
+        "home": false,
+        "price": "",
+        "specialitiesInString": "",
+        "reviews": [],
+        "clinic": null,
+        "created": null,
+        "doctorBase": null,
+        "specialities": [],
+        "state": null,
+        "region": null,
+        "schedule": {
+            "schedule_id": null,
+            "clinic": null,
+            "doctor": null,
+            "created": null,
+            "startingFrom": null,
+            "validity": null,
+            "days": []
+        },
+        "clinic_id": null,
+        "doctor_id": -1,
+        "firstName": "",
+        "lastName": "",
+        "stateName": null,
+        "name": "",
+        "region_id": null,
+        "allIntervals": []
     },
-    myDoctors: [{"doctor_id":2,"firstName":"2","lastName":"Pereira","startedWorking":1962,"image":"test","rating":0,"services":"adfaf","courses":"al;kdfja;lkdfj","reviewsNumber":0,"description":"t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is","education":"adfadf","kids":false,"home":false,"price":100,"doctorprofile_id":3,"reviews":null,"created":1461587533000,"specialities":null,"specialitiesInString":"Anotomia Patologica","clinics":[{"id":{"clinic_id":1,"doctor_id":2},"commercial_name":"1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd","address":"Braga,Avenida General Norton de Matos, 13-2º","image":"sony","price":100}],"state":"ACTIVE","regions":null},{"doctor_id":3,"firstName":"3","lastName":"Pereira","startedWorking":1962,"image":"test","rating":0,"services":"adfadfa","courses":"al;kdfja;lkdfj","reviewsNumber":0,"description":"t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is","education":"sfgsfg","kids":false,"home":true,"price":132,"doctorprofile_id":1,"reviews":null,"created":1461587533000,"specialities":null,"specialitiesInString":"Anotomia Patologica","clinics":[{"id":{"clinic_id":1,"doctor_id":3},"commercial_name":"1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd","address":"Braga,Avenida General Norton de Matos, 13-2º","image":"sony","price":132}],"state":"ACTIVE","regions":null},{"doctor_id":1,"firstName":"1","lastName":"Pereira","startedWorking":1962,"image":"test","rating":0,"services":"adfafd","courses":"al;kdfja;lkdfj","reviewsNumber":0,"description":"t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is","education":"adfaf","kids":false,"home":false,"price":100,"doctorprofile_id":4,"reviews":null,"created":1461587533000,"specialities":null,"specialitiesInString":"Anotomia Patologica","clinics":[{"id":{"clinic_id":67,"doctor_id":1},"commercial_name":"67 67 Cliave","address":"Braga,Vila Nova de Famalicão,Avenida 25 de Abril, 601","image":"null","price":100},{"id":{"clinic_id":1,"doctor_id":1},"commercial_name":"1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd","address":"Braga,Avenida General Norton de Matos, 13-2º","image":"sony","price":100}],"state":"ACTIVE","regions":null}],
-    doctorEdit: {specialities: [],
-        doctorprofile_id:"",
+    wrongFieldsInNewDoctor: {firstNameWrong: true, lastNameWrong: true, nifWrong: true, priceWrong: true, descriptionWrong: true, startedWorkingWrong: true, servicesWrong: true, educationWrong: true},
+    wrongFieldsInEditDoctor: {},
+    myDoctors: [{
+        "doctor_id": 2,
+        "firstName": "2",
+        "lastName": "Pereira",
+        "startedWorking": 1962,
+        "image": "test",
+        "rating": 0,
+        "services": "adfaf",
+        "courses": "al;kdfja;lkdfj",
+        "reviewsNumber": 0,
+        "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
+        "education": "adfadf",
+        "kids": false,
+        "home": false,
+        "price": 100,
+        "doctorprofile_id": 3,
+        "reviews": null,
+        "created": 1461587533000,
+        "specialities": null,
+        "specialitiesInString": "Anotomia Patologica",
+        "clinics": [{
+            "id": {"clinic_id": 1, "doctor_id": 2},
+            "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
+            "address": "Braga,Avenida General Norton de Matos, 13-2º",
+            "image": "sony",
+            "price": 100
+        }],
+        "state": "ACTIVE",
+        "regions": null
+    }, {
+        "doctor_id": 3,
+        "firstName": "3",
+        "lastName": "Pereira",
+        "startedWorking": 1962,
+        "image": "test",
+        "rating": 0,
+        "services": "adfadfa",
+        "courses": "al;kdfja;lkdfj",
+        "reviewsNumber": 0,
+        "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
+        "education": "sfgsfg",
+        "kids": false,
+        "home": true,
+        "price": 132,
+        "doctorprofile_id": 1,
+        "reviews": null,
+        "created": 1461587533000,
+        "specialities": null,
+        "specialitiesInString": "Anotomia Patologica",
+        "clinics": [{
+            "id": {"clinic_id": 1, "doctor_id": 3},
+            "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
+            "address": "Braga,Avenida General Norton de Matos, 13-2º",
+            "image": "sony",
+            "price": 132
+        }],
+        "state": "ACTIVE",
+        "regions": null
+    }, {
+        "doctor_id": 1,
+        "firstName": "1",
+        "lastName": "Pereira",
+        "startedWorking": 1962,
+        "image": "test",
+        "rating": 0,
+        "services": "adfafd",
+        "courses": "al;kdfja;lkdfj",
+        "reviewsNumber": 0,
+        "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
+        "education": "adfaf",
+        "kids": false,
+        "home": false,
+        "price": 100,
+        "doctorprofile_id": 4,
+        "reviews": null,
+        "created": 1461587533000,
+        "specialities": null,
+        "specialitiesInString": "Anotomia Patologica",
+        "clinics": [{
+            "id": {"clinic_id": 67, "doctor_id": 1},
+            "commercial_name": "67 67 Cliave",
+            "address": "Braga,Vila Nova de Famalicão,Avenida 25 de Abril, 601",
+            "image": "null",
+            "price": 100
+        }, {
+            "id": {"clinic_id": 1, "doctor_id": 1},
+            "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
+            "address": "Braga,Avenida General Norton de Matos, 13-2º",
+            "image": "sony",
+            "price": 100
+        }],
+        "state": "ACTIVE",
+        "regions": null
+    }],
+    doctorEdit: {
+        specialities: [],
+        doctorprofile_id: "",
         firstName: "",
         lastName: "",
         courses: "",
@@ -43,7 +219,8 @@ var initialState = {
         startedWorking: "",
         description: "",
         price: "",
-        stateName: ""},
+        stateName: ""
+    },
     doctorEditFlag: false,
     addDoctor: false,
     doctorsState: {
@@ -117,18 +294,43 @@ window.__INITIAL_STATE__ = initialState;
 
 const store = createStore(setTabReducer, window.__INITIAL_STATE__);
 
+function makeAlertSuccessInvisible() {
+    var myNode = document.getElementById("alert-success-messages");
+    while (myNode.firstChild) {
+        myNode.removeChild(myNode.firstChild);
+    }
+    var el = document.getElementById("alert-success");
+    el.classList.add("invisible");
+}
+
+function makeAlertFailInvisible() {
+    var myNode = document.getElementById("alert-fail-messages");
+    while (myNode.firstChild) {
+        myNode.removeChild(myNode.firstChild);
+    }
+    var el = document.getElementById("alert-fail");
+    el.classList.add("invisible");
+}
+
 function init() {
+    document.getElementById("alert-fail-close").addEventListener("click", makeAlertFailInvisible);
+    document.getElementById("alert-success-close").addEventListener("click", makeAlertSuccessInvisible);
+
     loadSpecialitiesFromServer(specDispatcher.bind(null, store));
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store), docOptionsDispatcher.bind(null, store));
 };
 
+
+var history = createBrowserHistory();
+
+
 ReactDOM.render(
     <Provider store={store}>
-        <Router history={hashHistory}>
-            <Route path="/mydoctors" component={MyDoctors}/>
-            <Route path="/myinfo" component={MyInfo}/>
-            <Route path="/" component={MyDoctors}/>
+        <Router history={history}>
+            <Route path="/clinic_administration" component={MyDoctors}/>
+            <Route path="/clinic_administration/mydoctors" component={MyDoctors}/>
+            <Route path="/clinic_administration/myinfo" component={MyInfo}/>
         </Router>
-    </Provider>,
+    </Provider >,
     document.getElementById("container")
 )
