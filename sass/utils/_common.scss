@@ -180,6 +180,24 @@ body {
 	height: 21px;
 	background: url("../images/logo2.svg") no-repeat center center;
 }
+
+.upload-image {
+	input[type="file"] {
+		display: none;
+		& + label {
+			@extend .edit;
+		}
+	}
+	label {
+		text-decoration: underline;
+		margin-right: 65px;
+	}
+	&__file-name {
+		@include font-color($font-light, $font-12, $green);
+		cursor: default;
+	}
+}
+
 #footer-container {
 	width: 100%;
 	@include display-flex;
@@ -417,6 +435,7 @@ textarea {
 	resize: vertical;
 	margin: 0;
 	padding: 10px; //По макету
+	line-height: 1.5; //На глаз
 }
 img.photo_circular {
 	width: 130px;

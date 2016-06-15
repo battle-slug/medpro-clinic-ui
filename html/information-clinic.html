@@ -1,48 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <title>Informação do clínica | MEDPRO</title>
 
   <link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
-	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
-	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
-	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
-	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
-	<link rel="stylesheet" type="text/css" href="../css/full.css">
+  <link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+  <link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+  <link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+  <link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+  <link rel="stylesheet" type="text/css" href="../css/full.css">
 
-	<script src="../js/jquery-1.11.3.min.js"></script>
-	<script src="../js/jquery-ui.min.js"></script>
-	<script src="../js/selectbox.js"></script>
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/jquery-ui.min.js"></script>
+  <script src="../js/selectbox.js"></script>
 </head>
+
 <body>
   <div class="shadow-layer invisible">
-		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
-	</div>
+    <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+  </div>
   <div class="container">
     <header class="page-header">
-			<!-- Меню в хэдере -->
-			<nav class="header-nav">
-				<ul class="header-nav-list">
-					<li class="active">
-						<a class="header-nav-list__item" href="#"><span>Informação do clínica</span></a>
-					</li>
-					<li>
-						<a class="header-nav-list__item" href="#"><span>Médicos</span></a>
-					</li>
-					<li>
-						<a class="header-nav-list__item" href="#"><span>Marcações</span></a>
-					</li>
+      <!-- Меню в хэдере -->
+      <nav class="header-nav">
+        <ul class="header-nav-list">
+          <li class="active">
+            <a class="header-nav-list__item" href="#"><span>Informação do clínica</span></a>
+          </li>
           <li>
-						<a class="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
-					</li>
-					<li>
-						<a class="header-nav-list__item" href="#"><span>Estatistica</span></a>
-					</li>
-				</ul>
-				<a class="header-nav__promo" href="#">Promoções</a>
-			</nav>
-		</header>
+            <a class="header-nav-list__item" href="#"><span>Médicos</span></a>
+          </li>
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Marcações</span></a>
+          </li>
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
+          </li>
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Estatistica</span></a>
+          </li>
+        </ul>
+        <a class="header-nav__promo" href="#">Promoções</a>
+      </nav>
+    </header>
 
     <section class="main">
       <section class="main-header">
@@ -50,48 +52,67 @@
       </section>
       <section class="info-clinic">
         <section class="info-clinic-general-block">
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label">Nome completo</span>
-            <span class="info-clinic-item__value">Apple Clinic</span>
+          <div class="info-clinic__item">
+            <span class="info-clinic__label">Nome completo</span>
+            <span class="info-clinic__value">Apple Clinic</span>
           </div>
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label">Morada / GPS</span>
-            <span class="info-clinic-item__value">Endereço</span>
+          <div class="info-clinic__item">
+            <span class="info-clinic__label">Morada / GPS</span>
+            <span class="info-clinic__value">Endereço</span>
           </div>
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label">NIF</span>
-            <span class="info-clinic-item__value">1234567890</span>
+          <!-- Блок с контактами -->
+          <div class="info-clinic-contacts">
+            <div class="info-clinic__item">
+              <span class="info-clinic__label">Email</span>
+              <span class="info-clinic__value">info@mail.com</span>
+            </div>
+            <div class="info-clinic__item">
+              <span class="info-clinic__label">NIF</span>
+              <span class="info-clinic__value">1234567890</span>
+            </div>
+            <div class="info-clinic__item">
+              <span class="info-clinic__label">Contacto telefónico</span>
+              <span class="info-clinic__value">123 456 789</span>
+            </div>
           </div>
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label">Contacto telefónico</span>
-            <span class="info-clinic-item__value">123 456 789</span>
+          <!-- Логотип -->
+          <div class="info-clinic__item">
+            <span class="info-clinic__label">Logotype</span>
+            <img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
           </div>
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label"></span>
-            <span class="info-clinic-item__value"></span>
-          </div>
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label"></span>
-            <span class="info-clinic-item__value"></span>
-          </div>
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label"></span>
-            <span class="info-clinic-item__value"></span>
-          </div>
-          <div class="info-clinic-item">
-            <span class="info-clinic-item__label"></span>
-            <span class="info-clinic-item__value"></span>
-          </div>
-        </section>
-        <section class="info-clinic-additional-block">
-
-        </section>
-        <section class="info-clinic-confirm-block">
-
+          <!-- Информация -->
+          <div class="info-clinic__item">
+            <span class="info-clinic__label">Informação</span>
+            <p class="info-clinic__value info-clinic__value--info">Clínica moderna "Apple" fornece seus pacientes com serviços de qualidade nas seguintes áreas: Diagnóstico, mammalogy, cosmetologia, ambulância, medicina regenerativa, dispanzerizatsiya, ginecologia, traumatologia e muito mais.
+              Os médicos do centro são bastante experiente e competente, e capaz de lidar com os procedimentos de qualquer complexidade.</p>
+            </div>
+            <div class="info-clinic__item">
+              <span class="info-clinic__label">Hórario</span>
+              <span class="info-clinic__value">Hórario</span>
+            </div>
+            <!-- Карта -->
+            <div class="info-clinic__map">Mapa</div>
+          </section>
+          <!-- Блок со специальностями и списком страховых компаний -->
+          <section class="info-clinic-additional-block">
+            <!-- Специальности -->
+            <div class="info-clinic__item">
+              <span class="info-clinic__label">Liste das especialidades</span>
+              <span class="info-clinic__value">Especialidade, Especialidade, Especialidade, Especialidade, Especialidade, Especialidade, Especialidade, Especialidade, Especialidade, Especialidade</span>
+            </div>
+            <!-- Список страховых компаний -->
+            <div class="info-clinic__item">
+              <span class="info-clinic__label">Liste das seguradores</span>
+              <span class="info-clinic__value">Subsistema, Subsistema, Subsistema, Subsistema, Subsistema</span>
+            </div>
+          </section>
+          <button class="btn info-clinic__btn">
+						<span>Editar</span>
+					</button>
         </section>
       </section>
-    </section>
-  </div>
+    </div>
 
-</body>
-</html>
+  </body>
+
+  </html>
