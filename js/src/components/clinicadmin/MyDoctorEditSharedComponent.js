@@ -7,7 +7,7 @@ var Router = require('react-router').Router;
 var Select = require('react-select');
 var moment = require('moment');
 import Horario from './horario.js'
-import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './actions.js'
+import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
 
 var ImageName = React.createClass({
     render: function () {
@@ -60,7 +60,7 @@ var MyDoctorEditSharedComponent = React.createClass({
             firstNameWrong: true,
             lastNameWrong: true,
             nifWrong: true,
-            saveMessages:[]
+            saveMessages: []
         })
     },
 
@@ -251,6 +251,70 @@ var MyDoctorEditSharedComponent = React.createClass({
         }
     },
 
+    updateMyDoctorsAfterSavingNew(data) {
+        var tempMyDoctor = (JSON.parse(JSON.stringify(this.props.myDoctors)));
+        tempMyDoctor.push(data);
+        this.props.dispatch(setMyDocsCreator(tempMyDoctor));
+
+        var tempDocOptions = (JSON.parse(JSON.stringify(this.props.optionsDoctors)));
+        tempDocOptions.push({
+            value: data.doctor_id,
+            label: data.firstName + ' ' + data.lastName
+        });
+        this.props.dispatch(setWrongFieldsInNewDoctor({
+            firstNameWrong: true,
+            lastNameWrong: true,
+            nifWrong: true,
+            priceWrong: true,
+            descriptionWrong: true,
+            startedWorkingWrong: true,
+            servicesWrong: true,
+            educationWrong: true
+        }));
+        this.props.dispatch(setDocOptionsCreator(tempDocOptions));
+        this.props.dispatch(setNewDoctor({
+            "firstName":"",
+            "lastName":"",
+            "doctorprofile_id": null,
+            "startedWorking": "",
+            "image": null,
+            "rating": null,
+            "services": "",
+            "courses": "",
+            "nif": "",
+            "reviewsNumber": null,
+            "description": "",
+            "education": "",
+            "kids": false,
+            "home": false,
+            "price": "",
+            "specialitiesInString": "",
+            "reviews": [],
+            "clinic": null,
+            "created": null,
+            "doctorBase": null,
+            "specialities": [],
+            "state": null,
+            "region": null,
+            "schedule": {
+                "schedule_id": null,
+                "clinic": null,
+                "doctor": null,
+                "created": null,
+                "startingFrom": null,
+                "validity": null,
+                "days": []
+            },
+            "clinic_id": null,
+            "doctor_id": -1,
+            "firstName": "",
+            "lastName": "",
+            "stateName": null,
+            "name": "",
+            "region_id": null,
+            "allIntervals": []
+        }));
+    },
 
     checkBeforeSave: function () {
         if (this.props.data.doctorprofile_id == undefined) {
@@ -306,19 +370,15 @@ var MyDoctorEditSharedComponent = React.createClass({
             success: function (data) {
                 el.classList.add("invisible");
                 console.log(data);
-                for (var key in data) {
-                    var node = document.createElement("LI");
-                    var textnode = document.createTextNode(data[key]);
-                    node.appendChild(textnode);
-                    document.getElementById("alert-success-messages").appendChild(node);
-                }
+                var node = document.createElement("LI");
+                var textnode = document.createTextNode("New doctor saved successfully");
+                node.appendChild(textnode);
+                document.getElementById("alert-success-messages").appendChild(node);
                 var alertElement = document.getElementById("alert-success");
                 alertElement.classList.remove("invisible");
-                this.setState({
-                    saveError: false,
-                    justSaved: true,
-                    saveMessages: data
-                });
+                if (this.props.data.doctorprofile_id == undefined) {
+                    this.updateMyDoctorsAfterSavingNew(data);
+                }
             }.bind(this),
             error: function (xhr, status, err) {
                 el.classList.add("invisible");
@@ -330,12 +390,6 @@ var MyDoctorEditSharedComponent = React.createClass({
                 }
                 var alertElement = document.getElementById("alert-fail");
                 alertElement.classList.remove("invisible");
-                console.log(xhr, status, err);
-                this.setState({
-                    saveError: true,
-                    justSaved: true,
-                    saveMessages: err
-                });
             }.bind(this)
         });
     },

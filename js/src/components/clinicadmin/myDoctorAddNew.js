@@ -215,7 +215,9 @@ var MyDoctorAddNew = React.createClass({
                                        data={this.props.newDoctor} {...this.props}
                                        saveButtonName="Adicionar" hideFormSign="Hide form" isEditModule={isEditModule}
                                        wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
-                                       wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
+                                       wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}
+                                       myDoctors={this.props.myDoctors}
+                                       optionsDoctors={this.props.optionsDoctors}>
                         <div className="medicos-form__item">
                             <label>Find nome or NIF</label>
                             <Select
@@ -238,14 +240,14 @@ var MyDoctorAddNew = React.createClass({
                                 style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.firstName.length>0?{}:redText}
                                 >enter
                                 new first name</label>
-                            <input type="text" defaultValue={this.props.newDoctor.firstName}
+                            <input type="text" value={this.props.newDoctor.firstName}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'firstName')}/>
                         </div>
                         <div className="medicos-form__item">
                             <label
                                 style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.lastName.length>0?{}:redText}>enter
                                 new last name</label>
-                            <input type="text" defaultValue={this.props.newDoctor.lastName}
+                            <input type="text" value={this.props.newDoctor.lastName}
                                    placeholder="Enter new last name"
                                    onChange={this.addFieldToNewDoctor.bind(this, 'lastName')}/>
                         </div>
@@ -254,7 +256,7 @@ var MyDoctorAddNew = React.createClass({
                             <label
                                 style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.nif.length>0?{}:redText}>enter
                                 new NIF</label>
-                            <input type="text" defaultValue={this.props.newDoctor.nif}
+                            <input type="text" value={this.props.newDoctor.nif}
                                    placeholder="Enter new NIF"
                                    onChange={this.addFieldToNewDoctor.bind(this, 'nif')}/>
                         </div>
