@@ -1,4 +1,66 @@
 // Информация о клинике
 .info-clinic {
-  padding: 0 25px;
+  padding: 0 25px 10px;
+
+  &-general-block {
+    @extend .brd-bottom;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+  }
+
+  &__item {
+    @include display-flex;
+    line-height: 33px;
+    margin-bottom: 10px;
+    img {
+      width: 70px;
+      height: 70px;
+      // border-radius: 50%;
+    }
+    &:last-child {
+      margin-bottom: 30px; //Увеличенный отступ перед кнопкой
+    }
+  }
+  &__label {
+    display: inline-block;
+    min-width: 20%;
+    @include font-color($font-medium, $font-16, $darkgreen);
+  }
+  &__value {
+    @include font-color($font-light, $font-16, $dark-grey-text);
+    &--info {
+      line-height: 1.5;
+    }
+  }
+  &__map {
+    width: 100%;
+    line-height: 265px;
+    @include font-color($font-medium, 74px, $cyan);
+    text-transform: uppercase;
+    text-align: center;
+    @extend .brd;
+    background: $white;
+  }
+  &__btn {
+    margin: 0 auto;
+    min-width: 30%;
+  }
+  &-contacts {
+    @include display-flex;
+    & > * {
+      @include display-flex;
+      @include justify-content(space-between);
+      @include flex-grow(1);
+      &:not(:first-child) {
+        @include justify-content(space-around);
+      }
+    }
+  }
+  &-additional-block {
+    .info-clinic {
+      &__item, &__value {
+        display: block;
+      }
+    }
+  }
 }
