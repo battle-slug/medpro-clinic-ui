@@ -19,17 +19,14 @@ var SearchDoctorLine = React.createClass({
             showedInSearchOptions: [
                 {value: 'active', label: 'searchable'},
                 {value: 'inactive', label: 'not searchable'},
-                {value: 'all', label: 'all'}
             ],
             kidsOptions: [
                 {value: 'true', label: 'for kids'},
                 {value: 'false', label: 'not for kids'},
-                {value: 'all', label: 'all'}
             ],
             homeOptions: [
                 {value: 'true', label: 'for home'},
                 {value: 'false', label: 'not for home'},
-                {value: 'all', label: 'all'}
             ],
             orderOptions: [
                 {value: 'price', label: 'by price'},
@@ -37,13 +34,7 @@ var SearchDoctorLine = React.createClass({
                 {value: 'reviewsNumber', label: 'by reviews'},
                 {value: 'firstname', label: 'by first name'},
                 {value: 'lastname', label: 'by last name'}
-            ],
-            speciality_id: this.props.doctorsState.speciality_id,
-            doctor_id: this.props.doctorsState.doctor_id,
-            showInSearch: this.props.doctorsState.showInSearch,
-            kids: this.props.doctorsState.kids,
-            home: this.props.doctorsState.home,
-            orderBy: this.props.doctorsState.orderBy
+            ]
         };
     },
 
