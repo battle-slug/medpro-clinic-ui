@@ -327,6 +327,7 @@ var history = createBrowserHistory();
 ReactDOM.render(
     <Provider store={store}>
         <Router history={history}>
+            <Route path="/" component={MyDoctors}/>
             <Route path="/clinic_administration" component={MyDoctors}/>
             <Route path="/clinic_administration/mydoctors" component={MyDoctors}/>
             <Route path="/clinic_administration/myinfo" component={MyInfo}/>

@@ -6,7 +6,7 @@ var config = {
     entry: path.resolve(__dirname, 'js/src/clinic-admin.js'),
     output: {
         path: '/Users/alex/git/med/med/src/main/webapp/WEB-INF/resources/js/',
-        filename: 'main.js'
+        filename: 'adminbundle.js'
     },
     module: {
         loaders: [{
