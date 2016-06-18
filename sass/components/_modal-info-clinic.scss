@@ -1,0 +1,55 @@
+// Модальное окно для редактирования информации о клинике
+.modal {
+  &-info-clinic {
+    width: 1000px;
+    margin: 0 auto;
+    padding: 10px 75px 30px;
+    background: $white;
+    @extend .brd;
+  }
+  &-form {
+    .add-edit {
+      margin-bottom: 10px;
+    }
+    &__item {
+      @include display-flex;
+      @include align-items(flex-start);
+      line-height: 33px;
+  		margin-bottom: 10px;
+
+      label {
+        min-width: 20%;
+        @include font-color($font-medium, $font-16, $darkgreen);
+      }
+      input[type="text"] {
+        min-width: $medicos-form-input-width;
+      }
+      textarea {
+        min-height: 100px;
+      }
+      sup {
+        margin-left: 2px;
+      }
+      &--few-fields {
+        input {
+          &:last-child {
+            margin-left: auto;
+          }
+        }
+      }
+    }
+    &__image {
+      @include align-items(center);
+
+      img {
+        margin-right: 20px;
+      }
+    }
+    &-auth-block {
+      margin-top: 15px; //По макету
+      margin-bottom: 30px;
+      padding-top: 25px; //По макету
+      @extend .brd-top;
+    }
+  }
+}

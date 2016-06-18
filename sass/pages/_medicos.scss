@@ -18,7 +18,6 @@
 		}
 		.add-edit {
 			margin: 0 0 10px; //Подгонка по макету
-			@include hover-active-text($red);
 		}
 	}
 	&__item {
@@ -26,9 +25,9 @@
 		@include align-items(flex-start);
 		line-height: 33px;
 		margin-bottom: 10px;
-		i {
-			margin-right: 5px;
-		}
+		// i {
+		// 	margin-right: 5px;
+		// }
 		label {
 			min-width: 20%;
 			@include font-color($font-medium, $font-16, $darkgreen);
@@ -68,85 +67,8 @@
 			@include flex-grow(1);
 			min-height: 100px;
 		}
-		// Селекты в medicos-form
-		.Select {
-			min-width: $medicos-form-input-width;
-			line-height: $medicos-form-input-height;
-			padding: 0 10px;
-			@extend .brd;
-			&-placeholder {
-				@include font-color($font-light, $font-13, $dark-grey-text);
-			}
-			&-input {
-				& > input {
-					line-height: inherit;
-					box-shadow: inset 0 1px 0 0 $green, inset 0 -1px 0 0 $green;
-				}
-			}
-			&-arrow-zone {
-				padding-top: ($medicos-form-input-height - 8px)/2;
-			}
-			&-clear-zone {
-				&:before {
-					top: 10px;
-				}
-			}
-			&-menu-outer {
-				left: 0;
-				margin-top: -2px;
-			}
-			&-search-prompt {
-				@extend .Select-option;
-			}
-			&:hover {
-				box-shadow: inset 0 0 0 2px $green;
-				.Select-input {
-					& > input {
-						box-shadow: inset 0 2px 0 0 $green, inset 0 -2px 0 0 $green;
-					}
-				}
-			}
-		}
 		.comment {
 			margin-left: 40px; //По макету
-		}
-		// Выбранные из селектбокса значения
-		.chosen-specs {
-			@include display-flex;
-			@include font-color($font-light, $font-12, $green);
-			@include flex-wrap(wrap);
-			@include justify-content(flex-end);
-			@include flex-grow(1);
-			&__item {
-				line-height: 2;
-				padding-left: 5px;
-				padding-right: 15px;
-				margin-left: 10px;
-				margin-bottom: 10px;
-				@extend .brd;
-				cursor: pointer;
-				&:last-child {
-					margin-right: 0;
-				}
-				&:hover {
-					box-shadow: inset 0 0 0 1px $red;
-					color: $red;
-					.Select-clear-zone {
-						&:before {
-							color: $red;
-						}
-					}
-				}
-				span:not(.Select-clear-zone) {
-					padding-right: 5px;
-				}
-				.Select-clear-zone {
-					&:before {
-						color: $green;
-						top: 1px; //Подгонка
-					}
-				}
-			}
 		}
 	}
 	&-options {

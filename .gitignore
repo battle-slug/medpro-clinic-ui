@@ -8,4 +8,3 @@ prepros.cfg
 *.map
 .sass-cache/
 .idea/
-webpack.config.js

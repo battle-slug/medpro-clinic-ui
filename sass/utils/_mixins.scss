@@ -39,3 +39,15 @@
 		color: darken($cyan, 10%);
 	}
 }
+
+// Унаследовать для псевдоэлементов
+.mixin-pseudo {
+	content: "";
+	display: block;
+	position: absolute;
+}
+// Унаследовать для инлайн-блоков
+.mixin-inline-block {
+	display: inline-block;
+	vertical-align: baseline;
+}

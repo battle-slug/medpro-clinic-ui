@@ -13,6 +13,8 @@
 @import "utils/common";
 // Селектбоксы
 @import "components/selectboxes";
+// Селектбоксы в формах
+@import "components/selectboxes-forms";
 // Загрузка экрана
 @import "components/shadow-layer";
 // Сообщение об ошибке или удачном сохранении формы
@@ -23,6 +25,10 @@
 @import "components/btn";
 // Календарь
 @import "components/calendar";
+// Выбранные специальности или подсистемы
+@import "components/chosen-specs";
+// Модальное окно в информации о клинике
+@import "components/modal-info-clinic";
 // Страницы
 @import "pages/marcar_consulta";
 @import "pages/login";

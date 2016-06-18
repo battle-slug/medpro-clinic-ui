@@ -69,6 +69,11 @@ body {
 			}
 		}
 	}
+	&-content {
+		.add-edit {
+			margin: 0 30px;
+		}
+	}
 }
 // Рамки
 .brd {
@@ -114,10 +119,13 @@ body {
 // Ссылка добавить-редактировать-закрыть форму без изменений
 .add-edit {
 	@extend .mixin-inline-block;
-	margin: 0 30px;
 	@include font-color($font-medium, $font-16, $dark-grey-edit);
 	@include hover-active-text($green);
 	text-decoration: none;
+
+	&.cancel {
+		@include hover-active-text($red);
+	}
 
 	span {
 		text-decoration: underline;;
@@ -146,18 +154,7 @@ body {
 		visibility: hidden;
 	}
 }
-// Унаследовать для псевдоэлементов
-.mixin-pseudo {
-	content: "";
-	display: block;
-	position: absolute;
-}
-// Унаследовать для инлайн-блоков
-.mixin-inline-block {
-	display: inline-block;
-	vertical-align: baseline;
-}
-// Кнопка редактировать
+// Маленькая кнопка редактировать в форме
 .edit {
 	@include font-color($font-light, $font-12, $green);
 	cursor: pointer;
@@ -166,12 +163,14 @@ body {
 	}
 	@include hover-active-text($darkgreen);
 }
+// Логотип в клиентской версии
 .logo {
 	display: block;
 	width: 95px;
 	height: 21px;
 	background: url("../images/logo.svg") no-repeat center center;
 }
+// Логотип в админке
 .logo-admin {
 	display: block;
 	margin-left: auto;
@@ -182,6 +181,9 @@ body {
 }
 
 .upload-image {
+	i {
+		margin-right: 2px;
+	}
 	input[type="file"] {
 		display: none;
 		& + label {
@@ -195,6 +197,14 @@ body {
 	&__file-name {
 		@include font-color($font-light, $font-12, $green);
 		cursor: default;
+	}
+}
+// Для 100% ширины некоторых полей
+.full-width {
+	input, textarea {
+		@include flex-grow(1);
+		// Подстраховка
+		width: 100%;
 	}
 }
 

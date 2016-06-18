@@ -1,0 +1,39 @@
+// Выбранные из селектбоксов специальности или подсистемы
+// Выбранные из селектбокса значения
+.chosen-specs {
+  @include display-flex;
+  @include font-color($font-light, $font-12, $green);
+  @include flex-wrap(wrap);
+  @include justify-content(flex-end);
+  @include flex-grow(1);
+  &__item {
+    line-height: $medicos-form-input-height;
+    padding-left: 8px; //Подгонка
+    padding-right: 15px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    @extend .brd;
+    cursor: pointer;
+    &:last-child {
+      margin-right: 0;
+    }
+    &:hover {
+      box-shadow: inset 0 0 0 1px $red;
+      color: $red;
+      .Select-clear-zone {
+        &:before {
+          color: $red;
+        }
+      }
+    }
+    span:not(.Select-clear-zone) {
+      padding-right: 5px;
+    }
+    .Select-clear-zone {
+      &:before {
+        color: $green;
+        top: 2px; //Подгонка
+      }
+    }
+  }
+}
