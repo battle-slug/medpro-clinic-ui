@@ -334,7 +334,9 @@ var MyDoctorEditSharedComponent = React.createClass({
     },
 
 
-    handleSaveButtonClick: function () {
+    handleSaveButtonClick: function (event) {
+        console.log("handleSaveButtonClick", event);
+        event.preventDefault();
         if (!this.checkBeforeSave()) {
             var node = document.createElement("LI");
             var textnode = document.createTextNode("Error, please check entered data");
@@ -408,7 +410,7 @@ var MyDoctorEditSharedComponent = React.createClass({
 
         return (
             <div>
-                <div className="medicos-form">
+                <form className="medicos-form">
                     <div className="wrapper">
                         <div className="add-edit">
                             <i className="fa fa-pencil" aria-hidden="true"></i>
@@ -538,7 +540,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                         <div>{this.props.saveButtonName}</div>
                     </button>
 
-                </div>
+                </form>
             </div>
         );
     }
