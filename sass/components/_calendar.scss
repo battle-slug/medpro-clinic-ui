@@ -100,7 +100,7 @@
 		&__time {
 			margin-bottom: 5px;
 			margin-right: ($calendar-width - 10*2 - $calendar-item-width*7)/6;
-			cursor: pointer;
+			// cursor: pointer;
 			.status {
 				width: $calendar-item-width;
 				height: 15px;

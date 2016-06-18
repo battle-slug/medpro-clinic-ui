@@ -116,6 +116,11 @@ body {
 .bg-lightgreen {
 	background-color: $lightgreen;
 }
+
+// Эффект плавного наведения
+.smooth-hover {
+	transition: all 0.5s ease;
+}
 // Ссылка добавить-редактировать-закрыть форму без изменений
 .add-edit {
 	@extend .mixin-inline-block;
@@ -428,6 +433,7 @@ textarea {
 	background: $white;
 	border: 0;
 	@extend .brd;
+	@extend .smooth-hover;
 	@include font-color($font-light, $font-13, $dark-grey-text);
 	&:hover {
 		box-shadow: inset 0 0 0 2px $green;
