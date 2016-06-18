@@ -22,7 +22,7 @@ body {
 	@include flex-grow(1);
 }
 .main {
-	padding-top: 20px;
+	padding: 20px 0;
 	background: $cyan;
 	@extend .brd;
 	&-header {

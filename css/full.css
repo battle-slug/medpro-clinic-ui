@@ -659,7 +659,7 @@ body {
 
 /* line 24, ../sass/utils/_common.scss */
 .main {
-  padding-top: 20px;
+  padding: 20px 0;
   background: #D1ECEE;
 }
 /* line 28, ../sass/utils/_common.scss */
