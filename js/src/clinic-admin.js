@@ -216,6 +216,15 @@ var initialState = {
         courses: "",
         education: "",
         services: "",
+        "schedule": {
+            "schedule_id": null,
+            "clinic": null,
+            "doctor": null,
+            "created": null,
+            "startingFrom": null,
+            "validity": null,
+            "days": []
+        },
         startedWorking: "",
         description: "",
         price: "",

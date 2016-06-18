@@ -323,7 +323,6 @@ var Day = React.createClass({
     },
 
     updateDoctorWithIntervals(newIntervals) {
-        console.log("updateDoctorWithIntervals", newIntervals);
         var tempDay = {dayNumber: this.props.dayNumber, intervals: newIntervals};
         var tempDoctor;
         if (this.props.isEditModule) {
@@ -368,7 +367,9 @@ var Day = React.createClass({
             this.props.dispatch(setNewDoctor(tempDoctor))
         }
         this.setState({addedIntervals: newIntervals});
+
     },
+
 
     getSpans: function () {
 
@@ -381,14 +382,15 @@ var Day = React.createClass({
 
     fillSpans: function (start, end) {
         var spans = [];
-        var start = moment(start, 'hh:mm');
-        var end = moment(end, 'hh:mm');
+        var start = moment(start, 'HH:mm');
+        var end = moment(end, 'HH:mm');
         while (!start.isAfter(end)) {
             var spanEnd = moment(start).add(this.state.interval, 'minutes');
             if (!spanEnd.isAfter(end)) {
                 var span = {
-                    start: start.format('hh:mm'),
-                    end: spanEnd.format('hh:mm')
+                    start: start.format('HH:mm'),
+                    end: spanEnd.format('HH:mm'),
+                    text: start.format('HH:mm')+'-'+spanEnd.format('HH:mm')
                 }
                 spans.push(span);
             }
@@ -525,7 +527,7 @@ var Horario = React.createClass({
                 </div>
 
                 <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
-                          doctor_id={1} clinic_id={1}
+                          doctorData = {this.props.data}
                           selected={moment().startOf("day")}/>
             </div>
 
