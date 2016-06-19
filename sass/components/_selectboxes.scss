@@ -94,6 +94,7 @@
 			color: $light-grey;
 			top: 0;
 			left: 0;
+			@extend .smooth-hover;
 		}
 	}
 	&-clear {
@@ -137,7 +138,7 @@
 	&-noresults,
 	&-option {
 		color: $dark-grey-text;
-		line-height: $medicos-form-input-height;
+		line-height: $doctor-form-input-height;
 		// padding: 5px 10px;
 		padding-left: 10px;
 	}

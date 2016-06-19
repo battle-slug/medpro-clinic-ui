@@ -1,8 +1,8 @@
 // Селекты в формах
 form {
   .Select {
-    min-width: $medicos-form-input-width;
-    line-height: $medicos-form-input-height;
+    min-width: $doctor-form-input-width;
+    line-height: $doctor-form-input-height;
     padding: 0 10px;
     @extend .brd;
     @extend .smooth-hover;
@@ -17,7 +17,7 @@ form {
       }
     }
     &-arrow-zone {
-      padding-top: ($medicos-form-input-height - 8px)/2;
+      padding-top: ($doctor-form-input-height - 8px)/2;
     }
     &-clear-zone {
       &:before {

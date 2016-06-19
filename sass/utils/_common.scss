@@ -22,11 +22,11 @@ body {
 	@include flex-grow(1);
 }
 .main {
-	padding: 20px 0;
+	padding: 20px 25px;
 	background: $cyan;
 	@extend .brd;
 	&-header {
-		margin: 0 25px 15px;
+		margin-bottom: 15px;
 		// Селекты в поле поиска
 		.select-search {
 			@include display-flex;
@@ -70,9 +70,7 @@ body {
 		}
 	}
 	&-content {
-		.add-edit {
-			margin: 0 30px;
-		}
+
 	}
 }
 // Рамки
@@ -161,7 +159,7 @@ body {
 }
 // Маленькая кнопка редактировать в форме
 .edit {
-	@include font-color($font-light, $font-12, $green);
+	@include font-color($font-light, $font-14, $green); //Not maket style, experiment
 	cursor: pointer;
 	i {
 		margin-right: 2px; //На глаз
@@ -200,7 +198,7 @@ body {
 		margin-right: 65px;
 	}
 	&__file-name {
-		@include font-color($font-light, $font-12, $green);
+		@include font-color($font-light, $font-14, $green); //Experiment
 		cursor: default;
 	}
 }
@@ -444,7 +442,7 @@ textarea {
 }
 input[type="password"],
 input[type="text"] {
-	line-height: $medicos-form-input-height;
+	line-height: $doctor-form-input-height;
 	text-align: center;
 }
 textarea {

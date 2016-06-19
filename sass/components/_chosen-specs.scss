@@ -7,7 +7,7 @@
   @include justify-content(flex-end);
   @include flex-grow(1);
   &__item {
-    line-height: $medicos-form-input-height;
+    line-height: $doctor-form-input-height;
     padding-left: 8px; //Подгонка
     padding-right: 15px;
     margin-left: 10px;

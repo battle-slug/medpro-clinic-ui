@@ -22,7 +22,7 @@
         @include font-color($font-medium, $font-16, $darkgreen);
       }
       input[type="text"] {
-        min-width: $medicos-form-input-width;
+        min-width: $doctor-form-input-width;
       }
       textarea {
         min-height: 100px;
