@@ -6,6 +6,7 @@ var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
 var moment = require('moment');
+var Datetime = require('react-datetime');
 import Horario from './horario.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
 
@@ -15,34 +16,6 @@ var ImageName = React.createClass({
                                                              aria-hidden="true"></i>{this.props.logoName}</span>)
     }
 
-});
-
-var SaveResultMessage = React.createClass({
-    render: function () {
-        return (
-            !this.props.justSaved ? <div></div> : !this.props.saveError ?
-                <div className="medicos-form__item"><label>saved successfully</label></div> :
-                <SaveResultMessages saveMessages={this.props.saveMessages}/>
-        )
-    }
-});
-
-var SaveResultMessages = React.createClass({
-
-
-    render: function () {
-        var redText = {
-            color: 'red'
-        };
-        var errorNodes = this.props.saveMessages.map(function (message) {
-            return (
-                <div key={message} className="medicos-form__item" style={redText}><label>{message}</label>
-                </div>
-            );
-        });
-
-        return <div>{errorNodes}</div>
-    }
 });
 
 var MyDoctorEditSharedComponent = React.createClass({
@@ -273,8 +246,8 @@ var MyDoctorEditSharedComponent = React.createClass({
         }));
         this.props.dispatch(setDocOptionsCreator(tempDocOptions));
         this.props.dispatch(setNewDoctor({
-            "firstName":"",
-            "lastName":"",
+            "firstName": "",
+            "lastName": "",
             "doctorprofile_id": null,
             "startedWorking": "",
             "image": null,
@@ -396,6 +369,24 @@ var MyDoctorEditSharedComponent = React.createClass({
         });
     },
 
+    handleVacationStartChange (date) {
+        console.log("Vacation start ", date.format("dd mm yyyy"))
+        this.setState({
+            vacationStartDate: date
+        })
+    },
+
+    handleVacationEndChange (date) {
+        console.log("Vacation end ", date.format("dd mm yyyy"))
+        this.setState({
+            vacationEndDate: date
+        })
+    },
+
+    isVacationDateValid: function (current) {
+        var yesterday = Datetime.moment().subtract(1, 'day');
+        return current.isAfter(yesterday);
+    },
 
     render: function () {
         var redText = {
@@ -409,139 +400,147 @@ var MyDoctorEditSharedComponent = React.createClass({
         };
 
         return (
-            <div>
-                <form className="medicos-form">
-                    <div className="wrapper">
-                        <div className="add-edit">
-                            <i className="fa fa-pencil" aria-hidden="true"></i>
-                            <span onClick={this.props.handleShowClick} className="add">{this.props.hideFormSign}</span>
+            <form className="doctor-form">
 
-                        </div>
+                <a className="add-edit">
+                    <i className="fa fa-pencil" aria-hidden="true"></i>
+                    <span onClick={this.props.handleShowClick}>{this.props.hideFormSign}</span>
+                </a>
 
 
-                        {this.props.children}
-
-                        <div className="medicos-form-options">
-
-                            <div className="medicos-form__item medicos-form-options__item">
-                                <input type="checkbox" id={"check1"+this.props.data.doctorprofile_id}
-                                       name="medicos-form-checkbox"
-                                       checked={this.props.data.home}
-                                       onChange={this.addFieldToNewDoctor.bind(this, 'home')}/>
-                                <label htmlFor={"check1"+this.props.data.doctorprofile_id}>Atendimento ao
-                                    domicilio</label>
-                            </div>
-
-                            <div className="medicos-form__item medicos-form-options__item">
-                                <input type="checkbox" id={"check2"+this.props.data.doctorprofile_id}
-                                       name="medicos-form-checkbox"
-                                       сhecked={this.props.data.kids}
-                                       onChange={this.addFieldToNewDoctor.bind(this, 'kids')}/>
-                                <label htmlFor={"check2"+this.props.data.doctorprofile_id}>Medico para as
-                                    crianças</label>
-                            </div>
-
-                            <div className="medicos-form__item medicos-form-options__item">
-                                <input type="checkbox" id={"check3"+this.props.data.doctorprofile_id}
-                                       name="medicos-form-checkbox"
-                                       checked={this.props.data.stateName ==='ACTIVE'}
-                                       onChange={this.addFieldToNewDoctor.bind(this, 'stateName')}/>
-                                <label htmlFor={"check3"+this.props.data.doctorprofile_id}>Mostrar na perquisa</label>
-
-                            </div>
-                        </div>
-
-                        <div className="medicos-form__item">
-                            <label
-                                style={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?redText:{}}>Especialidade</label>
-                            <Select ref="stateSelect"
-                                    value={undefined}
-                                    options={this.props.optionsSpec}
-                                    onChange={this.updateSpecValue}
-                                    searchable={this.state.searchable}
-                                    placeholder="enter speciality"
-
-                                />
-
-                            {this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length === 0 ?
-                                <div className="comment" style={redText}>No
-                                    specialities
-                                    chosen</div> : this.renderSelectedSpecs(this.props.data.specialities)}
-
-                        </div>
+                {this.props.children}
 
 
-                        <div className="medicos-form__item medicos-form__image">
-                            <label>Imagem</label>
-                            <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem" width="70"
-                                 height="70"/>
+                <div className="doctor-form__item doctor-form__image">
+                    <label>Imagem</label>
+                    <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem" width="70"
+                         height="70"/>
 
-                            <div className="upload-image">
-                                <input type="file" id="2" accept="image/gif, image/jpeg, image/png"
-                                       onChange={this.onFileChange}/>
-                                <label htmlFor="2"><i className="fa fa-pencil" aria-hidden="true"></i>Escolher
-                                    imagem</label>
-                                {this.state.logoName === undefined ? "" : <ImageName logoName={this.state.logoName}/>}
-                            </div>
-                        </div>
+                    <div className="upload-image">
+                        <input type="file" id="2" accept="image/gif, image/jpeg, image/png"
+                               onChange={this.onFileChange}/>
+                        <label htmlFor="2"><i className="fa fa-pencil" aria-hidden="true"></i>Escolher
+                            imagem</label>
+                        {this.state.logoName === undefined ? "" : <ImageName logoName={this.state.logoName}/>}
+                    </div>
+                </div>
 
-                        <div className="medicos-form__item">
-                            <label
-                                style={this.props.data.description.length > 0?{}:redText}>Informação</label>
+                <div className="doctor-form-options">
+
+                    <div className="doctor-form__item doctor-form-options__item">
+                        <input type="checkbox" id={"check1"+this.props.data.doctorprofile_id}
+                               name="doctor-form-checkbox"
+                               checked={this.props.data.home}
+                               onChange={this.addFieldToNewDoctor.bind(this, 'home')}/>
+                        <label htmlFor={"check1"+this.props.data.doctorprofile_id}>Atendimento ao
+                            domicilio</label>
+                    </div>
+
+                    <div className="doctor-form__item doctor-form-options__item">
+                        <input type="checkbox" id={"check2"+this.props.data.doctorprofile_id}
+                               name="doctor-form-checkbox"
+                               сhecked={this.props.data.kids}
+                               onChange={this.addFieldToNewDoctor.bind(this, 'kids')}/>
+                        <label htmlFor={"check2"+this.props.data.doctorprofile_id}>Medico para as
+                            crianças</label>
+                    </div>
+
+                    <div className="doctor-form__item doctor-form-options__item">
+                        <input type="checkbox" id={"check3"+this.props.data.doctorprofile_id}
+                               name="doctor-form-checkbox"
+                               checked={this.props.data.stateName ==='ACTIVE'}
+                               onChange={this.addFieldToNewDoctor.bind(this, 'stateName')}/>
+                        <label htmlFor={"check3"+this.props.data.doctorprofile_id}>Mostrar na perquisa</label>
+
+                    </div>
+                </div>
+
+                <div className="doctor-form__item">
+                    <label
+                        style={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?redText:{}}>Especialidade</label>
+                    <Select ref="stateSelect"
+                            value={undefined}
+                            options={this.props.optionsSpec}
+                            onChange={this.updateSpecValue}
+                            searchable={this.state.searchable}
+                            placeholder="enter speciality"
+
+                        />
+
+                    {this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length === 0 ?
+                        <div className="comment" style={redText}>No
+                            specialities
+                            chosen</div> : this.renderSelectedSpecs(this.props.data.specialities)}
+
+                </div>
+
+                <div className="doctor-form__item">
+                    <label
+                        style={this.props.data.description.length > 0?{}:redText}>Informação</label>
                         <textarea
                             value={this.props.data.description}
                             onChange={this.addFieldToNewDoctor.bind(this, 'description')}></textarea>
-                        </div>
+                </div>
 
-                        <div className="medicos-form__item">
-                            <label
-                                style={this.props.data.startedWorking.toString().length>0?{}:redText}>Esperiência</label>
-                            <input type="text"
-                                   value={this.props.data.startedWorking}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'startedWorking')}/>
-                        </div>
+                <div className="doctor-form__item">
+                    <label
+                        style={this.props.data.startedWorking.toString().length>0?{}:redText}>Esperiência</label>
+                    <input type="text"
+                           value={this.props.data.startedWorking}
+                           onChange={this.addFieldToNewDoctor.bind(this, 'startedWorking')}/>
+                </div>
 
-                        <div className="medicos-form__item">
-                            <label style={this.props.data.services.length > 0?{}:redText}>Servicos</label>
-                            <input type="text"
-                                   value={this.props.data.services}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'services')}/>
-                        </div>
+                <div className="doctor-form__item">
+                    <label style={this.props.data.services.length > 0?{}:redText}>Servicos</label>
+                    <input type="text"
+                           value={this.props.data.services}
+                           onChange={this.addFieldToNewDoctor.bind(this, 'services')}/>
+                </div>
 
-                        <div className="medicos-form__item">
-                            <label style={this.props.data.education.length > 0?{}:redText}>Formação</label>
-                            <input type="text"
-                                   value={this.props.data.education}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
-                        </div>
+                <div className="doctor-form__item">
+                    <label style={this.props.data.education.length > 0?{}:redText}>Formação</label>
+                    <input type="text"
+                           value={this.props.data.education}
+                           onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
+                </div>
 
-                        <div className="medicos-form__item">
-                            <label>Cursos</label>
-                            <input type="text"
-                                   value={this.props.data.courses}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
-                        </div>
+                <div className="doctor-form__item">
+                    <label>Cursos</label>
+                    <input type="text"
+                           value={this.props.data.courses}
+                           onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
+                </div>
 
-                        <div className="medicos-form__item">
-                            <label
-                                style={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?redText:{}}>Preço</label>
-                            <input type="text"
-                                   value={this.props.data.price}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
-                        </div>
+                <div className="doctor-form__item">
+                    <label
+                        style={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?redText:{}}>Preço</label>
+                    <input type="text"
+                           value={this.props.data.price}
+                           onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
+                </div>
 
-                    </div>
-                    <input type="checkbox" id="show-schedule" className="show-schedule-input"/>
-                    <label htmlFor="show-schedule" className="show-schedule-label"></label>
-                    <Horario {...this.props}/>
+                <div className="doctor-form__item">
+                    <label>Vacation</label>
+                    <Datetime onChange={this.handleVacationStartChange} isValidDate={this.isVacationDateValid}
+                              timeFormat={false} value={this.state.vacationStartDate} locale="pt-pt"
+                              closeOnSelect={true}/>
+                    <Datetime onChange={this.handleVacationEndChange} isValidDate={this.isVacationDateValid}
+                              timeFormat={false} value={this.state.vacationEndDate} locale="pt-pt"
+                              closeOnSelect={true}/>
+                    <a>Add vacation</a>
+                </div>
 
-                    <button className="btn medicos-form__btn medicos-form__btn--schedule-open"
-                            onClick={this.handleSaveButtonClick}>
-                        <div>{this.props.saveButtonName}</div>
-                    </button>
 
-                </form>
-            </div>
+                <input type="checkbox" id="show-schedule" className="show-schedule-input"/>
+                <label htmlFor="show-schedule" className="show-schedule-label"></label>
+                <Horario {...this.props}/>
+
+                <button className="btn doctor-form__btn doctor-form__btn--schedule-open"
+                        onClick={this.handleSaveButtonClick}>
+                    <div>{this.props.saveButtonName}</div>
+                </button>
+
+            </form>
         );
     }
 });

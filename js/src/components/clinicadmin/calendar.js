@@ -1,7 +1,6 @@
 var React = require('react');
 var moment = require('moment');
 
-
 var LeftArrow = React.createClass({
     render: function () {
 
@@ -119,7 +118,8 @@ var Calendar = React.createClass({
             success: function (data) {
                 //el.classList.add("invisible");
                 console.log("Received new schedule from the server",data);
-                this.setState({schedule: data});
+                console.log("this.state.schedule[this.state.selected.date()] ", this.state.schedule[this.state.selected.date()]);
+                this.setState({schedule: data, hours: this.state.selected == undefined?[]:data[this.state.selected.date()-1].spans});
             }.bind(this),
             error: function (xhr, status, err) {
                 //el.classList.add("invisible");

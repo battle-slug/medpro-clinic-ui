@@ -36,6 +36,7 @@
     "moment": "^2.11.0",
     "node-sass": "^3.4.2",
     "react": "^0.14.5",
+    "react-datetime": "^2.3.2",
     "react-dom": "^0.14.5",
     "react-recaptcha": "^2.0.1",
     "react-redux": "^4.0.6",

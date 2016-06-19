@@ -14,15 +14,16 @@ var MyDoctor = React.createClass({
 
     render: function () {
         return (
-            <div className="doctor">
+            <article className="doctor">
                 <div className="doctor__image">
                     <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Doctor's name"
                          title="Doctor's name" width="90"
                          height="90"/>
                 </div>
                 <div className="doctor-block">
-
-                    <h2 className="doctor__name"><span>{this.props.data.firstName} {this.props.data.lastName}</span>
+                    <div className="doctor-title">
+                        <h2 className="doctor__name"><span>{this.props.data.firstName} {this.props.data.lastName}</span>
+                        </h2>
 
                         <div className="rating">
                             <div className="rating-block">
@@ -35,10 +36,7 @@ var MyDoctor = React.createClass({
                                 <span className="rating__value">{this.props.data.reviewsNumber}</span>
                             </div>
                         </div>
-
-
-                    </h2>
-
+                    </div>
                     <div className="doctor__specs">{this.props.data.specialitiesInString}</div>
                     <div className="doctor__describe"> {this.props.data.description}</div>
                     <div className="doctor__experience">
@@ -50,7 +48,7 @@ var MyDoctor = React.createClass({
                     </a>
 
                 </div>
-            </div>
+            </article>
         );
     }
 });
@@ -116,6 +114,15 @@ var MyDoctorContainer = React.createClass({
                     courses: "",
                     education: "",
                     services: "",
+                    "schedule": {
+                        "schedule_id": null,
+                        "clinic": null,
+                        "doctor": null,
+                        "created": null,
+                        "startingFrom": null,
+                        "validity": null,
+                        "days": []
+                    },
                     startedWorking: "",
                     description: "",
                     price: "",
@@ -133,14 +140,14 @@ var MyDoctorContainer = React.createClass({
             var tempDoctors = (JSON.parse(JSON.stringify(this.props.myDoctors)));
             console.log("tempDocOptions", tempDocOptions);
             console.log("tempDoctors", tempDoctors);
-            for (var i = tempDoctors.length-1; i >= 0; i--) {
+            for (var i = tempDoctors.length - 1; i >= 0; i--) {
                 console.log("tempDoctors[i] ", i, " ", tempDoctors[i]);
                 if (tempDoctors[i].doctor_id == doctor_id) {
                     tempDoctors.splice(i, 1);
                     break;
                 }
             }
-            for (var i = tempDocOptions.length-1; i >= 0; i--) {
+            for (var i = tempDocOptions.length - 1; i >= 0; i--) {
                 console.log("tempDocOptions[i] ", i, " ", tempDocOptions[i]);
                 if (tempDocOptions[i].value == doctor_id) {
                     tempDocOptions.splice(i, 1);
@@ -221,14 +228,12 @@ var MyDoctorContainer = React.createClass({
                                        wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
 
 
-                        <div className="medicos-form__item medicos-form__name">
+                        <div className="doctor-form__item doctor-form__name">
                             <label>{this.props.data.firstName} {this.props.data.lastName}</label>
-
-                            <div className="edit" onClick={this.handleDeleteClick}><i className="fa fa-trash"
+                            <a className="edit" onClick={this.handleDeleteClick}><i className="fa fa-trash"
                                                                                       aria-hidden="true"></i>Tirar
                                 médico
-                            </div>
-
+                            </a>
                             <div className="rating">
                                 <div className="rating-block">
                                     <sup className="rating__name">Rating</sup>
@@ -248,5 +253,9 @@ var MyDoctorContainer = React.createClass({
         }
     })
     ;
+
+
+
+
 
 module.exports = MyDoctorContainer;
