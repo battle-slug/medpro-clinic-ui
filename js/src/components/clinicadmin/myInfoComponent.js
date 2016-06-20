@@ -47,9 +47,9 @@ var MyInfoComponent = React.createClass({
         });
     },
 
-    componentDidMount: function () {
-        this.getMyInfo();
-    },
+    //componentDidMount: function () {
+    //    this.getMyInfo();
+    //},
 
     handleEditClick: function (event) {
         event.preventDefault();
