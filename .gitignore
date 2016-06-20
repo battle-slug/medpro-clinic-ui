@@ -8,3 +8,5 @@ prepros.cfg
 *.map
 .sass-cache/
 .idea/
+index.html
+.gitignore

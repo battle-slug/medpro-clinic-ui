@@ -123,3 +123,17 @@ export function setWrongFieldsInEditDoctor(fields) {
         data: fields
     }
 };
+
+export function setMyClinicInfo(clinicInfo) {
+    return {
+        type: 'MY_CLINIC_INFO',
+        data: clinicInfo
+    }
+};
+
+export function setMyInfoEditFlag(myInfoEditFlag) {
+    return {
+        type: 'MY_INFO_EDIT_FLAG',
+        data: myInfoEditFlag
+    }
+};

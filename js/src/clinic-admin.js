@@ -112,7 +112,16 @@ var initialState = {
         "region_id": null,
         "allIntervals": []
     },
-    wrongFieldsInNewDoctor: {firstNameWrong: true, lastNameWrong: true, nifWrong: true, priceWrong: true, descriptionWrong: true, startedWorkingWrong: true, servicesWrong: true, educationWrong: true},
+    wrongFieldsInNewDoctor: {
+        firstNameWrong: true,
+        lastNameWrong: true,
+        nifWrong: true,
+        priceWrong: true,
+        descriptionWrong: true,
+        startedWorkingWrong: true,
+        servicesWrong: true,
+        educationWrong: true
+    },
     wrongFieldsInEditDoctor: {},
     myDoctors: [{
         "doctor_id": 2,
@@ -240,7 +249,38 @@ var initialState = {
         home: 'all',
         orderBy: 'lastname'
     },
-    tab: URL_MYDOCTORS
+    tab: URL_MYDOCTORS,
+    clinicInfo: {
+        "clinic_id": null,
+        "commercial_name": "",
+        "address": "Braga,Avenida General Norton de Matos, 13-2º",
+        "gps_coord": "",
+        "image": null,
+        "rating": 0,
+        "reviewsNumber": 0,
+        "map": null,
+        "network": true,
+        "description": "",
+        "schedule": "",
+        "official_name": null,
+        "nif": null,
+        "cae": null,
+        "postcode": null,
+        "phone": null,
+        "fax": null,
+        "telemovel": null,
+        "email": null,
+        "web": null,
+        "created": null,
+        "reviews": [],
+        "promos": [],
+        "doctors": null,
+        "regions": {},
+        "specialities": [],
+        "state": {},
+        "insuranceCompanies": []
+    }
+
 
 };
 

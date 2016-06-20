@@ -5,6 +5,7 @@ var Route = require('react-router').Route;
 var Link = require('react-router').Link;
 var connect = require('react-redux').connect;
 import Tabs from './tabs.js';
+import MyInfoComponent from './myInfoComponent.js'
 
 
 import {mapStateToProps} from './mapstatetoprops.js';
@@ -12,25 +13,24 @@ import {mapStateToProps} from './mapstatetoprops.js';
 var MyInfoContainer = React.createClass({
 
     render: function () {
-        console.log("rendering my info")
         return (
-            <div className="div_medicos">
+            <div className="container">
                 <Tabs history={this.context.history} {...this.props}/>
 
-                <div className="content brd">
-                    <div className="header">
+                <section className="main">
+                    <section className="main-header">
+                        <a href="#" className="logo-admin"></a>
 
-                    </div>
+                    </section>
 
-                    <div className="main">
-
-                    </div>
-                </div>
+                    <section className="main-content">
+                        <MyInfoComponent {...this.props}/>
+                    </section>
+                </section>
             </div>
         );
     }
 });
-
 
 
 var MyInfo = connect(mapStateToProps)(MyInfoContainer);
