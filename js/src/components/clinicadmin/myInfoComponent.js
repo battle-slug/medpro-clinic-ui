@@ -251,7 +251,14 @@ var MyInfoEditForm = React.createClass({
                     </div>
                     <div className="modal-form__item">
                         <label>Seguro</label>
+                        <Select ref="stateSelect"
+                                value={undefined}
+                                options={this.props.optionsSpec}
+                                onChange={this.updateSpecValue}
+                                searchable={true}
+                                placeholder="enter speciality"
 
+                            />
 
 
                         <div className="chosen-specs">
