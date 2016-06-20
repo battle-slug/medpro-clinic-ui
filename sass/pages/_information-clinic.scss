@@ -1,11 +1,10 @@
 // Информация о клинике
 .info-clinic {
-  padding: 0 25px 10px;
+  // padding: 0 25px 10px;
 
   &-general-block {
     @extend .brd-bottom;
     padding-bottom: 10px;
-    margin-bottom: 25px;
   }
 
   &__item {
@@ -16,9 +15,6 @@
       width: 70px;
       height: 70px;
       // border-radius: 50%;
-    }
-    &:last-child {
-      margin-bottom: 30px; //Увеличенный отступ перед кнопкой
     }
   }
   &__label {
@@ -57,6 +53,8 @@
     }
   }
   &-additional-block {
+    padding-top: 25px;
+    margin-bottom: 30px;
     .info-clinic {
       &__item, &__value {
         display: block;
