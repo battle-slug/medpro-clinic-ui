@@ -523,7 +523,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                     <label>Vacation</label>
                     <Datetime onChange={this.handleVacationStartChange} isValidDate={this.isVacationDateValid}
                               timeFormat={false} value={this.state.vacationStartDate} locale="pt-pt"
-                              closeOnSelect={true}/>
+                              closeOnSelect={false}/>
                     <Datetime onChange={this.handleVacationEndChange} isValidDate={this.isVacationDateValid}
                               timeFormat={false} value={this.state.vacationEndDate} locale="pt-pt"
                               closeOnSelect={true}/>

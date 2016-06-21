@@ -1,5 +1,4 @@
-@charset "UTF-8";
-// Основное
+@charset "UTF-8"; // Основное
 html {
 	// min-height: 100vh;
 }
@@ -69,9 +68,7 @@ body {
 			}
 		}
 	}
-	&-content {
-
-	}
+	&-content {}
 }
 // Рамки
 .brd {
@@ -114,7 +111,6 @@ body {
 .bg-lightgreen {
 	background-color: $lightgreen;
 }
-
 // Эффект плавного наведения
 .smooth-hover {
 	transition: all 0.5s ease;
@@ -125,13 +121,11 @@ body {
 	@include font-color($font-medium, $font-16, $dark-grey-edit);
 	@include hover-active-text($green);
 	text-decoration: none;
-
 	&.cancel {
 		@include hover-active-text($red);
 	}
-
 	span {
-		text-decoration: underline;;
+		text-decoration: underline;
 	}
 }
 // Похоже на распорку, но фиг знает
@@ -182,7 +176,6 @@ body {
 	height: 21px;
 	background: url("../images/logo2.svg") no-repeat center center;
 }
-
 .upload-image {
 	i {
 		margin-right: 2px;
@@ -204,13 +197,17 @@ body {
 }
 // Для 100% ширины некоторых полей
 .full-width {
-	input, textarea {
+	input,
+	textarea {
 		@include flex-grow(1);
 		// Подстраховка
 		width: 100%;
 	}
 }
-
+.header-form {
+	@include font-color($font-medium, $font-20, $grey);
+	text-transform: uppercase;
+}
 #footer-container {
 	width: 100%;
 	@include display-flex;

@@ -1,15 +1,21 @@
 // Модальное окно для редактирования информации о клинике
 .modal {
   &-info-clinic {
-    width: $content-width;
+    // width: $content-width;
     margin: 0 auto;
     @extend .main;
     background: $white;
     @extend .brd;
   }
   &-form {
-    .add-edit {
+    .add-edit, &__title {
       margin-bottom: 10px;
+    }
+    fieldset {
+      &:first-of-type {
+        @extend .brd-bottom;
+        margin-bottom: 10px;
+      }
     }
     &__item {
       @include display-flex;
@@ -28,7 +34,8 @@
         min-height: 100px;
       }
       sup {
-        margin-left: 2px;
+        top: -5px; //Подгонка
+        color: $red;
       }
       &--few-fields {
         input {
