@@ -137,3 +137,17 @@ export function setMyInfoEditFlag(myInfoEditFlag) {
         data: myInfoEditFlag
     }
 };
+
+export function setWrongFieldsInMyClinicInfo(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_MY_INFO',
+        data: fields
+    }
+};
+
+export function setOptionsIns(optionsIns) {
+    return {
+        type: 'OPTIONS_INSURANCE',
+        data: optionsIns
+    }
+};

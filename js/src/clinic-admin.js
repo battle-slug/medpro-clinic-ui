@@ -279,9 +279,9 @@ var initialState = {
         "specialities": [],
         "state": {},
         "insuranceCompanies": []
-    }
-
-
+    },
+    wrongFieldsInMyClinicInfo: {},
+    optionsIns: [{"value": 1, "label": "Insurance1"}, {"value": 2, "label": "Insurance 22"}]
 };
 
 function loadSpecialitiesFromServer(callback) {
@@ -309,6 +309,8 @@ function loadSpecialitiesFromServer(callback) {
         }.bind(this)
     });
 }
+
+
 
 function loadMyDocsFromServer(callback1, callback2) {
 

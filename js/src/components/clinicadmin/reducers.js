@@ -122,6 +122,19 @@ export function setTabReducer(state = initialState, action = {}) {
                 myInfoEditFlag: action.data
             };
 
+
+        case 'WRONG_FIELDS_IN_MY_INFO':
+            return {
+                ...state,
+                wrongFieldsInMyClinicInfo: action.data
+            };
+
+        case 'OPTIONS_INSURANCE':
+            return {
+                ...state,
+                optionsIns: action.data
+            };
+
         default:
             return state;
     }
