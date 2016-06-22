@@ -179,44 +179,6 @@
 			// position: relative;
 			font-size: 16px;
 			line-height: 3;
-			// Подсказка по наведению на знак вопроса
-			.tip {
-				position: relative;
-				margin-left: 5px; //Подгонка, чтобы вопросик не прижимался к названию блока
-				i {
-					position: relative; //Нужно только, чтобы задать элементу z-index повыше
-					z-index: 110;
-					color: $cyan;
-					cursor: pointer;
-					margin-left: 5px; //Немного костыль, чтобы кружок в подсказке выглядел хорошо
-					&:hover {
-						color: $green;
-					}
-				}
-				&__text {
-					position: absolute;
-					z-index: 100;
-					width: 300px;
-					padding: 20px 12px 15px;
-					top: 0;
-					left: 0;
-					background: $cyan;
-					border-radius: 5px;
-					line-height: 1.5;
-					@include font-color($font-light, $font-13, $dark-grey-text);
-					display: none;
-				}
-				// При нажатии на знак вопроса показываем подсказку
-				&:focus {
-					outline: none;
-					i {
-						color: $green;
-					}
-					.tip__text {
-						display: block;
-					}
-				}
-			}
 		}
 		&-day,
 		&-labels,

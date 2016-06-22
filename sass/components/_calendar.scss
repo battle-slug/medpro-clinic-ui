@@ -36,6 +36,10 @@
 		@include font-color($font-medium, $font-16, $darkgreen);
 		text-transform: uppercase;
 		text-align: center;
+		.tip {
+			text-transform: none;
+			text-align: left;
+		}
 	}
 	&-legend > span,
 	&-month,
