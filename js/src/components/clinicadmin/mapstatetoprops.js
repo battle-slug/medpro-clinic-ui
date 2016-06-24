@@ -20,6 +20,7 @@ export function mapStateToProps(state) {
         wrongFieldsInEditDoctor: state.wrongFieldsInEditDoctor,
         wrongFieldsInNewDoctor: state.wrongFieldsInNewDoctor,
         clinicInfo: state.clinicInfo,
+        userInfo: state.userInfo,
         myInfoEditFlag: state.myInfoEditFlag,
         wrongFieldsInMyClinicInfo: state.wrongFieldsInMyClinicInfo,
         optionsIns: state.optionsIns

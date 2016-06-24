@@ -73,6 +73,7 @@ var initialState = {
         "label": "1 Pereira"
     }],
     newDoctor: {
+        vacations: [],
         "doctorprofile_id": null,
         "startedWorking": "",
         "image": null,
@@ -218,6 +219,7 @@ var initialState = {
         "regions": null
     }],
     doctorEdit: {
+        vacations: [{startingdate:"123", endingdate:"456"}],
         specialities: [],
         doctorprofile_id: "",
         firstName: "",
@@ -250,6 +252,7 @@ var initialState = {
         orderBy: 'lastname'
     },
     tab: URL_MYDOCTORS,
+    userInfo: {email: ""},
     clinicInfo: {
         "clinic_id": null,
         "commercial_name": "",
@@ -309,7 +312,6 @@ function loadSpecialitiesFromServer(callback) {
         }.bind(this)
     });
 }
-
 
 
 function loadMyDocsFromServer(callback1, callback2) {
@@ -384,5 +386,5 @@ ReactDOM.render(
             <Route path="/clinic_administration/myinfo" component={MyInfo}/>
         </Router>
     </Provider >,
-    document.getElementById("container")
+    document.getElementById("react_target")
 )

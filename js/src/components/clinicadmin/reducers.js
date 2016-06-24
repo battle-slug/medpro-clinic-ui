@@ -116,6 +116,12 @@ export function setTabReducer(state = initialState, action = {}) {
                 clinicInfo: action.data
             };
 
+        case 'MY_USER_INFO':
+            return {
+                ...state,
+                userInfo: action.data
+            };
+
         case 'MY_INFO_EDIT_FLAG':
             return {
                 ...state,

@@ -1,7 +1,7 @@
 var React = require('react');
 var ReactDOM = require('react-dom');
 var Select = require('react-select');
-import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setOptionsIns} from './actions.js'
+import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setOptionsIns, setMyUserInfo} from './actions.js'
 
 var ImageName = React.createClass({
     render: function () {
@@ -24,7 +24,7 @@ function intersperse(arr, sep) {
 
 var MyInfoComponent = React.createClass({
 
-    getInsuranceCompanies: function () {
+    getInsuranceCompanies: function (callback) {
 
         function option(value, label, color) {
             this.value = value;
@@ -42,12 +42,12 @@ var MyInfoComponent = React.createClass({
             type: 'GET',
             cache: false,
             success: function (data) {
-                var optionsSpec = [];
+                var options = [];
                 for (var i = 0; i < data.length; i++) {
-                    optionsSpec.push(new option(data[i].company_id, data[i].name))
+                    options.push(new option(data[i].company_id, data[i].name))
                 }
                 ;
-                this.props.dispatch(setOptionsIns(data));
+                callback(setOptionsIns(options));
             }.bind(this),
             error: function (xhr, status, err) {
                 console.error(xhr, status, err);
@@ -69,7 +69,8 @@ var MyInfoComponent = React.createClass({
             cache: false,
             success: function (data) {
                 el.classList.add("invisible");
-                this.props.dispatch(setMyClinicInfo(data));
+                this.props.dispatch(setMyClinicInfo(data.clinic));
+                this.props.dispatch(setMyUserInfo(data.user));
             }.bind(this),
             error: function (xhr, status, err) {
                 el.classList.add("invisible");
@@ -87,7 +88,7 @@ var MyInfoComponent = React.createClass({
 
     //componentDidMount: function () {
     //    this.getMyInfo();
-    //    this.getInsuranceCompanies();
+    //    this.getInsuranceCompanies(this.props.dispatch);
     //},
 
     handleEditClick: function (event) {
@@ -308,6 +309,62 @@ var MyInfoEditForm = React.createClass({
     },
 
 
+    addFieldToMyInfo(fieldName, event) {
+        console.log(fieldName, event.target.value);
+        if (fieldName === 'kids' || fieldName === 'home') {
+            var value = event.target.checked;
+        }
+        else if (fieldName === 'stateName') {
+            var value;
+            event.target.checked ? value = 'ACTIVE' : 'inactive'
+        }
+        else {
+            console.log("else", fieldName, event.target.value);
+            var value = event.target.value;
+            this.checkValue(fieldName, event.target.value.trim());
+        }
+
+        if (this.props.data.doctorprofile_id == undefined) {
+            var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+            tempNewDoctor[fieldName] = value;
+            this.props.dispatch(setNewDoctor(tempNewDoctor));
+        }
+        else {
+            var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+            tempEditDoctor[fieldName] = value;
+
+            this.props.dispatch(setDoctorEdit(tempEditDoctor));
+        }
+    },
+
+    addFieldToMyUser(fieldName, event) {
+        console.log(fieldName, event.target.value);
+        if (fieldName === 'kids' || fieldName === 'home') {
+            var value = event.target.checked;
+        }
+        else if (fieldName === 'stateName') {
+            var value;
+            event.target.checked ? value = 'ACTIVE' : 'inactive'
+        }
+        else {
+            console.log("else", fieldName, event.target.value);
+            var value = event.target.value;
+            this.checkValue(fieldName, event.target.value.trim());
+        }
+
+        if (this.props.data.doctorprofile_id == undefined) {
+            var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+            tempNewDoctor[fieldName] = value;
+            this.props.dispatch(setNewDoctor(tempNewDoctor));
+        }
+        else {
+            var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+            tempEditDoctor[fieldName] = value;
+
+            this.props.dispatch(setDoctorEdit(tempEditDoctor));
+        }
+    },
+
     render: function () {
         var redText = {
             color: 'red'
@@ -330,27 +387,31 @@ var MyInfoEditForm = React.createClass({
                         <legend className="modal-form__title header-form">General information</legend>
                         <div className="modal-form__item full-width">
                             <label htmlFor="1">Escreve o nome</label>
-                            <input type="text" id="1" placeholder="Nome"/>
+                            <input type="text" id="1" placeholder="Nome" value={this.props.clinicInfo.commercial_name}/>
                         </div>
                         <div className="modal-form__item full-width">
                             <label htmlFor="2">Endereço</label>
-                            <input type="text" id="2" placeholder="Escreve a morada"/>
+                            <input type="text" id="2" placeholder="Escreve a morada"
+                                   value={this.props.clinicInfo.address}/>
                         </div>
                         <div className="modal-form__item">
                             <label htmlFor="3">Telefone</label>
-                            <input type="text" id="3" placeholder="Escreve o telefone"/>
+                            <input type="text" id="3" placeholder="Escreve o telefone"
+                                   value={this.props.clinicInfo.phone}/>
                         </div>
                         <div className="modal-form__item">
                             <label htmlFor="4">NIF</label>
-                            <input type="text" id="4" placeholder="Escreve o NIF"/>
+                            <input type="text" id="4" placeholder="Escreve o NIF" value={this.props.clinicInfo.nif}/>
                         </div>
                         <div className="modal-form__item">
                             <label htmlFor="5">Contacto email</label>
-                            <input type="text" id="5" placeholder="Escreve o email principal"/>
+                            <input type="text" id="5" placeholder="Escreve o email principal"
+                                   value={this.props.clinicInfo.email}/>
                         </div>
                         <div className="modal-form__item modal-form__image">
                             <label>Logotipo</label>
-                            <img src="../images/person/photo1.png" alt="Imagem" width="70" height="70"/>
+                            <img src={'/resources/pics/' + this.props.clinicInfo.image + '.png'} alt="Imagem" width="70"
+                                 height="70"/>
 
                             <div className="upload-image">
                                 <input type="file" id="6" accept="image/gif, image/jpeg, image/png"
@@ -387,7 +448,7 @@ var MyInfoEditForm = React.createClass({
                                     options={this.props.optionsIns}
                                     onChange={this.updateSpecValue.bind(this, "insuranceCompanies")}
                                     searchable={true}
-                                    placeholder="enter speciality"
+                                    placeholder="enter insurance company"
 
                                 />
 
@@ -399,27 +460,25 @@ var MyInfoEditForm = React.createClass({
                         </div>
                         <div className="modal-form__item full-width">
                             <label htmlFor="7">Informação</label>
-                            <textarea id="7"></textarea>
+                            <textarea id="7" value={this.props.clinicInfo.description}></textarea>
                         </div>
                         <div className="modal-form__item full-width">
                             <label htmlFor="8">Hórario</label>
-                            <input type="text" id="8" placeholder="Escreve o hórario da clinica"/>
+                            <input type="text" id="8" placeholder="Escreve o hórario da clinica"
+                                   value={this.props.clinicInfo.schedule}/>
                         </div>
 
                     </fieldset>
                     <fieldset>
                         <legend className="modal-form__title header-form">Аuthorization information</legend>
-                        <div className="modal-form__item">
-                            <label htmlFor="9">Login</label>
-                            <input type="text" id="9" placeholder="Do something"/>
-                        </div>
+
                         <div className="modal-form__item">
                             <label htmlFor="10">Mudar o email<sup>*</sup></label>
-                            <input type="text" id="10" placeholder="Do something"/>
+                            <input type="text" id="10" placeholder="Do something" value={this.props.userInfo.email}/>
                         </div>
                         <div className="modal-form__item">
                             <label htmlFor="11">Confirme o email<sup>*</sup></label>
-                            <input type="text" id="11" placeholder="Do something"/>
+                            <input type="text" id="11" placeholder="Do something" value={this.props.userInfo.email}/>
                         </div>
                         <div className="modal-form__item">
                             <label htmlFor="12">Password</label>

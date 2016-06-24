@@ -493,10 +493,7 @@ var Horario = React.createClass({
         return (
 
 
-
-
-
-            <div className="schedule">
+            <section className="schedule">
 
                 <div className="schedule-info">
                     <div className="schedule-info__title">Hórario</div>
@@ -529,7 +526,7 @@ var Horario = React.createClass({
                 <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
                           doctorData = {this.props.data}
                           selected={moment().startOf("day")}/>
-            </div>
+            </section>
 
         );
     }

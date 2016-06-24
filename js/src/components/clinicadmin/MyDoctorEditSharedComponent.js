@@ -8,6 +8,7 @@ var Select = require('react-select');
 var moment = require('moment');
 var Datetime = require('react-datetime');
 import Horario from './horario.js'
+import VacationsComponent from './vacationsComponent.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
 
 var ImageName = React.createClass({
@@ -17,6 +18,9 @@ var ImageName = React.createClass({
     }
 
 });
+
+
+
 
 var MyDoctorEditSharedComponent = React.createClass({
 
@@ -369,24 +373,7 @@ var MyDoctorEditSharedComponent = React.createClass({
         });
     },
 
-    handleVacationStartChange (date) {
-        console.log("Vacation start ", date.format("dd mm yyyy"))
-        this.setState({
-            vacationStartDate: date
-        })
-    },
 
-    handleVacationEndChange (date) {
-        console.log("Vacation end ", date.format("dd mm yyyy"))
-        this.setState({
-            vacationEndDate: date
-        })
-    },
-
-    isVacationDateValid: function (current) {
-        var yesterday = Datetime.moment().subtract(1, 'day');
-        return current.isAfter(yesterday);
-    },
 
     render: function () {
         var redText = {
@@ -476,11 +463,11 @@ var MyDoctorEditSharedComponent = React.createClass({
                     </div>
 
                     <div className="doctor-form__item">
-                        <label
-                            style={this.props.data.description.length > 0?{}:redText}>Informação</label>
-                        <textarea
-                            value={this.props.data.description}
-                            onChange={this.addFieldToNewDoctor.bind(this, 'description')}></textarea>
+                        <label htmlFor="3"
+                               style={this.props.data.description.length > 0?{}:redText}>Informação</label>
+                        <textarea id="3"
+                                  value={this.props.data.description}
+                                  onChange={this.addFieldToNewDoctor.bind(this, 'description')}></textarea>
                     </div>
 
                     <div className="doctor-form__item">
@@ -519,21 +506,14 @@ var MyDoctorEditSharedComponent = React.createClass({
                                value={this.props.data.price}
                                onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
                     </div>
-
-                    <div className="doctor-form__item">
-                        <label>Vacation</label>
-                        <Datetime onChange={this.handleVacationStartChange} isValidDate={this.isVacationDateValid}
-                                  timeFormat={false} value={this.state.vacationStartDate} locale="pt-pt"
-                                  closeOnSelect={false}/>
-                        <Datetime onChange={this.handleVacationEndChange} isValidDate={this.isVacationDateValid}
-                                  timeFormat={false} value={this.state.vacationEndDate} locale="pt-pt"
-                                  closeOnSelect={true}/>
-                        <a>Add vacation</a>
-                    </div>
                 </fieldset>
+                <input type="checkbox" id="show-edit-vacation-1" className="show-input show-input--vacation"/>
+                <label htmlFor="show-edit-vacation-1" className="show-label show-label--vacation"></label>
+                <VacationsComponent {...this.props}/>
 
-                <input type="checkbox" id="show-schedule" className="show-schedule-input"/>
-                <label htmlFor="show-schedule" className="show-schedule-label"></label>
+
+                <input type="checkbox" id="show-edit-schedule-1" className="show-input show-input--schedule"/>
+                <label htmlFor="show-edit-schedule-1" className="show-label show-label--schedule"></label>
                 <Horario {...this.props}/>
 
                 <button className="btn doctor-form__btn doctor-form__btn--schedule-open"

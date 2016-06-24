@@ -131,6 +131,13 @@ export function setMyClinicInfo(clinicInfo) {
     }
 };
 
+export function setMyUserInfo(userInfo) {
+    return {
+        type: 'MY_USER_INFO',
+        data: userInfo
+    }
+};
+
 export function setMyInfoEditFlag(myInfoEditFlag) {
     return {
         type: 'MY_INFO_EDIT_FLAG',
