@@ -27,9 +27,13 @@
 @import "components/calendar";
 // Выбранные специальности или подсистемы
 @import "components/chosen-specs";
-// Модальное окно в информации о клинике
+// Modal window_clinic information
 @import "components/modal-info-clinic";
-// Страницы
+//Datepicker
+@import "components/react-datetime";
+// Vacation
+@import "components/vacation";
+// Pages
 @import "pages/marcar_consulta";
 @import "pages/login";
 @import "pages/especialistas";

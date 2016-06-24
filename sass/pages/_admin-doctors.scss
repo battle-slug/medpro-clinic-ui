@@ -91,29 +91,59 @@
 }
 // }
 // Логика работы кнопки, открывающей расписание
-.show-schedule-label {
-	@extend .mixin-inline-block;
-	min-width: 20%;
-	margin-bottom: 10px;
-	@include font-color($font-medium, $font-16, $darkgreen);
-	cursor: pointer;
-	&:after {
-		content: "Mostrar hórario";
-		border-bottom: 1px dashed $darkgreen;
-	}
-}
-.show-schedule-input {
-	display: none;
-	&:not(checked) ~ .schedule {
-		display: none;
-	}
-	&:checked {
-		& ~ .schedule {
-			@include display-flex;
-		}
-		& ~ .show-schedule-label {
+.show {
+	&-label {
+		// @extend .mixin-inline-block;
+		display: block;
+		min-width: 20%;
+		width: 0; //Hack
+		margin-bottom: 10px;
+		@include font-color($font-medium, $font-16, $darkgreen);
+		// cursor: pointer;
+		&--vacation, &--schedule {
 			&:after {
-				content: "Fechar hórario";
+				border-bottom: 1px dashed $darkgreen;
+				cursor: pointer;
+			}	
+		}
+		&--vacation {
+			&:after {
+				content: "Choose vacation";
+			}
+		}
+		&--schedule {
+			&:after {
+				content: "Mostrar hórario";
+			}
+		}
+	}
+	&-input {
+		display: none;
+		&:not(checked) ~ .schedule, &:not(checked) ~ .vacation {
+			display: none;
+		}
+		&--vacation {
+			&:checked {
+				& ~ .vacation {
+					@include display-flex;
+				}
+				& ~ .show-label--vacation {
+					&:after {
+						content: "Hide vacation";
+					}
+				}
+			}
+		}
+		&--schedule {
+			&:checked {
+				& ~ .schedule {
+					@include display-flex;
+				}
+				& ~ .show-label--schedule {
+					&:after {
+						content: "Fechar hórario";
+					}
+				}
 			}
 		}
 	}
@@ -192,18 +222,6 @@
 		}
 		&-day {
 			height: 40px;
-			div:nth-child(2),
-			div:nth-child(5) {
-				position: relative;
-				&:after {
-					@extend .mixin-pseudo;
-					top: 50%;
-					left: 97%;
-					width: 4px;
-					height: 1px;
-					background: $darkgreen;
-				}
-			}
 			&__title {
 				width: 8%; //Подгонка
 				text-transform: uppercase;
@@ -215,9 +233,9 @@
 			line-height: 25px;
 			height: 25px;
 			div:not(:first-child) {
-				box-shadow: 0 1px 0 0 $green;
+				@extend .brd-bottom;
 			}
-			&--no-border {
+			&.no-border {
 				div:not(:first-child) {
 					box-shadow: none;
 				}
@@ -242,15 +260,15 @@
 			}
 		}
 		&__btn {
-			@include font-color($font-light, $font-12, $green);
+			@include font-color($font-light, $font-14, $green);
 			text-align: center;
+			@include hover-active-text($darkgreen);
 			i {
 				@include hover-active-text($red);
 			}
 		}
 	}
 }
-
 // Блок доктора
 .doctor {
 	@include display-flex;

@@ -1,0 +1,40 @@
+.vacation {
+  width: 50%;
+  &.schedule {
+    &:before {
+      width: 95%;
+    }
+  }
+  .schedule-block {
+    width: 100%;
+    &-day {
+      div {
+        &:after {
+          display: none;
+        }
+      }
+    }
+    &__item {
+      width: 150px; //Adapting size
+      input[type="text"] {
+        width: inherit;
+      }
+    }
+    &-time {
+      div {
+        @extend .brd-bottom;
+      }
+      &.no-border {
+        div {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+  .rdtPicker {
+    width: 250px;
+  }
+  .rdtDays {
+    width: auto;
+  }
+}

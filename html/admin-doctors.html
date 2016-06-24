@@ -351,19 +351,251 @@
 						</div>
 					</fieldset>
 
-					<!-- Click on the link shows schedule -->
-					<input type="checkbox" id="show-vacation" class="show-vacation-input">
-					<label for="show-vacation" class="show-vacation-label"></label>
+					<!-- Click on the link shows vacation -->
+					<input type="checkbox" id="show-edit-vacation-1" class="show-input show-input--vacation">
+					<label for="show-edit-vacation-1" class="show-label show-label--vacation"></label>
 
 					<!-- Vacation -->
+					<section class="vacation schedule">
+						<div class="schedule-info">
+							<div class="schedule-info__title">Vacation</div>
+							<!-- <div class="schedule-info__text"></div> -->
+						</div>
+						<div class="schedule-block">
+							<div class="schedule-block-title">
+								<span>Choose your dates</span>
+								<!-- Tabindex is necessary for working tip-->
+								<a class="tip" tabindex="0">
+									<i class="fa fa-question-circle" aria-hidden="true"></i>
+									<span class="tip__text">Write your tip here</span>
+								</a>
+							</div>
+							<!-- Line with labels for inputs -->
+							<div class="schedule-block-labels">
+								<div class="schedule-block__item">
+									<div>Inicio, eg 16/06/2016</div>
+								</div>
+								<div class="schedule-block__item">
+									<div>Fim, eg 23/06/2016</div>
+								</div>
+								<div class="schedule-block__btn"></div>
+							</div>
+							<!-- First period -->
+							<div class="schedule-block-day">
+								<div class="schedule-block__item">
+									<!-- Place for rtd -->
+									<div class="rdt rdtOpen">
+										<!-- Temporarily removed rdtOpen -->
+											<input type="text" class="form-control" value="">
+											<div class="rdtPicker">
+													<div class="rdtDays">
+															<table>
+																	<thead>
+																			<tr>
+																					<th class="rdtPrev"><span>‹</span></th>
+																					<th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+																					<th class="rdtNext"><span>›</span></th>
+																			</tr>
+																			<tr>
+																					<th class="dow">Su</th>
+																					<th class="dow">Mo</th>
+																					<th class="dow">Tu</th>
+																					<th class="dow">We</th>
+																					<th class="dow">Th</th>
+																					<th class="dow">Fr</th>
+																					<th class="dow">Sa</th>
+																			</tr>
+																	</thead>
+																	<tbody>
+																			<tr>
+																					<td data-value="26" class="rdtDay rdtOld">26</td>
+																					<td data-value="27" class="rdtDay rdtOld">27</td>
+																					<td data-value="28" class="rdtDay rdtOld">28</td>
+																					<td data-value="29" class="rdtDay rdtOld">29</td>
+																					<td data-value="30" class="rdtDay rdtOld">30</td>
+																					<td data-value="1" class="rdtDay rdtToday">1</td>
+																					<td data-value="2" class="rdtDay">2</td>
+																			</tr>
+																			<tr>
+																					<td data-value="3" class="rdtDay">3</td>
+																					<td data-value="4" class="rdtDay">4</td>
+																					<td data-value="5" class="rdtDay">5</td>
+																					<td data-value="6" class="rdtDay">6</td>
+																					<td data-value="7" class="rdtDay">7</td>
+																					<td data-value="8" class="rdtDay">8</td>
+																					<td data-value="9" class="rdtDay">9</td>
+																			</tr>
+																			<tr>
+																					<td data-value="10" class="rdtDay">10</td>
+																					<td data-value="11" class="rdtDay">11</td>
+																					<td data-value="12" class="rdtDay">12</td>
+																					<td data-value="13" class="rdtDay">13</td>
+																					<td data-value="14" class="rdtDay">14</td>
+																					<td data-value="15" class="rdtDay">15</td>
+																					<td data-value="16" class="rdtDay">16</td>
+																			</tr>
+																			<tr>
+																					<td data-value="17" class="rdtDay">17</td>
+																					<td data-value="18" class="rdtDay">18</td>
+																					<td data-value="19" class="rdtDay">19</td>
+																					<td data-value="20" class="rdtDay">20</td>
+																					<td data-value="21" class="rdtDay">21</td>
+																					<td data-value="22" class="rdtDay rdtActive">22</td>
+																					<td data-value="23" class="rdtDay">23</td>
+																			</tr>
+																			<tr>
+																					<td data-value="24" class="rdtDay">24</td>
+																					<td data-value="25" class="rdtDay">25</td>
+																					<td data-value="26" class="rdtDay">26</td>
+																					<td data-value="27" class="rdtDay">27</td>
+																					<td data-value="28" class="rdtDay">28</td>
+																					<td data-value="29" class="rdtDay">29</td>
+																					<td data-value="30" class="rdtDay">30</td>
+																			</tr>
+																			<tr>
+																					<td data-value="31" class="rdtDay">31</td>
+																					<td data-value="1" class="rdtDay rdtNew">1</td>
+																					<td data-value="2" class="rdtDay rdtNew">2</td>
+																					<td data-value="3" class="rdtDay rdtNew">3</td>
+																					<td data-value="4" class="rdtDay rdtNew">4</td>
+																					<td data-value="5" class="rdtDay rdtNew">5</td>
+																					<td data-value="6" class="rdtDay rdtNew">6</td>
+																			</tr>
+																	</tbody>
+																	<tfoot>
+																			<tr>
+																					<td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+																			</tr>
+																	</tfoot>
+															</table>
+													</div>
+											</div>
+									</div>
+									<!-- <input type="text" name="inicio" id="seg-inicio-left-1"> -->
+								</div>
+								<div class="schedule-block__item">
+									<!-- Вставить сюда rtd -->
+									<div class="rdt">
+										<!-- временно убрала rdtOpen -->
+											<input type="text" class="form-control" value="">
+											<div class="rdtPicker">
+													<div class="rdtDays">
+															<table>
+																	<thead>
+																			<tr>
+																					<th class="rdtPrev"><span>‹</span></th>
+																					<th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+																					<th class="rdtNext"><span>›</span></th>
+																			</tr>
+																			<tr>
+																					<th class="dow">Su</th>
+																					<th class="dow">Mo</th>
+																					<th class="dow">Tu</th>
+																					<th class="dow">We</th>
+																					<th class="dow">Th</th>
+																					<th class="dow">Fr</th>
+																					<th class="dow">Sa</th>
+																			</tr>
+																	</thead>
+																	<tbody>
+																			<tr>
+																					<td data-value="26" class="rdtDay rdtOld">26</td>
+																					<td data-value="27" class="rdtDay rdtOld">27</td>
+																					<td data-value="28" class="rdtDay rdtOld">28</td>
+																					<td data-value="29" class="rdtDay rdtOld">29</td>
+																					<td data-value="30" class="rdtDay rdtOld">30</td>
+																					<td data-value="1" class="rdtDay">1</td>
+																					<td data-value="2" class="rdtDay">2</td>
+																			</tr>
+																			<tr>
+																					<td data-value="3" class="rdtDay">3</td>
+																					<td data-value="4" class="rdtDay">4</td>
+																					<td data-value="5" class="rdtDay">5</td>
+																					<td data-value="6" class="rdtDay">6</td>
+																					<td data-value="7" class="rdtDay">7</td>
+																					<td data-value="8" class="rdtDay">8</td>
+																					<td data-value="9" class="rdtDay">9</td>
+																			</tr>
+																			<tr>
+																					<td data-value="10" class="rdtDay">10</td>
+																					<td data-value="11" class="rdtDay">11</td>
+																					<td data-value="12" class="rdtDay">12</td>
+																					<td data-value="13" class="rdtDay">13</td>
+																					<td data-value="14" class="rdtDay">14</td>
+																					<td data-value="15" class="rdtDay">15</td>
+																					<td data-value="16" class="rdtDay">16</td>
+																			</tr>
+																			<tr>
+																					<td data-value="17" class="rdtDay">17</td>
+																					<td data-value="18" class="rdtDay">18</td>
+																					<td data-value="19" class="rdtDay">19</td>
+																					<td data-value="20" class="rdtDay">20</td>
+																					<td data-value="21" class="rdtDay">21</td>
+																					<td data-value="22" class="rdtDay rdtActive">22</td>
+																					<td data-value="23" class="rdtDay">23</td>
+																			</tr>
+																			<tr>
+																					<td data-value="24" class="rdtDay">24</td>
+																					<td data-value="25" class="rdtDay">25</td>
+																					<td data-value="26" class="rdtDay">26</td>
+																					<td data-value="27" class="rdtDay">27</td>
+																					<td data-value="28" class="rdtDay">28</td>
+																					<td data-value="29" class="rdtDay">29</td>
+																					<td data-value="30" class="rdtDay">30</td>
+																			</tr>
+																			<tr>
+																					<td data-value="31" class="rdtDay">31</td>
+																					<td data-value="1" class="rdtDay rdtNew">1</td>
+																					<td data-value="2" class="rdtDay rdtNew">2</td>
+																					<td data-value="3" class="rdtDay rdtNew">3</td>
+																					<td data-value="4" class="rdtDay rdtNew">4</td>
+																					<td data-value="5" class="rdtDay rdtNew">5</td>
+																					<td data-value="6" class="rdtDay rdtNew">6</td>
+																			</tr>
+																	</tbody>
+																	<tfoot>
+																			<tr>
+																					<td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+																			</tr>
+																	</tfoot>
+															</table>
+													</div>
+											</div>
+									</div>
+									<!-- <input type="text" name="fim" id="seg-fim-left-1"> -->
+								</div>
+								<a href="" class="schedule-block__btn">Adicionar</a>
+							</div>
+							<!-- Time_line-1 -->
+							<div class="schedule-block-time">
+								<!-- <div class="schedule-block-day__title"></div> -->
+								<div class="schedule-block__item">16/06/2016</div>
+								<div class="schedule-block__item">23/06/2016</div>
+								<!-- <div class="schedule-block__item schedule-block__item-interval">60 min</div>
+								<div class="schedule-block__item">13.00</div>
+								<div class="schedule-block__item">14.00</div> -->
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+							<!-- Time_line-2 -->
+							<div class="schedule-block-time no-border">
+								<!-- <div class="schedule-block-day__title"></div> -->
+								<div class="schedule-block__item">1/08/2016</div>
+								<div class="schedule-block__item">8/08/2016</div>
+								<!-- <div class="schedule-block__item schedule-block__item-interval">60 min</div>
+								<div class="schedule-block__item">13.00</div>
+								<div class="schedule-block__item">14.00</div> -->
+								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+							</div>
+						</div>
 
+					</section>
 
 					<!-- Click on the link shows schedule -->
-					<input type="checkbox" id="show-schedule" class="show-schedule-input">
-					<label for="show-schedule" class="show-schedule-label"></label>
+					<input type="checkbox" id="show-edit-schedule-1" class="show-input show-input--schedule">
+					<label for="show-edit-schedule-1" class="show-label show-label--schedule"></label>
 
 					<!-- Schedule -->
-					<div class="schedule">
+					<section class="schedule">
 						<!-- Information block -->
 						<div class="schedule-info">
 							<div class="schedule-info__title">Hórario</div>
@@ -442,7 +674,7 @@
 								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 							</div>
 							<!-- Time_line-3 -->
-							<div class="schedule-block-time schedule-block-time--no-border">
+							<div class="schedule-block-time no-border">
 								<div class="schedule-block-day__title"></div>
 								<div class="schedule-block__item">8.00</div>
 								<div class="schedule-block__item">18.30</div>
@@ -622,7 +854,7 @@
 								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 							</div>
 							<!-- Time_line-3 -->
-							<div class="schedule-block-time schedule-block-time--no-border">
+							<div class="schedule-block-time no-border">
 								<div class="schedule-block-day__title"></div>
 								<div class="schedule-block__item">8.00</div>
 								<div class="schedule-block__item">18.30</div>
@@ -856,7 +1088,7 @@
 								<span class="calendar-legend__empty">Vasio</span>
 							</div>
 						</article>
-					</div>
+					</section>
 
 					<button class="btn doctor-form__btn">
 						<span>Adicionar</span>
@@ -1043,8 +1275,8 @@
 					</fieldset>
 
 					<!-- Click on the link shows schedule -->
-					<input type="checkbox" id="show-schedule-edit" class="show-schedule-input">
-					<label for="show-schedule-edit" class="show-schedule-label"></label>
+					<input type="checkbox" id="show-edit-schedule-2" class="show-input show-input--schedule">
+					<label for="show-edit-schedule-2" class="show-label show-label--schedule"></label>
 
 					<!-- Schedule -->
 					<section class="schedule">
@@ -1124,7 +1356,7 @@
 								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 							</div>
 							<!-- Time_line-3 -->
-							<div class="schedule-block-time schedule-block-time--no-border">
+							<div class="schedule-block-time no-border">
 								<div class="schedule-block-day__title"></div>
 								<div class="schedule-block__item">8.00</div>
 								<div class="schedule-block__item">18.30</div>
@@ -1304,7 +1536,7 @@
 								<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 							</div>
 							<!-- Time_line-3 -->
-							<div class="schedule-block-time schedule-block-time--no-border">
+							<div class="schedule-block-time no-border">
 								<div class="schedule-block-day__title"></div>
 								<div class="schedule-block__item">8.00</div>
 								<div class="schedule-block__item">18.30</div>
