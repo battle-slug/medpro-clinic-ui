@@ -5,8 +5,7 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
-var moment = require('moment');
-var Datetime = require('react-datetime');
+
 import Horario from './horario.js'
 import VacationsComponent from './vacationsComponent.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'

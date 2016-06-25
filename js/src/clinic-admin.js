@@ -4,6 +4,8 @@ var Router = require('react-router').Router;
 var Route = require('react-router').Route;
 var Provider = require('react-redux').Provider;
 var createBrowserHistory = require('history/lib/createBrowserHistory');
+var moment = require('moment');
+require('moment/locale/pt');
 require("../../sass/full.scss");
 
 import MyDoctors from './components/clinicadmin/myDoctorsPage.js';
@@ -125,6 +127,7 @@ var initialState = {
     },
     wrongFieldsInEditDoctor: {},
     myDoctors: [{
+        vacations: [],
         "doctor_id": 2,
         "firstName": "2",
         "lastName": "Pereira",
@@ -154,6 +157,7 @@ var initialState = {
         "state": "ACTIVE",
         "regions": null
     }, {
+        vacations: [],
         "doctor_id": 3,
         "firstName": "3",
         "lastName": "Pereira",
@@ -183,6 +187,7 @@ var initialState = {
         "state": "ACTIVE",
         "regions": null
     }, {
+        vacations: [],
         "doctor_id": 1,
         "firstName": "1",
         "lastName": "Pereira",
@@ -219,7 +224,7 @@ var initialState = {
         "regions": null
     }],
     doctorEdit: {
-        vacations: [{startingdate:"123", endingdate:"456"}],
+        vacations: [],
         specialities: [],
         doctorprofile_id: "",
         firstName: "",
@@ -236,6 +241,7 @@ var initialState = {
             "validity": null,
             "days": []
         },
+        allIntervals:[],
         startedWorking: "",
         description: "",
         price: "",

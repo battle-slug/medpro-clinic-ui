@@ -12,16 +12,16 @@ var AddedVacation = React.createClass({
     deleteVacation: function (key) {
         console.log("deleteVacation ", key);
         if (this.props.isEditModule) {
-            tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
+            var tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
         }
         else {
-            tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
+            var tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
         }
 
 
         for (var i = 0; i < tempDoctor.vacations.length; i++) {
             var day = tempDoctor.vacations[i];
-            if (day.startingdate.format('dd/mm/YYYY') === key) {
+            if (day.startingdate === key) {
                 tempDoctor.vacations.splice(i, 1);
                 break;
             }
@@ -41,9 +41,9 @@ var AddedVacation = React.createClass({
 
             <div className="schedule-block-time">
 
-                <div className="schedule-block__item">{this.props.data.startingdate.format('dd/mm/YYYY')}</div>
-                <div className="schedule-block__item">{this.props.data.endingdate.format('dd/mm/YYYY')}</div>
-                <a onClick={this.deleteVacation.bind(null, this.props.data.startingdate.format('dd/mm/YYYY'))}
+                <div className="schedule-block__item">{this.props.data.startingdate}</div>
+                <div className="schedule-block__item">{this.props.data.endingdate}</div>
+                <a onClick={this.deleteVacation.bind(null, this.props.data.startingdate)}
                    className="schedule-block__btn"><i className="fa fa-trash"
                                                       aria-hidden="true"></i></a>
             </div>
@@ -56,26 +56,6 @@ var AddedVacation = React.createClass({
 
 var VacationsList = React.createClass({
 
-    //render: function () {
-    //    console.log("VacationsList", this.props.data.vacations);
-    //    var dispatch = this.props.dispatch;
-    //    var isEditModule = this.props.isEditModule;
-    //    var doctorEdit = this.props.doctorEdit;
-    //    var newDoctor = this.props.newDoctor;
-    //    var vacationNodes = this.props.data.vacations.map(function (vacation) {
-    //        console.log("VacationsList mapping", vacation);
-    //        return (
-    //            <AddedVacation key={vacation.startingdate.format('dd/mm/YYYY')} data={vacation} dispatch={dispatch}
-    //                           doctorEdit={doctorEdit} newDoctor={newDoctor} isEditModule={isEditModule}>
-    //            </AddedVacation>
-    //        );
-    //    });
-    //
-    //    return (
-    //        <div id="list-of-vacations">{vacationNodes}</div>
-    //    )
-    //}
-
     render: function () {
         console.log("VacationsList", this.props.data.vacations);
         var dispatch = this.props.dispatch;
@@ -85,7 +65,9 @@ var VacationsList = React.createClass({
         var vacationNodes = this.props.data.vacations.map(function (vacation) {
             console.log("VacationsList mapping", vacation);
             return (
-              1
+                <AddedVacation key={vacation.startingdate} data={vacation} dispatch={dispatch}
+                               doctorEdit={doctorEdit} newDoctor={newDoctor} isEditModule={isEditModule}>
+                </AddedVacation>
             );
         });
 
@@ -93,7 +75,6 @@ var VacationsList = React.createClass({
             <div id="list-of-vacations">{vacationNodes}</div>
         )
     }
-
 
 
 });
@@ -107,23 +88,23 @@ var VacationsComponent = React.createClass({
         })
     },
 
-    //componentWillReceiveProps: function (nextProps) {
-    //    if (nextProps.doctorEdit.vacations != undefined && this.state.addedVacations != undefined && this.state.addedVacations.length === 0) {
-    //        this.setState({addedVacations: nextProps.doctorEdit.vacations});
-    //    }
-    //},
+    componentWillReceiveProps: function (nextProps) {
+        if (nextProps.doctorEdit.vacations != undefined && this.state.addedVacations != undefined && this.state.addedVacations.length === 0) {
+            this.setState({addedVacations: nextProps.doctorEdit.vacations});
+        }
+    },
 
     handleVacationStartChange (date) {
-
+console.log(date.format("DD/MM/YYYY"));
         this.setState({
-            startingdate: date
+            startingdate: date.format("DD/MM/YYYY")
         })
     },
 
     handleVacationEndChange (date) {
 
         this.setState({
-            endingdate: date
+            endingdate: date.format("DD/MM/YYYY")
         })
     },
 
@@ -134,11 +115,11 @@ var VacationsComponent = React.createClass({
 
 
     overlapping: function () {
-        var start = this.state.startingdate;
-        var end = this.state.endingdate;
+        var start = moment(this.state.startingdate, "DD/MM/YYYY");
+        var end = moment(this.state.endingdate, "DD/MM/YYYY");
         for (var i = 0; i < this.state.addedVacations.length; i++) {
-            var startOther = this.state.addedIntervals[i].startingdate;
-            var endOther = this.state.addedIntervals[i].endingdate;
+            var startOther = moment(this.state.addedVacations[i].startingdate, "DD/MM/YYYY");
+            var endOther = moment(this.state.addedVacations[i].endingdate, "DD/MM/YYYY");
             if ((!start.isBefore(startOther) && start.isBefore(endOther)) || (end.isAfter(startOther) && !end.isAfter(endOther)) || (start.isBefore(startOther) && end.isAfter(endOther))) {
                 return true;
             }
@@ -171,8 +152,8 @@ var VacationsComponent = React.createClass({
         }
 
 
-        var startingdate = this.state.startingdate;
-        var endingdate = this.state.endingdate;
+        var startingdate = moment(this.state.startingdate, "DD/MM/YYYY");
+        var endingdate = moment(this.state.endingdate, "DD/MM/YYYY");
         if (!startingdate.isBefore(endingdate)) {
             this.setState({
                 endingdateWrong: true,
@@ -300,9 +281,8 @@ var VacationsComponent = React.createClass({
                     </div>
 
 
-
                 </div>
-                <VacationsList vacations = {this.state.addedVacations} {...this.props}/>
+                <VacationsList vacations={this.state.addedVacations} {...this.props}/>
             </section>
 
         )
