@@ -99,7 +99,7 @@ var Calendar = React.createClass({
         };
     },
 
-    getData: function (schedule, month, year) {
+    getData: function (schedule, vacations, month, year) {
         console.log(month, year);
         //var el = document.getElementById("spinner");
         //el.classList.remove("invisible");
@@ -113,21 +113,24 @@ var Calendar = React.createClass({
                 'X-CSRF-TOKEN': tokenValue
             },
             type: 'POST',
-            data: JSON.stringify(schedule),
+            data: JSON.stringify({schedule: schedule, vacations: vacations}),
             cache: false,
             success: function (data) {
                 //el.classList.add("invisible");
-                console.log("Received new schedule from the server",data);
+                console.log("Received new schedule from the server", data);
                 console.log("this.state.schedule[this.state.selected.date()] ", this.state.schedule[this.state.selected.date()]);
-                this.setState({schedule: data, hours: this.state.selected == undefined?[]:data[this.state.selected.date()-1].spans});
+                this.setState({
+                    schedule: data,
+                    hours: this.state.selected == undefined ? [] : data[this.state.selected.date() - 1].spans
+                });
             }.bind(this),
             error: function (xhr, status, err) {
                 //el.classList.add("invisible");
                 //for (var key in err) {
-                    var node = document.createElement("LI");
-                    var textnode = document.createTextNode("Error getting schedule");
-                    node.appendChild(textnode);
-                    document.getElementById("alert-fail-messages").appendChild(node);
+                var node = document.createElement("LI");
+                var textnode = document.createTextNode("Error getting schedule");
+                node.appendChild(textnode);
+                document.getElementById("alert-fail-messages").appendChild(node);
                 //}
                 var alertElement = document.getElementById("alert-fail");
                 alertElement.classList.remove("invisible");
@@ -151,19 +154,19 @@ var Calendar = React.createClass({
         console.log("nextSchedule", nextSchedule);
         if (prevSchedule != nextSchedule) {
             console.log("prevSchedule != nextSchedule");
-            this.getData(nextProps.doctorData.schedule, this.state.month.month(), this.state.month.year());
+            this.getData(nextProps.doctorData.schedule, nextProps.doctorData.vacations, this.state.month.month(), this.state.month.year());
         }
     },
 
     previous: function () {
         var month = this.state.month.add(-1, "M");
-        this.getData(this.props.doctorData.schedule, month.month(), month.year());
+        this.getData(this.props.doctorData.schedule, nextProps.doctorData.vacations, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
 
     next: function () {
         var month = this.state.month.add(1, "M");
-        this.getData(this.props.doctorData.schedule,month.month(), month.year());
+        this.getData(this.props.doctorData.schedule, nextProps.doctorData.vacations, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
 
@@ -276,7 +279,7 @@ var Times = React.createClass({
 
         return (
             <div className="calendar-times">
-                    {hourNodes}
+                {hourNodes}
             </div>
         );
     }

@@ -497,6 +497,7 @@ var MyInfoEditForm = React.createClass({
                     <button className="btn info-clinic__btn">
                         <span>Guardar</span>
                     </button>
+                    <a className="terms">Termos e condições do MedPRO</a>
                 </form>
             </section>
         );
