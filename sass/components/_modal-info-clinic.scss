@@ -8,6 +8,7 @@
     @extend .brd;
   }
   &-form {
+    position: relative;
     .add-edit, &__title {
       margin-bottom: 10px;
     }

@@ -222,7 +222,7 @@ body {
 		@include font-color($font-light, $font-13, $dark-grey-text);
 		display: none;
 	}
-	// При нажатии на знак вопроса показываем подсказку
+	// Click shows tip
 	&:focus {
 		outline: none;
 		i {
@@ -233,7 +233,7 @@ body {
 		}
 	}
 }
-// Для 100% ширины некоторых полей
+// 100% width for some fields
 .full-width {
 	input,
 	textarea {
@@ -242,9 +242,18 @@ body {
 		width: 100%;
 	}
 }
+// For headers in blocks and forms
 .header-form {
 	@include font-color($font-medium, $font-20, $grey);
 	text-transform: uppercase;
+}
+// Terms link
+.terms {
+	position: absolute;
+	bottom: 0;
+	@include font-color($font-light, $font-12, $darkgreen);
+	@include hover-active-text($green);
+	font-style: italic;
 }
 #footer-container {
 	width: 100%;

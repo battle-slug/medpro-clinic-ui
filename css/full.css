@@ -957,7 +957,7 @@ input[type="radio"] {
   width: 100%;
 }
 
-/* line 245, ../sass/utils/_common.scss */
+/* line 246, ../sass/utils/_common.scss */
 .header-form {
   font-weight: 500;
   font-size: 20px;
@@ -965,32 +965,50 @@ input[type="radio"] {
   text-transform: uppercase;
 }
 
-/* line 249, ../sass/utils/_common.scss */
+/* line 251, ../sass/utils/_common.scss */
+.terms {
+  position: absolute;
+  bottom: 0;
+  font-weight: 300;
+  font-size: 12px;
+  color: #006737;
+  font-style: italic;
+}
+/* line 34, ../sass/utils/_mixins.scss */
+.terms:hover {
+  color: #2BB673;
+}
+/* line 38, ../sass/utils/_mixins.scss */
+.terms:active {
+  color: #acdde0;
+}
+
+/* line 258, ../sass/utils/_common.scss */
 #footer-container {
   width: 100%;
   color: white;
 }
-/* line 255, ../sass/utils/_common.scss */
+/* line 264, ../sass/utils/_common.scss */
 #footer-container .logo {
   display: block;
   width: 95px;
   height: 21px;
   margin: 20px auto;
 }
-/* line 261, ../sass/utils/_common.scss */
+/* line 270, ../sass/utils/_common.scss */
 #footer-container > div {
   background-color: #D1ECEE;
   height: 30px;
   line-height: 30px;
 }
-/* line 269, ../sass/utils/_common.scss */
+/* line 278, ../sass/utils/_common.scss */
 #footer-container > div.links {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   text-align: center;
 }
-/* line 272, ../sass/utils/_common.scss */
+/* line 281, ../sass/utils/_common.scss */
 #footer-container > div.links a {
   font-weight: 300;
   font-size: 12px;
@@ -998,15 +1016,15 @@ input[type="radio"] {
   text-decoration: none;
   margin: 0 10px;
 }
-/* line 278, ../sass/utils/_common.scss */
+/* line 287, ../sass/utils/_common.scss */
 #footer-container > div.socials {
   text-align: center;
 }
-/* line 280, ../sass/utils/_common.scss */
+/* line 289, ../sass/utils/_common.scss */
 #footer-container > div.socials a {
   margin: 0 10px;
 }
-/* line 284, ../sass/utils/_common.scss */
+/* line 293, ../sass/utils/_common.scss */
 #footer-container > div.copyright {
   font-weight: 300;
   font-size: 12px;
@@ -1014,13 +1032,13 @@ input[type="radio"] {
   text-align: center;
 }
 
-/* line 290, ../sass/utils/_common.scss */
+/* line 299, ../sass/utils/_common.scss */
 #search {
   width: 100%;
   height: 230px;
   background-image: url("../images/main_bg.png");
 }
-/* line 294, ../sass/utils/_common.scss */
+/* line 303, ../sass/utils/_common.scss */
 #search #search-container {
   width: 850px;
   height: 100%;
@@ -1029,7 +1047,7 @@ input[type="radio"] {
   position: relative;
   padding-top: 1px;
 }
-/* line 304, ../sass/utils/_common.scss */
+/* line 313, ../sass/utils/_common.scss */
 #search #search-container .promocoes {
   width: 120px;
   height: 25px;
@@ -1045,7 +1063,7 @@ input[type="radio"] {
   top: 0;
   right: 0;
 }
-/* line 323, ../sass/utils/_common.scss */
+/* line 332, ../sass/utils/_common.scss */
 #search #search-container .buttons a {
   display: block;
   height: 30px;
@@ -1055,64 +1073,64 @@ input[type="radio"] {
   text-align: center;
   cursor: default;
 }
-/* line 332, ../sass/utils/_common.scss */
+/* line 341, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first {
   width: 94px;
   background: url("../images/search-button-first.svg");
   color: #2BB673;
 }
-/* line 336, ../sass/utils/_common.scss */
+/* line 345, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first.current {
   background: url("../images/search-button-first-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 342, ../sass/utils/_common.scss */
+/* line 351, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other {
   width: 111px;
   background: url("../images/search-button-other.svg");
   color: #2BB673;
   margin-left: -21px;
 }
-/* line 347, ../sass/utils/_common.scss */
+/* line 356, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other.current {
   background: url("../images/search-button-other-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 353, ../sass/utils/_common.scss */
+/* line 362, ../sass/utils/_common.scss */
 #search #search-container .buttons span {
   font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
   color: #006737;
   line-height: 30px;
   margin: 0 20px;
 }
-/* line 359, ../sass/utils/_common.scss */
+/* line 368, ../sass/utils/_common.scss */
 #search #search-container .buttons img {
   margin-right: 3px;
   margin-top: 12px;
   width: 7px;
   height: 8px;
 }
-/* line 366, ../sass/utils/_common.scss */
+/* line 375, ../sass/utils/_common.scss */
 #search #search-container #search-bar {
   height: 50px;
   border: 1px solid #2BB673;
   background-color: white;
 }
-/* line 370, ../sass/utils/_common.scss */
+/* line 379, ../sass/utils/_common.scss */
 #search #search-container #search-bar .specs {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 375, ../sass/utils/_common.scss */
+/* line 384, ../sass/utils/_common.scss */
 #search #search-container #search-bar .location {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 380, ../sass/utils/_common.scss */
+/* line 389, ../sass/utils/_common.scss */
 #search #search-container #search-bar .pesquisar {
   font-weight: 500;
   font-size: 14px;
@@ -1127,26 +1145,26 @@ input[type="radio"] {
   margin-top: 11px;
 }
 
-/* line 425, ../sass/utils/_common.scss */
+/* line 434, ../sass/utils/_common.scss */
 input[type="radio"] + label {
   background: url("../images/radio-off.svg") no-repeat right center;
   padding-right: 15px;
 }
 
-/* line 429, ../sass/utils/_common.scss */
+/* line 438, ../sass/utils/_common.scss */
 input[type="radio"]:checked + label {
   background: url("../images/radio-on.svg") no-repeat right center;
 }
 
-/* line 432, ../sass/utils/_common.scss */
+/* line 441, ../sass/utils/_common.scss */
 .rating-stars {
   width: 400px;
 }
-/* line 437, ../sass/utils/_common.scss */
+/* line 446, ../sass/utils/_common.scss */
 .rating-stars > input {
   display: none;
 }
-/* line 440, ../sass/utils/_common.scss */
+/* line 449, ../sass/utils/_common.scss */
 .rating-stars > label {
   display: block;
   width: 38px;
@@ -1155,27 +1173,27 @@ input[type="radio"]:checked + label {
   background: url("../images/star-on.svg") no-repeat center center !important;
   cursor: pointer;
 }
-/* line 448, ../sass/utils/_common.scss */
+/* line 457, ../sass/utils/_common.scss */
 .rating-stars > input:checked ~ label {
   background-image: url("../images/star-off.svg") !important;
 }
-/* line 451, ../sass/utils/_common.scss */
+/* line 460, ../sass/utils/_common.scss */
 .rating-stars > input:checked + label {
   background-image: url("../images/star-on.svg") !important;
 }
 
-/* line 455, ../sass/utils/_common.scss */
+/* line 464, ../sass/utils/_common.scss */
 button {
   cursor: pointer;
 }
 
-/* line 459, ../sass/utils/_common.scss */
+/* line 468, ../sass/utils/_common.scss */
 input,
 textarea {
   display: block;
 }
 
-/* line 463, ../sass/utils/_common.scss */
+/* line 472, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"],
 textarea {
@@ -1185,27 +1203,27 @@ textarea {
   font-size: 13px;
   color: #6D6E71;
 }
-/* line 471, ../sass/utils/_common.scss */
+/* line 480, ../sass/utils/_common.scss */
 input[type="password"]:hover,
 input[type="text"]:hover,
 textarea:hover {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
-/* line 474, ../sass/utils/_common.scss */
+/* line 483, ../sass/utils/_common.scss */
 input[type="password"]:focus,
 input[type="text"]:focus,
 textarea:focus {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
 
-/* line 478, ../sass/utils/_common.scss */
+/* line 487, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"] {
   line-height: 33px;
   text-align: center;
 }
 
-/* line 483, ../sass/utils/_common.scss */
+/* line 492, ../sass/utils/_common.scss */
 textarea {
   resize: vertical;
   margin: 0;
@@ -1213,7 +1231,7 @@ textarea {
   line-height: 1.5;
 }
 
-/* line 489, ../sass/utils/_common.scss */
+/* line 498, ../sass/utils/_common.scss */
 img.photo_circular {
   width: 130px;
   height: 130px;
@@ -1221,7 +1239,7 @@ img.photo_circular {
   border: 1px solid #006737;
 }
 
-/* line 495, ../sass/utils/_common.scss */
+/* line 504, ../sass/utils/_common.scss */
 img.photo_small {
   width: 70px;
   height: 70px;
@@ -1809,48 +1827,52 @@ form .Select:hover .Select-input > input {
   margin: 0 auto;
   background: #FFF;
 }
-/* line 11, ../sass/components/_modal-info-clinic.scss */
+/* line 10, ../sass/components/_modal-info-clinic.scss */
+.modal-form {
+  position: relative;
+}
+/* line 12, ../sass/components/_modal-info-clinic.scss */
 .modal-form .add-edit, .modal-form__title {
   margin-bottom: 10px;
 }
-/* line 15, ../sass/components/_modal-info-clinic.scss */
+/* line 16, ../sass/components/_modal-info-clinic.scss */
 .modal-form fieldset:first-of-type {
   margin-bottom: 10px;
 }
-/* line 20, ../sass/components/_modal-info-clinic.scss */
+/* line 21, ../sass/components/_modal-info-clinic.scss */
 .modal-form__item {
   line-height: 33px;
   margin-bottom: 10px;
 }
-/* line 26, ../sass/components/_modal-info-clinic.scss */
+/* line 27, ../sass/components/_modal-info-clinic.scss */
 .modal-form__item label {
   min-width: 20%;
   font-weight: 500;
   font-size: 16px;
   color: #006737;
 }
-/* line 30, ../sass/components/_modal-info-clinic.scss */
+/* line 31, ../sass/components/_modal-info-clinic.scss */
 .modal-form__item input[type="text"] {
   min-width: 315px;
 }
-/* line 33, ../sass/components/_modal-info-clinic.scss */
+/* line 34, ../sass/components/_modal-info-clinic.scss */
 .modal-form__item textarea {
   min-height: 100px;
 }
-/* line 36, ../sass/components/_modal-info-clinic.scss */
+/* line 37, ../sass/components/_modal-info-clinic.scss */
 .modal-form__item sup {
   top: -5px;
   color: #EE1D24;
 }
-/* line 42, ../sass/components/_modal-info-clinic.scss */
+/* line 43, ../sass/components/_modal-info-clinic.scss */
 .modal-form__item--few-fields input:last-child {
   margin-left: auto;
 }
-/* line 51, ../sass/components/_modal-info-clinic.scss */
+/* line 52, ../sass/components/_modal-info-clinic.scss */
 .modal-form__image img {
   margin-right: 20px;
 }
-/* line 55, ../sass/components/_modal-info-clinic.scss */
+/* line 56, ../sass/components/_modal-info-clinic.scss */
 .modal-form-auth-block {
   margin-top: 15px;
   margin-bottom: 30px;
