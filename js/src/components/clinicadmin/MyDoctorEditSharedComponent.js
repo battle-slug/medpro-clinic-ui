@@ -380,9 +380,7 @@ var MyDoctorEditSharedComponent = React.createClass({
         };
 
         var redBorder = {
-            color: 'red',
-            border: '1px solid red'
-
+            boxShadow: 'inset 0 0 0 1px red'
         };
 
         return (

@@ -146,6 +146,9 @@ var VacationsComponent = React.createClass({
             });
         }
 
+        if (smthWrong) {
+            return false
+        }
 
         var startingdate = this.state.startingdate;
         var endingdate = this.state.endingdate;

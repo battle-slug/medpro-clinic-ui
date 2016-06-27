@@ -290,6 +290,7 @@ var initialState = {
         "insuranceCompanies": []
     },
     wrongFieldsInMyClinicInfo: {},
+    wrongFieldsInMyUserInfo: {},
     optionsIns: [{"value": 1, "label": "Insurance1"}, {"value": 2, "label": "Insurance 22"}]
 };
 

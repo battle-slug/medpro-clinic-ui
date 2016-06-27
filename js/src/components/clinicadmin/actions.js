@@ -152,9 +152,23 @@ export function setWrongFieldsInMyClinicInfo(fields) {
     }
 };
 
+export function setWrongFieldsInMyUserInfo(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_MY_USER_INFO',
+        data: fields
+    }
+};
+
 export function setOptionsIns(optionsIns) {
     return {
         type: 'OPTIONS_INSURANCE',
         data: optionsIns
+    }
+};
+
+export function setOptionsRegions(optionsRegions) {
+    return {
+        type: 'OPTIONS_REGIONS',
+        data: optionsRegions
     }
 };

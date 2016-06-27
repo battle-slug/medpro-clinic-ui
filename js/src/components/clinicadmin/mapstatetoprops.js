@@ -19,10 +19,12 @@ export function mapStateToProps(state) {
         doctorsState: state.doctorsState,
         wrongFieldsInEditDoctor: state.wrongFieldsInEditDoctor,
         wrongFieldsInNewDoctor: state.wrongFieldsInNewDoctor,
-        clinicInfo: state.clinicInfo,
-        userInfo: state.userInfo,
+        ClinicInfo: state.clinicInfo,
+        UserInfo: state.userInfo,
         myInfoEditFlag: state.myInfoEditFlag,
         wrongFieldsInMyClinicInfo: state.wrongFieldsInMyClinicInfo,
-        optionsIns: state.optionsIns
+        wrongFieldsInMyUserInfo: state.wrongFieldsInMyUserInfo,
+        optionsIns: state.optionsIns,
+        optionsRegions: state.optionsRegions
     };
 };

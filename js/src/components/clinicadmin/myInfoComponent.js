@@ -1,7 +1,7 @@
 var React = require('react');
 var ReactDOM = require('react-dom');
 var Select = require('react-select');
-import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setOptionsIns, setMyUserInfo} from './actions.js'
+import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setWrongFieldsInMyUserInfo, setOptionsIns, setMyUserInfo, setOptionsRegions} from './actions.js'
 
 var ImageName = React.createClass({
     render: function () {
@@ -55,6 +55,42 @@ var MyInfoComponent = React.createClass({
         });
     },
 
+    getRegions: function (callback) {
+
+        function option(value, label, color) {
+            this.value = value;
+            this.label = label;
+            this.color = color;
+        }
+
+        $.ajax({
+            url: "/api/regions/",
+            dataType: 'json',
+            cache: false,
+            success: function (data) {
+                var optionsReg = [];
+                for (var i = 0; i < data.length; i++) {
+                    var opt = new option(data[i].district_id + data[i].distName, data[i].distName + ":", '#666666');
+                    opt.disabled = true;
+                    optionsReg.push(opt);
+                    var regs = data[i].regions;
+                    for (var j = 0; j < regs.length; j++) {
+                        var opt = new option(regs[j].region_id, "-" + regs[j].regName, '#6BB476');
+
+                        optionsReg.push(opt);
+                    }
+                    ;
+                }
+                ;
+                callback(setOptionsRegions(optionsReg));
+            }.bind(this),
+            error: function (xhr, status, err) {
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
+    },
+
+
     getMyInfo: function () {
         var el = document.getElementById("spinner");
         el.classList.remove("invisible");
@@ -68,6 +104,7 @@ var MyInfoComponent = React.createClass({
             type: 'GET',
             cache: false,
             success: function (data) {
+                console.log("Got data", data);
                 el.classList.add("invisible");
                 this.props.dispatch(setMyClinicInfo(data.clinic));
                 this.props.dispatch(setMyUserInfo(data.user));
@@ -89,6 +126,7 @@ var MyInfoComponent = React.createClass({
     //componentDidMount: function () {
     //    this.getMyInfo();
     //    this.getInsuranceCompanies(this.props.dispatch);
+    //    this.getRegions(this.props.dispatch);
     //},
 
     handleEditClick: function (event) {
@@ -125,49 +163,49 @@ var MyInfoShow = React.createClass({
 
                     <div className="info-clinic__item">
                         <span className="info-clinic__label">Nome completo</span>
-                        <span className="info-clinic__value">{this.props.clinicInfo.commercial_name}</span>
+                        <span className="info-clinic__value">{this.props.ClinicInfo.commercial_name}</span>
                     </div>
                     <div className="info-clinic__item">
                         <span className="info-clinic__label">Morada</span>
-                        <span className="info-clinic__value">{this.props.clinicInfo.address}</span>
+                        <span className="info-clinic__value">{this.props.ClinicInfo.address}</span>
                     </div>
 
                     <div className="info-clinic-contacts">
                         <div className="info-clinic__item">
                             <span className="info-clinic__label">Email</span>
-                            <span className="info-clinic__value">{this.props.clinicInfo.email}</span>
+                            <span className="info-clinic__value">{this.props.ClinicInfo.email}</span>
                         </div>
                         <div className="info-clinic__item">
                             <span className="info-clinic__label">NIF</span>
-                            <span className="info-clinic__value">{this.props.clinicInfo.nif}</span>
+                            <span className="info-clinic__value">{this.props.ClinicInfo.nif}</span>
                         </div>
                         <div className="info-clinic__item">
                             <span className="info-clinic__label">Contacto telefónico</span>
-                            <span className="info-clinic__value">{this.props.clinicInfo.phone}</span>
+                            <span className="info-clinic__value">{this.props.ClinicInfo.phone}</span>
                         </div>
                     </div>
 
                     <div className="info-clinic__item info-clinic__image">
                         <span className="info-clinic__label">Logotipo</span>
-                        <img src={'/resources/pics/' + this.props.clinicInfo.image + '.png'} alt="Imagem" width="70"
+                        <img src={'/resources/pics/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70"
                              height="70"/>
                     </div>
 
                     <div className="info-clinic__item">
                         <span className="info-clinic__label">Informação</span>
 
-                        <p className="info-clinic__value info-clinic__value--info">{this.props.clinicInfo.description}</p>
+                        <p className="info-clinic__value info-clinic__value--info">{this.props.ClinicInfo.description}</p>
                     </div>
                     <div className="info-clinic__item">
                         <span className="info-clinic__label">Hórario</span>
-                        <span className="info-clinic__value">{this.props.clinicInfo.schedule}</span>
+                        <span className="info-clinic__value">{this.props.ClinicInfo.schedule}</span>
                     </div>
 
                     <iframe
                         width="100%"
                         height="265"
                         frameBorder="1" style={{border: '1px solid #2BB673', color: '#2BB673'}}
-                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.clinicInfo.address)}
+                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.ClinicInfo.address)}
                         allowFullScreen>
                     </iframe>
                 </section>
@@ -177,13 +215,13 @@ var MyInfoShow = React.createClass({
                     <div className="info-clinic__item">
                         <span className="info-clinic__label">Liste das especialidades</span>
                         <span
-                            className="info-clinic__value">{this.renderArrayToString(this.props.clinicInfo.specialities, "specName")}</span>
+                            className="info-clinic__value">{this.renderArrayToString(this.props.ClinicInfo.specialities, "specName")}</span>
                     </div>
 
                     <div className="info-clinic__item">
                         <span className="info-clinic__label">Liste das seguradores</span>
                             <span
-                                className="info-clinic__value">{this.renderArrayToString(this.props.clinicInfo.insuranceCompanies, "name")}</span>
+                                className="info-clinic__value">{this.renderArrayToString(this.props.ClinicInfo.insuranceCompanies, "name")}</span>
                     </div>
                 </section>
                 <button className="btn info-clinic__btn" onClick={this.props.handleEditClick}>
@@ -211,7 +249,7 @@ var MyInfoEditForm = React.createClass({
 
     updateSpecValue: function (fieldName, newValue) {
         var tempValue = newValue == "" ? 'all' : newValue;
-        if (tempValue === 'all' || this.valueExists(this.props.clinicInfo[fieldName], tempValue, fieldName)) {
+        if (tempValue === 'all' || this.valueExists(this.props.ClinicInfo[fieldName], tempValue, fieldName)) {
             this.setState(this.state);
         } else {
             var optionName = this.getOptionName(tempValue, fieldName);
@@ -220,7 +258,7 @@ var MyInfoEditForm = React.createClass({
                 specName: optionName
             } : {company_id: tempValue, name: optionName};
 
-            var tempMyInfo = (JSON.parse(JSON.stringify(this.props.clinicInfo)));
+            var tempMyInfo = (JSON.parse(JSON.stringify(this.props.ClinicInfo)));
             var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo)));
 
             tempFieldsState[fieldName + "Wrong"] = false;
@@ -232,32 +270,48 @@ var MyInfoEditForm = React.createClass({
         }
     },
 
+    updateRegion: function (value) {
+        var tempMyInfo = JSON.parse(JSON.stringify(this.props.ClinicInfo));
+        var regName = this.getOptionName(value, 'regions');
+        tempMyInfo.regions = {region_id: value, regName: regName};
+        this.props.dispatch(setMyClinicInfo(tempMyInfo))
+    },
+
     getOptionName: function (id, mode) {
-        if (mode === "specialities") {
-            for (var i = 0; i < this.props.optionsSpec.length; i++) {
-                if (this.props.optionsSpec[i].value === id) {
-                    return this.props.optionsSpec[i].label;
+
+        switch (mode) {
+
+            case 'specialities':
+                for (var i = 0; i < this.props.optionsSpec.length; i++) {
+                    if (this.props.optionsSpec[i].value === id) {
+                        return this.props.optionsSpec[i].label;
+                    }
                 }
-            }
-        } else {
-            for (var i = 0; i < this.props.optionsIns.length; i++) {
-                if (this.props.optionsIns[i].value === id) {
-                    return this.props.optionsIns[i].label;
+            case 'insuranceCompanies':
+                for (var i = 0; i < this.props.optionsIns.length; i++) {
+                    if (this.props.optionsIns[i].value === id) {
+                        return this.props.optionsIns[i].label;
+                    }
                 }
-            }
+            case 'regions':
+                for (var i = 0; i < this.props.optionsRegions.length; i++) {
+                    if (this.props.optionsRegions[i].value === id) {
+                        return this.props.optionsRegions[i].label;
+                    }
+                }
         }
     },
 
     deleteSelectedOption: function (id, mode) {
 
-        var toDelete = mode === "specialities" ? (JSON.parse(JSON.stringify(this.props.clinicInfo.specialities))) : (JSON.parse(JSON.stringify(this.props.clinicInfo.insuranceCompanies)));
+        var toDelete = mode === "specialities" ? (JSON.parse(JSON.stringify(this.props.ClinicInfo.specialities))) : (JSON.parse(JSON.stringify(this.props.ClinicInfo.insuranceCompanies)));
         var selectedOptions = this.deleteFromArrayById(toDelete, id, mode);
 
-        var tempData = (JSON.parse(JSON.stringify(this.props.clinicInfo)));
+        var tempData = (JSON.parse(JSON.stringify(this.props.ClinicInfo)));
         tempData[mode] = selectedOptions;
         this.props.dispatch(setMyClinicInfo(tempData));
         if (selectedOptions.length === 0) {
-            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo)));
+            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo));
             tempFieldsState[mode + "Wrong"] = true;
             this.props.dispatch(setWrongFieldsInMyClinicInfo(tempFieldsState));
         }
@@ -308,61 +362,224 @@ var MyInfoEditForm = React.createClass({
             })
     },
 
+    validatePassword: function (value) {
+        var errors = [];
 
-    addFieldToMyInfo(fieldName, event) {
-        console.log(fieldName, event.target.value);
-        if (fieldName === 'kids' || fieldName === 'home') {
-            var value = event.target.checked;
+        if (value.length < 8) {
+            errors.push("Your password must be at least 8 characters")
         }
-        else if (fieldName === 'stateName') {
-            var value;
-            event.target.checked ? value = 'ACTIVE' : 'inactive'
+        if (value.search(/[a-z]/i) < 0) {
+            errors.push("Your password must contain at least one letter.")
         }
-        else {
-            console.log("else", fieldName, event.target.value);
-            var value = event.target.value;
-            this.checkValue(fieldName, event.target.value.trim());
+        if (value.search(/[0-9]/) < 0) {
+            errors.push("Your password must contain at least one digit.")
         }
+        if (errors.length > 0) {
+            return false;
+        }
+        return true;
+    },
 
-        if (this.props.data.doctorprofile_id == undefined) {
-            var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
-            tempNewDoctor[fieldName] = value;
-            this.props.dispatch(setNewDoctor(tempNewDoctor));
-        }
-        else {
-            var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
-            tempEditDoctor[fieldName] = value;
 
-            this.props.dispatch(setDoctorEdit(tempEditDoctor));
+    dispatchFields: function (fieldName, wrong, value, infoType) {
+        var tempWrongFields = (JSON.parse(JSON.stringify(this.props['wrongFieldsInMy' + infoType])));
+        tempWrongFields[fieldName + 'Wrong'] = wrong;
+        var tempInfoFields = (JSON.parse(JSON.stringify(this.props[infoType])));
+        tempInfoFields[fieldName] = value;
+        switch (infoType) {
+            case 'UserInfo':
+                this.props.dispatch(setWrongFieldsInMyUserInfo(tempWrongFields));
+                this.props.dispatch(setMyUserInfo(tempInfoFields));
+                break;
+            case 'ClinicInfo':
+                this.props.dispatch(setWrongFieldsInMyClinicInfo(tempWrongFields));
+                this.props.dispatch(setMyClinicInfo(tempInfoFields));
+                break;
         }
     },
 
-    addFieldToMyUser(fieldName, event) {
-        console.log(fieldName, event.target.value);
-        if (fieldName === 'kids' || fieldName === 'home') {
-            var value = event.target.checked;
+
+    addFieldToInfo(fieldName, infoType, event) {
+        var value = event.target.value;
+
+        switch (fieldName) {
+
+            case 'schedule':
+                if (value.length < 5) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+
+            case 'address':
+                if (value.length < 1) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+
+            case 'commercial_name':
+
+                if (value.length < 1) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+
+            case 'nif':
+
+                if (!/^[0-9]{9,9}$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+
+            case 'phone':
+
+                if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+
+            case 'email':
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+            case 'emailRepeat':
+
+                if (value != this.props.UserInfo.email) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+
+            case 'currentPassword':
+                this.dispatchFields(fieldName, false, value, infoType);
+                break;
+            case 'passwordNew':
+
+                if (value != undefined && value.length > 0 && !this.validatePassword(value)) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+            case 'passwordNewRepeat':
+
+                if (value != this.props.UserInfo.passwordNew) {
+                    this.dispatchFields(fieldName, true, value, infoType)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, infoType)
+                }
+                break;
+            default:
+                this.dispatchFields(fieldName, false, value, infoType)
+                break;
         }
-        else if (fieldName === 'stateName') {
-            var value;
-            event.target.checked ? value = 'ACTIVE' : 'inactive'
+    },
+
+    checkBeforeSave: function () {
+        var tempClinicWrongFields = (JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo)));
+        var tempUserWrongFields = (JSON.parse(JSON.stringify(this.props.wrongFieldsInMyUserInfo)));
+
+        for (var key in tempClinicWrongFields) {
+            if (tempClinicWrongFields[key]) {
+                return false;
+            }
         }
-        else {
-            console.log("else", fieldName, event.target.value);
-            var value = event.target.value;
-            this.checkValue(fieldName, event.target.value.trim());
+        for (var key in tempUserWrongFields) {
+            if (tempUserWrongFields[key]) {
+                return false;
+            }
+        }
+        return true;
+    },
+
+    handleSaveButtonClick: function (event) {
+        console.log("handleSaveButtonClick", event);
+        event.preventDefault();
+        if (!this.checkBeforeSave()) {
+            var node = document.createElement("LI");
+            var textnode = document.createTextNode("Error, please check entered data");
+            node.appendChild(textnode);
+            document.getElementById("alert-fail-messages").appendChild(node);
+
+            var alertElement = document.getElementById("alert-fail");
+            alertElement.classList.remove("invisible");
+            this.setState({
+                saveError: true,
+                justSaved: true,
+                saveMessages: ["Error, please check entered data"]
+            });
+            return;
         }
 
-        if (this.props.data.doctorprofile_id == undefined) {
-            var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
-            tempNewDoctor[fieldName] = value;
-            this.props.dispatch(setNewDoctor(tempNewDoctor));
-        }
-        else {
-            var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
-            tempEditDoctor[fieldName] = value;
 
-            this.props.dispatch(setDoctorEdit(tempEditDoctor));
-        }
+        var el = document.getElementById("spinner");
+        el.classList.remove("invisible");
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+
+        $.ajax({
+            url: "/api/saveMyInfo",
+            dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            },
+            type: 'POST',
+            data: JSON.stringify(
+                {
+                    clinic: this.props.ClinicInfo,
+                    user: this.props.UserInfo,
+                    obcervacoes: '',
+                    recaptchaResponse: ''
+                }
+            ),
+            cache: false,
+            success: function (data) {
+                el.classList.add("invisible");
+                console.log(data);
+                var node = document.createElement("LI");
+                var textnode = document.createTextNode("Clinic information saved successfully");
+                node.appendChild(textnode);
+                document.getElementById("alert-success-messages").appendChild(node);
+                var alertElement = document.getElementById("alert-success");
+                alertElement.classList.remove("invisible");
+            }.bind(this),
+            error: function (xhr, status, err) {
+                console.log("Error", xhr, status, err);
+                el.classList.add("invisible");
+                for (var key in xhr.responseJSON) {
+                    var node = document.createElement("LI");
+                    var textnode = document.createTextNode(xhr.responseJSON[key]);
+                    node.appendChild(textnode);
+                    document.getElementById("alert-fail-messages").appendChild(node);
+                }
+                var alertElement = document.getElementById("alert-fail");
+                alertElement.classList.remove("invisible");
+            }.bind(this)
+        });
     },
 
     render: function () {
@@ -371,9 +588,7 @@ var MyInfoEditForm = React.createClass({
         };
 
         var redBorder = {
-            color: 'red',
-            border: '1px solid red'
-
+            boxShadow: 'inset 0 0 0 1px red'
         };
         return (
 
@@ -386,31 +601,57 @@ var MyInfoEditForm = React.createClass({
                     <fieldset>
                         <legend className="modal-form__title header-form">General information</legend>
                         <div className="modal-form__item full-width">
-                            <label htmlFor="1">Escreve o nome</label>
-                            <input type="text" id="1" placeholder="Nome" value={this.props.clinicInfo.commercial_name}/>
+                            <label htmlFor="1"
+                                   style={this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong?redText:{}}>Escreve
+                                o nome</label>
+                            <input style={this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong?redBorder:{}}
+                                   type="text" id="1" placeholder="Nome" value={this.props.ClinicInfo.commercial_name}
+                                   onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'ClinicInfo')}/>
                         </div>
                         <div className="modal-form__item full-width">
-                            <label htmlFor="2">Endereço</label>
-                            <input type="text" id="2" placeholder="Escreve a morada"
-                                   value={this.props.clinicInfo.address}/>
+                            <label htmlFor="2" style={this.props.wrongFieldsInMyClinicInfo.addressWrong?redText:{}}>Endereço</label>
+                            <input style={this.props.wrongFieldsInMyClinicInfo.addressWrong?redBorder:{}} type="text"
+                                   id="2" placeholder="Escreve a morada"
+                                   value={this.props.ClinicInfo.address}
+                                   onChange={this.addFieldToInfo.bind(this, 'address','ClinicInfo')}/>
                         </div>
                         <div className="modal-form__item">
-                            <label htmlFor="3">Telefone</label>
-                            <input type="text" id="3" placeholder="Escreve o telefone"
-                                   value={this.props.clinicInfo.phone}/>
+                            <label htmlFor="3" style={this.props.wrongFieldsInMyClinicInfo.phoneWrong?redText:{}}>Telefone</label>
+                            <input style={this.props.wrongFieldsInMyClinicInfo.phoneWrong?redBorder:{}} type="text"
+                                   id="3" placeholder="Escreve o telefone"
+                                   value={this.props.ClinicInfo.phone}
+                                   onChange={this.addFieldToInfo.bind(this, 'phone','ClinicInfo')}/>
                         </div>
                         <div className="modal-form__item">
-                            <label htmlFor="4">NIF</label>
-                            <input type="text" id="4" placeholder="Escreve o NIF" value={this.props.clinicInfo.nif}/>
+                            <label htmlFor="4"
+                                   style={this.props.wrongFieldsInMyClinicInfo.nifWrong?redText:{}}>NIF</label>
+                            <input style={this.props.wrongFieldsInMyClinicInfo.nifWrong?redBorder:{}}
+                                   type="text" id="4" placeholder="Escreve o NIF" value={this.props.ClinicInfo.nif}
+                                   onChange={this.addFieldToInfo.bind(this, 'nif','ClinicInfo')}/>
                         </div>
                         <div className="modal-form__item">
-                            <label htmlFor="5">Contacto email</label>
-                            <input type="text" id="5" placeholder="Escreve o email principal"
-                                   value={this.props.clinicInfo.email}/>
+                            <label htmlFor="5" style={this.props.wrongFieldsInMyClinicInfo.emailWrong?redText:{}}>Contacto
+                                email</label>
+                            <input style={this.props.wrongFieldsInMyClinicInfo.emailWrong?redBorder:{}} type="text"
+                                   id="5" placeholder="Escreve o email principal"
+                                   value={this.props.ClinicInfo.email}
+                                   onChange={this.addFieldToInfo.bind(this, 'email','ClinicInfo')}/>
                         </div>
+
+                        <div className="modal-form__item">
+                            <label>Region</label>
+                            <Select ref="stateSelect"
+                                    value={this.props.ClinicInfo.regions.region_id}
+                                    options={this.props.optionsRegions}
+                                    onChange={this.updateRegion}
+                                    searchable={true}
+                                    clearable={false}
+                                    placeholder="enter region"/>
+                        </div>
+
                         <div className="modal-form__item modal-form__image">
                             <label>Logotipo</label>
-                            <img src={'/resources/pics/' + this.props.clinicInfo.image + '.png'} alt="Imagem" width="70"
+                            <img src={'/resources/pics/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70"
                                  height="70"/>
 
                             <div className="upload-image">
@@ -430,14 +671,12 @@ var MyInfoEditForm = React.createClass({
                                     options={this.props.optionsSpec}
                                     onChange={this.updateSpecValue.bind(this, "specialities")}
                                     searchable={true}
-                                    placeholder="enter speciality"
+                                    placeholder="enter speciality"/>
 
-                                />
-
-                            {this.props.clinicInfo.specialities === undefined || this.props.clinicInfo.specialities === null || this.props.clinicInfo.specialities.length === 0 ?
+                            {this.props.ClinicInfo.specialities === undefined || this.props.ClinicInfo.specialities === null || this.props.ClinicInfo.specialities.length === 0 ?
                                 <div className="chosen-specs" style={redText}>No
                                     specialities
-                                    chosen</div> : this.renderSelectedOptions("specialities", this.props.clinicInfo.specialities)}
+                                    chosen</div> : this.renderSelectedOptions("specialities", this.props.ClinicInfo.specialities)}
 
 
                         </div>
@@ -448,24 +687,26 @@ var MyInfoEditForm = React.createClass({
                                     options={this.props.optionsIns}
                                     onChange={this.updateSpecValue.bind(this, "insuranceCompanies")}
                                     searchable={true}
-                                    placeholder="enter insurance company"
-
-                                />
+                                    placeholder="enter insurance company"/>
 
 
-                            {this.props.clinicInfo.insuranceCompanies === undefined || this.props.clinicInfo.insuranceCompanies === null || this.props.clinicInfo.insuranceCompanies.length === 0 ?
+                            {this.props.ClinicInfo.insuranceCompanies === undefined || this.props.ClinicInfo.insuranceCompanies === null || this.props.ClinicInfo.insuranceCompanies.length === 0 ?
                                 <div className="chosen-specs" style={redText}>No
                                     insurance companies
-                                    chosen</div> : this.renderSelectedOptions("insuranceCompanies", this.props.clinicInfo.insuranceCompanies)}
+                                    chosen</div> : this.renderSelectedOptions("insuranceCompanies", this.props.ClinicInfo.insuranceCompanies)}
                         </div>
                         <div className="modal-form__item full-width">
                             <label htmlFor="7">Informação</label>
-                            <textarea id="7" value={this.props.clinicInfo.description}></textarea>
+                            <textarea id="7" value={this.props.ClinicInfo.description}
+                                      onChange={this.addFieldToInfo.bind(this, 'description','ClinicInfo')}></textarea>
                         </div>
                         <div className="modal-form__item full-width">
-                            <label htmlFor="8">Hórario</label>
-                            <input type="text" id="8" placeholder="Escreve o hórario da clinica"
-                                   value={this.props.clinicInfo.schedule}/>
+                            <label htmlFor="8"
+                                   style={this.props.wrongFieldsInMyClinicInfo.scheduleWrong ? redText : {}}>Hórario</label>
+                            <input style={this.props.wrongFieldsInMyClinicInfo.scheduleWrong ? redBorder : {}}
+                                   type="text" id="8" placeholder="Escreve o hórario da clinica"
+                                   value={this.props.ClinicInfo.schedule}
+                                   onChange={this.addFieldToInfo.bind(this, 'schedule','ClinicInfo')}/>
                         </div>
 
                     </fieldset>
@@ -473,28 +714,42 @@ var MyInfoEditForm = React.createClass({
                         <legend className="modal-form__title header-form">Аuthorization information</legend>
 
                         <div className="modal-form__item">
-                            <label htmlFor="10">Mudar o email<sup>*</sup></label>
-                            <input type="text" id="10" placeholder="Do something" value={this.props.userInfo.email}/>
+                            <label style={this.props.wrongFieldsInMyUserInfo.emailWrong ? redText : {}} htmlFor="10">Mudar
+                                o email<sup>*</sup></label>
+                            <input style={this.props.wrongFieldsInMyUserInfo.emailWrong ? redBorder : {}} type="text"
+                                   id="10" placeholder="Do something" value={this.props.UserInfo.email}
+                                   onChange={this.addFieldToInfo.bind(this, 'email','UserInfo')}/>
                         </div>
                         <div className="modal-form__item">
-                            <label htmlFor="11">Confirme o email<sup>*</sup></label>
-                            <input type="text" id="11" placeholder="Do something" value={this.props.userInfo.email}/>
+                            <label style={this.props.wrongFieldsInMyUserInfo.emailRepeatWrong ? redText : {}}
+                                   htmlFor="11">Confirme o email<sup>*</sup></label>
+                            <input style={this.props.wrongFieldsInMyUserInfo.emailRepeatWrong ? redBorder : {}}
+                                   type="text" id="11" placeholder="Do something"
+                                   value={this.props.UserInfo.emailRepeat}
+                                   onChange={this.addFieldToInfo.bind(this, 'emailRepeat','UserInfo')}/>
                         </div>
                         <div className="modal-form__item">
                             <label htmlFor="12">Password</label>
-                            <input type="text" id="12" placeholder="Do something"/>
+                            <input type="password" id="12" placeholder="Do something"
+                                   onChange={this.addFieldToInfo.bind(this, 'currentPassword','UserInfo')}/>
                         </div>
                         <div className="modal-form__item">
-                            <label htmlFor="13">Mudar o password<sup>*</sup></label>
-                            <input type="text" id="13" placeholder="Do something"/>
+                            <label style={this.props.wrongFieldsInMyUserInfo.passwordNewWrong ? redText : {}}
+                                   htmlFor="13">Mudar o password<sup>*</sup></label>
+                            <input style={this.props.wrongFieldsInMyUserInfo.passwordNewWrong ? redBorder : {}}
+                                   type="password" id="13" placeholder="Do something"
+                                   onChange={this.addFieldToInfo.bind(this, 'passwordNew','UserInfo')}/>
                         </div>
                         <div className="modal-form__item">
-                            <label htmlFor="14">Confirme o password<sup>*</sup></label>
-                            <input type="text" id="14" placeholder="Do something"/>
+                            <label style={this.props.wrongFieldsInMyUserInfo.passwordNewRepeatWrong ? redText : {}}
+                                   htmlFor="14">Confirme o password<sup>*</sup></label>
+                            <input style={this.props.wrongFieldsInMyUserInfo.passwordNewRepeatWrong ? redBorder : {}}
+                                   type="password" id="14" placeholder="Do something"
+                                   onChange={this.addFieldToInfo.bind(this, 'passwordNewRepeat','UserInfo')}/>
                         </div>
 
                     </fieldset>
-                    <button className="btn info-clinic__btn">
+                    <button className="btn info-clinic__btn" onClick={this.handleSaveButtonClick}>
                         <span>Guardar</span>
                     </button>
                     <a className="terms">Termos e condições do MedPRO</a>
