@@ -117,13 +117,26 @@ body {
 }
 // Ссылка добавить-редактировать-закрыть форму без изменений
 .add-edit {
-	@extend .mixin-inline-block;
-	@include font-color($font-medium, $font-16, $dark-grey-edit);
-	@include hover-active-text($green);
+	display: block;
+	@include font-color($font-medium, $font-24, $white);
+	background: $green;
+	line-height: 40px;
+	text-align: center;
+	text-transform: uppercase;
 	text-decoration: none;
-	&.cancel {
-		@include hover-active-text($red);
+	&:hover {
+		background: $darkgreen;
 	}
+	&:active {
+		background: darken($cyan, 10%);
+	}
+}
+//Cancel and close form
+.cancel {
+	@extend .mixin-inline-block;
+	margin-bottom: 10px;
+	@include font-color($font-medium, $font-16, $dark-grey-edit);
+	@include hover-active-text($red);
 	span {
 		text-decoration: underline;
 	}
@@ -154,11 +167,16 @@ body {
 // Маленькая кнопка редактировать в форме
 .edit {
 	@include font-color($font-light, $font-14, $green); //Not maket style, experiment
+	@include hover-active-text($darkgreen);
+
 	cursor: pointer;
 	i {
 		margin-right: 2px; //На глаз
 	}
-	@include hover-active-text($darkgreen);
+	&--cancel {
+		color: $red;
+		@include hover-active-text(darken($red, 10%));
+	}
 }
 // Логотип в клиентской версии
 .logo {
@@ -175,6 +193,56 @@ body {
 	width: 95px;
 	height: 21px;
 	background: url("../images/logo2.svg") no-repeat center center;
+}
+// Common styles for forms
+.form {
+	padding: 10px 0;
+	&__item {
+		@include display-flex;
+		line-height: $common-form-input-height;
+		margin-bottom: 10px;
+	}
+	label {
+		min-width: 20%;
+		@include font-color($font-medium, $font-16, $darkgreen);
+	}
+	input[type="text"] {
+		width: $common-form-input-width;
+		max-height: $common-form-input-height;
+	}
+	input[type="checkbox"] {
+		& + label {
+			@extend .mixin-inline-block;
+			position: relative;
+			padding-right: 30px;
+			cursor: pointer;
+			&:before {
+				@extend .mixin-pseudo;
+				top: ($common-form-input-height - 15px)/2;
+				right: 0;
+				width: 15px;
+				height: 15px;
+				box-shadow: inset 0 0 0 1px $green;
+			}
+		}
+		&:checked + label:after {
+			@extend .mixin-pseudo;
+			top: (15px - 7px)/2 + ($common-form-input-height - 15px)/2;
+			right: (15px - 7px)/2;
+			width: 7px;
+			height: 7px;
+			background: $green;
+		}
+	}
+	textarea {
+		@include flex-grow(1);
+		width: 100%;
+		min-height: 100px;
+	}
+	sup {
+		top: -5px; //Подгонка
+		color: $red;
+	}
 }
 .upload-image {
 	i {
@@ -246,6 +314,7 @@ body {
 .header-form {
 	@include font-color($font-medium, $font-20, $grey);
 	text-transform: uppercase;
+	margin-bottom: 10px;
 }
 // Terms link
 .terms {
@@ -486,7 +555,7 @@ textarea {
 }
 input[type="password"],
 input[type="text"] {
-	line-height: $doctor-form-input-height;
+	line-height: $common-form-input-height;
 	text-align: center;
 }
 textarea {

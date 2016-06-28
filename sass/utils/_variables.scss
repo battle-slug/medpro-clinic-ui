@@ -11,6 +11,7 @@ $font-medium: 500;
 $font-bold: 600;
 
 // Размеры шрифтов
+$font-24: 24px;
 $font-20: 20px;
 $font-19: 19px;
 $font-16: 16px;
@@ -38,8 +39,8 @@ $lightgreen: #C6E5CF;
 // Размеры
 $content-width: 900px; //Ширина рабочей области
 
-$doctor-form-input-width: 315px;//Ширина инпута в форме medicos
-$doctor-form-input-height: 33px;//Высота инпута в форме medicos
+$common-form-input-width: 315px;//Ширина инпута в формах
+$common-form-input-height: 33px;//Высота инпута в формах
 
 $schedule-block-item-width: 60px; //Ширина полей в строке в расписании
 $schedule-block-interval-width: 30px; //Ширина полей интервала в строке в расписании

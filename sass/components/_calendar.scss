@@ -5,9 +5,9 @@
 	@include justify-content(space-between);
 	width: $calendar-width;
 	padding: 10px;
-	background: $white;
+	// background: $white;
 	@include font($font-bold, $font-14);
-	box-shadow: 0 0 0 1px $cyan;
+	box-shadow: 0 0 0 1px darken($cyan, 10%);
 	// Оформление сегодняшнего дня
 	.today {
 		box-shadow: inset 0 0 0 2px darken($grey, 20%);

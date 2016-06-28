@@ -3,58 +3,45 @@
 // Форма
 .doctor-form {
 	position: relative;
-	margin-top: 10px;
-	padding-top: 10px;
-	@include font($font-medium, $font-16);
+	@extend .form;
+	// margin-top: 10px;
 	@extend .brd-top;
-	.add-edit, &__title {
+	.add-edit {
 		margin-bottom: 10px;
 	}
 	&__item {
-		@include display-flex;
-		@include align-items(flex-start);
-		line-height: 33px;
-		margin-bottom: 10px;
+		@extend .form__item;
 
 		label {
-			min-width: 20%;
-			@include font-color($font-medium, $font-16, $darkgreen);
 			&.or {
 				text-transform: uppercase;
 				color: $green;
 			}
 		}
-		input[type="text"] {
-			width: $doctor-form-input-width;
-		}
-		input[type="checkbox"] {
-			& + label {
-				@extend .mixin-inline-block;
-				position: relative;
-				padding-right: 30px;
-				cursor: pointer;
-				&:before {
-					@extend .mixin-pseudo;
-					top: ($doctor-form-input-height - 15px)/2;
-					right: 0;
-					width: 15px;
-					height: 15px;
-					box-shadow: inset 0 0 0 1px $green;
-				}
-			}
-			&:checked + label:after {
-				@extend .mixin-pseudo;
-				top: (15px - 7px)/2 + ($doctor-form-input-height - 15px)/2;
-				right: (15px - 7px)/2;
-				width: 7px;
-				height: 7px;
-				background: $green;
-			}
-		}
-		textarea {
-			@include flex-grow(1);
-			min-height: 100px;
-		}
+		// input[type="checkbox"] {
+		// 	& + label {
+		// 		@extend .mixin-inline-block;
+		// 		position: relative;
+		// 		padding-right: 30px;
+		// 		cursor: pointer;
+		// 		&:before {
+		// 			@extend .mixin-pseudo;
+		// 			top: ($common-form-input-height - 15px)/2;
+		// 			right: 0;
+		// 			width: 15px;
+		// 			height: 15px;
+		// 			box-shadow: inset 0 0 0 1px $green;
+		// 		}
+		// 	}
+		// 	&:checked + label:after {
+		// 		@extend .mixin-pseudo;
+		// 		top: (15px - 7px)/2 + ($common-form-input-height - 15px)/2;
+		// 		right: (15px - 7px)/2;
+		// 		width: 7px;
+		// 		height: 7px;
+		// 		background: $green;
+		// 	}
+		// }
 		.comment {
 			margin-left: 40px; //По макету
 		}
@@ -62,7 +49,6 @@
 	&-options {
 		@include display-flex;
 		@include justify-content(space-between);
-		// margin: 20px 0 10px;
 	}
 	// Аватар профиля
 	&__image {
@@ -79,6 +65,20 @@
 		}
 		.rating {
 			margin-left: auto;
+			// color: $light-grey;
+			@include hover-active-text($green);
+			&__name {
+				color: $light-grey;
+				top: -15px;
+				font-size: 8px;
+				@include hover-active-text($green);
+			}
+			&__overall {
+				color: $light-grey;
+				top: -10px;
+				font-size: 15px;
+				@include hover-active-text($green);
+			}
 		}
 	}
 	&__btn {
@@ -104,7 +104,7 @@
 			&:after {
 				border-bottom: 1px dashed $darkgreen;
 				cursor: pointer;
-			}	
+			}
 		}
 		&--vacation {
 			&:after {
@@ -206,7 +206,6 @@
 			padding-left: 10px !important;
 		}
 		&-title {
-			// position: relative;
 			font-size: 16px;
 			line-height: 3;
 		}
@@ -257,6 +256,9 @@
 			}
 			&-interval {
 				width: $schedule-block-interval-width;
+				input[type="text"] {
+					width: inherit;
+				}
 			}
 		}
 		&__btn {
@@ -274,8 +276,9 @@
 	@include display-flex;
 	@include align-items(center);
 	position: relative;
-	margin: 10px 0 0;
-	line-height: 2;
+	// margin: 10px 0 0;
+	padding: 10px 0;
+	line-height: 1;
 	@extend .brd-top;
 	&__image {
 		img {
@@ -296,7 +299,6 @@
 	&-title {
 		@include display-flex;
 		@include justify-content(space-between);
-		line-height: 1.5;
 	}
 	&__name {
 		@include display-flex;
@@ -312,7 +314,7 @@
 	}
 	&__specs {
 		width: 50%;
-		line-height: 1.2; //По просьбе трудящихся
+		line-height: 1.5; //По просьбе трудящихся
 		color: $green;
 	}
 	&__describe,
@@ -346,7 +348,7 @@
 	color: $light-grey;
 	cursor: pointer;
 	&-block {
-		display: inline;
+		display: inline-block;
 		&:last-child {
 			margin-left: 20px;
 		}

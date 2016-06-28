@@ -8,8 +8,10 @@
     @extend .brd;
   }
   &-form {
+    @extend .form;
+    padding-top: 0; //Because padding is already written in mixin .form and we don't need it here
     position: relative;
-    .add-edit, &__title {
+    .add-edit {
       margin-bottom: 10px;
     }
     fieldset {
@@ -19,25 +21,8 @@
       }
     }
     &__item {
-      @include display-flex;
-      @include align-items(flex-start);
-      line-height: 33px;
-  		margin-bottom: 10px;
+      @extend .form__item;
 
-      label {
-        min-width: 20%;
-        @include font-color($font-medium, $font-16, $darkgreen);
-      }
-      input[type="text"] {
-        min-width: $doctor-form-input-width;
-      }
-      textarea {
-        min-height: 100px;
-      }
-      sup {
-        top: -5px; //Подгонка
-        color: $red;
-      }
       &--few-fields {
         input {
           &:last-child {

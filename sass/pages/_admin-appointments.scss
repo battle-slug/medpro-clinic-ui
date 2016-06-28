@@ -1,0 +1,91 @@
+@charset "UTF-8";
+
+.appointment-form {
+  @extend .form;
+  fieldset {
+    margin-bottom: 10px;
+  }
+  &__title {
+    span {
+      text-transform: lowercase;
+    }
+  }
+  &-container {
+    @include display-flex;
+    @include justify-content(space-between);
+  }
+  &-block {
+    @include flex-grow(1);
+    &-left {
+      margin-right: 20px;
+      // background: red;
+    }
+    &-right {
+      input[type="text"] {
+        max-width: 205px;
+      }
+    }
+  }
+  &__item {
+    @extend .form__item;
+    @include justify-content(space-between);
+    .date-block {
+      @include display-flex;
+      @include justify-content(space-between);
+      min-width: 205px;
+      input[type="text"] {
+        width: 50px;
+        &:last-child {
+          width: 80px;
+        }
+      }
+    }
+    textarea {
+      width: $common-form-input-width;
+      min-height: 125px;
+      @include flex-grow(0);
+    }
+    .negative {
+      color: $red;
+    }
+  }
+  &-options {
+    width: $common-form-input-width;
+    margin-left: auto;
+    @include display-flex;
+    .appointment-form__item {
+      &:first-of-type {
+        margin-right: 20px;
+      }
+    }
+  }
+  &__btn {
+    margin: 0 auto;
+  }
+}
+
+.consult {
+  @include display-flex;
+  @extend .brd-top;
+  line-height: 2;
+  &-block {
+    position: relative; //For placing .edit
+    flex-grow: 1;
+    // background: lightblue;
+    &__number {
+      width: 25px;
+    }
+    .edit {
+      position: absolute;
+      bottom: 0;
+    }
+  }
+  &__item {
+    // background: yellow;
+    @include font-color($font-medium, $font-16, $darkgreen);
+  }
+  &__additional {
+    // background: pink;
+    @include font-color($font-light, $font-12, $green);
+  }
+}
