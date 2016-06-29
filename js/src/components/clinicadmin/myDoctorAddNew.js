@@ -210,59 +210,59 @@ var MyDoctorAddNew = React.createClass({
         var isEditModule = false;
         return (
             this.props.addDoctor ?
-                <div>
-                    <MyDoctorAddShared handleShowClick={this.handleAddClick}
-                                       data={this.props.newDoctor} {...this.props}
-                                       saveButtonName="Adicionar" hideFormSign="Hide form" isEditModule={isEditModule}
-                                       wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
-                                       wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}
-                                       myDoctors={this.props.myDoctors}
-                                       optionsDoctors={this.props.optionsDoctors}>
-                        <div className="doctor-form__item">
-                            <label>Find nome or NIF</label>
-                            <Select
-                                asyncOptions={this.getSearchResults}
-                                value={this.props.newDoctor.doctor_id > -1? this.props.newDoctor.name:""}
-                                noResultsText="No result found"
-                                clearAllText="Clear value"
-                                searchingText="searching text"
-                                searchPromptText="start typing to search"
-                                placeholder="start typing"
-                                onChange={this.onChangeNewDoctorId}
-                                cacheAsyncResults={true}/>
-                        </div>
 
-                        <div className="doctor-form__item">
-                            <label>OR</label>
-                        </div>
-                        <div className="doctor-form__item">
-                            <label
-                                style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.firstName.length>0?{}:redText}
-                                >enter
-                                new first name</label>
-                            <input type="text" value={this.props.newDoctor.firstName}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'firstName')}/>
-                        </div>
-                        <div className="doctor-form__item">
-                            <label
-                                style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.lastName.length>0?{}:redText}>enter
-                                new last name</label>
-                            <input type="text" value={this.props.newDoctor.lastName}
-                                   placeholder="Enter new last name"
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'lastName')}/>
-                        </div>
+                <MyDoctorAddShared handleShowClick={this.handleAddClick}
+                                   data={this.props.newDoctor} {...this.props}
+                                   saveButtonName="Adicionar" hideFormSign="Hide form" isEditModule={isEditModule}
+                                   wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
+                                   wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}
+                                   myDoctors={this.props.myDoctors}
+                                   optionsDoctors={this.props.optionsDoctors}>
+                    <div className="doctor-form__item">
+                        <label>Find nome or NIF</label>
+                        <Select
+                            asyncOptions={this.getSearchResults}
+                            value={this.props.newDoctor.doctor_id > -1? this.props.newDoctor.name:""}
+                            noResultsText="No result found"
+                            clearAllText="Clear value"
+                            searchingText="searching text"
+                            searchPromptText="start typing to search"
+                            placeholder="start typing"
+                            onChange={this.onChangeNewDoctorId}
+                            cacheAsyncResults={true}/>
+                    </div>
 
-                        <div className="doctor-form__item">
-                            <label
-                                style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.nif.length>0?{}:redText}>enter
-                                new NIF</label>
-                            <input type="text" value={this.props.newDoctor.nif}
-                                   placeholder="Enter new NIF"
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'nif')}/>
-                        </div>
+                    <div className="doctor-form__item">
+                        <label>OR</label>
+                    </div>
+                    <div className="doctor-form__item">
+                        <label
+                            style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.firstName.length>0?{}:redText}
+                            >enter
+                            new first name</label>
+                        <input type="text" value={this.props.newDoctor.firstName}
+                               onChange={this.addFieldToNewDoctor.bind(this, 'firstName')}/>
+                    </div>
+                    <div className="doctor-form__item">
+                        <label
+                            style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.lastName.length>0?{}:redText}>enter
+                            new last name</label>
+                        <input type="text" value={this.props.newDoctor.lastName}
+                               placeholder="Enter new last name"
+                               onChange={this.addFieldToNewDoctor.bind(this, 'lastName')}/>
+                    </div>
+
+                    <div className="doctor-form__item">
+                        <label
+                            style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.nif.length>0?{}:redText}>enter
+                            new NIF</label>
+                        <input type="text" value={this.props.newDoctor.nif}
+                               placeholder="Enter new NIF"
+                               onChange={this.addFieldToNewDoctor.bind(this, 'nif')}/>
+                    </div>
 
 
-                    </MyDoctorAddShared></div> :
+                </MyDoctorAddShared> :
                 <MyDoctorAddNewHidden handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }

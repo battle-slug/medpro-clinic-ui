@@ -386,15 +386,13 @@ var MyDoctorEditSharedComponent = React.createClass({
         return (
             <form className="doctor-form">
                 <fieldset>
-                    <legend className="doctor-form__title header-form">Doctor information</legend>
                     <a className="add-edit">
                         <i className="fa fa-pencil" aria-hidden="true"></i>
                         <span onClick={this.props.handleShowClick}>{this.props.hideFormSign}</span>
                     </a>
-
+                    <legend className="doctor-form__title header-form">Doctor information</legend>
 
                     {this.props.children}
-
 
                     <div className="doctor-form__item doctor-form__image">
                         <label>Imagem</label>

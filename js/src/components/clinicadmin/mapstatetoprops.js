@@ -25,6 +25,7 @@ export function mapStateToProps(state) {
         wrongFieldsInMyClinicInfo: state.wrongFieldsInMyClinicInfo,
         wrongFieldsInMyUserInfo: state.wrongFieldsInMyUserInfo,
         optionsIns: state.optionsIns,
-        optionsRegions: state.optionsRegions
+        optionsRegions: state.optionsRegions,
+        showAddAppointmentFlag: state.showAddAppointmentFlag
     };
 };

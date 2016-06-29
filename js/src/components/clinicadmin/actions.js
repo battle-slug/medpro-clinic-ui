@@ -172,3 +172,10 @@ export function setOptionsRegions(optionsRegions) {
         data: optionsRegions
     }
 };
+
+export function setShowAddAppointmentFlag(showAddAppointmentFlag) {
+    return {
+        type: 'SHOW_ADD_APPOINTMENT_FLAG',
+        data: showAddAppointmentFlag
+    }
+};

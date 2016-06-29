@@ -10,6 +10,7 @@ require("../../sass/full.scss");
 
 import MyDoctors from './components/clinicadmin/myDoctorsPage.js';
 import MyInfo from './components/clinicadmin/myInfo.js';
+import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
 
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
@@ -391,6 +392,7 @@ ReactDOM.render(
             <Route path="/clinic_administration" component={MyDoctors}/>
             <Route path="/clinic_administration/mydoctors" component={MyDoctors}/>
             <Route path="/clinic_administration/myinfo" component={MyInfo}/>
+            <Route path="/clinic_administration/appointments" component={MyAppointments}/>
         </Router>
     </Provider >,
     document.getElementById("react_target")

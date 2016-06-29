@@ -152,6 +152,12 @@ export function setTabReducer(state = initialState, action = {}) {
                 optionsRegions: action.data
             };
 
+        case 'SHOW_ADD_APPOINTMENT_FLAG':
+            return {
+                ...state,
+                showAddAppointmentFlag: action.data
+            };
+
         default:
             return state;
     }
