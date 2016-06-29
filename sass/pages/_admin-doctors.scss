@@ -1,10 +1,8 @@
 @charset "UTF-8";
-// .main-content {
 // Форма
 .doctor-form {
 	position: relative;
 	@extend .form;
-	// @extend .show;
 	// margin-top: 10px;
 	@extend .brd-top;
 	.add-edit {
@@ -43,19 +41,19 @@
 		.rating {
 			margin-left: auto;
 			// color: $light-grey;
-			@include hover-active-text($green);
-			&__name {
-				color: $light-grey;
-				top: -15px;
-				font-size: 8px;
-				@include hover-active-text($green);
-			}
-			&__overall {
-				color: $light-grey;
-				top: -10px;
-				font-size: 15px;
-				@include hover-active-text($green);
-			}
+			// @include hover-active-text($green);
+			// &__name {
+			// 	color: $light-grey;
+			// 	top: -15px;
+			// 	font-size: 8px;
+			// 	@include hover-active-text($green);
+			// }
+			// &__overall {
+			// 	color: $light-grey;
+			// 	top: -10px;
+			// 	font-size: 15px;
+			// 	@include hover-active-text($green);
+			// }
 		}
 	}
 	&__btn {
@@ -65,64 +63,6 @@
 	.calendar {
 		margin: 50px auto 15px;
 	}
-	// Link that opens schedule and vacation blocks
-	// .show {
-	// 	&-label {
-	// 		// @extend .mixin-inline-block;
-	// 		display: block;
-	// 		min-width: 20%;
-	// 		width: 0; //Hack
-	// 		margin-bottom: 10px;
-	// 		@include font-color($font-medium, $font-16, $darkgreen);
-	// 		// cursor: pointer;
-	// 		&--vacation, &--schedule {
-	// 			&:after {
-	// 				border-bottom: 1px dashed $darkgreen;
-	// 				cursor: pointer;
-	// 			}
-	// 		}
-	// 		&--vacation {
-	// 			&:after {
-	// 				content: "Choose vacation";
-	// 			}
-	// 		}
-	// 		&--schedule {
-	// 			&:after {
-	// 				content: "Mostrar hórario";
-	// 			}
-	// 		}
-	// 	}
-	// 	&-input {
-	// 		display: none;
-	// 		&:not(checked) ~ .schedule, &:not(checked) ~ .vacation {
-	// 			display: none;
-	// 		}
-	// 		&--vacation {
-	// 			&:checked {
-	// 				& ~ .vacation {
-	// 					@include display-flex;
-	// 				}
-	// 				& ~ .show-label--vacation {
-	// 					&:after {
-	// 						content: "Hide vacation";
-	// 					}
-	// 				}
-	// 			}
-	// 		}
-	// 		&--schedule {
-	// 			&:checked {
-	// 				& ~ .schedule {
-	// 					@include display-flex;
-	// 				}
-	// 				& ~ .show-label--schedule {
-	// 					&:after {
-	// 						content: "Fechar hórario";
-	// 					}
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// }
 }
 
 // Стили для расписания

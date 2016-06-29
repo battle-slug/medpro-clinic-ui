@@ -45,6 +45,10 @@
         max-width: 205px;
       }
     }
+    // Align the calendar on the right side
+    .calendar {
+      margin-left: auto;
+    }
   }
   &__item {
     @extend .form__item;
@@ -85,19 +89,15 @@
 }
 // Consultation block
 .consult {
+  position: relative; //For placing .edit
   @include display-flex;
   @extend .brd-top;
   line-height: 2;
   &-block {
-    position: relative; //For placing .edit
     flex-grow: 1;
     // background: lightblue;
     &__number {
       width: 25px;
-    }
-    .edit {
-      position: absolute;
-      bottom: 0;
     }
   }
   &__item {
@@ -107,5 +107,13 @@
   &__additional {
     // background: pink;
     @include font-color($font-light, $font-12, $green);
+  }
+  .edit {
+    position: absolute;
+    right: 20%;
+    bottom: 0;
+    &--cancel {
+      right: 0;
+    }
   }
 }
