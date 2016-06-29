@@ -1,5 +1,26 @@
 @charset "UTF-8";
 
+.select {
+  &-search {
+    margin-bottom: 10px;
+  }
+  &-period {
+    @include display-flex;
+    @include justify-content(flex-end);
+    &__label {
+      display: inline-block;
+      line-height: $common-form-input-height;
+      @include font-color($font-medium, $font-16, $darkgreen);
+    }
+    .rdt {
+      input[type="text"] {
+        width: 80px;
+        margin-left: 10px;
+      }
+    }
+  }
+}
+
 .appointment-form {
   @extend .form;
   fieldset {
@@ -18,7 +39,6 @@
     @include flex-grow(1);
     &-left {
       margin-right: 20px;
-      // background: red;
     }
     &-right {
       input[type="text"] {
@@ -63,7 +83,7 @@
     margin: 0 auto;
   }
 }
-
+// Consultation block
 .consult {
   @include display-flex;
   @extend .brd-top;

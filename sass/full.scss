@@ -1,31 +1,31 @@
 @charset "UTF-8";
-// Общие, утилиты, переменные, настройки
-// Приблуда для флексбоксов
+// Utilites
+// For flexbox
 @import "utils/flexbox";
 @import "utils/sass-flexbox";
-// Сброс настроек браузеров по умолчанию
+// Reset browsers settings
 @import "utils/reset";
-// Переменные
+// Variables
 @import "utils/variables";
-// Примеси, часто используемые формулы
+// Mixins and often used formulas
 @import "utils/mixins";
 // Общие стили
 @import "utils/common";
-// Селектбоксы
+// Selectboxes
 @import "components/selectboxes";
-// Селектбоксы в формах
+// Selectboxes in forms
 @import "components/selectboxes-forms";
-// Загрузка экрана
+// Downloading screen
 @import "components/shadow-layer";
-// Сообщение об ошибке или удачном сохранении формы
+// Success or failure alert
 @import "components/alert";
-// Навигация в хэдере
+// Header navigation
 @import "components/header-navigation";
-// Кнопка общая
+// Common big green button
 @import "components/btn";
-// Календарь
+// Calendar
 @import "components/calendar";
-// Выбранные специальности или подсистемы
+// Chosen specialities
 @import "components/chosen-specs";
 // Modal window_clinic information
 @import "components/modal-info-clinic";
@@ -33,6 +33,8 @@
 @import "components/react-datetime";
 // Vacation
 @import "components/vacation";
+// Links that opens schedule and vacation blocks
+@import "components/links-show-hide-blocks";
 // Pages
 @import "pages/marcar_consulta";
 @import "pages/login";

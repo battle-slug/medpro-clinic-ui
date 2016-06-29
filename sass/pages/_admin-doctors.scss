@@ -4,6 +4,7 @@
 .doctor-form {
 	position: relative;
 	@extend .form;
+	// @extend .show;
 	// margin-top: 10px;
 	@extend .brd-top;
 	.add-edit {
@@ -18,30 +19,6 @@
 				color: $green;
 			}
 		}
-		// input[type="checkbox"] {
-		// 	& + label {
-		// 		@extend .mixin-inline-block;
-		// 		position: relative;
-		// 		padding-right: 30px;
-		// 		cursor: pointer;
-		// 		&:before {
-		// 			@extend .mixin-pseudo;
-		// 			top: ($common-form-input-height - 15px)/2;
-		// 			right: 0;
-		// 			width: 15px;
-		// 			height: 15px;
-		// 			box-shadow: inset 0 0 0 1px $green;
-		// 		}
-		// 	}
-		// 	&:checked + label:after {
-		// 		@extend .mixin-pseudo;
-		// 		top: (15px - 7px)/2 + ($common-form-input-height - 15px)/2;
-		// 		right: (15px - 7px)/2;
-		// 		width: 7px;
-		// 		height: 7px;
-		// 		background: $green;
-		// 	}
-		// }
 		.comment {
 			margin-left: 40px; //По макету
 		}
@@ -88,66 +65,66 @@
 	.calendar {
 		margin: 50px auto 15px;
 	}
+	// Link that opens schedule and vacation blocks
+	// .show {
+	// 	&-label {
+	// 		// @extend .mixin-inline-block;
+	// 		display: block;
+	// 		min-width: 20%;
+	// 		width: 0; //Hack
+	// 		margin-bottom: 10px;
+	// 		@include font-color($font-medium, $font-16, $darkgreen);
+	// 		// cursor: pointer;
+	// 		&--vacation, &--schedule {
+	// 			&:after {
+	// 				border-bottom: 1px dashed $darkgreen;
+	// 				cursor: pointer;
+	// 			}
+	// 		}
+	// 		&--vacation {
+	// 			&:after {
+	// 				content: "Choose vacation";
+	// 			}
+	// 		}
+	// 		&--schedule {
+	// 			&:after {
+	// 				content: "Mostrar hórario";
+	// 			}
+	// 		}
+	// 	}
+	// 	&-input {
+	// 		display: none;
+	// 		&:not(checked) ~ .schedule, &:not(checked) ~ .vacation {
+	// 			display: none;
+	// 		}
+	// 		&--vacation {
+	// 			&:checked {
+	// 				& ~ .vacation {
+	// 					@include display-flex;
+	// 				}
+	// 				& ~ .show-label--vacation {
+	// 					&:after {
+	// 						content: "Hide vacation";
+	// 					}
+	// 				}
+	// 			}
+	// 		}
+	// 		&--schedule {
+	// 			&:checked {
+	// 				& ~ .schedule {
+	// 					@include display-flex;
+	// 				}
+	// 				& ~ .show-label--schedule {
+	// 					&:after {
+	// 						content: "Fechar hórario";
+	// 					}
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// }
 }
-// }
-// Логика работы кнопки, открывающей расписание
-.show {
-	&-label {
-		// @extend .mixin-inline-block;
-		display: block;
-		min-width: 20%;
-		width: 0; //Hack
-		margin-bottom: 10px;
-		@include font-color($font-medium, $font-16, $darkgreen);
-		// cursor: pointer;
-		&--vacation, &--schedule {
-			&:after {
-				border-bottom: 1px dashed $darkgreen;
-				cursor: pointer;
-			}
-		}
-		&--vacation {
-			&:after {
-				content: "Choose vacation";
-			}
-		}
-		&--schedule {
-			&:after {
-				content: "Mostrar hórario";
-			}
-		}
-	}
-	&-input {
-		display: none;
-		&:not(checked) ~ .schedule, &:not(checked) ~ .vacation {
-			display: none;
-		}
-		&--vacation {
-			&:checked {
-				& ~ .vacation {
-					@include display-flex;
-				}
-				& ~ .show-label--vacation {
-					&:after {
-						content: "Hide vacation";
-					}
-				}
-			}
-		}
-		&--schedule {
-			&:checked {
-				& ~ .schedule {
-					@include display-flex;
-				}
-				& ~ .show-label--schedule {
-					&:after {
-						content: "Fechar hórario";
-					}
-				}
-			}
-		}
-	}
-}
+
 // Стили для расписания
 .schedule {
 	@include display-flex;
