@@ -2250,7 +2250,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   width: auto;
 }
 
-/* line 10, ../sass/components/_links-show-hide-blocks.scss */
+/* line 4, ../sass/components/_links-show-hide-blocks.scss */
 .show-label {
   display: block;
   min-width: 20%;
@@ -2260,32 +2260,32 @@ td.rdtMonth:hover, td.rdtYear:hover {
   font-size: 16px;
   color: #006737;
 }
-/* line 19, ../sass/components/_links-show-hide-blocks.scss */
+/* line 13, ../sass/components/_links-show-hide-blocks.scss */
 .show-label--vacation:after, .show-label--schedule:after {
   border-bottom: 1px dashed #006737;
   cursor: pointer;
 }
-/* line 25, ../sass/components/_links-show-hide-blocks.scss */
+/* line 19, ../sass/components/_links-show-hide-blocks.scss */
 .show-label--vacation:after {
   content: "Choose vacation";
 }
-/* line 30, ../sass/components/_links-show-hide-blocks.scss */
+/* line 24, ../sass/components/_links-show-hide-blocks.scss */
 .show-label--schedule:after {
   content: "Mostrar hórario";
 }
-/* line 35, ../sass/components/_links-show-hide-blocks.scss */
+/* line 29, ../sass/components/_links-show-hide-blocks.scss */
 .show-input {
   display: none;
 }
-/* line 37, ../sass/components/_links-show-hide-blocks.scss */
+/* line 31, ../sass/components/_links-show-hide-blocks.scss */
 .show-input:not(checked) ~ .schedule, .show-input:not(checked) ~ .vacation {
   display: none;
 }
-/* line 46, ../sass/components/_links-show-hide-blocks.scss */
+/* line 40, ../sass/components/_links-show-hide-blocks.scss */
 .show-input--vacation:checked ~ .show-label--vacation:after {
   content: "Hide vacation";
 }
-/* line 58, ../sass/components/_links-show-hide-blocks.scss */
+/* line 52, ../sass/components/_links-show-hide-blocks.scss */
 .show-input--schedule:checked ~ .show-label--schedule:after {
   content: "Fechar hórario";
 }
