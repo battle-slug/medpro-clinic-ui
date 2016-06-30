@@ -2,7 +2,7 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var Select = require('react-select');
 import {setStoreDoctorsState, setMyDocsCreator} from './actions.js'
-
+import{formUrl} from './utils.js'
 
 var SearchDoctorLine = React.createClass({
 
@@ -39,20 +39,7 @@ var SearchDoctorLine = React.createClass({
     },
 
 
-    formUrl: function (pathname, parameters) {
-        console.log('FormUrl parameters are ', parameters)
-        var url = pathname
-        for (var i = 0; i < parameters.length; i++) {
-            if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
-                continue
-            }
-            else {
-                url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value)
-            }
-        }
-        console.log('FormUrl final url is ', url)
-        return url
-    },
+
 
     renderOption: function (option) {
         return <span>{option.label} </span>;

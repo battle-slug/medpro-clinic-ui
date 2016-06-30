@@ -157,6 +157,17 @@ export function setTabReducer(state = initialState, action = {}) {
                 ...state,
                 showAddAppointmentFlag: action.data
             };
+        case 'APPOINTMENTS':
+            return {
+                ...state,
+                appointments: action.data
+            };
+
+        case 'APPOINTMENTS_FILTER':
+            return {
+                ...state,
+                appointmentsFilter: action.data
+            };
 
         default:
             return state;

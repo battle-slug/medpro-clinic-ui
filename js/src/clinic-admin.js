@@ -292,7 +292,8 @@ var initialState = {
     },
     wrongFieldsInMyClinicInfo: {},
     wrongFieldsInMyUserInfo: {},
-    optionsIns: [{"value": 1, "label": "Insurance1"}, {"value": 2, "label": "Insurance 22"}]
+    optionsIns: [{"value": 1, "label": "Insurance1"}, {"value": 2, "label": "Insurance 22"}],
+    appointmentsFilter: {}
 };
 
 function loadSpecialitiesFromServer(callback) {

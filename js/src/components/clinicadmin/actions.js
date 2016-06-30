@@ -179,3 +179,17 @@ export function setShowAddAppointmentFlag(showAddAppointmentFlag) {
         data: showAddAppointmentFlag
     }
 };
+
+export function setAppointments(appointments) {
+    return {
+        type: 'APPOINTMENTS',
+        data: appointments
+    }
+};
+
+export function setAppointmentsFilter(appointmentsFilter) {
+    return {
+        type: 'APPOINTMENTS_FILTER',
+        data: appointmentsFilter
+    }
+};
