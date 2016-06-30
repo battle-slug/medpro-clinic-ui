@@ -324,7 +324,7 @@
 							<div class="appointment-form-block appointment-form-block-left">
 
 								<div class="appointment-form__item">
-									<label for="1">Nome completo</label>
+									<label for="1">Nome completo<sup>*</sup></label>
 									<input type="text" id="1">
 								</div>
 
@@ -335,7 +335,7 @@
 
 								<div class="appointment-form__item">
 									<label for="3">Numero utente
-										<br>de saúde</label>
+										<br>de saúde<sup>*</sup></label>
 									<input type="text" id="3">
 								</div>
 							</div>
@@ -351,11 +351,11 @@
 								</div>
 
 								<div class="appointment-form__item">
-									<label for="5">Contacto telefónico</label>
+									<label for="5">Contacto telefónico<sup>*</sup></label>
 									<input type="text" id="5">
 								</div>
 								<div class="appointment-form__item">
-									<label for="6">Email</label>
+									<label for="6">Email<sup>*</sup></label>
 									<input type="text" id="6">
 								</div>
 							</div>
@@ -367,15 +367,15 @@
 						<div class="appointment-form-container">
 							<!-- Left block -->
 							<div class="appointment-form-block appointment-form-block-left">
-								<!-- Checkboxes in appointments -->
+								<!-- Radiobuttons in appointments -->
 								<div class="appointment-form-options">
 									<div class="appointment-form__item">
-										<input type="checkbox" id="check4" name="appointment-form-checkbox">
-										<label for="check4">1º consulta</label>
+										<input type="radio" id="radio4" name="appointment-form-radio" checked>
+										<label for="radio4">1º consulta</label>
 									</div>
 									<div class="appointment-form__item">
-										<input type="checkbox" id="check5" name="appointment-form-checkbox">
-										<label for="check5">Subsequente</label>
+										<input type="radio" id="radio5" name="appointment-form-radio">
+										<label for="radio5">Subsequente</label>
 									</div>
 								</div>
 								<div class="appointment-form__item">
@@ -394,7 +394,7 @@
 								</div>
 
 								<div class="appointment-form__item">
-									<label>Especialidade</label>
+									<label>Especialidade<sup>*</sup></label>
 									<!-- Select -->
 									<div class="Select Select--single is-focused is-open is-searchable">
 										<div class="Select-control">
@@ -422,17 +422,17 @@
 									<label for="9">Numero de cartão</label>
 									<input type="text" id="9">
 								</div>
-								<!-- Checkboxes yes/no -->
+								<!-- Radiobuttons yes/no -->
 								<div class="appointment-form__item">
 									<label>Cliente chegou</label>
-									<!-- Checkboxes in appointments -->
+									<!-- Radiobuttons in appointments -->
 									<div class="appointment-form-options">
 										<div class="appointment-form__item">
-											<input type="radio" id="radio41" name="appointment-form-checkbox" checked>
+											<input type="radio" id="radio41" name="appointment-form-radio-2" checked>
 											<label for="radio41">Sim</label>
 										</div>
 										<div class="appointment-form__item">
-											<input type="radio" id="radio51" name="appointment-form-checkbox">
+											<input type="radio" id="radio51" name="appointment-form-radio-2">
 											<!-- Added class for making negative answer red -->
 											<label for="radio51" class="negative">Não</label>
 										</div>
