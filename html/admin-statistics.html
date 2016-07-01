@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<title>Estatsa | MEDPRO</title>
+
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+	<link rel="stylesheet" type="text/css" href="../css/full.css">
+
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/jquery-ui.min.js"></script>
+</head>
+
+<body>
+
+	<div class="shadow-layer invisible">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+	<div class="container">
+		<header class="page-header">
+			<!-- Header menu -->
+			<nav class="header-nav">
+				<ul class="header-nav-list">
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Informação do clínica</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Médicos</span></a>
+					</li>
+					<li class="active">
+						<a class="header-nav-list__item" href="#"><span>Marcações</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Estatsa</span></a>
+					</li>
+				</ul>
+				<a class="header-nav__promo" href="#">Promoções</a>
+			</nav>
+		</header>
+
+		<section class="main">
+			<section class="main-header">
+				<a href="#" class="logo-admin"></a>
+				<div class="select-search">
+					<!-- Select-1 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Especialidade</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-2 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Médico</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-3 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Patient name</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-4 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Phone</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-5 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Came</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-6 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Sorting</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="main-content">
+				<!-- Best doctor in the rating -->
+				<section class="stats">
+					<div class="stats-block">
+						<h2 class="stats__title">Melhor medico <span class="usual-font">pelo raiting</span></h2>
+						<div class="stats-block-name">
+							<div class="stats__name">Nome do médico</div>
+							<div class="stats__spec">Especialidade</div>
+						</div>
+					</div>
+					<div class="stats-rating">
+						<span class="stats-rating__title">Rating</span>
+						<span class="stats-rating__value">10</span>
+						<span class="stats-rating__overall">/10</span>
+						<span class="stats-rating__reviews-title">Avaliações</span>
+						<span class="stats-rating__reviews-number">94</span>
+					</div>
+				</section>
+				<!-- Best doctor for appointments -->
+				<section class="stats">
+					<div class="stats-block">
+						<h2 class="stats__title">Melhor medico <span class="usual-font">pelos marcações</span></h2>
+						<div class="stats-block-name">
+							<div class="stats__name">Nome do médico</div>
+							<div class="stats__spec">Especialidade</div>
+						</div>
+					</div>
+					<div class="stats-rating">
+						<span class="stats-rating__title">Marcações</span>
+						<span class="stats-rating__value">273</span>
+						<span class="stats-rating__period">/mes</span>
+					</div>
+				</section>
+				<!-- Appointments quantity -->
+				<section class="stats">
+					<div class="stats-block">
+						<h2 class="stats__title">Quantidade dos marcações <span class="usual-font">por mes</span></h2>
+					</div>
+					<div class="stats-rating">
+						<span class="stats-rating__value">13 775</span>
+						<span class="stats-rating__period">/mes</span>
+					</div>
+				</section>
+				<!-- Best speciality for appointments -->
+				<section class="stats">
+					<div class="stats-block">
+						<h2 class="stats__title">Melhor especialidade <span class="usual-font">pelos marcações</span></h2>
+						<div class="stats-block-name">
+							<div class="stats__name">Especialidade</div>
+						</div>
+					</div>
+					<div class="stats-rating">
+						<span class="stats-rating__value">2 931</span>
+						<span class="stats-rating__period">/mes</span>
+					</div>
+				</section>
+				<!-- Statistics graph -->
+				<section class="stats stats-graph">
+					<h2 class="stats__title">Quantidade dos marcações por todos as esecialidades por dia</h2>
+					<div class="stats__graph">Place for graph</div>	
+					<div class="stats-rating">
+						<span class="stats__current-month">augosto 2016</span>
+						<span class="stats-rating__title">Marcações</span>
+						<span class="stats-rating__value">3 367</span>
+						<span class="stats-rating__period">/dia</span>
+					</div>
+				</section>
+				<!-- Number of chosen appointments -->
+				<section class="stats">
+					<div class="stats-block">
+						<h2 class="stats__title">Quantidade dos marcações <span class="usual-font">demarcadas</span></h2>
+					</div>
+					<div class="stats-rating">
+						<span class="stats-rating__value">231</span>
+						<span class="stats-rating__period">/mes</span>
+					</div>
+				</section>
+				<!-- Number of edited appointments -->
+				<section class="stats">
+					<div class="stats-block">
+						<h2 class="stats__title">Quantidade dos marcações <span class="usual-font">alteradas</span></h2>
+					</div>
+					<div class="stats-rating">
+						<span class="stats-rating__value">129</span>
+						<span class="stats-rating__period">/mes</span>
+					</div>
+				</section>
+			</section>
+		</section>
+
+	</div>
+
+</body>
+</html>
