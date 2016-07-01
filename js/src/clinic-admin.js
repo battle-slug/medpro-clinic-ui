@@ -242,7 +242,7 @@ var initialState = {
             "validity": null,
             "days": []
         },
-        allIntervals:[],
+        allIntervals: [],
         startedWorking: "",
         description: "",
         price: "",
@@ -293,7 +293,8 @@ var initialState = {
     wrongFieldsInMyClinicInfo: {},
     wrongFieldsInMyUserInfo: {},
     optionsIns: [{"value": 1, "label": "Insurance1"}, {"value": 2, "label": "Insurance 22"}],
-    appointmentsFilter: {}
+    appointmentsFilter: {},
+    myAppointments: [{appointment_id: 1}, {appointment_id: 2}, {appointment_id: 3}]
 };
 
 function loadSpecialitiesFromServer(callback) {

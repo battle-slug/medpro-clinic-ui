@@ -76,12 +76,13 @@ var AppointmentEditSharedComponent = React.createClass({
 
                             <div className="appointment-form-options">
                                 <div className="appointment-form__item">
-                                    <input type="checkbox" id="check4" name="appointment-form-checkbox"/>
-                                    <label htmlFor="check4">1º consulta</label>
+                                    <input type="radio" id="radio4" name="appointment-form-radio" checked/>
+                                    <label for="radio4">1º consulta</label>
                                 </div>
+
                                 <div className="appointment-form__item">
-                                    <input type="checkbox" id="check5" name="appointment-form-checkbox"/>
-                                    <label htmlFor="check5">Subsequente</label>
+                                    <input type="radio" id="radio5" name="appointment-form-radio"/>
+                                    <label for="radio5">Subsequente</label>
                                 </div>
                             </div>
                             <div className="appointment-form__item">

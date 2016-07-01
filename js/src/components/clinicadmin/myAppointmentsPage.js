@@ -7,7 +7,7 @@ var connect = require('react-redux').connect;
 import Tabs from './tabs.js';
 import HeaderWithSearchAppointmentsLine from './searchAppointmentsLine.js'
 import AddNewAppointment from './addNewAppointment.js'
-
+import AppointmentsList from './appointmentsList.js'
 
 import {mapStateToProps} from './mapstatetoprops.js';
 
@@ -18,9 +18,10 @@ var MyAppointmentsContainer = React.createClass({
             <div className="container">
                 <Tabs history={this.context.history} {...this.props}/>
                 <section className="main">
-                        <HeaderWithSearchAppointmentsLine {...this.props}/>
+                    <HeaderWithSearchAppointmentsLine {...this.props}/>
                     <section className="main-content">
                         <AddNewAppointment {...this.props}/>
+                        <AppointmentsList {...this.props}/>
                     </section>
                 </section>
             </div>

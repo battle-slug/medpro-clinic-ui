@@ -28,6 +28,7 @@ export function mapStateToProps(state) {
         optionsRegions: state.optionsRegions,
         showAddAppointmentFlag: state.showAddAppointmentFlag,
         appointments: state.appointments,
-        appointmentsFilter: state.appointmentsFilter
+        appointmentsFilter: state.appointmentsFilter,
+        myAppointments: state.myAppointments
     };
 };
