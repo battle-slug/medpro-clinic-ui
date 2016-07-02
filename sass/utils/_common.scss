@@ -136,6 +136,7 @@ body {
 	margin-bottom: 10px;
 	@include font-color($font-medium, $font-16, $dark-grey-edit);
 	@include hover-active-text($red);
+	text-decoration: none;
 	span {
 		text-decoration: underline;
 	}

@@ -1,0 +1,69 @@
+@charset "UTF-8";
+
+.page-nav {
+  @include display-flex;
+  @include justify-content(center);
+  @include align-items(center);
+  margin-top: 75px; //Not really sure
+
+  &__item {
+    min-width: 30px; //Not like in maket
+    height: 30px; //Not like in maket
+    background: $white;
+    @extend .brd;
+    @include font-color($font-bold, $font-14, $green);
+    margin: 0 2.5px;
+    & > * {
+      display: block;
+      width: 100%;
+      text-align: center;
+      line-height: 30px;
+      text-decoration: none;
+    }
+    &--active {
+      background: $green;
+      color: $white;
+    }
+    &:hover {
+      background: $darkgreen;
+      box-shadow: inset 0 0 0 1px $darkgreen;
+      color: $white;
+    }
+    &:active {
+      background: none;
+      box-shadow: inset 0 0 0 1px darken($cyan, 10%);
+      color: darken($cyan, 10%);
+    }
+    &--skip {
+      font-size: $font-20; //Otherwise it's too small
+      box-shadow: none;
+      background: none;
+      // It's very bad temporarily decision!
+      &:hover, &:active {
+        box-shadow: none;
+        background: none;
+        color: $green;
+      }
+    }
+  }
+  &__switch-page {
+    margin: 0 5px;
+    @include font-color($font-light, $font-12, $green);
+    @include hover-active-text($darkgreen);
+    & > a {
+      text-decoration: none;
+      i {
+        @include font($font-bold, $font-14);
+      }
+      span {
+        text-decoration: underline;
+      }
+    }
+    &--prev-next {
+      font-size: $font-14;
+      i {
+        font-size: $font-16;
+      }
+    }
+  }
+}
