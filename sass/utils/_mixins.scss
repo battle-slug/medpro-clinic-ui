@@ -29,7 +29,7 @@
 	white-space: nowrap;
 }
 
-// Состояния при наведении и клике
+// Hover and active states for text
 @mixin hover-active-text($color) {
 	&:hover {
 		color: $color;
@@ -40,7 +40,7 @@
 	}
 }
 
-// Унаследовать для псевдоэлементов
+// Inheritance for pseudoelements
 .mixin-pseudo {
 	content: "";
 	display: block;
