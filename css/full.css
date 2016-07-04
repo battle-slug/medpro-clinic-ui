@@ -5969,10 +5969,6 @@ td.rdtMonth:hover, td.rdtYear:hover {
 /* line 121, ../sass/pages/_admin-appointments.scss */
 .consult .edit, .consult .upload-image input[type="file"] + label, .upload-image .consult input[type="file"] + label {
   position: absolute;
-  right: 20%;
-  bottom: 0;
-}
-/* line 125, ../sass/pages/_admin-appointments.scss */
-.consult .edit--cancel {
   right: 0;
+  bottom: 0;
 }
