@@ -1,4 +1,5 @@
-@charset "UTF-8"; // Основное
+@charset "UTF-8";
+// Common styles
 html {
 	// min-height: 100vh;
 }
@@ -14,7 +15,7 @@ body {
 * {
 	font-family: $font-norm;
 }
-// Общий контейнер для всех страниц админки
+// Common container for all admin pages
 .container {
 	margin: 30px auto;
 	width: $content-width;
@@ -26,7 +27,7 @@ body {
 	@extend .brd;
 	&-header {
 		margin-bottom: 10px;
-		// Селекты в поле поиска
+		// Selects in the search field
 		.select-search {
 			@include display-flex;
 			@include justify-content(space-between);
@@ -60,7 +61,7 @@ body {
 					@include overflow(140px);
 				}
 				&-arrow-zone {
-					padding-top: 2px; //Подгонка
+					padding-top: 2px; //Not sure
 				}
 				&-menu-outer {
 					width: 150%;
@@ -69,7 +70,7 @@ body {
 		}
 	}
 }
-// Рамки
+// Borders
 .brd {
 	box-shadow: inset 0 0 0 1px $green;
 	&-top {
@@ -85,6 +86,7 @@ body {
 		box-shadow: inset -1px 0 0 0 $green;
 	}
 }
+// Blue borders
 .brd-cyan {
 	box-shadow: inset 0 0 0 1px $cyan;
 	&-top {
@@ -100,7 +102,7 @@ body {
 		box-shadow: inset -1px 0 0 0 $cyan;
 	}
 }
-// Цвета
+// Colors
 .text-darkgreen {
 	color: $darkgreen;
 }
@@ -110,11 +112,11 @@ body {
 .bg-lightgreen {
 	background-color: $lightgreen;
 }
-// Эффект плавного наведения
+// Smooth guidance effect
 .smooth-hover {
 	transition: all 0.5s ease;
 }
-// Ссылка добавить-редактировать-закрыть форму без изменений
+// Add-edit-close without changings-link
 .add-edit {
 	display: block;
 	@include font-color($font-medium, $font-24, $white);
@@ -141,20 +143,20 @@ body {
 		text-decoration: underline;
 	}
 }
-// Похоже на распорку, но фиг знает
+// Looks like something similar to clearfix
 .break {
 	height: 0;
 	clear: both;
 }
-.wrapper {
-	position: relative;
-	margin: 0 30px;
-}
-// Для скрытия элементов
+// .wrapper {
+// 	position: relative;
+// 	margin: 0 30px;
+// }
+// Hiding elements
 .invisible {
 	display: none;
 }
-// Для недоступных элементов
+// For styling disabled elements
 .disabled {
 	opacity: 0.5;
 	* {
@@ -164,7 +166,7 @@ body {
 		visibility: hidden;
 	}
 }
-// Маленькая кнопка редактировать в форме
+// Small edit-button
 .edit {
 	@include font-color($font-light, $font-14, $green); //Not maket style, experiment
 	@include hover-active-text($darkgreen);
@@ -178,14 +180,14 @@ body {
 		@include hover-active-text(darken($red, 10%));
 	}
 }
-// Логотип в клиентской версии
+// Logo in the client part
 .logo {
 	display: block;
 	width: 95px;
 	height: 21px;
 	background: url("../images/logo.svg") no-repeat center center;
 }
-// Логотип в админке
+// Logo in the admin part
 .logo-admin {
 	display: block;
 	margin-left: auto;
@@ -217,7 +219,7 @@ body {
 			min-height: 100px;
 		}
 		sup {
-			top: -5px; //Подгонка
+			top: -5px; //Experiment
 			color: $red;
 		}
 
@@ -261,7 +263,7 @@ body {
 
 // Style for invalid inputs
 .invalid-input {
-	input[type="text"], input[type="password"] {
+	input[type="text"], input[type="password"], .Select {
 		color: $red;
 		box-shadow: inset 0 0 0 1px $red;
 		@include hover-active-text($red);
@@ -271,6 +273,18 @@ body {
 		&:focus {
 			color: $red;
 			box-shadow: inset 0 0 0 2px $red;
+		}
+	}
+	.Select {
+		input {
+			box-shadow: inset 0 1px 0 0 $red, inset 0 -1px 0 0 $red;
+		}
+		&:hover {
+			.Select-input {
+        & > input {
+          box-shadow: inset 0 2px 0 0 $red, inset 0 -2px 0 0 $red;
+        }
+      }
 		}
 	}
 }
