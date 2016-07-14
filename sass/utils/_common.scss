@@ -309,10 +309,9 @@ body {
 		cursor: default;
 	}
 }
-// Подсказка по наведению на знак вопроса
+// Showing tip while clicking on the question sign
 .tip {
 	position: relative;
-	// margin-left: 5px; //Подгонка, чтобы вопросик не прижимался к названию блока
 	i {
 		position: relative; //Нужно только, чтобы задать элементу z-index повыше
 		z-index: 110;
@@ -352,7 +351,7 @@ body {
 	input,
 	textarea {
 		@include flex-grow(1);
-		// Подстраховка
+		// To be 100% sure
 		width: 100%;
 	}
 }
