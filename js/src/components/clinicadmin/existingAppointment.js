@@ -32,7 +32,6 @@ var ExistingAppointment = React.createClass({
                     <div className="consult__additional"></div>
                 </div>
                 <a className="edit"><i className="fa fa-pencil" aria-hidden="true"></i>Alterar consulta</a>
-                <a className="edit edit--cancel"><i className="fa fa-trash" aria-hidden="true"></i>De-marcar consulta</a>
             </section>
         );
     }

@@ -193,3 +193,38 @@ export function setAppointmentsFilter(appointmentsFilter) {
         data: appointmentsFilter
     }
 };
+
+export function setNewAppointment(newAppointment) {
+    return {
+        type: 'NEW_APPOINTMENT',
+        data: newAppointment
+    }
+};
+
+export function setEditAppointment(editAppointment) {
+    return {
+        type: 'EDIT_APPOINTMENT',
+        data: editAppointment
+    }
+};
+
+export function setEditAppointmentFlag(editAppointmentFlag) {
+    return {
+        type: 'EDIT_APPOINTMENT_FLAG',
+        data: editAppointmentFlag
+    }
+};
+
+export function setWrongFieldsInNewAppointment(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_NEW_APPOINTMENT',
+        data: fields
+    }
+};
+
+export function setWrongFieldsInEditAppointment(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_EDIT_APPOINTMENT',
+        data: fields
+    }
+};

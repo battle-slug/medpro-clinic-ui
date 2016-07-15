@@ -58,7 +58,7 @@ var SearchDoctorLine = React.createClass({
     componentWillUnmount: function () {
         this.props.dispatch(setStoreDoctorsState({
             speciality_id: this.state.speciality_id,
-            doctor_id: this.state.doctor_id,
+            doctorprofile_id: this.state.doctorprofile_id,
             showInSearch: this.state.showInSearch,
             kids: this.state.kids,
             home: this.state.home,
@@ -74,8 +74,8 @@ var SearchDoctorLine = React.createClass({
                     value: this.state.speciality_id
                 },
                 {
-                    name: 'doctor_id',
-                    value: this.state.doctor_id
+                    name: 'doctorprofile_id',
+                    value: this.state.doctorprofile_id
                 },
                 {
                     name: 'kids',
@@ -138,8 +138,8 @@ var SearchDoctorLine = React.createClass({
                     <Select ref="stateSelect"
                             options={this.props.optionsDoctors}
                             optionRenderer={this.renderOption}
-                            value={this.state.doctor_id}
-                            onChange={this.updateFilterValue.bind(this, 'doctor_id')}
+                            value={this.state.doctorprofile_id}
+                            onChange={this.updateFilterValue.bind(this, 'doctorprofile_id')}
                             valueRenderer={this.renderValue}
                             searchable={this.state.searchable}
                             placeholder="name"/>

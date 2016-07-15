@@ -1,4 +1,4 @@
-import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
+import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns} from './actions.js'
 import setTabReducer from './reducers.js'
 
 export function  specDispatcher(store, optionsSpec) {
@@ -11,4 +11,8 @@ export function  docOptionsDispatcher(store, optionsDoctors) {
 
 export function  myDocsDispatcher(store, doctors) {
     store.dispatch(setMyDocsCreator(doctors))
+};
+
+export function  insDispatcher(store, insuranceCompanies) {
+    store.dispatch(setOptionsIns(insuranceCompanies))
 };

@@ -169,6 +169,37 @@ export function setTabReducer(state = initialState, action = {}) {
                 appointmentsFilter: action.data
             };
 
+        case 'NEW_APPOINTMENT':
+            console.log('NEW_APPOINTMENT', action.data);
+            return {
+                ...state,
+                newAppointment: action.data
+            };
+
+        case 'EDIT_APPOINTMENT':
+            return {
+                ...state,
+                editAppointment: action.data
+            };
+
+        case 'EDIT_APPOINTMENT_FLAG':
+            return {
+                ...state,
+                editAppointmentFlag: action.data
+            };
+
+        case 'WRONG_FIELDS_IN_NEW_APPOINTMENT':
+            return {
+                ...state,
+                wrongFieldsInEditAppointment: action.data
+            };
+
+        case 'WRONG_FIELDS_IN_EDIT_APPOINTMENT':
+            return {
+                ...state,
+                wrongFieldsInNewAppointment: action.data
+            };
+
         default:
             return state;
     }

@@ -160,13 +160,13 @@ var Calendar = React.createClass({
 
     previous: function () {
         var month = this.state.month.add(-1, "M");
-        this.getData(this.props.doctorData.schedule, nextProps.doctorData.vacations, month.month(), month.year());
+        this.getData(this.props.doctorData.schedule, this.props.doctorData.vacations, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
 
     next: function () {
         var month = this.state.month.add(1, "M");
-        this.getData(this.props.doctorData.schedule, nextProps.doctorData.vacations, month.month(), month.year());
+        this.getData(this.props.doctorData.schedule, this.props.doctorData.vacations, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
 

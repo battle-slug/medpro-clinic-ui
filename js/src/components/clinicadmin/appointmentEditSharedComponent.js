@@ -2,17 +2,356 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var Select = require('react-select');
 var moment = require('moment');
-import Calendar from './calendar.js'
+require('moment/locale/pt');
+import Calendar from './calendarNew.js'
 import{setValueToState, renderOption, renderValue} from './utils.js'
+import {EMPTY_SCHEDULE} from './constants.js'
+import {setEditAppointment, setNewAppointment, setAppointments} from './actions.js'
 
 var AppointmentEditSharedComponent = React.createClass({
 
-
     getInitialState: function () {
-        return {}
+        return {
+            wrongFields: {
+                doctorProfileId: this.props.data.doctorProfileId ? false : true,
+                'patient.name': true,
+                'patient.address': true,
+                'patient.insuranceNumber': true,
+                'patient.birthDate': true,
+                'patient.phone': true,
+                'patient.email': true,
+                'time': true
+            },
+            month: moment(),
+            selectedDate: moment().startOf("day"),
+            schedule: EMPTY_SCHEDULE,
+            hours: []
+        }
     },
 
+    componentWillReceiveProps: function (nextProps) {
+        if (this.props.data.doctorProfileId != nextProps.data.doctorProfileId && nextProps.data.doctorProfileId != undefined && nextProps.data.doctorProfileId != '' && nextProps.data.doctorProfileId > -1) {
+
+            this.getCalendarData(nextProps.data.doctorProfileId, this.state.month.month(), this.state.month.year());
+        }
+    },
+
+    previousMonth: function () {
+        var month = this.state.month.add(-1, "M");
+        this.getCalendarData(this.props.data.doctorProfileId, month.month(), month.year());
+        this.setState({month: month, hours: []});
+    },
+
+    nextMonth: function () {
+        var month = this.state.month.add(1, "M");
+        this.getCalendarData(this.props.data.doctorProfileId, month.month(), month.year());
+        this.setState({month: month, hours: []});
+    },
+
+    selectDate: function (day) {
+        this.setState({month: day.date, selectedDate: day.date, hours: day.hours, selectedTime: undefined});
+        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
+        tempData.startTime = null;
+        tempData.endTime = null;
+        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+    },
+
+    selectTime: function (hour) {
+        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-hh:mm Z");
+        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-hh:mm Z");
+        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
+        tempData.startTime = startDate.toDate();
+        tempData.endTime = endDate.toDate();
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        tempWrongFields.time = false;
+        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+        this.setState({selectedTime: hour.start, wrongFields: tempWrongFields})
+    },
+
+
+    getCalendarData: function (doctorProfileId, monthNumber, yearNumber) {
+        $.ajax({
+            url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + monthNumber + "&year=" + yearNumber,
+            dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+            },
+            type: 'GET',
+            cache: false,
+            success: function (data) {
+                var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+                tempWrongFields.time = true;
+
+                this.setState({
+                    schedule: data,
+                    hours: this.state.selectedDate == undefined ? [] : data[this.state.selectedDate.date() - 1].spans,
+                    wrongFields: tempWrongFields,
+                    selectedTime: undefined
+                });
+
+                var tempData = JSON.parse(JSON.stringify(this.props.data));
+                tempData.startTime = undefined;
+                tempData.endTime = undefined;
+                this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+
+
+            }.bind(this),
+            error: function (xhr, status, err) {
+                var node = document.createElement("LI");
+                var textnode = document.createTextNode("Error getting schedule");
+                node.appendChild(textnode);
+                document.getElementById("alert-fail-messages").appendChild(node);
+                var alertElement = document.getElementById("alert-fail");
+                alertElement.classList.remove("invisible");
+                console.error(this.props.url, status, err.toString());
+                this.setState({schedule: EMPTY_SCHEDULE, hours: [], selectedTime: undefined, selectedDate: undefined});
+            }.bind(this)
+        });
+    },
+
+    onChangeSelect (fieldName, value) {
+        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        tempData[fieldName] = value;
+        tempWrongFields[fieldName] = value === '' || value == undefined ? true : false;
+        this.setState({
+            wrongFields: tempWrongFields
+        });
+        switch (this.props.data.id) {
+            case undefined || null:
+                console.log("new app", tempData);
+                this.props.dispatch(setNewAppointment(tempData));
+                break;
+            default:
+                console.log("edit app", tempData);
+                this.props.dispatch(setEditAppointment(tempData));
+                break;
+        }
+    },
+
+    dispatchFields: function (fieldName, wrong, value) {
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        var tempFields = JSON.parse(JSON.stringify(this.props.data));
+        var fieldNames = fieldName.split('.');
+        console.log("fieldNames", fieldNames);
+        if (fieldNames.length > 1) {
+            console.log("fieldNames.length>1");
+            tempFields[fieldNames[0]][fieldNames[1]] = value;
+        } else {
+            console.log("fieldNames.length=1");
+            tempFields[fieldName] = value;
+        }
+        tempWrongFields[fieldName] = wrong;
+        switch (this.props.data.id) {
+            case undefined || null:
+                this.props.dispatch(setNewAppointment(tempFields));
+                break;
+            default:
+                this.props.dispatch(setEditAppointment(tempFields));
+                break;
+        }
+        this.setState({
+            wrongFields: tempWrongFields
+        })
+    },
+
+
+    addFieldToComponentState(fieldName, rule, event) {
+        var value = event.target.value;
+        switch (rule) {
+
+            case 'notNull':
+                if (!value) {
+                    this.dispatchFields(fieldName, true, value)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value)
+                }
+                break;
+
+            case 'insuranceNumber':
+
+                if (!/^[0-9]{9,9}$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value)
+                }
+                break;
+
+            case 'phone':
+
+                if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value)
+                }
+                break;
+
+            case 'email':
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value)
+                }
+                break;
+
+            case 'date':
+                var m = moment(value, "DD/MM/YYYY", true);
+                if (!m.isValid() || m.isAfter(moment())) {
+                    this.dispatchFields(fieldName, true, value)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value)
+                }
+                break;
+
+            case 'boolean':
+                switch (fieldName) {
+                    case 'occuredByClinic':
+                        this.dispatchFields('occuredByClinic', false, true);
+                        break;
+                    case 'notOccuredByClinic':
+                        this.dispatchFields('occuredByClinic', false, false);
+                        break;
+                    case 'firstConsultation':
+                        this.dispatchFields('firstConsultation', false, true);
+                        break;
+                    case 'notFirstConsultation':
+                        this.dispatchFields('firstConsultation', false, false);
+                        break;
+                }
+                break;
+
+            default:
+                this.dispatchFields(fieldName, false, value);
+                break;
+        }
+    },
+
+
+    checkBeforeSave: function () {
+
+        var tempFieldsState = (JSON.parse(JSON.stringify(this.state.wrongFields)));
+
+        for (var key in tempFieldsState) {
+            console.log("Current key ", key, tempFieldsState[key]);
+            if (tempFieldsState[key]) {
+                console.log("Found wrong key", key, tempFieldsState[key]);
+                return false;
+            }
+        }
+        return true;
+    },
+
+    /*
+
+     */
+    addBirthDate: function (data) {
+        var m = moment(data.patient.birthDate, "DD/MM/YYYY", true).toDate();
+        console.log("addBirthDate", m);
+        data.patient.birthDate = m;
+        console.log("addBirthDate data", data);
+        return data
+    },
+
+    handleSaveButtonClick: function (event) {
+        console.log("handleSaveButtonClick", event);
+        event.preventDefault();
+        if (!this.checkBeforeSave()) {
+            var node = document.createElement("LI");
+            var textnode = document.createTextNode("Error, please check entered data");
+            node.appendChild(textnode);
+            document.getElementById("alert-fail-messages").appendChild(node);
+
+            var alertElement = document.getElementById("alert-fail");
+            alertElement.classList.remove("invisible");
+            this.setState({
+                saveError: true,
+                justSaved: true,
+                saveMessages: ["Error, please check entered data"]
+            });
+            return;
+        }
+        var el = document.getElementById("spinner");
+        el.classList.remove("invisible");
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+
+        $.ajax({
+            url: "/api/schedule_appointment",
+            dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            },
+            type: 'POST',
+            data: JSON.stringify(this.addBirthDate(this.props.data)),
+            cache: false,
+            success: function (data) {
+                el.classList.add("invisible");
+                console.log(data);
+                var node = document.createElement("LI");
+                var textnode = document.createTextNode("New appointment saved successfully");
+                node.appendChild(textnode);
+                document.getElementById("alert-success-messages").appendChild(node);
+                var alertElement = document.getElementById("alert-success");
+                alertElement.classList.remove("invisible");
+                this.updateAppointmentsAfterSaving(data);
+            }.bind(this),
+            error: function (xhr, status, err) {
+                el.classList.add("invisible");
+                for (var key in err) {
+                    var node = document.createElement("LI");
+                    var textnode = document.createTextNode(err[key]);
+                    node.appendChild(textnode);
+                    document.getElementById("alert-fail-messages").appendChild(node);
+                }
+                var alertElement = document.getElementById("alert-fail");
+                alertElement.classList.remove("invisible");
+            }.bind(this)
+        });
+    },
+
+    updateAppointmentsAfterSaving: function (data) {
+        var tempAppointments = (JSON.parse(JSON.stringify(this.props.myAppointments)));
+        tempAppointments.push(data);
+        this.props.dispatch(setAppointments(tempAppointments));
+
+        this.setState({
+            wrongFields: {
+                doctorProfileId: true,
+                'patient.name': true,
+                'patient.address': true,
+                'patient.insuranceNumber': true,
+                'patient.birthDate': true,
+                'patient.phone': true,
+                'patient.email': true,
+                'startTime': true
+            }
+        });
+
+        this.props.dispatch(setNewAppointment({
+            "id": null,
+            "startTime": null,
+            "endTime": null,
+            "comments": null,
+            "confirmed": null,
+            "cancelTime": null,
+            "cancelledByPatient": null,
+            "occuredByClinic": null,
+            "doctorProfileId": null,
+            "patient": {id: null}
+        }));
+    },
+
+
     render: function () {
+        console.log("This wrong fields: ", this.state.wrongFields);
         return (
 
             <form className="appointment-form">
@@ -27,41 +366,49 @@ var AppointmentEditSharedComponent = React.createClass({
                     <div className="appointment-form-container">
                         <div className="appointment-form-block appointment-form-block-left">
 
-                            <div className="appointment-form__item">
-                                <label htmlFor="1">Nome completo</label>
-                                <input type="text" id="1"/>
+                            <div
+                                className={this.state.wrongFields['patient.name']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                <label htmlFor="1">Nome completo<sup>*</sup></label>
+                                <input type="text" id="1" value={this.props.data.patient.name}
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.name', 'notNull')}/>
                             </div>
 
-                            <div className="appointment-form__item">
-                                <label htmlFor="2">Morada</label>
-                                <input type="text" id="2"/>
+                            <div
+                                className={this.state.wrongFields['patient.address']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                <label htmlFor="2">Morada<sup>*</sup></label>
+                                <input type="text" id="2" value={this.props.data.patient.address}
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.address', 'notNull')}/>
                             </div>
 
-                            <div className="appointment-form__item">
+                            <div
+                                className={this.state.wrongFields['patient.insuranceNumber']?'appointment-form__item invalid-input':'appointment-form__item'}>
                                 <label htmlFor="3">Numero utente
-                                    <br/>de saúde</label>
-                                <input type="text" id="3"/>
+                                    <br/>de saúde<sup>*</sup></label>
+                                <input type="text" id="3" value={this.props.data.patient.insuranceNumber}
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.insuranceNumber', 'insuranceNumber')}/>
                             </div>
                         </div>
 
                         <div className="appointment-form-block appointment-form-block-right">
-                            <div className="appointment-form__item">
-                                <label htmlFor="4">Data nascimento</label>
+                            <div
+                                className={this.state.wrongFields['patient.birthDate']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                <label htmlFor="4">Data nascimento<sup>*</sup></label>
 
-                                <div className="date-block">
-                                    <input type="text" id="4"/>
-                                    <input type="text"/>
-                                    <input type="text"/>
-                                </div>
+                                <input type="text" id="4" value={this.props.data.patient.birthDate}
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.birthDate', 'date')}/>
                             </div>
 
-                            <div className="appointment-form__item">
-                                <label htmlFor="5">Contacto telefónico</label>
-                                <input type="text" id="5"/>
+                            <div
+                                className={this.state.wrongFields['patient.phone']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                <label htmlFor="5">Contacto telefónico<sup>*</sup></label>
+                                <input type="text" id="5" value={this.props.data.patient.phone}
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.phone', 'phone')}/>
                             </div>
-                            <div className="appointment-form__item">
-                                <label htmlFor="6">Email</label>
-                                <input type="text" id="6"/>
+                            <div
+                                className={this.state.wrongFields['patient.email']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                <label htmlFor="6">Email<sup>*</sup></label>
+                                <input type="text" id="6" value={this.props.data.patient.email}
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.email', 'email')}/>
                             </div>
                         </div>
                     </div>
@@ -69,62 +416,59 @@ var AppointmentEditSharedComponent = React.createClass({
 
                 <fieldset>
                     <legend className="appointment-form__title header-form">Pedido de marcação
-                        <span>(consulta, exame)</span></legend>
+                        <span>(consulta, exame)<sup>*</sup></span></legend>
                     <div className="appointment-form-container">
-
                         <div className="appointment-form-block appointment-form-block-left">
-
                             <div className="appointment-form-options">
                                 <div className="appointment-form__item">
-                                    <input type="radio" id="radio4" name="appointment-form-radio" checked/>
-                                    <label for="radio4">1º consulta</label>
+                                    <input type="radio" id="radio4" name="appointment-form-radio"
+                                           checked={this.props.data.firstConsultation}
+                                           onChange={this.addFieldToComponentState.bind(null, 'firstConsultation', 'boolean')}/>
+                                    <label htmlFor="radio4">1º consulta</label>
                                 </div>
 
                                 <div className="appointment-form__item">
-                                    <input type="radio" id="radio5" name="appointment-form-radio"/>
-                                    <label for="radio5">Subsequente</label>
+                                    <input type="radio" id="radio5" name="appointment-form-radio"
+                                           checked={!this.props.data.firstConsultation}
+                                           onChange={this.addFieldToComponentState.bind(null, 'notFirstConsultation', 'boolean')}/>
+                                    <label htmlFor="radio5">Subsequente</label>
                                 </div>
                             </div>
-                            <div className="appointment-form__item">
+                            <div
+                                className={this.state.wrongFields.doctorProfileId?'appointment-form__item invalid-input':'appointment-form__item'}>
                                 <label>Nome do médico<sup>*</sup></label>
 
                                 <Select ref="stateSelect"
-                                        options={this.props.optionsSpec}
+                                        options={this.props.optionsDoctors}
                                         optionRenderer={renderOption.bind(this)}
-                                        value={this.state.speciality_id}
-                                        onChange={setValueToState.bind(this, 'speciality_id')}
+                                        value={this.props.data.doctorProfileId}
+                                        onChange={this.onChangeSelect.bind(this, "doctorProfileId")}
                                         valueRenderer={renderValue.bind(this)}
                                         searchable={this.state.searchable}
-                                        placeholder="especialidad"/>
-
-
-                            </div>
-                            <div className="appointment-form__item">
-                                <label>Especialidade</label>
-
-
-                                <Select ref="stateSelect"
-                                        options={this.props.optionsSpec}
-                                        optionRenderer={renderOption.bind(this)}
-                                        value={this.state.speciality_id}
-                                        onChange={setValueToState.bind(this, 'speciality_id')}
-                                        valueRenderer={renderValue.bind(this)}
-                                        searchable={this.state.searchable}
-                                        placeholder="especialidad"/>
+                                        placeholder="Nome do médico"/>
                             </div>
 
                             <div className="appointment-form__item">
                                 <label htmlFor="7">Obcervações</label>
-                                <textarea id="7"></textarea>
+                                <textarea id="7" value={this.props.data.comments}
+                                          onChange={this.addFieldToComponentState.bind(null, 'comments', 'notNull')}></textarea>
                             </div>
 
                             <div className="appointment-form__item">
-                                <label htmlFor="8">Seguro / Subsistema</label>
-                                <input type="text" id="8"/>
+                                <label>Seguro subsistema<sup>*</sup></label>
+
+                                <Select ref="stateSelect"
+                                        options={this.props.optionsIns}
+                                        optionRenderer={renderOption.bind(this)}
+                                        value={this.props.data.insuranceCompanyId}
+                                        onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
+                                        valueRenderer={renderValue.bind(this)}
+                                        searchable={this.state.searchable}
+                                        placeholder="Seguro subsistema"/>
                             </div>
 
                             <div className="appointment-form__item">
-                                <label htmlFor="9">Numero de cartão</label>
+                                <label htmlFor="9">Numero de cartão<sup>*</sup></label>
                                 <input type="text" id="9"/>
                             </div>
 
@@ -134,29 +478,38 @@ var AppointmentEditSharedComponent = React.createClass({
                                 <div className="appointment-form-options">
                                     <div className="appointment-form__item">
                                         <input type="radio" id="radio41" name="appointment-form-checkbox"
-                                               checked/>
+                                               checked={this.props.data.occuredByClinic}
+                                               onChange={this.addFieldToComponentState.bind(null, 'occuredByClinic', 'boolean')}/>
                                         <label htmlFor="radio41">Sim</label>
                                     </div>
                                     <div className="appointment-form__item">
-                                        <input type="radio" id="radio51" name="appointment-form-checkbox"/>
+                                        <input type="radio" id="radio51" name="appointment-form-checkbox"
+                                               checked={!this.props.data.occuredByClinic}
+                                               onChange={this.addFieldToComponentState.bind(null, 'notOccuredByClinic', 'boolean')}/>
 
                                         <label htmlFor="radio51" className="negative">Não</label>
                                     </div>
                                 </div>
                             </div>
-
+                            <a className="edit edit--cancel"><i className="fa fa-trash" aria-hidden="true"></i>De-marcar
+                                consulta</a>
                         </div>
+
                         <div className="appointment-form-block appointment-form-block-right">
                             <Calendar selectDate={this.selectDate}
-                                      doctorData={this.props.data}
-                                      selected={moment().startOf("day")}/>
+                                      nextMonth={this.nextMonth}
+                                      previousMonth={this.previousMonth}
+                                      selectTime={this.selectTime}
+                                      selectedTime={this.state.selectedTime}
+                                      schedule={this.state.schedule}
+                                      hours={this.state.hours}
+                                      month={this.state.month}
+                                      selectedDate={this.state.selectedDate}/>
                         </div>
                     </div>
-
-
                 </fieldset>
 
-                <button className="btn appointment-form__btn">
+                <button className="btn appointment-form__btn" onClick={this.handleSaveButtonClick}>
                     <span>Marcar</span>
                 </button>
             </form>

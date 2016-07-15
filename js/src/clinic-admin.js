@@ -12,7 +12,7 @@ import MyDoctors from './components/clinicadmin/myDoctorsPage.js';
 import MyInfo from './components/clinicadmin/myInfo.js';
 import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher} from './components/clinicadmin/dispatchers.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_MYINFO, URL_MYDOCTORS} from './components/clinicadmin/constants.js'
 var createStore = require('redux').createStore;
@@ -75,6 +75,31 @@ var initialState = {
         "value": 1,
         "label": "1 Pereira"
     }],
+    newAppointment: {
+        "id": null,
+        "startTime": null,
+        "endTime": null,
+        "comments": null,
+        "confirmed": null,
+        "cancelTime": null,
+        "cancelledByPatient": null,
+        "occuredByClinic": null,
+        "doctorProfileId": null,
+        "patient": {id: null}
+    },
+    editAppointment: {
+        "id": null,
+        "startTime": null,
+        "endTime": null,
+        "comments": null,
+        "confirmed": null,
+        "cancelTime": null,
+        "cancelledByPatient": null,
+        "occuredByClinic": null,
+        "doctorProfile": {},
+        "doctorProfileId": null,
+        "patient": {}
+    },
     newDoctor: {
         vacations: [],
         "doctorprofile_id": null,
@@ -324,6 +349,38 @@ function loadSpecialitiesFromServer(callback) {
 }
 
 
+function getInsuranceCompanies(callback) {
+
+    function option(value, label, color) {
+        this.value = value;
+        this.label = label;
+        this.color = color;
+    }
+
+    $.ajax({
+        url: "/api/inscompanies",
+        dataType: 'json',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        },
+        type: 'GET',
+        cache: false,
+        success: function (data) {
+            var options = [];
+            for (var i = 0; i < data.length; i++) {
+                options.push(new option(data[i].id, data[i].name))
+            }
+            ;
+            callback(options);
+        }.bind(this),
+        error: function (xhr, status, err) {
+            console.error(xhr, status, err);
+        }.bind(this)
+    });
+}
+
+
 function loadMyDocsFromServer(callback1, callback2) {
 
     function option(value, label, color) {
@@ -339,7 +396,8 @@ function loadMyDocsFromServer(callback1, callback2) {
         success: function (data) {
             var optionsDoctors = [];
             for (var i = 0; i < data.length; i++) {
-                optionsDoctors.push(new option(data[i].doctor_id, data[i].firstName + " " + data[i].lastName))
+                optionsDoctors.push(new option(data[i].doctorprofile_id, data[i].firstName +
+                    " " + data[i].lastName))
             }
             ;
             callback1(data);
@@ -381,6 +439,7 @@ function init() {
 
     loadSpecialitiesFromServer(specDispatcher.bind(null, store));
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store), docOptionsDispatcher.bind(null, store));
+    getInsuranceCompanies(insDispatcher.bind(null, store));
 };
 
 

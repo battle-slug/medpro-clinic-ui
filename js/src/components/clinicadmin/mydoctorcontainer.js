@@ -123,6 +123,7 @@ var MyDoctorContainer = React.createClass({
                         "validity": null,
                         "days": []
                     },
+                    vacations: [],
                     startedWorking: "",
                     description: "",
                     price: "",
