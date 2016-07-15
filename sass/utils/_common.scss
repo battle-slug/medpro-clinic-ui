@@ -64,7 +64,9 @@ body {
 					padding-top: 2px; //Experiment
 				}
 				&-clear-zone {
-					top: 0;
+					&:before {
+						top: 0;
+					}	
 				}
 				&-menu-outer {
 					width: 150%;
@@ -151,10 +153,6 @@ body {
 	height: 0;
 	clear: both;
 }
-// .wrapper {
-// 	position: relative;
-// 	margin: 0 30px;
-// }
 // Hiding elements
 .invisible {
 	display: none;
@@ -290,6 +288,9 @@ body {
       }
 		}
 	}
+	&.calendar {
+		box-shadow: inset 0 0 0 1px $red;
+	}
 }
 
 // Upload image link
@@ -320,7 +321,7 @@ body {
 		z-index: 110;
 		color: $cyan;
 		cursor: pointer;
-		margin-left: 5px; //Немного костыль, чтобы кружок в подсказке выглядел хорошо
+		margin-left: 5px; //Experiment
 		&:hover {
 			color: $green;
 		}
@@ -372,6 +373,7 @@ body {
 	@include hover-active-text($green);
 	font-style: italic;
 }
+//Not mine!
 #footer-container {
 	width: 100%;
 	@include display-flex;
@@ -517,11 +519,12 @@ body {
 		}
 	}
 }
+// Hiding default inputs
 input[type="checkbox"],
 input[type="radio"] {
 	@extend .invisible;
 }
-
+// Not mine
 .rating-stars {
 	@include display-flex;
 	@include flex-direction(row);
@@ -548,7 +551,7 @@ input[type="radio"] {
 button {
 	cursor: pointer;
 }
-// Базовое оформление текстовых полей
+// Basic style for textarea and text inputs
 input,
 textarea {
 	display: block;
@@ -576,8 +579,8 @@ input[type="text"] {
 textarea {
 	resize: vertical;
 	margin: 0;
-	padding: 10px; //По макету
-	line-height: 1.5; //На глаз
+	padding: 10px; //Based on maket
+	line-height: 1.5; //Experiment
 }
 img.photo_circular {
 	width: 130px;
