@@ -273,12 +273,15 @@
 	&__value {
 		font-size: 26px;
 	}
+	&__name, &__overall {
+		position: relative;
+	}
 	&__name {
-		top: -15px;
+		top: -12px; //Experiment
 		font-size: 8px;
 	}
 	&__overall {
-		top: -10px;
+		top: -8px; //Experiment
 		font-size: 15px;
 	}
 	@include hover-active-text($green);
