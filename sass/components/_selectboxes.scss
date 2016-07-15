@@ -83,7 +83,8 @@
 	// the little cross that clears the field
 	&-clear-zone {
 		// @include animation( Select-animation-fadeIn 200ms );
-		width: 15px; //Подгонка
+		width: 15px; //Experiment
+		top: 10px; //Experiment
 		&:hover:before {
 			color: $red;
 		}

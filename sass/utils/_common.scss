@@ -61,7 +61,10 @@ body {
 					@include overflow(140px);
 				}
 				&-arrow-zone {
-					padding-top: 2px; //Not sure
+					padding-top: 2px; //Experiment
+				}
+				&-clear-zone {
+					top: 0;
 				}
 				&-menu-outer {
 					width: 150%;
@@ -116,7 +119,7 @@ body {
 .smooth-hover {
 	transition: all 0.5s ease;
 }
-// Add-edit-close without changings-link
+// Add-edit-close link
 .add-edit {
 	display: block;
 	@include font-color($font-medium, $font-24, $white);
