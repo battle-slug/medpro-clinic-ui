@@ -66,7 +66,7 @@ body {
 				&-clear-zone {
 					&:before {
 						top: 0;
-					}	
+					}
 				}
 				&-menu-outer {
 					width: 150%;
@@ -259,6 +259,18 @@ body {
 				border-radius: 50%;
 			}
 		}
+		// Tips in forms
+		.tip {
+			&:hover {
+				outline: none;
+				i {
+					color: $green;
+				}
+				.tip__text {
+					display: block;
+				}
+			}
+		}
 	}
 }
 
@@ -327,6 +339,7 @@ body {
 		}
 	}
 	&__text {
+		display: none;
 		position: absolute;
 		z-index: 100;
 		width: 250px;
@@ -337,7 +350,6 @@ body {
 		border-radius: 5px;
 		line-height: 1.5;
 		@include font-color($font-light, $font-13, $dark-grey-text);
-		display: none;
 	}
 	// Click shows tip
 	&:focus {
