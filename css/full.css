@@ -1766,7 +1766,7 @@ form .Select:hover .Select-input > input {
   box-shadow: inset 0 0 0 2px #990c10;
 }
 /* line 24, ../sass/components/_calendar.scss */
-.calendar .chosen {
+.calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {
   background-color: #006737;
 }
 /* line 26, ../sass/components/_calendar.scss */
@@ -1857,52 +1857,52 @@ form .Select:hover .Select-input > input {
   height: 15px;
   background: #A6A9AB;
 }
-/* line 117, ../sass/components/_calendar.scss */
+/* line 120, ../sass/components/_calendar.scss */
 .calendar-times__time .period {
   font-weight: 300;
   font-size: 8px;
   color: #221E1F;
   line-height: 2;
 }
-/* line 123, ../sass/components/_calendar.scss */
+/* line 126, ../sass/components/_calendar.scss */
 .calendar-legend {
   margin-top: 10px;
   text-align: right;
 }
-/* line 128, ../sass/components/_calendar.scss */
+/* line 131, ../sass/components/_calendar.scss */
 .calendar-legend span {
   margin-left: 25px;
   position: relative;
   padding-right: 15px;
 }
-/* line 133, ../sass/components/_calendar.scss */
+/* line 136, ../sass/components/_calendar.scss */
 .calendar-legend__chosen {
   color: #006737;
 }
-/* line 136, ../sass/components/_calendar.scss */
+/* line 139, ../sass/components/_calendar.scss */
 .calendar-legend__busy {
   color: #EE1D24;
 }
-/* line 139, ../sass/components/_calendar.scss */
+/* line 142, ../sass/components/_calendar.scss */
 .calendar-legend__empty {
   color: #A6A9AB;
 }
-/* line 142, ../sass/components/_calendar.scss */
+/* line 145, ../sass/components/_calendar.scss */
 .calendar-legend span:after {
   right: 0;
   width: 7px;
   height: 7px;
   top: 5px;
 }
-/* line 149, ../sass/components/_calendar.scss */
+/* line 152, ../sass/components/_calendar.scss */
 .calendar-legend__chosen:after {
   background-color: #006737;
 }
-/* line 152, ../sass/components/_calendar.scss */
+/* line 155, ../sass/components/_calendar.scss */
 .calendar-legend__busy:after {
   background-color: #EE1D24;
 }
-/* line 155, ../sass/components/_calendar.scss */
+/* line 158, ../sass/components/_calendar.scss */
 .calendar-legend__empty:after {
   background-color: #A6A9AB;
 }

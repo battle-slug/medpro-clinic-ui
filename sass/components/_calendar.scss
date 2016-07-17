@@ -113,6 +113,9 @@
 				&.busy {
 					@extend .busy;
 				}
+				&.chosen {
+					@extend .chosen;
+				}
 			}
 			.period {
 				@include font-color($font-light, $font-8, $dark-grey-edit);
