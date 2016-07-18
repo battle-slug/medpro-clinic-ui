@@ -318,8 +318,16 @@
 				</a>
 				<!-- Form to adding new appointment -->
 				<form class="appointment-form">
+					<!-- Cancel and close form -->
+					<a class="cancel">
+						<i class="fa fa-close" aria-hidden="true"></i>
+						<span>Fechar forma e acabar mudanças</span>
+					</a>
 					<fieldset>
-						<legend class="appointment-form__title header-form">Identificação <span>pessoal e contactos</span></legend>
+						<legend class="appointment-form__title header-form">
+							<!-- &nbsp; is for making the space after the span -->
+							<span>Identificação</span>&nbsp;<span class="header-form--lower">pessoal e contactos</span>
+						</legend>
 						<div class="appointment-form-container">
 							<div class="appointment-form-block appointment-form-block-left">
 
@@ -363,7 +371,9 @@
 					</fieldset>
 
 					<fieldset>
-						<legend class="appointment-form__title header-form">Pedido de marcação <span>(consulta, exame)</span></legend>
+						<legend class="appointment-form__title header-form">
+							<!-- &nbsp; is for making the space after the span -->
+							<span>Pedido de marcação</span>&nbsp;<span class="header-form--lower">(consulta, exame)</span></legend>
 						<div class="appointment-form-container">
 							<!-- Left block -->
 							<div class="appointment-form-block appointment-form-block-left">
@@ -587,12 +597,9 @@
 						<div class="consult__additional">Mais obcervações</div>
 					</div>
 					<div class="consult-block">
-						<div class="consult__item">23/08/16</div>
-						<div class="consult__additional"></div>
-					</div>
-					<div class="consult-block">
-						<div class="consult__item">14:00</div>
-						<div class="consult__additional"></div>
+						<div class="consult__item">
+							<span>23/08/16</span>,&nbsp;<span>14:00</span>
+						</div>
 					</div>
 					<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Alterar consulta</a>
 				</section>

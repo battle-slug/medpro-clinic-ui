@@ -36,11 +36,6 @@
   fieldset {
     margin-bottom: 10px;
   }
-  &__title {
-    span {
-      text-transform: lowercase;
-    }
-  }
   &-container {
     @include display-flex;
     @include justify-content(space-between);
@@ -58,6 +53,11 @@
     // Align the calendar on the right side
     .calendar {
       margin-left: auto;
+
+      // Clickable time
+      &-times__time .status {
+        cursor: pointer;
+      }
     }
   }
   &__item {
@@ -99,7 +99,6 @@
 }
 // Consultation block
 .consult {
-  position: relative; //For placing .edit
   @include display-flex;
   @extend .brd-top;
   line-height: 2;
@@ -117,10 +116,5 @@
   &__additional {
     // background: pink;
     @include font-color($font-light, $font-12, $green);
-  }
-  .edit {
-    position: absolute;
-    right: 0;
-    bottom: 0;
   }
 }

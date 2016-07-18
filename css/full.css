@@ -811,50 +811,49 @@ textarea, .Select-clear-zone:before, form .Select, form .Select-input > input, .
 /* line 141, ../sass/utils/_common.scss */
 .cancel {
   margin-bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: #EE1D24;
   font-weight: 500;
   font-size: 16px;
-  color: #221E1F;
+  color: #FFF;
   text-decoration: none;
 }
-/* line 34, ../sass/utils/_mixins.scss */
-.cancel:hover {
-  color: #EE1D24;
+/* line 149, ../sass/utils/_common.scss */
+.cancel i {
+  margin-right: 3px;
 }
-/* line 38, ../sass/utils/_mixins.scss */
-.cancel:active {
-  color: #acdde0;
-}
-/* line 147, ../sass/utils/_common.scss */
-.cancel span {
-  text-decoration: underline;
+/* line 152, ../sass/utils/_common.scss */
+.cancel:hover, .cancel:active {
+  background: #c90f15;
 }
 
-/* line 152, ../sass/utils/_common.scss */
+/* line 157, ../sass/utils/_common.scss */
 .break {
   height: 0;
   clear: both;
 }
 
-/* line 157, ../sass/utils/_common.scss */
+/* line 162, ../sass/utils/_common.scss */
 .invisible, input[type="checkbox"],
 input[type="radio"] {
   display: none;
 }
 
-/* line 161, ../sass/utils/_common.scss */
+/* line 166, ../sass/utils/_common.scss */
 .disabled {
   opacity: 0.5;
 }
-/* line 163, ../sass/utils/_common.scss */
+/* line 168, ../sass/utils/_common.scss */
 .disabled * {
   cursor: default;
 }
-/* line 166, ../sass/utils/_common.scss */
+/* line 171, ../sass/utils/_common.scss */
 .disabled a {
   visibility: hidden;
 }
 
-/* line 171, ../sass/utils/_common.scss */
+/* line 176, ../sass/utils/_common.scss */
 .edit, .upload-image input[type="file"] + label {
   font-weight: 300;
   font-size: 14px;
@@ -869,11 +868,11 @@ input[type="radio"] {
 .edit:active, .upload-image input[type="file"] + label:active {
   color: #acdde0;
 }
-/* line 176, ../sass/utils/_common.scss */
+/* line 181, ../sass/utils/_common.scss */
 .edit i, .upload-image input[type="file"] + label i {
   margin-right: 2px;
 }
-/* line 179, ../sass/utils/_common.scss */
+/* line 184, ../sass/utils/_common.scss */
 .edit--cancel {
   color: #EE1D24;
 }
@@ -886,7 +885,7 @@ input[type="radio"] {
   color: #acdde0;
 }
 
-/* line 185, ../sass/utils/_common.scss */
+/* line 190, ../sass/utils/_common.scss */
 .logo {
   display: block;
   width: 95px;
@@ -894,7 +893,7 @@ input[type="radio"] {
   background: url("../images/logo.svg") no-repeat center center;
 }
 
-/* line 192, ../sass/utils/_common.scss */
+/* line 197, ../sass/utils/_common.scss */
 .logo-admin {
   display: block;
   margin-left: auto;
@@ -904,28 +903,28 @@ input[type="radio"] {
   background: url("../images/logo2.svg") no-repeat center center;
 }
 
-/* line 201, ../sass/utils/_common.scss */
+/* line 206, ../sass/utils/_common.scss */
 .form, .modal-form, .doctor-form, .appointment-form {
   padding: 10px 0;
 }
-/* line 203, ../sass/utils/_common.scss */
+/* line 208, ../sass/utils/_common.scss */
 .form__item, .modal-form__item, .doctor-form__item, .info-clinic__item, .appointment-form__item {
   line-height: 33px;
   margin-bottom: 10px;
 }
-/* line 208, ../sass/utils/_common.scss */
+/* line 213, ../sass/utils/_common.scss */
 .form__item label, .modal-form__item label, .doctor-form__item label, .info-clinic__item label, .appointment-form__item label {
   min-width: 20%;
   font-weight: 500;
   font-size: 16px;
   color: #006737;
 }
-/* line 212, ../sass/utils/_common.scss */
+/* line 217, ../sass/utils/_common.scss */
 .form__item input[type="text"], .modal-form__item input[type="text"], .doctor-form__item input[type="text"], .info-clinic__item input[type="text"], .appointment-form__item input[type="text"], .form__item input[type="password"], .modal-form__item input[type="password"], .doctor-form__item input[type="password"], .info-clinic__item input[type="password"], .appointment-form__item input[type="password"] {
   width: 315px;
   max-height: 33px;
 }
-/* line 217, ../sass/utils/_common.scss */
+/* line 222, ../sass/utils/_common.scss */
 .form__item textarea, .modal-form__item textarea, .doctor-form__item textarea, .info-clinic__item textarea, .appointment-form__item textarea {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -935,18 +934,18 @@ input[type="radio"] {
   width: 100%;
   min-height: 100px;
 }
-/* line 222, ../sass/utils/_common.scss */
+/* line 227, ../sass/utils/_common.scss */
 .form__item sup, .modal-form__item sup, .doctor-form__item sup, .info-clinic__item sup, .appointment-form__item sup {
   top: -5px;
   color: #EE1D24;
 }
-/* line 229, ../sass/utils/_common.scss */
+/* line 234, ../sass/utils/_common.scss */
 .form__item input[type="checkbox"] + label, .modal-form__item input[type="checkbox"] + label, .doctor-form__item input[type="checkbox"] + label, .info-clinic__item input[type="checkbox"] + label, .appointment-form__item input[type="checkbox"] + label, .form__item input[type="radio"] + label, .modal-form__item input[type="radio"] + label, .doctor-form__item input[type="radio"] + label, .info-clinic__item input[type="radio"] + label, .appointment-form__item input[type="radio"] + label {
   position: relative;
   padding-right: 25px;
   cursor: pointer;
 }
-/* line 234, ../sass/utils/_common.scss */
+/* line 239, ../sass/utils/_common.scss */
 .form__item input[type="checkbox"] + label:before, .modal-form__item input[type="checkbox"] + label:before, .doctor-form__item input[type="checkbox"] + label:before, .info-clinic__item input[type="checkbox"] + label:before, .appointment-form__item input[type="checkbox"] + label:before, .form__item input[type="radio"] + label:before, .modal-form__item input[type="radio"] + label:before, .doctor-form__item input[type="radio"] + label:before, .info-clinic__item input[type="radio"] + label:before, .appointment-form__item input[type="radio"] + label:before {
   top: 9px;
   right: 0;
@@ -954,7 +953,7 @@ input[type="radio"] {
   height: 15px;
   box-shadow: inset 0 0 0 1px #2BB673;
 }
-/* line 243, ../sass/utils/_common.scss */
+/* line 248, ../sass/utils/_common.scss */
 .form__item input[type="checkbox"]:checked + label:after, .modal-form__item input[type="checkbox"]:checked + label:after, .doctor-form__item input[type="checkbox"]:checked + label:after, .info-clinic__item input[type="checkbox"]:checked + label:after, .appointment-form__item input[type="checkbox"]:checked + label:after, .form__item input[type="radio"]:checked + label:after, .modal-form__item input[type="radio"]:checked + label:after, .doctor-form__item input[type="radio"]:checked + label:after, .info-clinic__item input[type="radio"]:checked + label:after, .appointment-form__item input[type="radio"]:checked + label:after {
   top: 13px;
   right: 4px;
@@ -962,28 +961,28 @@ input[type="radio"] {
   height: 7px;
   background: #2BB673;
 }
-/* line 254, ../sass/utils/_common.scss */
+/* line 259, ../sass/utils/_common.scss */
 .form__item input[type="radio"] + label:before, .modal-form__item input[type="radio"] + label:before, .doctor-form__item input[type="radio"] + label:before, .info-clinic__item input[type="radio"] + label:before, .appointment-form__item input[type="radio"] + label:before {
   border-radius: 50%;
 }
-/* line 258, ../sass/utils/_common.scss */
+/* line 263, ../sass/utils/_common.scss */
 .form__item input[type="radio"]:checked + label:after, .modal-form__item input[type="radio"]:checked + label:after, .doctor-form__item input[type="radio"]:checked + label:after, .info-clinic__item input[type="radio"]:checked + label:after, .appointment-form__item input[type="radio"]:checked + label:after {
   border-radius: 50%;
 }
-/* line 264, ../sass/utils/_common.scss */
+/* line 269, ../sass/utils/_common.scss */
 .form__item .tip:hover, .modal-form__item .tip:hover, .doctor-form__item .tip:hover, .info-clinic__item .tip:hover, .appointment-form__item .tip:hover {
   outline: none;
 }
-/* line 266, ../sass/utils/_common.scss */
+/* line 271, ../sass/utils/_common.scss */
 .form__item .tip:hover i, .modal-form__item .tip:hover i, .doctor-form__item .tip:hover i, .info-clinic__item .tip:hover i, .appointment-form__item .tip:hover i {
   color: #2BB673;
 }
-/* line 269, ../sass/utils/_common.scss */
+/* line 274, ../sass/utils/_common.scss */
 .form__item .tip:hover .tip__text, .modal-form__item .tip:hover .tip__text, .doctor-form__item .tip:hover .tip__text, .info-clinic__item .tip:hover .tip__text, .appointment-form__item .tip:hover .tip__text {
   display: block;
 }
 
-/* line 279, ../sass/utils/_common.scss */
+/* line 284, ../sass/utils/_common.scss */
 .invalid-input input[type="text"], .invalid-input input[type="password"], .invalid-input .Select {
   color: #EE1D24;
   box-shadow: inset 0 0 0 1px #EE1D24;
@@ -996,42 +995,42 @@ input[type="radio"] {
 .invalid-input input[type="text"]:active, .invalid-input input[type="password"]:active, .invalid-input .Select:active {
   color: #acdde0;
 }
-/* line 283, ../sass/utils/_common.scss */
+/* line 288, ../sass/utils/_common.scss */
 .invalid-input input[type="text"]:hover, .invalid-input input[type="password"]:hover, .invalid-input .Select:hover {
   box-shadow: inset 0 0 0 2px #EE1D24;
 }
-/* line 286, ../sass/utils/_common.scss */
+/* line 291, ../sass/utils/_common.scss */
 .invalid-input input[type="text"]:focus, .invalid-input input[type="password"]:focus, .invalid-input .Select:focus {
   color: #EE1D24;
   box-shadow: inset 0 0 0 2px #EE1D24;
 }
-/* line 292, ../sass/utils/_common.scss */
+/* line 297, ../sass/utils/_common.scss */
 .invalid-input .Select input {
   box-shadow: inset 0 1px 0 0 #EE1D24, inset 0 -1px 0 0 #EE1D24;
 }
-/* line 297, ../sass/utils/_common.scss */
+/* line 302, ../sass/utils/_common.scss */
 .invalid-input .Select:hover .Select-input > input {
   box-shadow: inset 0 2px 0 0 #EE1D24, inset 0 -2px 0 0 #EE1D24;
 }
-/* line 303, ../sass/utils/_common.scss */
+/* line 308, ../sass/utils/_common.scss */
 .invalid-input.calendar {
   box-shadow: inset 0 0 0 1px #EE1D24;
 }
 
-/* line 310, ../sass/utils/_common.scss */
+/* line 315, ../sass/utils/_common.scss */
 .upload-image i {
   margin-right: 2px;
 }
-/* line 313, ../sass/utils/_common.scss */
+/* line 318, ../sass/utils/_common.scss */
 .upload-image input[type="file"] {
   display: none;
 }
-/* line 319, ../sass/utils/_common.scss */
+/* line 324, ../sass/utils/_common.scss */
 .upload-image label {
   text-decoration: underline;
   margin-right: 65px;
 }
-/* line 323, ../sass/utils/_common.scss */
+/* line 328, ../sass/utils/_common.scss */
 .upload-image__file-name {
   font-weight: 300;
   font-size: 14px;
@@ -1039,11 +1038,11 @@ input[type="radio"] {
   cursor: default;
 }
 
-/* line 329, ../sass/utils/_common.scss */
+/* line 334, ../sass/utils/_common.scss */
 .tip {
   position: relative;
 }
-/* line 331, ../sass/utils/_common.scss */
+/* line 336, ../sass/utils/_common.scss */
 .tip i {
   position: relative;
   z-index: 110;
@@ -1051,11 +1050,11 @@ input[type="radio"] {
   cursor: pointer;
   margin-left: 5px;
 }
-/* line 337, ../sass/utils/_common.scss */
+/* line 342, ../sass/utils/_common.scss */
 .tip i:hover {
   color: #2BB673;
 }
-/* line 341, ../sass/utils/_common.scss */
+/* line 346, ../sass/utils/_common.scss */
 .tip__text {
   display: none;
   position: absolute;
@@ -1071,20 +1070,20 @@ input[type="radio"] {
   font-size: 13px;
   color: #6D6E71;
 }
-/* line 355, ../sass/utils/_common.scss */
+/* line 360, ../sass/utils/_common.scss */
 .tip:focus {
   outline: none;
 }
-/* line 357, ../sass/utils/_common.scss */
+/* line 362, ../sass/utils/_common.scss */
 .tip:focus i {
   color: #2BB673;
 }
-/* line 360, ../sass/utils/_common.scss */
+/* line 365, ../sass/utils/_common.scss */
 .tip:focus .tip__text {
   display: block;
 }
 
-/* line 367, ../sass/utils/_common.scss */
+/* line 372, ../sass/utils/_common.scss */
 .full-width input,
 .full-width textarea {
   -webkit-flex-grow: 1;
@@ -1095,7 +1094,7 @@ input[type="radio"] {
   width: 100%;
 }
 
-/* line 375, ../sass/utils/_common.scss */
+/* line 380, ../sass/utils/_common.scss */
 .header-form {
   font-weight: 500;
   font-size: 20px;
@@ -1103,8 +1102,12 @@ input[type="radio"] {
   text-transform: uppercase;
   margin-bottom: 10px;
 }
+/* line 384, ../sass/utils/_common.scss */
+.header-form--lower {
+  text-transform: lowercase;
+}
 
-/* line 381, ../sass/utils/_common.scss */
+/* line 389, ../sass/utils/_common.scss */
 .terms {
   position: absolute;
   bottom: 0;
@@ -1122,32 +1125,32 @@ input[type="radio"] {
   color: #acdde0;
 }
 
-/* line 389, ../sass/utils/_common.scss */
+/* line 397, ../sass/utils/_common.scss */
 #footer-container {
   width: 100%;
   color: white;
 }
-/* line 395, ../sass/utils/_common.scss */
+/* line 403, ../sass/utils/_common.scss */
 #footer-container .logo {
   display: block;
   width: 95px;
   height: 21px;
   margin: 20px auto;
 }
-/* line 401, ../sass/utils/_common.scss */
+/* line 409, ../sass/utils/_common.scss */
 #footer-container > div {
   background-color: #D1ECEE;
   height: 30px;
   line-height: 30px;
 }
-/* line 409, ../sass/utils/_common.scss */
+/* line 417, ../sass/utils/_common.scss */
 #footer-container > div.links {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   text-align: center;
 }
-/* line 412, ../sass/utils/_common.scss */
+/* line 420, ../sass/utils/_common.scss */
 #footer-container > div.links a {
   font-weight: 300;
   font-size: 12px;
@@ -1155,15 +1158,15 @@ input[type="radio"] {
   text-decoration: none;
   margin: 0 10px;
 }
-/* line 418, ../sass/utils/_common.scss */
+/* line 426, ../sass/utils/_common.scss */
 #footer-container > div.socials {
   text-align: center;
 }
-/* line 420, ../sass/utils/_common.scss */
+/* line 428, ../sass/utils/_common.scss */
 #footer-container > div.socials a {
   margin: 0 10px;
 }
-/* line 424, ../sass/utils/_common.scss */
+/* line 432, ../sass/utils/_common.scss */
 #footer-container > div.copyright {
   font-weight: 300;
   font-size: 12px;
@@ -1171,13 +1174,13 @@ input[type="radio"] {
   text-align: center;
 }
 
-/* line 430, ../sass/utils/_common.scss */
+/* line 438, ../sass/utils/_common.scss */
 #search {
   width: 100%;
   height: 230px;
   background-image: url("../images/main_bg.png");
 }
-/* line 434, ../sass/utils/_common.scss */
+/* line 442, ../sass/utils/_common.scss */
 #search #search-container {
   width: 850px;
   height: 100%;
@@ -1186,7 +1189,7 @@ input[type="radio"] {
   position: relative;
   padding-top: 1px;
 }
-/* line 444, ../sass/utils/_common.scss */
+/* line 452, ../sass/utils/_common.scss */
 #search #search-container .promocoes {
   width: 120px;
   height: 25px;
@@ -1202,7 +1205,7 @@ input[type="radio"] {
   top: 0;
   right: 0;
 }
-/* line 463, ../sass/utils/_common.scss */
+/* line 471, ../sass/utils/_common.scss */
 #search #search-container .buttons a {
   display: block;
   height: 30px;
@@ -1212,64 +1215,64 @@ input[type="radio"] {
   text-align: center;
   cursor: default;
 }
-/* line 472, ../sass/utils/_common.scss */
+/* line 480, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first {
   width: 94px;
   background: url("../images/search-button-first.svg");
   color: #2BB673;
 }
-/* line 476, ../sass/utils/_common.scss */
+/* line 484, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first.current {
   background: url("../images/search-button-first-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 482, ../sass/utils/_common.scss */
+/* line 490, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other {
   width: 111px;
   background: url("../images/search-button-other.svg");
   color: #2BB673;
   margin-left: -21px;
 }
-/* line 487, ../sass/utils/_common.scss */
+/* line 495, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other.current {
   background: url("../images/search-button-other-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 493, ../sass/utils/_common.scss */
+/* line 501, ../sass/utils/_common.scss */
 #search #search-container .buttons span {
   font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
   color: #006737;
   line-height: 30px;
   margin: 0 20px;
 }
-/* line 499, ../sass/utils/_common.scss */
+/* line 507, ../sass/utils/_common.scss */
 #search #search-container .buttons img {
   margin-right: 3px;
   margin-top: 12px;
   width: 7px;
   height: 8px;
 }
-/* line 506, ../sass/utils/_common.scss */
+/* line 514, ../sass/utils/_common.scss */
 #search #search-container #search-bar {
   height: 50px;
   border: 1px solid #2BB673;
   background-color: white;
 }
-/* line 510, ../sass/utils/_common.scss */
+/* line 518, ../sass/utils/_common.scss */
 #search #search-container #search-bar .specs {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 515, ../sass/utils/_common.scss */
+/* line 523, ../sass/utils/_common.scss */
 #search #search-container #search-bar .location {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 520, ../sass/utils/_common.scss */
+/* line 528, ../sass/utils/_common.scss */
 #search #search-container #search-bar .pesquisar {
   font-weight: 500;
   font-size: 14px;
@@ -1284,15 +1287,15 @@ input[type="radio"] {
   margin-top: 11px;
 }
 
-/* line 540, ../sass/utils/_common.scss */
+/* line 548, ../sass/utils/_common.scss */
 .rating-stars {
   width: 400px;
 }
-/* line 545, ../sass/utils/_common.scss */
+/* line 553, ../sass/utils/_common.scss */
 .rating-stars > input {
   display: none;
 }
-/* line 548, ../sass/utils/_common.scss */
+/* line 556, ../sass/utils/_common.scss */
 .rating-stars > label {
   display: block;
   width: 38px;
@@ -1301,27 +1304,27 @@ input[type="radio"] {
   background: url("../images/star-on.svg") no-repeat center center !important;
   cursor: pointer;
 }
-/* line 556, ../sass/utils/_common.scss */
+/* line 564, ../sass/utils/_common.scss */
 .rating-stars > input:checked ~ label {
   background-image: url("../images/star-off.svg") !important;
 }
-/* line 559, ../sass/utils/_common.scss */
+/* line 567, ../sass/utils/_common.scss */
 .rating-stars > input:checked + label {
   background-image: url("../images/star-on.svg") !important;
 }
 
-/* line 563, ../sass/utils/_common.scss */
+/* line 571, ../sass/utils/_common.scss */
 button {
   cursor: pointer;
 }
 
-/* line 567, ../sass/utils/_common.scss */
+/* line 575, ../sass/utils/_common.scss */
 input,
 textarea {
   display: block;
 }
 
-/* line 571, ../sass/utils/_common.scss */
+/* line 579, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"],
 textarea {
@@ -1331,27 +1334,27 @@ textarea {
   font-size: 13px;
   color: #6D6E71;
 }
-/* line 579, ../sass/utils/_common.scss */
+/* line 587, ../sass/utils/_common.scss */
 input[type="password"]:hover,
 input[type="text"]:hover,
 textarea:hover {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
-/* line 582, ../sass/utils/_common.scss */
+/* line 590, ../sass/utils/_common.scss */
 input[type="password"]:focus,
 input[type="text"]:focus,
 textarea:focus {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
 
-/* line 586, ../sass/utils/_common.scss */
+/* line 594, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"] {
   line-height: 33px;
   text-align: center;
 }
 
-/* line 591, ../sass/utils/_common.scss */
+/* line 599, ../sass/utils/_common.scss */
 textarea {
   resize: vertical;
   margin: 0;
@@ -1359,7 +1362,7 @@ textarea {
   line-height: 1.5;
 }
 
-/* line 597, ../sass/utils/_common.scss */
+/* line 605, ../sass/utils/_common.scss */
 img.photo_circular {
   width: 130px;
   height: 130px;
@@ -1367,7 +1370,7 @@ img.photo_circular {
   border: 1px solid #006737;
 }
 
-/* line 603, ../sass/utils/_common.scss */
+/* line 611, ../sass/utils/_common.scss */
 img.photo_small {
   width: 70px;
   height: 70px;
@@ -1416,11 +1419,11 @@ img.photo_small {
 .Select-clear-zone {
   width: 15px;
 }
-/* line 88, ../sass/components/_selectboxes.scss */
+/* line 87, ../sass/components/_selectboxes.scss */
 .Select-clear-zone:hover:before {
   color: #EE1D24;
 }
-/* line 91, ../sass/components/_selectboxes.scss */
+/* line 90, ../sass/components/_selectboxes.scss */
 .Select-clear-zone:before {
   font-family: "FontAwesome";
   content: "";
@@ -1433,11 +1436,11 @@ img.photo_small {
   top: 10px;
   left: 0;
 }
-/* line 101, ../sass/components/_selectboxes.scss */
+/* line 100, ../sass/components/_selectboxes.scss */
 .Select-clear {
   display: none;
 }
-/* line 112, ../sass/components/_selectboxes.scss */
+/* line 111, ../sass/components/_selectboxes.scss */
 .Select-arrow {
   display: block;
   width: 0;
@@ -1446,7 +1449,7 @@ img.photo_small {
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
 }
-/* line 123, ../sass/components/_selectboxes.scss */
+/* line 122, ../sass/components/_selectboxes.scss */
 .Select-menu-outer {
   position: absolute;
   margin-top: -1px;
@@ -1457,37 +1460,37 @@ img.photo_small {
   border-top: 1px solid #D1ECEE;
   background: #FFF;
 }
-/* line 134, ../sass/components/_selectboxes.scss */
+/* line 133, ../sass/components/_selectboxes.scss */
 .Select-menu {
   max-height: 300px;
   overflow-y: auto;
 }
-/* line 139, ../sass/components/_selectboxes.scss */
+/* line 138, ../sass/components/_selectboxes.scss */
 .Select-noresults, .Select-option, form .Select-search-prompt {
   color: #6D6E71;
   line-height: 33px;
   padding-left: 10px;
 }
-/* line 146, ../sass/components/_selectboxes.scss */
+/* line 145, ../sass/components/_selectboxes.scss */
 .Select-option, form .Select-search-prompt {
   cursor: pointer;
 }
-/* line 148, ../sass/components/_selectboxes.scss */
+/* line 147, ../sass/components/_selectboxes.scss */
 .Select-option.is-selected, form .is-selected.Select-search-prompt {
   color: #2BB673;
 }
-/* line 151, ../sass/components/_selectboxes.scss */
+/* line 150, ../sass/components/_selectboxes.scss */
 .Select-option.is-focused, form .is-focused.Select-search-prompt {
   background-color: #2BB673;
   color: #FFF;
 }
-/* line 161, ../sass/components/_selectboxes.scss */
+/* line 160, ../sass/components/_selectboxes.scss */
 .Select-noresults {
   color: #adafb1;
   cursor: default;
 }
 
-/* line 198, ../sass/components/_selectboxes.scss */
+/* line 197, ../sass/components/_selectboxes.scss */
 .has-value.is-pseudo-focused .Select-input {
   opacity: 0;
 }
@@ -1986,9 +1989,10 @@ form .Select:hover .Select-input > input {
 /* line 3, ../sass/components/_react-datetime.scss */
 .rdt {
   position: relative;
+  color: #006737;
 }
 
-/* line 7, ../sass/components/_react-datetime.scss */
+/* line 8, ../sass/components/_react-datetime.scss */
 .rdtPicker {
   display: none;
   position: absolute;
@@ -2001,55 +2005,55 @@ form .Select:hover .Select-input > input {
   border: 1px solid #f9f9f9;
 }
 
-/* line 19, ../sass/components/_react-datetime.scss */
+/* line 20, ../sass/components/_react-datetime.scss */
 .rdtOpen .rdtPicker {
   display: block;
 }
 
-/* line 23, ../sass/components/_react-datetime.scss */
+/* line 24, ../sass/components/_react-datetime.scss */
 .rdtStatic .rdtPicker {
   box-shadow: none;
   position: static;
 }
 
-/* line 29, ../sass/components/_react-datetime.scss */
+/* line 30, ../sass/components/_react-datetime.scss */
 .rdtPicker .rdtTimeToggle {
   text-align: center;
   display: none;
 }
-/* line 33, ../sass/components/_react-datetime.scss */
+/* line 34, ../sass/components/_react-datetime.scss */
 .rdtPicker table {
   width: 100%;
   margin: 0;
 }
-/* line 37, ../sass/components/_react-datetime.scss */
+/* line 38, ../sass/components/_react-datetime.scss */
 .rdtPicker td, .rdtPicker th {
   text-align: center;
   height: 28px;
 }
-/* line 41, ../sass/components/_react-datetime.scss */
+/* line 42, ../sass/components/_react-datetime.scss */
 .rdtPicker td {
   cursor: pointer;
 }
-/* line 43, ../sass/components/_react-datetime.scss */
+/* line 44, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {
   background: #eeeeee;
   cursor: pointer;
 }
-/* line 48, ../sass/components/_react-datetime.scss */
+/* line 49, ../sass/components/_react-datetime.scss */
 .rdtPicker .rdtTimeToggle:hover {
   background: #eeeeee;
   cursor: pointer;
 }
-/* line 53, ../sass/components/_react-datetime.scss */
+/* line 54, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtOld, .rdtPicker td.rdtNew {
   color: #999999;
 }
-/* line 56, ../sass/components/_react-datetime.scss */
+/* line 57, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtToday {
   position: relative;
 }
-/* line 58, ../sass/components/_react-datetime.scss */
+/* line 59, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtToday:before {
   content: '';
   display: inline-block;
@@ -2060,70 +2064,70 @@ form .Select:hover .Select-input > input {
   bottom: 4px;
   right: 4px;
 }
-/* line 70, ../sass/components/_react-datetime.scss */
+/* line 71, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtActive {
   background-color: #2BB673;
   color: #fff;
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
 }
-/* line 74, ../sass/components/_react-datetime.scss */
+/* line 75, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtActive:hover {
   background-color: #2BB673;
   color: #fff;
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
 }
-/* line 79, ../sass/components/_react-datetime.scss */
+/* line 80, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtActive.rdtToday:before {
   border-bottom-color: #fff;
 }
-/* line 83, ../sass/components/_react-datetime.scss */
+/* line 84, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtDisabled {
   background: none;
   color: #999999;
   cursor: not-allowed;
 }
-/* line 87, ../sass/components/_react-datetime.scss */
+/* line 88, ../sass/components/_react-datetime.scss */
 .rdtPicker td.rdtDisabled:hover {
   background: none;
   color: #999999;
   cursor: not-allowed;
 }
-/* line 94, ../sass/components/_react-datetime.scss */
+/* line 95, ../sass/components/_react-datetime.scss */
 .rdtPicker td span.rdtOld {
   color: #999999;
 }
-/* line 97, ../sass/components/_react-datetime.scss */
+/* line 98, ../sass/components/_react-datetime.scss */
 .rdtPicker td span.rdtDisabled {
   background: none;
   color: #999999;
   cursor: not-allowed;
 }
-/* line 101, ../sass/components/_react-datetime.scss */
+/* line 102, ../sass/components/_react-datetime.scss */
 .rdtPicker td span.rdtDisabled:hover {
   background: none;
   color: #999999;
   cursor: not-allowed;
 }
-/* line 109, ../sass/components/_react-datetime.scss */
+/* line 110, ../sass/components/_react-datetime.scss */
 .rdtPicker th {
   border-bottom: 1px solid #f9f9f9;
 }
-/* line 112, ../sass/components/_react-datetime.scss */
+/* line 113, ../sass/components/_react-datetime.scss */
 .rdtPicker .dow {
   width: 14.2857%;
   border-bottom: none;
 }
-/* line 117, ../sass/components/_react-datetime.scss */
+/* line 118, ../sass/components/_react-datetime.scss */
 .rdtPicker th.rdtSwitch {
   width: 100px;
 }
-/* line 120, ../sass/components/_react-datetime.scss */
+/* line 121, ../sass/components/_react-datetime.scss */
 .rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {
   font-size: 21px;
   vertical-align: top;
 }
 
-/* line 127, ../sass/components/_react-datetime.scss */
+/* line 128, ../sass/components/_react-datetime.scss */
 .rdtPrev span, .rdtNext span {
   display: block;
   -webkit-touch-callout: none;
@@ -2139,78 +2143,78 @@ form .Select:hover .Select-input > input {
   user-select: none;
 }
 
-/* line 143, ../sass/components/_react-datetime.scss */
+/* line 144, ../sass/components/_react-datetime.scss */
 .rdtPicker th.rdtDisabled {
   background: none;
   color: #999999;
   cursor: not-allowed;
 }
-/* line 147, ../sass/components/_react-datetime.scss */
+/* line 148, ../sass/components/_react-datetime.scss */
 .rdtPicker th.rdtDisabled:hover {
   background: none;
   color: #999999;
   cursor: not-allowed;
 }
-/* line 153, ../sass/components/_react-datetime.scss */
+/* line 154, ../sass/components/_react-datetime.scss */
 .rdtPicker thead tr:first-child th {
   cursor: pointer;
 }
-/* line 155, ../sass/components/_react-datetime.scss */
+/* line 156, ../sass/components/_react-datetime.scss */
 .rdtPicker thead tr:first-child th:hover {
   background: #eeeeee;
 }
-/* line 159, ../sass/components/_react-datetime.scss */
+/* line 160, ../sass/components/_react-datetime.scss */
 .rdtPicker tfoot {
   border-top: 1px solid #f9f9f9;
 }
-/* line 162, ../sass/components/_react-datetime.scss */
+/* line 163, ../sass/components/_react-datetime.scss */
 .rdtPicker button {
   border: none;
   background: none;
   cursor: pointer;
 }
-/* line 166, ../sass/components/_react-datetime.scss */
+/* line 167, ../sass/components/_react-datetime.scss */
 .rdtPicker button:hover {
   background-color: #eee;
 }
-/* line 170, ../sass/components/_react-datetime.scss */
+/* line 171, ../sass/components/_react-datetime.scss */
 .rdtPicker thead button {
   width: 100%;
   height: 100%;
 }
 
-/* line 177, ../sass/components/_react-datetime.scss */
+/* line 178, ../sass/components/_react-datetime.scss */
 td.rdtMonth, td.rdtYear {
   height: 50px;
   width: 25%;
   cursor: pointer;
 }
-/* line 182, ../sass/components/_react-datetime.scss */
+/* line 183, ../sass/components/_react-datetime.scss */
 td.rdtMonth:hover, td.rdtYear:hover {
   background: #eee;
 }
 
-/* line 187, ../sass/components/_react-datetime.scss */
+/* line 188, ../sass/components/_react-datetime.scss */
 .rdtCounters {
   display: inline-block;
 }
-/* line 189, ../sass/components/_react-datetime.scss */
+/* line 190, ../sass/components/_react-datetime.scss */
 .rdtCounters > div {
   float: left;
 }
 
-/* line 194, ../sass/components/_react-datetime.scss */
+/* line 195, ../sass/components/_react-datetime.scss */
 .rdtCounter {
   height: 100px;
   width: 40px;
 }
 
-/* line 199, ../sass/components/_react-datetime.scss */
+/* line 200, ../sass/components/_react-datetime.scss */
 .rdtCounterSeparator {
   line-height: 100px;
 }
 
-/* line 204, ../sass/components/_react-datetime.scss */
+/* line 205, ../sass/components/_react-datetime.scss */
 .rdtCounter .rdtBtn {
   height: 40%;
   line-height: 40px;
@@ -2228,30 +2232,30 @@ td.rdtMonth:hover, td.rdtYear:hover {
   /* Internet Explorer/Edge */
   user-select: none;
 }
-/* line 220, ../sass/components/_react-datetime.scss */
+/* line 221, ../sass/components/_react-datetime.scss */
 .rdtCounter .rdtBtn:hover {
   background: #eee;
 }
-/* line 224, ../sass/components/_react-datetime.scss */
+/* line 225, ../sass/components/_react-datetime.scss */
 .rdtCounter .rdtCount {
   height: 20%;
   font-size: 1.2em;
 }
 
-/* line 230, ../sass/components/_react-datetime.scss */
+/* line 231, ../sass/components/_react-datetime.scss */
 .rdtMilli {
   vertical-align: middle;
   padding-left: 8px;
   width: 48px;
 }
-/* line 234, ../sass/components/_react-datetime.scss */
+/* line 235, ../sass/components/_react-datetime.scss */
 .rdtMilli input {
   width: 100%;
   font-size: 1.2em;
   margin-top: 37px;
 }
 
-/* line 241, ../sass/components/_react-datetime.scss */
+/* line 242, ../sass/components/_react-datetime.scss */
 .rdtDayPart {
   margin-top: 43px;
 }
@@ -5903,11 +5907,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
 .appointment-form fieldset {
   margin-bottom: 10px;
 }
-/* line 40, ../sass/pages/_admin-appointments.scss */
-.appointment-form__title span {
-  text-transform: lowercase;
-}
-/* line 48, ../sass/pages/_admin-appointments.scss */
+/* line 43, ../sass/pages/_admin-appointments.scss */
 .appointment-form-block {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -5915,17 +5915,21 @@ td.rdtMonth:hover, td.rdtYear:hover {
   -ms-flex-positive: 1;
   flex-grow: 1;
 }
-/* line 50, ../sass/pages/_admin-appointments.scss */
+/* line 45, ../sass/pages/_admin-appointments.scss */
 .appointment-form-block-left {
   margin-right: 20px;
 }
-/* line 54, ../sass/pages/_admin-appointments.scss */
+/* line 49, ../sass/pages/_admin-appointments.scss */
 .appointment-form-block-right input[type="text"] {
   max-width: 205px;
 }
-/* line 59, ../sass/pages/_admin-appointments.scss */
+/* line 54, ../sass/pages/_admin-appointments.scss */
 .appointment-form-block .calendar {
   margin-left: auto;
+}
+/* line 58, ../sass/pages/_admin-appointments.scss */
+.appointment-form-block .calendar-times__time .status {
+  cursor: pointer;
 }
 /* line 66, ../sass/pages/_admin-appointments.scss */
 .appointment-form__item .date-block {
@@ -5969,32 +5973,25 @@ td.rdtMonth:hover, td.rdtYear:hover {
 
 /* line 101, ../sass/pages/_admin-appointments.scss */
 .consult {
-  position: relative;
   line-height: 2;
 }
-/* line 106, ../sass/pages/_admin-appointments.scss */
+/* line 105, ../sass/pages/_admin-appointments.scss */
 .consult-block {
   flex-grow: 1;
 }
-/* line 109, ../sass/pages/_admin-appointments.scss */
+/* line 108, ../sass/pages/_admin-appointments.scss */
 .consult-block__number {
   width: 25px;
 }
-/* line 113, ../sass/pages/_admin-appointments.scss */
+/* line 112, ../sass/pages/_admin-appointments.scss */
 .consult__item {
   font-weight: 500;
   font-size: 16px;
   color: #006737;
 }
-/* line 117, ../sass/pages/_admin-appointments.scss */
+/* line 116, ../sass/pages/_admin-appointments.scss */
 .consult__additional {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
-}
-/* line 121, ../sass/pages/_admin-appointments.scss */
-.consult .edit, .consult .upload-image input[type="file"] + label, .upload-image .consult input[type="file"] + label {
-  position: absolute;
-  right: 0;
-  bottom: 0;
 }

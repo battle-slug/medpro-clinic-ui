@@ -1,19 +1,19 @@
-// Миксины
+// Mixins
 
-// Миксин для шрифтов
+// Mixin for font
 @mixin font($weight, $size) {
   font-weight: $weight;
   font-size: $size;
 }
 
-// Миксин для шрифтов, когда еще нужен цвет
+// Mixin for font and color
 @mixin font-color($weight, $size, $color) {
   font-weight: $weight;
   font-size: $size;
 	color: $color;
 }
 
-// Миксин для иконочного шрифта, который вставляется в css, но не в разметку
+// Mixin for icon fonts, when it inserts in CSS
 @mixin pseudo-icon($code) {
 	font-family: "FontAwesome";
 	content: $code;
@@ -21,7 +21,7 @@
 	position: absolute;
 }
 
-// Защита от переполнения текстовым контентом
+// Overflow protection
 @mixin overflow($max-width) {
 	max-width: $max-width;
 	overflow: hidden;
@@ -46,7 +46,7 @@
 	display: block;
 	position: absolute;
 }
-// Унаследовать для инлайн-блоков
+// Inheritance for inline-blocks
 .mixin-inline-block {
 	display: inline-block;
 	vertical-align: baseline;

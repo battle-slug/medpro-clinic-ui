@@ -84,7 +84,6 @@
 	&-clear-zone {
 		// @include animation( Select-animation-fadeIn 200ms );
 		width: 15px; //Experiment
-		// top: 10px; //Experiment
 		&:hover:before {
 			color: $red;
 		}

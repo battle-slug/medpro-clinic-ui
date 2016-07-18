@@ -141,14 +141,19 @@ body {
 .cancel {
 	@extend .mixin-inline-block;
 	margin-bottom: 10px;
-	@include font-color($font-medium, $font-16, $dark-grey-edit);
-	@include hover-active-text($red);
+	padding: 5px 10px; //Experiment
+	border-radius: 3px; //Experiment
+	background: $red;
+	@include font-color($font-medium, $font-16, $white);
 	text-decoration: none;
-	span {
-		text-decoration: underline;
+	i {
+		margin-right: 3px;
+	}
+	&:hover, &:active {
+		background: $dark-red;
 	}
 }
-// Looks like something similar to clearfix
+// Looks like something similar to clearfix method
 .break {
 	height: 0;
 	clear: both;
@@ -376,6 +381,9 @@ body {
 	@include font-color($font-medium, $font-20, $grey);
 	text-transform: uppercase;
 	margin-bottom: 10px;
+	&--lower {
+		text-transform: lowercase;
+	}
 }
 // Terms link
 .terms {
