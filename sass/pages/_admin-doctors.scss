@@ -127,8 +127,7 @@
 			line-height: 3;
 		}
 		&-day,
-		&-labels,
-		&-time {
+		&-labels, &-time__line {
 			@include display-flex;
 			@include align-items(center);
 		}
@@ -144,16 +143,19 @@
 			}
 		}
 		&-time {
-			text-align: center;
-			font-size: 9px;
-			line-height: 25px;
-			height: 25px;
-			div:not(:first-child) {
-				@extend .brd-bottom;
-			}
-			&.no-border {
+			&__line {
+				text-align: center;
+				font-size: 9px;
+				line-height: 25px;
+				height: 25px;
 				div:not(:first-child) {
-					box-shadow: none;
+					@extend .brd-bottom;
+				}
+				// Delete the green line in the last time line
+				&:last-of-type {
+					div {
+						box-shadow: none;
+					}
 				}
 			}
 		}

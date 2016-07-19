@@ -1,5 +1,6 @@
 .vacation {
   width: 50%;
+  padding-bottom: 10px; //Experiment
   &.schedule {
     &:before {
       width: 95%;
@@ -21,14 +22,17 @@
       }
     }
     &-time {
-      div {
-        @extend .brd-bottom;
-      }
-      &.no-border {
-        div {
-          box-shadow: none;
-        }
-      }
+      &__line {
+				div {
+					@extend .brd-bottom;
+				}
+				// Delete the green line in the last time line
+				&:last-of-type {
+					div {
+						box-shadow: none;
+					}
+				}
+			}
     }
   }
   .rdtPicker {

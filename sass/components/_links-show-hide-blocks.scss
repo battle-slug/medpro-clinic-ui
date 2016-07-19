@@ -25,6 +25,9 @@
 				content: "Mostrar hórario";
 			}
 		}
+		&:hover {
+			color: $green;
+		}
 	}
 	&-input {
 		display: none;
