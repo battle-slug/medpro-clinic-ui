@@ -126,8 +126,8 @@ var ExistingAppointmentContainer = React.createClass({
             this.props.dispatch(setEditAppointmentFlag(-1));
             this.props.dispatch(setEditAppointment(EMPTY_EDIT_APPOINTMENT));
         } else {
-            //this.props.dispatch(setEditAppointmentFlag(this.props.data.id));
-            this.getAppointmentDetails();
+            this.props.dispatch(setEditAppointmentFlag(this.props.data.id));
+            //this.getAppointmentDetails();
         }
     },
 
