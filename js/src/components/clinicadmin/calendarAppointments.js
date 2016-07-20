@@ -16,9 +16,7 @@ var LeftArrowEmpty = React.createClass({
 
 var Calendar = React.createClass({
     getInitialState: function () {
-        return {
-
-        };
+        return {};
     },
 
     render: function () {
@@ -30,7 +28,7 @@ var Calendar = React.createClass({
             leftArr = <LeftArrowEmpty />
         }
 
-        return <div className="calendar">
+        return <div className={this.props.invalidInput?'calendar invalid-input':'calendar'}>
             <div className="calendar__title">o seu calendário terá este aspeto</div>
             <div className="calendar-month">
                 {leftArr}
@@ -61,7 +59,8 @@ var Calendar = React.createClass({
             monthIndex = date.month(),
             count = 0;
         while (!done) {
-            weeks.push(<Week key={date.toString()} date={date.clone()} month={this.props.month} selectDate={this.props.selectDate}
+            weeks.push(<Week key={date.toString()} date={date.clone()} month={this.props.month}
+                             selectDate={this.props.selectDate}
                              selectedDate={this.props.selectedDate} schedule={this.props.schedule}/>);
             date.add(1, "w");
             done = count++ > 2 && monthIndex !== date.month();
@@ -98,11 +97,16 @@ var Times = React.createClass({
         var selectedTime = this.props.selectedTime;
         console.log('selectedTime', selectedTime);
         var hourNodes = this.props.hours.map(function (hour) {
-            return (
-                <div key={hour.text} className={selectedTime==hour.start? 'calendar-times__time chosen':'calendar-times__time'} onClick={selectTime.bind(null, hour)}>
-                    <div className="status"></div>
+            return (hour.busy ? <div key={hour.text} className='calendar-times__time'>
+                    <div className="status busy"></div>
                     <div className="period">{hour.text}</div>
-                </div>
+                </div> :
+                    <div key={hour.text}
+                         className='calendar-times__time'
+                         onClick={selectTime.bind(null, hour)}>
+                        <div className={selectedTime==hour.start? 'status chosen':'status'}></div>
+                        <div className="period">{hour.text}</div>
+                    </div>
             );
         });
 

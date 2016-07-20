@@ -29,7 +29,6 @@ export function mapStateToProps(state) {
         showAddAppointmentFlag: state.showAddAppointmentFlag,
         appointments: state.appointments,
         appointmentsFilter: state.appointmentsFilter,
-        myAppointments: state.myAppointments,
         newAppointment: state.newAppointment,
         editAppointment: state.editAppointment,
         editAppointmentFlag: state.editAppointmentFlag,

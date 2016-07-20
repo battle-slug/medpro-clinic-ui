@@ -12,7 +12,7 @@ import MyDoctors from './components/clinicadmin/myDoctorsPage.js';
 import MyInfo from './components/clinicadmin/myInfo.js';
 import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher} from './components/clinicadmin/dispatchers.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_MYINFO, URL_MYDOCTORS} from './components/clinicadmin/constants.js'
 var createStore = require('redux').createStore;
@@ -71,9 +71,9 @@ var initialState = {
         "value": 45,
         "label": "Reumatologia"
     }, {"value": 46, "label": "Urologia"}, {"value": 47, "label": "Medicina Dentária"}],
-    optionsDoctors: [{"value": 2, "label": "2 Pereira"}, {"value": 3, "label": "3 Pereira"}, {
+    optionsDoctors: [{"value": 2, "label": "2222 Pereira"}, {"value": 3, "label": "33333 Pereira"}, {
         "value": 1,
-        "label": "1 Pereira"
+        "label": "11111 Pereira"
     }],
     newAppointment: {
         "id": null,
@@ -85,7 +85,8 @@ var initialState = {
         "cancelledByPatient": null,
         "occuredByClinic": null,
         "doctorProfileId": null,
-        "patient": {id: null}
+        "patient": {id: null},
+
     },
     editAppointment: {
         "id": null,
@@ -283,7 +284,7 @@ var initialState = {
         home: 'all',
         orderBy: 'lastname'
     },
-    tab: URL_MYDOCTORS,
+
     userInfo: {email: ""},
     clinicInfo: {
         "clinic_id": null,
@@ -317,9 +318,9 @@ var initialState = {
     },
     wrongFieldsInMyClinicInfo: {},
     wrongFieldsInMyUserInfo: {},
-    optionsIns: [{"value": 1, "label": "Insurance1"}, {"value": 2, "label": "Insurance 22"}],
+    optionsIns: [{"value": '1', "label": "Insurance1111"}, {"value": '2', "label": "Insurance 222"}],
     appointmentsFilter: {},
-    myAppointments: [{appointment_id: 1}, {appointment_id: 2}, {appointment_id: 3}]
+    appointments: [{id: 1, patient: {}}]
 };
 
 function loadSpecialitiesFromServer(callback) {
@@ -409,6 +410,24 @@ function loadMyDocsFromServer(callback1, callback2) {
     });
 }
 
+function loadMyAppointmentsFromServer(callback1) {
+
+
+    $.ajax({
+        url: "/api/myappointments",
+        dataType: 'json',
+        cache: false,
+        success: function (data) {
+
+            callback1(data);
+
+        }.bind(this),
+        error: function (xhr, status, err) {
+            console.error(this.props.url, status, err.toString());
+        }.bind(this)
+    });
+}
+
 
 window.__INITIAL_STATE__ = initialState;
 
@@ -439,6 +458,7 @@ function init() {
 
     loadSpecialitiesFromServer(specDispatcher.bind(null, store));
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store), docOptionsDispatcher.bind(null, store));
+    loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
 };
 

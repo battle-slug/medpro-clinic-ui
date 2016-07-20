@@ -44,7 +44,7 @@ var MyInfoComponent = React.createClass({
             success: function (data) {
                 var options = [];
                 for (var i = 0; i < data.length; i++) {
-                    options.push(new option(data[i].company_id, data[i].name))
+                    options.push(new option(data[i].id, data[i].name))
                 }
                 ;
                 callback(setOptionsIns(options));
@@ -123,11 +123,11 @@ var MyInfoComponent = React.createClass({
         });
     },
 
-    //componentDidMount: function () {
-    //    this.getMyInfo();
-    //    this.getInsuranceCompanies(this.props.dispatch);
-    //    this.getRegions(this.props.dispatch);
-    //},
+    componentDidMount: function () {
+        this.getMyInfo();
+        //this.getInsuranceCompanies(this.props.dispatch);
+        this.getRegions(this.props.dispatch);
+    },
 
     handleEditClick: function (event) {
         event.preventDefault();
@@ -256,7 +256,7 @@ var MyInfoEditForm = React.createClass({
             var newOption = fieldName === "specialities" ? {
                 speciality_id: tempValue,
                 specName: optionName
-            } : {company_id: tempValue, name: optionName};
+            } : {id: tempValue, name: optionName};
 
             var tempMyInfo = (JSON.parse(JSON.stringify(this.props.ClinicInfo)));
             var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo)));
@@ -318,7 +318,7 @@ var MyInfoEditForm = React.createClass({
     },
 
     deleteFromArrayById: function (array, id, mode) {
-        var fieldName = mode === "specialities" ? "speciality_id" : "company_id";
+        var fieldName = mode === "specialities" ? "speciality_id" : "id";
         var i = 0;
         while (i < array.length) {
             if (array[i][fieldName] === id) {
@@ -331,7 +331,7 @@ var MyInfoEditForm = React.createClass({
     },
 
     valueExists (array, id, mode) {
-        var fieldName = mode === "specialities" ? "speciality_id" : "company_id";
+        var fieldName = mode === "specialities" ? "speciality_id" : "id";
         for (var i = 0; i < array.length; i++) {
             if (array[i][fieldName] === id) return true
         }
@@ -342,7 +342,7 @@ var MyInfoEditForm = React.createClass({
         if (options === undefined || options === null) return;
         var deleteSelectedSpec = this.deleteSelectedOption;
         var specNodes = options.map(function (option) {
-            var id = mode === "specialities" ? option.speciality_id : option.company_id;
+            var id = mode === "specialities" ? option.speciality_id : option.id;
             var name = mode === "specialities" ? option.specName : option.name;
             return (<div className="chosen-specs__item" key={id}>
                 <span>{name}</span><span className="Select-clear-zone"

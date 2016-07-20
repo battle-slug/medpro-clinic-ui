@@ -3,29 +3,35 @@ var ReactDOM = require('react-dom');
 var Select = require('react-select');
 var moment = require('moment');
 require('moment/locale/pt');
-import Calendar from './calendarNew.js'
+import Calendar from './calendarAppointments.js'
 import{setValueToState, renderOption, renderValue} from './utils.js'
 import {EMPTY_SCHEDULE} from './constants.js'
 import {setEditAppointment, setNewAppointment, setAppointments} from './actions.js'
+import {removeBusyFromChosenDate} from './utils.js'
 
 var AppointmentEditSharedComponent = React.createClass({
 
     getInitialState: function () {
+        console.log('getInitialState', this.props);
         return {
             wrongFields: {
-                doctorProfileId: this.props.data.doctorProfileId ? false : true,
-                'patient.name': true,
-                'patient.address': true,
-                'patient.insuranceNumber': true,
-                'patient.birthDate': true,
-                'patient.phone': true,
-                'patient.email': true,
-                'time': true
+                //doctorProfileId: this.props.data.doctorProfileId ? false : true,
+                //'patient.name': true,
+                //'patient.address': true,
+                //'patient.insuranceNumber': true,
+                //'patient.birthDate': true,
+                //'patient.phone': true,
+                //'patient.email': true,
+                //'time': true
             },
-            month: moment(),
-            selectedDate: moment().startOf("day"),
-            schedule: EMPTY_SCHEDULE,
-            hours: []
+            //month: moment(),
+            //selectedDate: moment().startOf("day"),
+            //hours: [],
+            schedule: this.props.schedule,
+            month: this.props.month == undefined ? moment() : this.props.month,
+            selectedDate: this.props.selectedDate == undefined ? moment().startOf("day") : this.props.selectedDate,
+            hours: this.props.hours == undefined ? [] : this.props.hours,
+            selectedTime: this.props.selectedTime
         }
     },
 
@@ -49,7 +55,7 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     selectDate: function (day) {
-        this.setState({month: day.date, selectedDate: day.date, hours: day.hours, selectedTime: undefined});
+        this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.startTime = null;
         tempData.endTime = null;
@@ -57,8 +63,10 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     selectTime: function (hour) {
-        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-hh:mm Z");
-        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-hh:mm Z");
+        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-HH:mm Z");
+
+        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-HH:mm Z");
+
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.startTime = startDate.toDate();
         tempData.endTime = endDate.toDate();
@@ -81,19 +89,18 @@ var AppointmentEditSharedComponent = React.createClass({
             cache: false,
             success: function (data) {
                 var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
-                tempWrongFields.time = true;
-
+                //tempWrongFields.time = true;
                 this.setState({
                     schedule: data,
                     hours: this.state.selectedDate == undefined ? [] : data[this.state.selectedDate.date() - 1].spans,
                     wrongFields: tempWrongFields,
-                    selectedTime: undefined
+                    //selectedTime: undefined
                 });
 
-                var tempData = JSON.parse(JSON.stringify(this.props.data));
-                tempData.startTime = undefined;
-                tempData.endTime = undefined;
-                this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+                //var tempData = JSON.parse(JSON.stringify(this.props.data));
+                //tempData.startTime = undefined;
+                //tempData.endTime = undefined;
+                //this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
 
 
             }.bind(this),
@@ -114,32 +121,38 @@ var AppointmentEditSharedComponent = React.createClass({
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         tempData[fieldName] = value;
-        tempWrongFields[fieldName] = value === '' || value == undefined ? true : false;
-        this.setState({
+        tempWrongFields[fieldName] = value === '' || value == undefined;
+        tempWrongFields.time = fieldName === 'doctorProfileId' && value === '' ? true : tempWrongFields.time;
+        fieldName === 'doctorProfileId' ? this.setState({
+            wrongFields: tempWrongFields,
+            //selectedDate: moment().startOf("day"),
+            schedule: EMPTY_SCHEDULE,
+            hours: []
+        }) : this.setState({
             wrongFields: tempWrongFields
         });
         switch (this.props.data.id) {
             case undefined || null:
-                console.log("new app", tempData);
+
                 this.props.dispatch(setNewAppointment(tempData));
                 break;
             default:
-                console.log("edit app", tempData);
+
                 this.props.dispatch(setEditAppointment(tempData));
                 break;
         }
     },
 
     dispatchFields: function (fieldName, wrong, value) {
+        console.log('dispatchFields', this.props.data.id, fieldName, wrong, value);
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var tempFields = JSON.parse(JSON.stringify(this.props.data));
         var fieldNames = fieldName.split('.');
-        console.log("fieldNames", fieldNames);
+
         if (fieldNames.length > 1) {
-            console.log("fieldNames.length>1");
             tempFields[fieldNames[0]][fieldNames[1]] = value;
         } else {
-            console.log("fieldNames.length=1");
+
             tempFields[fieldName] = value;
         }
         tempWrongFields[fieldName] = wrong;
@@ -158,6 +171,7 @@ var AppointmentEditSharedComponent = React.createClass({
 
 
     addFieldToComponentState(fieldName, rule, event) {
+        console.log('addFieldToComponentState', this.props.data.id, fieldName, rule, event);
         var value = event.target.value;
         switch (rule) {
 
@@ -211,8 +225,10 @@ var AppointmentEditSharedComponent = React.createClass({
                 break;
 
             case 'boolean':
+                console.log('case boolean', this.props.data.id, fieldName, rule, value);
                 switch (fieldName) {
                     case 'occuredByClinic':
+                        console.log('case occuredByClinic', this.props.data.id, fieldName, rule, value);
                         this.dispatchFields('occuredByClinic', false, true);
                         break;
                     case 'notOccuredByClinic':
@@ -239,28 +255,30 @@ var AppointmentEditSharedComponent = React.createClass({
         var tempFieldsState = (JSON.parse(JSON.stringify(this.state.wrongFields)));
 
         for (var key in tempFieldsState) {
-            console.log("Current key ", key, tempFieldsState[key]);
+
             if (tempFieldsState[key]) {
-                console.log("Found wrong key", key, tempFieldsState[key]);
+
                 return false;
             }
         }
+
+
         return true;
     },
 
     /*
 
      */
-    addBirthDate: function (data) {
+    addBirthDateOnSave: function (data) {
         var m = moment(data.patient.birthDate, "DD/MM/YYYY", true).toDate();
-        console.log("addBirthDate", m);
+
         data.patient.birthDate = m;
-        console.log("addBirthDate data", data);
+
         return data
     },
 
     handleSaveButtonClick: function (event) {
-        console.log("handleSaveButtonClick", event);
+
         event.preventDefault();
         if (!this.checkBeforeSave()) {
             var node = document.createElement("LI");
@@ -290,7 +308,7 @@ var AppointmentEditSharedComponent = React.createClass({
                 'X-CSRF-TOKEN': tokenValue
             },
             type: 'POST',
-            data: JSON.stringify(this.addBirthDate(this.props.data)),
+            data: JSON.stringify(this.addBirthDateOnSave(JSON.parse(JSON.stringify(this.props.data)))),
             cache: false,
             success: function (data) {
                 el.classList.add("invisible");
@@ -301,7 +319,7 @@ var AppointmentEditSharedComponent = React.createClass({
                 document.getElementById("alert-success-messages").appendChild(node);
                 var alertElement = document.getElementById("alert-success");
                 alertElement.classList.remove("invisible");
-                this.updateAppointmentsAfterSaving(data);
+                this.updateAllAfterSaving(data);
             }.bind(this),
             error: function (xhr, status, err) {
                 el.classList.add("invisible");
@@ -317,22 +335,26 @@ var AppointmentEditSharedComponent = React.createClass({
         });
     },
 
-    updateAppointmentsAfterSaving: function (data) {
-        var tempAppointments = (JSON.parse(JSON.stringify(this.props.myAppointments)));
-        tempAppointments.push(data);
+    updateAllAfterSaving: function (data) {
+        var tempAppointments = (JSON.parse(JSON.stringify(this.props.appointments)));
+        tempAppointments.unshift(data);
         this.props.dispatch(setAppointments(tempAppointments));
 
         this.setState({
             wrongFields: {
-                doctorProfileId: true,
-                'patient.name': true,
-                'patient.address': true,
-                'patient.insuranceNumber': true,
-                'patient.birthDate': true,
-                'patient.phone': true,
-                'patient.email': true,
-                'startTime': true
-            }
+                //doctorProfileId: true,
+                //'patient.name': true,
+                //'patient.address': true,
+                //'patient.insuranceNumber': true,
+                //'patient.birthDate': true,
+                //'patient.phone': true,
+                //'patient.email': true,
+                //'time': true
+            },
+            month: moment(),
+            selectedDate: moment().startOf("day"),
+            schedule: EMPTY_SCHEDULE,
+            hours: []
         });
 
         this.props.dispatch(setNewAppointment({
@@ -351,13 +373,14 @@ var AppointmentEditSharedComponent = React.createClass({
 
 
     render: function () {
-        console.log("This wrong fields: ", this.state.wrongFields);
+        //console.log("This wrong fields: ", this.state.wrongFields);
+        //console.log("This props fields: ", this.props);
         return (
 
             <form className="appointment-form">
-                <a classNameName="add-edit" onClick={this.props.handleAddClick}>
+                <a className="cancel" onClick={this.props.handleAddClick}>
                     <i className="fa fa-plus" aria-hidden="true"></i>
-                    <span>Hide novo marcação</span>
+                    <span>{this.props.data.id === this.props.editAppointmentFlag ? 'Discard changes and hide the form' : 'Hide novo marcação'}</span>
                 </a>
                 <fieldset>
                     <legend className="appointment-form__title header-form">Identificação
@@ -421,17 +444,19 @@ var AppointmentEditSharedComponent = React.createClass({
                         <div className="appointment-form-block appointment-form-block-left">
                             <div className="appointment-form-options">
                                 <div className="appointment-form__item">
-                                    <input type="radio" id="radio4" name="appointment-form-radio"
+                                    <input type="radio" id={'radio4'+this.props.data.id+'n1'}
+                                           name="appointment-form-radio"
                                            checked={this.props.data.firstConsultation}
                                            onChange={this.addFieldToComponentState.bind(null, 'firstConsultation', 'boolean')}/>
-                                    <label htmlFor="radio4">1º consulta</label>
+                                    <label htmlFor={'radio4'+this.props.data.id+'n1'}>1º consulta</label>
                                 </div>
 
                                 <div className="appointment-form__item">
-                                    <input type="radio" id="radio5" name="appointment-form-radio"
+                                    <input type="radio" id={'radio5'+this.props.data.id+'n2'}
+                                           name="appointment-form-radio"
                                            checked={!this.props.data.firstConsultation}
                                            onChange={this.addFieldToComponentState.bind(null, 'notFirstConsultation', 'boolean')}/>
-                                    <label htmlFor="radio5">Subsequente</label>
+                                    <label htmlFor={'radio5'+this.props.data.id+'n2'}>Subsequente</label>
                                 </div>
                             </div>
                             <div
@@ -477,17 +502,20 @@ var AppointmentEditSharedComponent = React.createClass({
 
                                 <div className="appointment-form-options">
                                     <div className="appointment-form__item">
-                                        <input type="radio" id="radio41" name="appointment-form-checkbox"
+                                        <input type="radio" id={'radio41'+this.props.data.id+'n1'}
+                                               name="appointment-form-checkbox"
                                                checked={this.props.data.occuredByClinic}
                                                onChange={this.addFieldToComponentState.bind(null, 'occuredByClinic', 'boolean')}/>
-                                        <label htmlFor="radio41">Sim</label>
+                                        <label htmlFor={'radio41'+this.props.data.id+'n1'}>Sim</label>
                                     </div>
                                     <div className="appointment-form__item">
-                                        <input type="radio" id="radio51" name="appointment-form-checkbox"
+                                        <input type="radio" id={'radio41'+this.props.data.id+'n2'}
+                                               name="appointment-form-checkbox"
                                                checked={!this.props.data.occuredByClinic}
                                                onChange={this.addFieldToComponentState.bind(null, 'notOccuredByClinic', 'boolean')}/>
 
-                                        <label htmlFor="radio51" className="negative">Não</label>
+                                        <label htmlFor={'radio41'+this.props.data.id+'n2'}
+                                               className="negative">Não</label>
                                     </div>
                                 </div>
                             </div>
@@ -504,13 +532,15 @@ var AppointmentEditSharedComponent = React.createClass({
                                       schedule={this.state.schedule}
                                       hours={this.state.hours}
                                       month={this.state.month}
-                                      selectedDate={this.state.selectedDate}/>
+                                      selectedDate={this.state.selectedDate}
+                                      invalidInput={this.state.wrongFields.time}
+                                      forEdit={true}/>
                         </div>
                     </div>
                 </fieldset>
 
                 <button className="btn appointment-form__btn" onClick={this.handleSaveButtonClick}>
-                    <span>Marcar</span>
+                    <span>{this.props.data.id === this.props.editAppointmentFlag ? 'Alterar' : 'Marcar'}</span>
                 </button>
             </form>
         );

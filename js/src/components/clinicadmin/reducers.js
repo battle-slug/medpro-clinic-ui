@@ -30,7 +30,6 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'ADD_MY_DOCS':
-            console.log("ADD_MY_DOCS", action.data);
             return {
                 ...state,
                 myDoctors: action.data
@@ -43,7 +42,6 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'SELECTED_SPECS':
-            console.log("reducer SELECTED_SPECS fired")
             return {
                 ...state,
                 selectedSpecs: action.data
@@ -86,7 +84,6 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'EDIT_DOCTOR_FLAG':
-
             return {
                 ...state,
                 doctorEditFlag: action.data
@@ -177,6 +174,7 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'EDIT_APPOINTMENT':
+            console.log("EDIT_APPOINTMENT", action.data);
             return {
                 ...state,
                 editAppointment: action.data

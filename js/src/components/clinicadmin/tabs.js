@@ -32,10 +32,6 @@ var Tabs = React.createClass({
                             <a onClick={handleTab.bind(this, URL_MYAPPOINTMENTS)}
                                className="header-nav-list__item"><span>Marcações</span></a>
                         </li>
-                        <li className={this.props.tab === URL_MYINFO? "active" : ""}>
-                            <a onClick={handleTab.bind(this, 4)}
-                               className="header-nav-list__item"><span>Estatistica</span></a>
-                        </li>
                     </ul>
                     <a onClick={handleTab.bind(this, 5)}
                        className={this.props.tab === 5? "current" : "header-nav__promo"}>Promoções</a>

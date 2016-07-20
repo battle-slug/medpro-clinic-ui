@@ -237,12 +237,12 @@ var MyDoctorContainer = React.createClass({
                             </a>
                             <div className="rating">
                                 <div className="rating-block">
-                                    <sup className="rating__name">Rating</sup>
+                                    <span className="rating__name">Rating</span>
                                     <span className="rating__value">{this.props.data.rating}</span>
-                                    <sup className="rating__overall">/10</sup>
+                                    <span className="rating__overall">/10</span>
                                 </div>
                                 <div className="rating-block">
-                                    <sup className="rating__name">Avaliações</sup>
+                                    <span className="rating__name">Avaliações</span>
                                     <span className="rating__value">{this.props.data.reviewsNumber}</span>
                                 </div>
                             </div>

@@ -1,4 +1,5 @@
 var React = require('react');
+var moment = require('moment');
 
 export function formUrl(pathname, parameters) {
     console.log('FormUrl parameters are ', parameters)
@@ -42,4 +43,16 @@ export function loadDataFromServer(url, callback1, callback2) {
             console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
+}
+
+export function removeBusyFromChosenDate(data, appDate) {
+    var hours = data[appDate.format('DD') - 1].spans;
+    for (var i = 0; i < hours.length; i++) {
+        if (hours[i].start === moment(appDate).format('HH:mm')) {
+            hours[i].busy = false;
+            break;
+        }
+    }
+    data[appDate.format('DD') - 1].spans = hours;
+    return data;
 }

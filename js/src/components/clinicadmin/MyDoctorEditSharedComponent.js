@@ -19,8 +19,6 @@ var ImageName = React.createClass({
 });
 
 
-
-
 var MyDoctorEditSharedComponent = React.createClass({
 
 
@@ -229,7 +227,7 @@ var MyDoctorEditSharedComponent = React.createClass({
 
     updateMyDoctorsAfterSavingNew(data) {
         var tempMyDoctor = (JSON.parse(JSON.stringify(this.props.myDoctors)));
-        tempMyDoctor.push(data);
+        tempMyDoctor.unshift(data);
         this.props.dispatch(setMyDocsCreator(tempMyDoctor));
 
         var tempDocOptions = (JSON.parse(JSON.stringify(this.props.optionsDoctors)));
@@ -373,20 +371,15 @@ var MyDoctorEditSharedComponent = React.createClass({
     },
 
 
-
     render: function () {
         var redText = {
             color: 'red'
         };
 
-        var redBorder = {
-            boxShadow: 'inset 0 0 0 1px red'
-        };
-
         return (
             <form className="doctor-form">
                 <fieldset>
-                    <a className="add-edit">
+                    <a className="cancel">
                         <i className="fa fa-pencil" aria-hidden="true"></i>
                         <span onClick={this.props.handleShowClick}>{this.props.hideFormSign}</span>
                     </a>
@@ -506,12 +499,11 @@ var MyDoctorEditSharedComponent = React.createClass({
                 <label htmlFor="show-edit-vacation-1" className="show-label show-label--vacation"></label>
                 <VacationsComponent {...this.props}/>
 
-
                 <input type="checkbox" id="show-edit-schedule-1" className="show-input show-input--schedule"/>
                 <label htmlFor="show-edit-schedule-1" className="show-label show-label--schedule"></label>
                 <Horario {...this.props}/>
 
-                <button className="btn doctor-form__btn doctor-form__btn--schedule-open"
+                <button className="btn doctor-form__btn"
                         onClick={this.handleSaveButtonClick}>
                     <div>{this.props.saveButtonName}</div>
                 </button>
