@@ -147,7 +147,7 @@
 }
 
 /* line 258, ../sass/utils/_sass-flexbox.scss */
-#footer-container > div, .modal-form__image, .page-nav, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login .agree, #div_especialistas #header, #div_especialistas #main .info .head, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .identificacao > div, #div_classificacao .agree, #div_especialistas_completo #header, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional, #div_rating .clinica, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu a, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo .info, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_promocoes #content .main-footer .pagination, .doctor-form__image, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor__name, #div_registration_clinica .agree {
+#footer-container > div, .modal-form__image, .page-nav, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login .agree, #div_especialistas #header, #div_especialistas #main .info .head, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .identificacao > div, #div_classificacao .agree, #div_especialistas_completo #header, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional, #div_rating .clinica, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu a, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo .info, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_promocoes #content .main-footer .pagination, .doctor-form__image, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor__name, #div_registration_clinica .agree, .consult {
   -webkit-box-align: center;
   -ms-flex-align: center;
   -webkit-align-items: center;
@@ -158,6 +158,14 @@
 /*
     Align self
  */
+/* line 302, ../sass/utils/_sass-flexbox.scss */
+.consult-block:first-of-type {
+  -ms-flex-item-align: start;
+  -webkit-align-self: flex-start;
+  -moz-align-self: flex-start;
+  align-self: flex-start;
+}
+
 /* line 314, ../sass/utils/_sass-flexbox.scss */
 #div_classificacao {
   -ms-flex-item-align: center;
@@ -728,11 +736,11 @@ textarea, form .Select, .chosen-specs__item, .page-nav__item, .stats__graph, .in
   box-shadow: inset 0 0 0 1px #2BB673;
 }
 /* line 81, ../sass/utils/_common.scss */
-.brd-top, .modal-form-auth-block, .doctor-form, .doctor, .consult {
+.brd-top, .modal-form-auth-block, .doctor-form, .doctor {
   box-shadow: inset 0 1px 0 0 #2BB673;
 }
 /* line 84, ../sass/utils/_common.scss */
-.brd-bottom, .modal-form fieldset:first-of-type, .vacation .schedule-block-time__line div, .stats, .schedule-block-time__line div:not(:first-child), .info-clinic-general-block {
+.brd-bottom, .modal-form fieldset:first-of-type, .modal-form-list__item span, .vacation .schedule-block-time__line div, .stats, .schedule-block-time__line div:not(:first-child), .info-clinic-general-block {
   box-shadow: inset 0 -1px 0 0 #2BB673;
 }
 /* line 87, ../sass/utils/_common.scss */
@@ -809,6 +817,30 @@ textarea, .Select-clear-zone:before, form .Select, form .Select-input > input, .
 }
 
 /* line 141, ../sass/utils/_common.scss */
+.add-new-line, .schedule-block__btn {
+  font-weight: 300;
+  font-size: 14px;
+  color: #2BB673;
+  text-align: center;
+}
+/* line 34, ../sass/utils/_mixins.scss */
+.add-new-line:hover, .schedule-block__btn:hover {
+  color: #006737;
+}
+/* line 38, ../sass/utils/_mixins.scss */
+.add-new-line:active, .schedule-block__btn:active {
+  color: #acdde0;
+}
+/* line 34, ../sass/utils/_mixins.scss */
+.add-new-line i:hover, .schedule-block__btn i:hover {
+  color: #EE1D24;
+}
+/* line 38, ../sass/utils/_mixins.scss */
+.add-new-line i:active, .schedule-block__btn i:active {
+  color: #acdde0;
+}
+
+/* line 150, ../sass/utils/_common.scss */
 .cancel {
   margin-bottom: 10px;
   padding: 5px 10px;
@@ -819,41 +851,41 @@ textarea, .Select-clear-zone:before, form .Select, form .Select-input > input, .
   color: #FFF;
   text-decoration: none;
 }
-/* line 149, ../sass/utils/_common.scss */
+/* line 158, ../sass/utils/_common.scss */
 .cancel i {
   margin-right: 3px;
 }
-/* line 152, ../sass/utils/_common.scss */
+/* line 161, ../sass/utils/_common.scss */
 .cancel:hover, .cancel:active {
   background: #c90f15;
 }
 
-/* line 157, ../sass/utils/_common.scss */
+/* line 166, ../sass/utils/_common.scss */
 .break {
   height: 0;
   clear: both;
 }
 
-/* line 162, ../sass/utils/_common.scss */
+/* line 171, ../sass/utils/_common.scss */
 .invisible, input[type="checkbox"],
 input[type="radio"] {
   display: none;
 }
 
-/* line 166, ../sass/utils/_common.scss */
+/* line 175, ../sass/utils/_common.scss */
 .disabled {
   opacity: 0.5;
 }
-/* line 168, ../sass/utils/_common.scss */
+/* line 177, ../sass/utils/_common.scss */
 .disabled * {
   cursor: default;
 }
-/* line 171, ../sass/utils/_common.scss */
+/* line 180, ../sass/utils/_common.scss */
 .disabled a {
   visibility: hidden;
 }
 
-/* line 176, ../sass/utils/_common.scss */
+/* line 185, ../sass/utils/_common.scss */
 .edit, .upload-image input[type="file"] + label {
   font-weight: 300;
   font-size: 14px;
@@ -868,11 +900,11 @@ input[type="radio"] {
 .edit:active, .upload-image input[type="file"] + label:active {
   color: #acdde0;
 }
-/* line 181, ../sass/utils/_common.scss */
+/* line 190, ../sass/utils/_common.scss */
 .edit i, .upload-image input[type="file"] + label i {
   margin-right: 2px;
 }
-/* line 184, ../sass/utils/_common.scss */
+/* line 193, ../sass/utils/_common.scss */
 .edit--cancel {
   color: #EE1D24;
 }
@@ -885,7 +917,7 @@ input[type="radio"] {
   color: #acdde0;
 }
 
-/* line 190, ../sass/utils/_common.scss */
+/* line 199, ../sass/utils/_common.scss */
 .logo {
   display: block;
   width: 95px;
@@ -893,7 +925,7 @@ input[type="radio"] {
   background: url("../images/logo.svg") no-repeat center center;
 }
 
-/* line 197, ../sass/utils/_common.scss */
+/* line 206, ../sass/utils/_common.scss */
 .logo-admin {
   display: block;
   margin-left: auto;
@@ -903,28 +935,28 @@ input[type="radio"] {
   background: url("../images/logo2.svg") no-repeat center center;
 }
 
-/* line 206, ../sass/utils/_common.scss */
+/* line 215, ../sass/utils/_common.scss */
 .form, .modal-form, .doctor-form, .appointment-form {
   padding: 10px 0;
 }
-/* line 208, ../sass/utils/_common.scss */
+/* line 217, ../sass/utils/_common.scss */
 .form__item, .modal-form__item, .doctor-form__item, .info-clinic__item, .appointment-form__item {
   line-height: 33px;
   margin-bottom: 10px;
 }
-/* line 213, ../sass/utils/_common.scss */
+/* line 222, ../sass/utils/_common.scss */
 .form__item label, .modal-form__item label, .doctor-form__item label, .info-clinic__item label, .appointment-form__item label {
   min-width: 20%;
   font-weight: 500;
   font-size: 16px;
   color: #006737;
 }
-/* line 217, ../sass/utils/_common.scss */
+/* line 226, ../sass/utils/_common.scss */
 .form__item input[type="text"], .modal-form__item input[type="text"], .doctor-form__item input[type="text"], .info-clinic__item input[type="text"], .appointment-form__item input[type="text"], .form__item input[type="password"], .modal-form__item input[type="password"], .doctor-form__item input[type="password"], .info-clinic__item input[type="password"], .appointment-form__item input[type="password"] {
   width: 315px;
   max-height: 33px;
 }
-/* line 222, ../sass/utils/_common.scss */
+/* line 231, ../sass/utils/_common.scss */
 .form__item textarea, .modal-form__item textarea, .doctor-form__item textarea, .info-clinic__item textarea, .appointment-form__item textarea {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -934,18 +966,18 @@ input[type="radio"] {
   width: 100%;
   min-height: 100px;
 }
-/* line 227, ../sass/utils/_common.scss */
+/* line 236, ../sass/utils/_common.scss */
 .form__item sup, .modal-form__item sup, .doctor-form__item sup, .info-clinic__item sup, .appointment-form__item sup {
   top: -5px;
   color: #EE1D24;
 }
-/* line 234, ../sass/utils/_common.scss */
+/* line 243, ../sass/utils/_common.scss */
 .form__item input[type="checkbox"] + label, .modal-form__item input[type="checkbox"] + label, .doctor-form__item input[type="checkbox"] + label, .info-clinic__item input[type="checkbox"] + label, .appointment-form__item input[type="checkbox"] + label, .form__item input[type="radio"] + label, .modal-form__item input[type="radio"] + label, .doctor-form__item input[type="radio"] + label, .info-clinic__item input[type="radio"] + label, .appointment-form__item input[type="radio"] + label {
   position: relative;
   padding-right: 25px;
   cursor: pointer;
 }
-/* line 239, ../sass/utils/_common.scss */
+/* line 248, ../sass/utils/_common.scss */
 .form__item input[type="checkbox"] + label:before, .modal-form__item input[type="checkbox"] + label:before, .doctor-form__item input[type="checkbox"] + label:before, .info-clinic__item input[type="checkbox"] + label:before, .appointment-form__item input[type="checkbox"] + label:before, .form__item input[type="radio"] + label:before, .modal-form__item input[type="radio"] + label:before, .doctor-form__item input[type="radio"] + label:before, .info-clinic__item input[type="radio"] + label:before, .appointment-form__item input[type="radio"] + label:before {
   top: 9px;
   right: 0;
@@ -953,7 +985,7 @@ input[type="radio"] {
   height: 15px;
   box-shadow: inset 0 0 0 1px #2BB673;
 }
-/* line 248, ../sass/utils/_common.scss */
+/* line 257, ../sass/utils/_common.scss */
 .form__item input[type="checkbox"]:checked + label:after, .modal-form__item input[type="checkbox"]:checked + label:after, .doctor-form__item input[type="checkbox"]:checked + label:after, .info-clinic__item input[type="checkbox"]:checked + label:after, .appointment-form__item input[type="checkbox"]:checked + label:after, .form__item input[type="radio"]:checked + label:after, .modal-form__item input[type="radio"]:checked + label:after, .doctor-form__item input[type="radio"]:checked + label:after, .info-clinic__item input[type="radio"]:checked + label:after, .appointment-form__item input[type="radio"]:checked + label:after {
   top: 13px;
   right: 4px;
@@ -961,28 +993,28 @@ input[type="radio"] {
   height: 7px;
   background: #2BB673;
 }
-/* line 259, ../sass/utils/_common.scss */
+/* line 268, ../sass/utils/_common.scss */
 .form__item input[type="radio"] + label:before, .modal-form__item input[type="radio"] + label:before, .doctor-form__item input[type="radio"] + label:before, .info-clinic__item input[type="radio"] + label:before, .appointment-form__item input[type="radio"] + label:before {
   border-radius: 50%;
 }
-/* line 263, ../sass/utils/_common.scss */
+/* line 272, ../sass/utils/_common.scss */
 .form__item input[type="radio"]:checked + label:after, .modal-form__item input[type="radio"]:checked + label:after, .doctor-form__item input[type="radio"]:checked + label:after, .info-clinic__item input[type="radio"]:checked + label:after, .appointment-form__item input[type="radio"]:checked + label:after {
   border-radius: 50%;
 }
-/* line 269, ../sass/utils/_common.scss */
+/* line 278, ../sass/utils/_common.scss */
 .form__item .tip:hover, .modal-form__item .tip:hover, .doctor-form__item .tip:hover, .info-clinic__item .tip:hover, .appointment-form__item .tip:hover {
   outline: none;
 }
-/* line 271, ../sass/utils/_common.scss */
+/* line 280, ../sass/utils/_common.scss */
 .form__item .tip:hover i, .modal-form__item .tip:hover i, .doctor-form__item .tip:hover i, .info-clinic__item .tip:hover i, .appointment-form__item .tip:hover i {
   color: #2BB673;
 }
-/* line 274, ../sass/utils/_common.scss */
+/* line 283, ../sass/utils/_common.scss */
 .form__item .tip:hover .tip__text, .modal-form__item .tip:hover .tip__text, .doctor-form__item .tip:hover .tip__text, .info-clinic__item .tip:hover .tip__text, .appointment-form__item .tip:hover .tip__text {
   display: block;
 }
 
-/* line 284, ../sass/utils/_common.scss */
+/* line 293, ../sass/utils/_common.scss */
 .invalid-input input[type="text"], .invalid-input input[type="password"], .invalid-input .Select {
   color: #EE1D24;
   box-shadow: inset 0 0 0 1px #EE1D24;
@@ -995,42 +1027,42 @@ input[type="radio"] {
 .invalid-input input[type="text"]:active, .invalid-input input[type="password"]:active, .invalid-input .Select:active {
   color: #acdde0;
 }
-/* line 288, ../sass/utils/_common.scss */
+/* line 297, ../sass/utils/_common.scss */
 .invalid-input input[type="text"]:hover, .invalid-input input[type="password"]:hover, .invalid-input .Select:hover {
   box-shadow: inset 0 0 0 2px #EE1D24;
 }
-/* line 291, ../sass/utils/_common.scss */
+/* line 300, ../sass/utils/_common.scss */
 .invalid-input input[type="text"]:focus, .invalid-input input[type="password"]:focus, .invalid-input .Select:focus {
   color: #EE1D24;
   box-shadow: inset 0 0 0 2px #EE1D24;
 }
-/* line 297, ../sass/utils/_common.scss */
+/* line 306, ../sass/utils/_common.scss */
 .invalid-input .Select input {
   box-shadow: inset 0 1px 0 0 #EE1D24, inset 0 -1px 0 0 #EE1D24;
 }
-/* line 302, ../sass/utils/_common.scss */
+/* line 311, ../sass/utils/_common.scss */
 .invalid-input .Select:hover .Select-input > input {
   box-shadow: inset 0 2px 0 0 #EE1D24, inset 0 -2px 0 0 #EE1D24;
 }
-/* line 308, ../sass/utils/_common.scss */
+/* line 317, ../sass/utils/_common.scss */
 .invalid-input.calendar {
   box-shadow: inset 0 0 0 1px #EE1D24;
 }
 
-/* line 315, ../sass/utils/_common.scss */
+/* line 324, ../sass/utils/_common.scss */
 .upload-image i {
   margin-right: 2px;
 }
-/* line 318, ../sass/utils/_common.scss */
+/* line 327, ../sass/utils/_common.scss */
 .upload-image input[type="file"] {
   display: none;
 }
-/* line 324, ../sass/utils/_common.scss */
+/* line 333, ../sass/utils/_common.scss */
 .upload-image label {
   text-decoration: underline;
   margin-right: 65px;
 }
-/* line 328, ../sass/utils/_common.scss */
+/* line 337, ../sass/utils/_common.scss */
 .upload-image__file-name {
   font-weight: 300;
   font-size: 14px;
@@ -1038,11 +1070,11 @@ input[type="radio"] {
   cursor: default;
 }
 
-/* line 334, ../sass/utils/_common.scss */
+/* line 343, ../sass/utils/_common.scss */
 .tip {
   position: relative;
 }
-/* line 336, ../sass/utils/_common.scss */
+/* line 345, ../sass/utils/_common.scss */
 .tip i {
   position: relative;
   z-index: 110;
@@ -1050,11 +1082,11 @@ input[type="radio"] {
   cursor: pointer;
   margin-left: 5px;
 }
-/* line 342, ../sass/utils/_common.scss */
+/* line 351, ../sass/utils/_common.scss */
 .tip i:hover {
   color: #2BB673;
 }
-/* line 346, ../sass/utils/_common.scss */
+/* line 355, ../sass/utils/_common.scss */
 .tip__text {
   display: none;
   position: absolute;
@@ -1070,20 +1102,20 @@ input[type="radio"] {
   font-size: 13px;
   color: #6D6E71;
 }
-/* line 360, ../sass/utils/_common.scss */
+/* line 369, ../sass/utils/_common.scss */
 .tip:focus {
   outline: none;
 }
-/* line 362, ../sass/utils/_common.scss */
+/* line 371, ../sass/utils/_common.scss */
 .tip:focus i {
   color: #2BB673;
 }
-/* line 365, ../sass/utils/_common.scss */
+/* line 374, ../sass/utils/_common.scss */
 .tip:focus .tip__text {
   display: block;
 }
 
-/* line 372, ../sass/utils/_common.scss */
+/* line 381, ../sass/utils/_common.scss */
 .full-width input,
 .full-width textarea {
   -webkit-flex-grow: 1;
@@ -1094,7 +1126,7 @@ input[type="radio"] {
   width: 100%;
 }
 
-/* line 380, ../sass/utils/_common.scss */
+/* line 389, ../sass/utils/_common.scss */
 .header-form {
   font-weight: 500;
   font-size: 20px;
@@ -1102,12 +1134,12 @@ input[type="radio"] {
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-/* line 384, ../sass/utils/_common.scss */
+/* line 393, ../sass/utils/_common.scss */
 .header-form--lower {
   text-transform: lowercase;
 }
 
-/* line 389, ../sass/utils/_common.scss */
+/* line 398, ../sass/utils/_common.scss */
 .terms {
   position: absolute;
   bottom: 0;
@@ -1125,32 +1157,32 @@ input[type="radio"] {
   color: #acdde0;
 }
 
-/* line 397, ../sass/utils/_common.scss */
+/* line 406, ../sass/utils/_common.scss */
 #footer-container {
   width: 100%;
   color: white;
 }
-/* line 403, ../sass/utils/_common.scss */
+/* line 412, ../sass/utils/_common.scss */
 #footer-container .logo {
   display: block;
   width: 95px;
   height: 21px;
   margin: 20px auto;
 }
-/* line 409, ../sass/utils/_common.scss */
+/* line 418, ../sass/utils/_common.scss */
 #footer-container > div {
   background-color: #D1ECEE;
   height: 30px;
   line-height: 30px;
 }
-/* line 417, ../sass/utils/_common.scss */
+/* line 426, ../sass/utils/_common.scss */
 #footer-container > div.links {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   text-align: center;
 }
-/* line 420, ../sass/utils/_common.scss */
+/* line 429, ../sass/utils/_common.scss */
 #footer-container > div.links a {
   font-weight: 300;
   font-size: 12px;
@@ -1158,15 +1190,15 @@ input[type="radio"] {
   text-decoration: none;
   margin: 0 10px;
 }
-/* line 426, ../sass/utils/_common.scss */
+/* line 435, ../sass/utils/_common.scss */
 #footer-container > div.socials {
   text-align: center;
 }
-/* line 428, ../sass/utils/_common.scss */
+/* line 437, ../sass/utils/_common.scss */
 #footer-container > div.socials a {
   margin: 0 10px;
 }
-/* line 432, ../sass/utils/_common.scss */
+/* line 441, ../sass/utils/_common.scss */
 #footer-container > div.copyright {
   font-weight: 300;
   font-size: 12px;
@@ -1174,13 +1206,13 @@ input[type="radio"] {
   text-align: center;
 }
 
-/* line 438, ../sass/utils/_common.scss */
+/* line 447, ../sass/utils/_common.scss */
 #search {
   width: 100%;
   height: 230px;
   background-image: url("../images/main_bg.png");
 }
-/* line 442, ../sass/utils/_common.scss */
+/* line 451, ../sass/utils/_common.scss */
 #search #search-container {
   width: 850px;
   height: 100%;
@@ -1189,7 +1221,7 @@ input[type="radio"] {
   position: relative;
   padding-top: 1px;
 }
-/* line 452, ../sass/utils/_common.scss */
+/* line 461, ../sass/utils/_common.scss */
 #search #search-container .promocoes {
   width: 120px;
   height: 25px;
@@ -1205,7 +1237,7 @@ input[type="radio"] {
   top: 0;
   right: 0;
 }
-/* line 471, ../sass/utils/_common.scss */
+/* line 480, ../sass/utils/_common.scss */
 #search #search-container .buttons a {
   display: block;
   height: 30px;
@@ -1215,64 +1247,64 @@ input[type="radio"] {
   text-align: center;
   cursor: default;
 }
-/* line 480, ../sass/utils/_common.scss */
+/* line 489, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first {
   width: 94px;
   background: url("../images/search-button-first.svg");
   color: #2BB673;
 }
-/* line 484, ../sass/utils/_common.scss */
+/* line 493, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first.current {
   background: url("../images/search-button-first-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 490, ../sass/utils/_common.scss */
+/* line 499, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other {
   width: 111px;
   background: url("../images/search-button-other.svg");
   color: #2BB673;
   margin-left: -21px;
 }
-/* line 495, ../sass/utils/_common.scss */
+/* line 504, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other.current {
   background: url("../images/search-button-other-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 501, ../sass/utils/_common.scss */
+/* line 510, ../sass/utils/_common.scss */
 #search #search-container .buttons span {
   font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
   color: #006737;
   line-height: 30px;
   margin: 0 20px;
 }
-/* line 507, ../sass/utils/_common.scss */
+/* line 516, ../sass/utils/_common.scss */
 #search #search-container .buttons img {
   margin-right: 3px;
   margin-top: 12px;
   width: 7px;
   height: 8px;
 }
-/* line 514, ../sass/utils/_common.scss */
+/* line 523, ../sass/utils/_common.scss */
 #search #search-container #search-bar {
   height: 50px;
   border: 1px solid #2BB673;
   background-color: white;
 }
-/* line 518, ../sass/utils/_common.scss */
+/* line 527, ../sass/utils/_common.scss */
 #search #search-container #search-bar .specs {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 523, ../sass/utils/_common.scss */
+/* line 532, ../sass/utils/_common.scss */
 #search #search-container #search-bar .location {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 528, ../sass/utils/_common.scss */
+/* line 537, ../sass/utils/_common.scss */
 #search #search-container #search-bar .pesquisar {
   font-weight: 500;
   font-size: 14px;
@@ -1287,15 +1319,15 @@ input[type="radio"] {
   margin-top: 11px;
 }
 
-/* line 548, ../sass/utils/_common.scss */
+/* line 557, ../sass/utils/_common.scss */
 .rating-stars {
   width: 400px;
 }
-/* line 553, ../sass/utils/_common.scss */
+/* line 562, ../sass/utils/_common.scss */
 .rating-stars > input {
   display: none;
 }
-/* line 556, ../sass/utils/_common.scss */
+/* line 565, ../sass/utils/_common.scss */
 .rating-stars > label {
   display: block;
   width: 38px;
@@ -1304,27 +1336,27 @@ input[type="radio"] {
   background: url("../images/star-on.svg") no-repeat center center !important;
   cursor: pointer;
 }
-/* line 564, ../sass/utils/_common.scss */
+/* line 573, ../sass/utils/_common.scss */
 .rating-stars > input:checked ~ label {
   background-image: url("../images/star-off.svg") !important;
 }
-/* line 567, ../sass/utils/_common.scss */
+/* line 576, ../sass/utils/_common.scss */
 .rating-stars > input:checked + label {
   background-image: url("../images/star-on.svg") !important;
 }
 
-/* line 571, ../sass/utils/_common.scss */
+/* line 580, ../sass/utils/_common.scss */
 button {
   cursor: pointer;
 }
 
-/* line 575, ../sass/utils/_common.scss */
+/* line 584, ../sass/utils/_common.scss */
 input,
 textarea {
   display: block;
 }
 
-/* line 579, ../sass/utils/_common.scss */
+/* line 588, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"],
 textarea {
@@ -1334,27 +1366,27 @@ textarea {
   font-size: 13px;
   color: #6D6E71;
 }
-/* line 587, ../sass/utils/_common.scss */
+/* line 596, ../sass/utils/_common.scss */
 input[type="password"]:hover,
 input[type="text"]:hover,
 textarea:hover {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
-/* line 590, ../sass/utils/_common.scss */
+/* line 599, ../sass/utils/_common.scss */
 input[type="password"]:focus,
 input[type="text"]:focus,
 textarea:focus {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
 
-/* line 594, ../sass/utils/_common.scss */
+/* line 603, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"] {
   line-height: 33px;
   text-align: center;
 }
 
-/* line 599, ../sass/utils/_common.scss */
+/* line 608, ../sass/utils/_common.scss */
 textarea {
   resize: vertical;
   margin: 0;
@@ -1362,7 +1394,7 @@ textarea {
   line-height: 1.5;
 }
 
-/* line 605, ../sass/utils/_common.scss */
+/* line 614, ../sass/utils/_common.scss */
 img.photo_circular {
   width: 130px;
   height: 130px;
@@ -1370,7 +1402,7 @@ img.photo_circular {
   border: 1px solid #006737;
 }
 
-/* line 611, ../sass/utils/_common.scss */
+/* line 620, ../sass/utils/_common.scss */
 img.photo_small {
   width: 70px;
   height: 70px;
@@ -1971,15 +2003,36 @@ form .Select:hover .Select-input > input {
 .modal-form fieldset:first-of-type {
   margin-bottom: 10px;
 }
-/* line 28, ../sass/components/_modal-info-clinic.scss */
-.modal-form__item--few-fields input:last-child {
-  margin-left: auto;
+/* line 23, ../sass/components/_modal-info-clinic.scss */
+.modal-form-list {
+  margin-top: -10px;
 }
-/* line 37, ../sass/components/_modal-info-clinic.scss */
+/* line 27, ../sass/components/_modal-info-clinic.scss */
+.modal-form-list .modal-form__item {
+  margin-bottom: 0;
+}
+/* line 31, ../sass/components/_modal-info-clinic.scss */
+.modal-form-list__item span {
+  width: 315px;
+  font-weight: 300;
+  font-size: 13px;
+  color: #6D6E71;
+  text-align: center;
+}
+/* line 38, ../sass/components/_modal-info-clinic.scss */
+.modal-form-list__item:last-of-type span {
+  box-shadow: none;
+}
+/* line 46, ../sass/components/_modal-info-clinic.scss */
+.modal-form__item .add-new-line, .modal-form__item .schedule-block__btn {
+  width: 60px;
+  margin-left: 10px;
+}
+/* line 53, ../sass/components/_modal-info-clinic.scss */
 .modal-form__image img {
   margin-right: 20px;
 }
-/* line 41, ../sass/components/_modal-info-clinic.scss */
+/* line 57, ../sass/components/_modal-info-clinic.scss */
 .modal-form-auth-block {
   margin-top: 15px;
   margin-bottom: 30px;
@@ -5489,43 +5542,20 @@ td.rdtMonth:hover, td.rdtYear:hover {
 .schedule-block__item-interval input[type="text"] {
   width: inherit;
 }
-/* line 183, ../sass/pages/_admin-doctors.scss */
-.schedule-block__btn {
-  font-weight: 300;
-  font-size: 14px;
-  color: #2BB673;
-  text-align: center;
-}
-/* line 34, ../sass/utils/_mixins.scss */
-.schedule-block__btn:hover {
-  color: #006737;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.schedule-block__btn:active {
-  color: #acdde0;
-}
-/* line 34, ../sass/utils/_mixins.scss */
-.schedule-block__btn i:hover {
-  color: #EE1D24;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.schedule-block__btn i:active {
-  color: #acdde0;
-}
 
-/* line 194, ../sass/pages/_admin-doctors.scss */
+/* line 190, ../sass/pages/_admin-doctors.scss */
 .doctor {
   position: relative;
   padding: 10px 0;
   line-height: 1;
 }
-/* line 203, ../sass/pages/_admin-doctors.scss */
+/* line 199, ../sass/pages/_admin-doctors.scss */
 .doctor__image img {
   max-width: 90px;
   margin-right: 20px;
   border-radius: 50%;
 }
-/* line 209, ../sass/pages/_admin-doctors.scss */
+/* line 205, ../sass/pages/_admin-doctors.scss */
 .doctor-block {
   position: relative;
   -webkit-flex-grow: 1;
@@ -5534,13 +5564,13 @@ td.rdtMonth:hover, td.rdtYear:hover {
   -ms-flex-positive: 1;
   flex-grow: 1;
 }
-/* line 212, ../sass/pages/_admin-doctors.scss */
+/* line 208, ../sass/pages/_admin-doctors.scss */
 .doctor-block .edit, .doctor-block .upload-image input[type="file"] + label, .upload-image .doctor-block input[type="file"] + label {
   position: absolute;
   bottom: 0;
   right: 0;
 }
-/* line 222, ../sass/pages/_admin-doctors.scss */
+/* line 218, ../sass/pages/_admin-doctors.scss */
 .doctor__name {
   font-weight: 500;
   font-size: 16px;
@@ -5555,74 +5585,74 @@ td.rdtMonth:hover, td.rdtYear:hover {
 .doctor__name:active {
   color: #acdde0;
 }
-/* line 230, ../sass/pages/_admin-doctors.scss */
+/* line 226, ../sass/pages/_admin-doctors.scss */
 .doctor__experience, .doctor__specs {
   font-size: 12px;
 }
-/* line 234, ../sass/pages/_admin-doctors.scss */
+/* line 230, ../sass/pages/_admin-doctors.scss */
 .doctor__specs {
   width: 50%;
   line-height: 1.5;
   color: #2BB673;
 }
-/* line 239, ../sass/pages/_admin-doctors.scss */
+/* line 235, ../sass/pages/_admin-doctors.scss */
 .doctor__describe, .doctor__price {
   font-weight: 300;
   font-size: 14px;
 }
-/* line 243, ../sass/pages/_admin-doctors.scss */
+/* line 239, ../sass/pages/_admin-doctors.scss */
 .doctor__describe {
   margin: 10px 0;
   color: #6D6E71;
   line-height: 1.5;
 }
-/* line 248, ../sass/pages/_admin-doctors.scss */
+/* line 244, ../sass/pages/_admin-doctors.scss */
 .doctor__experience, .doctor__price {
   display: inline;
 }
-/* line 252, ../sass/pages/_admin-doctors.scss */
+/* line 248, ../sass/pages/_admin-doctors.scss */
 .doctor__experience {
   margin-right: 100px;
   color: #006737;
 }
-/* line 256, ../sass/pages/_admin-doctors.scss */
+/* line 252, ../sass/pages/_admin-doctors.scss */
 .doctor__price {
   color: #939598;
 }
-/* line 258, ../sass/pages/_admin-doctors.scss */
+/* line 254, ../sass/pages/_admin-doctors.scss */
 .doctor__price span {
   font-size: 14px;
   margin-left: 5px;
 }
 
-/* line 265, ../sass/pages/_admin-doctors.scss */
+/* line 261, ../sass/pages/_admin-doctors.scss */
 .rating {
   font-style: italic;
   color: #939598;
   cursor: pointer;
 }
-/* line 269, ../sass/pages/_admin-doctors.scss */
+/* line 265, ../sass/pages/_admin-doctors.scss */
 .rating-block {
   display: inline-block;
 }
-/* line 271, ../sass/pages/_admin-doctors.scss */
+/* line 267, ../sass/pages/_admin-doctors.scss */
 .rating-block:last-child {
   margin-left: 20px;
 }
-/* line 275, ../sass/pages/_admin-doctors.scss */
+/* line 271, ../sass/pages/_admin-doctors.scss */
 .rating__value {
   font-size: 26px;
 }
-/* line 278, ../sass/pages/_admin-doctors.scss */
+/* line 274, ../sass/pages/_admin-doctors.scss */
 .rating__name, .rating__overall {
   position: relative;
 }
-/* line 281, ../sass/pages/_admin-doctors.scss */
+/* line 277, ../sass/pages/_admin-doctors.scss */
 .rating__name {
   top: -12px;
   font-size: 8px;
 }
-/* line 285, ../sass/pages/_admin-doctors.scss */
+/* line 281, ../sass/pages/_admin-doctors.scss */
 .rating__overall {
   top: -8px;
   font-size: 15px;
@@ -5958,25 +5988,70 @@ td.rdtMonth:hover, td.rdtYear:hover {
 
 /* line 101, ../sass/pages/_admin-appointments.scss */
 .consult {
+  border-bottom: 1px solid #2BB673;
   line-height: 2;
 }
-/* line 105, ../sass/pages/_admin-appointments.scss */
+/* line 107, ../sass/pages/_admin-appointments.scss */
+.consult-labels {
+  border-top: 1px solid #2BB673;
+  border-bottom: 1px solid #F0F8F8;
+}
+/* line 111, ../sass/pages/_admin-appointments.scss */
+.consult-labels .consult-block {
+  padding-bottom: 0;
+}
+/* line 115, ../sass/pages/_admin-appointments.scss */
 .consult-block {
+  width: 25%;
+}
+/* line 117, ../sass/pages/_admin-appointments.scss */
+.consult-block--client {
+  width: 30%;
+  padding-bottom: 10px;
+}
+/* line 121, ../sass/pages/_admin-appointments.scss */
+.consult-block--edit {
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
   flex-grow: 1;
+  width: 20%;
+  line-height: 66px;
 }
-/* line 108, ../sass/pages/_admin-appointments.scss */
-.consult-block__number {
-  width: 25px;
+/* line 129, ../sass/pages/_admin-appointments.scss */
+.consult-block:nth-of-type(2n) {
+  background: #F0F8F8;
 }
-/* line 112, ../sass/pages/_admin-appointments.scss */
-.consult__item {
+/* line 133, ../sass/pages/_admin-appointments.scss */
+.consult-block:not(:first-of-type) > * {
+  padding-left: 25px;
+}
+/* line 138, ../sass/pages/_admin-appointments.scss */
+.consult__title {
+  height: 32px;
+  background: #D1ECEE;
   font-weight: 500;
   font-size: 16px;
   color: #006737;
 }
-/* line 116, ../sass/pages/_admin-appointments.scss */
+/* line 143, ../sass/pages/_admin-appointments.scss */
+.consult__item {
+  font-weight: 500;
+  font-size: 16px;
+  color: #6D6E71;
+}
+/* line 146, ../sass/pages/_admin-appointments.scss */
 .consult__additional {
+  line-height: 1;
   font-weight: 300;
   font-size: 12px;
-  color: #2BB673;
+  color: #6D6E71;
+}
+/* line 151, ../sass/pages/_admin-appointments.scss */
+.consult__time {
+  margin-left: 45px;
+  font-weight: 500;
+  font-size: 16px;
+  color: #221E1F;
 }

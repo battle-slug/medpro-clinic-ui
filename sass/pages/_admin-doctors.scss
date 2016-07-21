@@ -65,7 +65,7 @@
 	}
 }
 
-// Стили для расписания
+// Schedule styles
 .schedule {
 	@include display-flex;
 	@include flex-flow(row, wrap);
@@ -181,12 +181,8 @@
 			}
 		}
 		&__btn {
-			@include font-color($font-light, $font-14, $green);
-			text-align: center;
-			@include hover-active-text($darkgreen);
-			i {
-				@include hover-active-text($red);
-			}
+			// Button for adding the new lines
+			@extend .add-new-line;
 		}
 	}
 }

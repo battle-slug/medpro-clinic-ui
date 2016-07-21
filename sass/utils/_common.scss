@@ -137,6 +137,15 @@ body {
 		background: darken($cyan, 10%);
 	}
 }
+// Button for adding the new lines
+.add-new-line {
+	@include font-color($font-light, $font-14, $green);
+	text-align: center;
+	@include hover-active-text($darkgreen);
+	i {
+		@include hover-active-text($red);
+	}
+}
 //Cancel and close form
 .cancel {
 	@extend .mixin-inline-block;
