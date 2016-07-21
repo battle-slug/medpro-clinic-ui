@@ -135,6 +135,7 @@ var MyDoctorAddNew = React.createClass({
     },
 
     getSearchResults (input, callback) {
+        console.log("getSearchResults", input);
         var result = {
             complete: false
         };

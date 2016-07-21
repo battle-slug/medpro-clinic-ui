@@ -15,7 +15,7 @@ var AddedDaySchedule = React.createClass({
     render: function () {
         return (
             <div
-                className={this.props.data.doctorprofile_id===this.props.doctorEdit.doctorprofile_id?"schedule-block-time":"schedule-block-time disabled"}>
+                className={this.props.data.doctorprofile_id===this.props.doctorEdit.doctorprofile_id?"schedule-block-time__line":"schedule-block-time__line disabled"}>
                 <div className="schedule-block-day__title"></div>
                 <div className="schedule-block__item">{this.props.data.start}</div>
                 <div className="schedule-block__item">{this.props.data.end}</div>
@@ -52,7 +52,7 @@ var AddedDayScheduleList = React.createClass({
         });
 
         return (
-            <div>{dayScheduleNodes}</div>
+            <div className='schedule-block-time'>{dayScheduleNodes}</div>
         )
     }
 });

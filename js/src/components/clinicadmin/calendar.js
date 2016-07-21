@@ -152,7 +152,7 @@ var Calendar = React.createClass({
         console.log("prevSchedule", prevSchedule);
         var nextSchedule = JSON.parse(JSON.stringify(nextProps.doctorData.schedule));
         console.log("nextSchedule", nextSchedule);
-        if (prevSchedule != nextSchedule) {
+        if (prevSchedule != nextSchedule&&nextSchedule.days!=[]) {
             console.log("prevSchedule != nextSchedule");
             this.getData(nextProps.doctorData.schedule, nextProps.doctorData.vacations, this.state.month.month(), this.state.month.year());
         }

@@ -81,8 +81,9 @@ var ExistingAppointmentContainer = React.createClass({
     },
 
     getInitialCalendarData: function (doctorProfileId, startTime, callback1) {
+        console.log('startTime', startTime);
         var appDate = moment(startTime);
-
+        console.log('appDate', appDate);
         $.ajax({
             url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + appDate.month() + "&year=" + appDate.year(),
             dataType: 'json',
@@ -126,8 +127,7 @@ var ExistingAppointmentContainer = React.createClass({
             this.props.dispatch(setEditAppointmentFlag(-1));
             this.props.dispatch(setEditAppointment(EMPTY_EDIT_APPOINTMENT));
         } else {
-            this.props.dispatch(setEditAppointmentFlag(this.props.data.id));
-            //this.getAppointmentDetails();
+            this.getAppointmentDetails();
         }
     },
 

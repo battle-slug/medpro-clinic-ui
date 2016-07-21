@@ -36,7 +36,7 @@ var AddedVacation = React.createClass({
     render: function () {
         return (
 
-            <div className="schedule-block-time">
+            <div className="schedule-block-time__line">
 
                 <div className="schedule-block__item">{moment(this.props.data.startingdate).format("DD/MM/YYYY")}</div>
                 <div className="schedule-block__item">{moment(this.props.data.endingdate).format("DD/MM/YYYY")}</div>
@@ -67,7 +67,7 @@ var VacationsList = React.createClass({
         });
 
         return (
-            <div id="list-of-vacations">{vacationNodes}</div>
+            <div id="schedule-block-time">{vacationNodes}</div>
         )
     }
 
