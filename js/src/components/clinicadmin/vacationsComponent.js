@@ -60,7 +60,8 @@ var VacationsList = React.createClass({
         var newDoctor = this.props.newDoctor;
         var vacationNodes = this.props.data.vacations.map(function (vacation) {
             return (
-                <AddedVacation key={moment(vacation.startingdate).format("DD/MM/YYYY")} data={vacation} dispatch={dispatch}
+                <AddedVacation key={moment(vacation.startingdate).format("DD/MM/YYYY")} data={vacation}
+                               dispatch={dispatch}
                                doctorEdit={doctorEdit} newDoctor={newDoctor} isEditModule={isEditModule}>
                 </AddedVacation>
             );
@@ -280,9 +281,9 @@ var VacationsComponent = React.createClass({
                         <a onClick={this.addVacation} className="schedule-block__btn">Adicionar</a>
                     </div>
 
-
+                    <VacationsList {...this.props}/>
                 </div>
-                <VacationsList {...this.props}/>
+
             </section>
 
         )

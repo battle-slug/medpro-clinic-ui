@@ -26,22 +26,21 @@ var ExistingAppointment = React.createClass({
                     <div className="consult__item">{this.findDoctorsName(this.props.data.doctorProfileId)}</div>
                     <div className="consult__additional"></div>
                 </div>
-                <div className="consult-block">
+                <div className="consult-block consult-block--client">
                     <div className="consult__item">{this.props.data.patient.name}</div>
                     <div className="consult__additional">{this.props.data.patient.email}</div>
                     <div className="consult__additional">t: {this.props.data.patient.phone}</div>
                 </div>
                 <div className="consult-block">
-                    <div className="consult__item">{moment(this.props.data.startTime).format('DD/MM/YYYY')}</div>
-                    <div className="consult__additional"></div>
+                    <div className="consult__item"><span>{moment(this.props.data.startTime).format('DD/MM/YYYY')}</span><span
+                        className="consult__time">{moment(this.props.data.startTime).format('HH:mm')}</span></div>
+
                 </div>
-                <div className="consult-block">
-                    <div className="consult__item">{moment(this.props.data.startTime).format('HH:mm')}</div>
-                    <div className="consult__additional"></div>
+                <div className="consult-block consult-block--edit">
+                    <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
+                                                                                aria-hidden="true"></i>Ver e alterar
+                        dados</a>
                 </div>
-                <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
-                                                                            aria-hidden="true"></i>See complete and
-                    Alterar consulta</a>
             </section>
         );
     }
@@ -118,7 +117,6 @@ var ExistingAppointmentContainer = React.createClass({
             }.bind(this)
         });
     },
-
 
 
     handleEditClick: function () {

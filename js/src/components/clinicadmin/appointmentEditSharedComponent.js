@@ -383,8 +383,8 @@ var AppointmentEditSharedComponent = React.createClass({
                     <span>{this.props.data.id === this.props.editAppointmentFlag ? 'Discard changes and hide the form' : 'Hide novo marcação'}</span>
                 </a>
                 <fieldset>
-                    <legend className="appointment-form__title header-form">Identificação
-                        <span>pessoal e contactos</span>
+                    <legend className="appointment-form__title header-form"><span>Identificação</span>&nbsp;<span
+                        className="header-form--lower">pessoal e contactos</span>
                     </legend>
                     <div className="appointment-form-container">
                         <div className="appointment-form-block appointment-form-block-left">
@@ -438,8 +438,8 @@ var AppointmentEditSharedComponent = React.createClass({
                 </fieldset>
 
                 <fieldset>
-                    <legend className="appointment-form__title header-form">Pedido de marcação
-                        <span>(consulta, exame)<sup>*</sup></span></legend>
+                    <legend className="appointment-form__title header-form"><span>Pedido de marcação</span>&nbsp;<span
+                        className="header-form--lower">(consulta, exame)</span></legend>
                     <div className="appointment-form-container">
                         <div className="appointment-form-block appointment-form-block-left">
                             <div className="appointment-form-options">

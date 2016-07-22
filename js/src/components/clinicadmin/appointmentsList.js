@@ -26,7 +26,23 @@ var AppointmentsList = React.createClass({
             );
         });
         return (
-            <div>{appointmentsNodes}</div>
+            <div>
+                <section className="consult consult-labels">
+                    <div className="consult-block">
+                        <div className="consult__title">Nome do médico</div>
+                    </div>
+                    <div className="consult-block consult-block--client">
+                        <div className="consult__title">Nome do Cliente</div>
+                    </div>
+                    <div className="consult-block">
+                        <div className="consult__title">Dia e hora do cinsulta</div>
+                    </div>
+                    <div className="consult-block consult-block--edit">
+                        <div className="consult__title"></div>
+                    </div>
+                </section>
+                {appointmentsNodes}
+            </div>
         );
     }
 });
