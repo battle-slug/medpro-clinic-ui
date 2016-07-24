@@ -8,6 +8,16 @@
 	.add-edit {
 		margin-bottom: 10px;
 	}
+	&__title {
+		@include display-flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		width: 100%; //Otherwise the flexbox doesn't work
+
+		.edit {
+			text-transform: none;
+		}
+	}
 	&__item {
 		@extend .form__item;
 
@@ -40,21 +50,10 @@
 		}
 		.rating {
 			margin-left: auto;
-			// color: $light-grey;
-			// @include hover-active-text($green);
-			// &__name {
-			// 	color: $light-grey;
-			// 	top: -15px;
-			// 	font-size: 8px;
-			// 	@include hover-active-text($green);
-			// }
-			// &__overall {
-			// 	color: $light-grey;
-			// 	top: -10px;
-			// 	font-size: 15px;
-			// 	@include hover-active-text($green);
-			// }
 		}
+	}
+	&__value {
+		@include font-color($font-light, $font-16, $dark-grey-text);
 	}
 	&__btn {
 		margin: 0 auto;
