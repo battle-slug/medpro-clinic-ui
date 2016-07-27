@@ -2,7 +2,7 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 import {setShowAddAppointmentFlag} from './actions.js'
 import AppointmentEditSharedComponent from './appointmentEditSharedComponent.js'
-import {EMPTY_SCHEDULE} from './constants.js'
+
 var ShowOrHideAppointment = React.createClass({
 
     render: function () {
@@ -33,7 +33,7 @@ var AddNewAppointment = React.createClass({
     render: function () {
         return (
             this.props.showAddAppointmentFlag ? <AppointmentEditSharedComponent handleAddClick={this.handleAddClick}
-                                                                                data={this.props.newAppointment} {...this.props} schedule={EMPTY_SCHEDULE}/> :
+                                                                                data={this.props.newAppointment} {...this.props}/> :
                 <ShowOrHideAppointment handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }

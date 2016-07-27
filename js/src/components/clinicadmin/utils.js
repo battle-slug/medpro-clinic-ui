@@ -48,7 +48,8 @@ export function loadDataFromServer(url, callback1, callback2) {
 export function removeBusyFromChosenDate(data, appDate) {
     var hours = data[appDate.format('DD') - 1].spans;
     for (var i = 0; i < hours.length; i++) {
-        if (hours[i].start === moment(appDate).format('HH:mm')) {
+        if (hours[i].start === appDate.utc().format('HH:mm')) {
+            console.log('removeBusyFromChosenDate', appDate.utc().format('HH:mm'));
             hours[i].busy = false;
             break;
         }

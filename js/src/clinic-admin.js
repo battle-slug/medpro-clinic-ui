@@ -14,14 +14,14 @@ import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
 
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
-import {URL_MYINFO, URL_MYDOCTORS} from './components/clinicadmin/constants.js'
+import {URL_MYINFO, URL_MYDOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
 var createStore = require('redux').createStore;
 //import {tabCreator, setSpecCreator} from './components/clinicadmin/actions.js'
 
 window.onload = init;
 
 var initialState = {
-    tab: 2,
+    tab: window.location.pathname,
     optionsSpec: [{"value": 1, "label": "Anatomia Patológica"}, {"value": 2, "label": "Anestesiologia"}, {
         "value": 3,
         "label": "Angiologia e Cirurgia Vascular"
@@ -101,6 +101,9 @@ var initialState = {
         "doctorProfileId": null,
         "patient": {}
     },
+    editAppointmentTempFields: {
+
+    },
     newDoctor: {
         vacations: [],
         "doctorprofile_id": null,
@@ -126,8 +129,7 @@ var initialState = {
         "region": null,
         "schedule": {
             "schedule_id": null,
-            "clinic": null,
-            "doctor": null,
+            "doctorProfile": null,
             "created": null,
             "startingFrom": null,
             "validity": null,
@@ -143,14 +145,14 @@ var initialState = {
         "allIntervals": []
     },
     wrongFieldsInNewDoctor: {
-        firstNameWrong: true,
-        lastNameWrong: true,
-        nifWrong: true,
-        priceWrong: true,
-        descriptionWrong: true,
-        startedWorkingWrong: true,
-        servicesWrong: true,
-        educationWrong: true
+        //firstNameWrong: true,
+        //lastNameWrong: true,
+        //nifWrong: true,
+        //priceWrong: true,
+        //descriptionWrong: true,
+        //startedWorkingWrong: true,
+        //servicesWrong: true,
+        //educationWrong: true
     },
     wrongFieldsInEditDoctor: {},
     myDoctors: [{
@@ -261,8 +263,8 @@ var initialState = {
         services: "",
         "schedule": {
             "schedule_id": null,
-            "clinic": null,
-            "doctor": null,
+
+            "doctorProfile": null,
             "created": null,
             "startingFrom": null,
             "validity": null,
@@ -469,8 +471,8 @@ var history = createBrowserHistory();
 ReactDOM.render(
     <Provider store={store}>
         <Router history={history}>
-            <Route path="/" component={MyDoctors}/>
-            <Route path="/clinic_administration" component={MyDoctors}/>
+            <Route path="/" component={MyAppointments}/>
+            <Route path="/clinic_administration/" component={MyAppointments}/>
             <Route path="/clinic_administration/mydoctors" component={MyDoctors}/>
             <Route path="/clinic_administration/myinfo" component={MyInfo}/>
             <Route path="/clinic_administration/appointments" component={MyAppointments}/>

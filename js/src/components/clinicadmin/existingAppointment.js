@@ -32,8 +32,8 @@ var ExistingAppointment = React.createClass({
                     <div className="consult__additional">t: {this.props.data.patient.phone}</div>
                 </div>
                 <div className="consult-block">
-                    <div className="consult__item"><span>{moment(this.props.data.startTime).format('DD/MM/YYYY')}</span><span
-                        className="consult__time">{moment(this.props.data.startTime).format('HH:mm')}</span></div>
+                    <div className="consult__item"><span>{moment.utc(this.props.data.startTime).format('DD/MM/YYYY')}</span><span
+                        className="consult__time">{moment.utc(this.props.data.startTime).format('HH:mm')}</span></div>
 
                 </div>
                 <div className="consult-block consult-block--edit">
@@ -54,94 +54,25 @@ var ExistingAppointmentContainer = React.createClass({
         return ({})
     },
 
-    addBirthDateOnFirstRender: function (data) {
-        var m = moment(data.patient.birthDate).format("DD/MM/YYYY");
-
-        data.patient.birthDate = m;
-
-        return data
-    },
-
-    getAppointmentDetails: function () {
-        $.ajax({
-            url: "/api/getAppointmentDetails?id=" + this.props.data.id,
-            dataType: 'json',
-            cache: false,
-            success: function (data) {
-                this.props.dispatch(setEditAppointment(this.addBirthDateOnFirstRender(data)));
-                this.getInitialCalendarData(data.doctorProfileId, data.startTime, this.props.dispatch);
-                var el = document.getElementById("spinner");
-                el.classList.add("invisible");
-            }.bind(this),
-            error: function (xhr, status, err) {
-                console.error(this.props.url, status, err.toString());
-            }.bind(this)
-        });
-    },
-
-    getInitialCalendarData: function (doctorProfileId, startTime, callback1) {
-        console.log('startTime', startTime);
-        var appDate = moment(startTime);
-        console.log('appDate', appDate);
-        $.ajax({
-            url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + appDate.month() + "&year=" + appDate.year(),
-            dataType: 'json',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            },
-            type: 'GET',
-            cache: false,
-            success: function (data) {
-                // We need to set busy = true for the appointment time in the schedule to be able mark it chosen and
-                // make it available for re-choose in the Calendar.
-                var dataWithCorrectedBusy = removeBusyFromChosenDate(data, appDate);
-                this.setState({
-                    month: appDate,
-                    schedule: dataWithCorrectedBusy,
-                    hours: data[appDate.format('DD') - 1].spans,
-                    selectedDate: moment(appDate).startOf("day"),
-                    selectedTime: moment(appDate).format('HH:mm')
-                });
-                callback1(setEditAppointmentFlag(this.props.data.id))
-            }.bind(this),
-            error: function (xhr, status, err) {
-                var node = document.createElement("LI");
-                var textnode = document.createTextNode("Error getting schedule");
-                node.appendChild(textnode);
-                document.getElementById("alert-fail-messages").appendChild(node);
-                var alertElement = document.getElementById("alert-fail");
-                alertElement.classList.remove("invisible");
-                console.error(this.props.url, status, err.toString());
-                this.setState({schedule: EMPTY_SCHEDULE, hours: [], selectedTime: undefined, selectedDate: undefined});
-            }.bind(this)
-        });
-    },
-
 
     handleEditClick: function () {
-        console.log('handleEditClick, this.props.data.id ', this.props.data.id);
+        //console.log('handleEditClick, this.props.data.id ', this.props.data.id);
         if (this.props.editAppointmentFlag === this.props.data.id) {
             this.props.dispatch(setEditAppointmentFlag(-1));
             this.props.dispatch(setEditAppointment(EMPTY_EDIT_APPOINTMENT));
         } else {
-            this.getAppointmentDetails();
+            this.props.dispatch(setEditAppointmentFlag(this.props.data.id));
         }
     },
 
     render: function () {
-
         return (
             this.props.editAppointmentFlag === this.props.data.id ?
                 <AppointmentEditSharedComponent
                     handleAddClick={this.handleEditClick}
                     {...this.props}
+                    currentAppointmentId={this.props.data.id}
                     data={this.props.editAppointment}
-                    schedule={this.state.schedule}
-                    selectedTime={this.state.selectedTime}
-                    hours={this.state.hours}
-                    month={this.state.month}
-                    selectedDate={this.state.selectedDate}
                     /> :
                 <ExistingAppointment handleEditClick={this.handleEditClick} {...this.props}/>
         )

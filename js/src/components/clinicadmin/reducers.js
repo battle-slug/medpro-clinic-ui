@@ -167,17 +167,21 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'NEW_APPOINTMENT':
-            console.log('NEW_APPOINTMENT', action.data);
             return {
                 ...state,
                 newAppointment: action.data
             };
 
         case 'EDIT_APPOINTMENT':
-            console.log("EDIT_APPOINTMENT", action.data);
             return {
                 ...state,
                 editAppointment: action.data
+            };
+
+        case 'EDIT_APPOINTMENT_TEMP_FIELDS':
+            return {
+                ...state,
+                editAppointmentTempFields: action.data
             };
 
         case 'EDIT_APPOINTMENT_FLAG':

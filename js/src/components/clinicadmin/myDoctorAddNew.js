@@ -213,8 +213,11 @@ var MyDoctorAddNew = React.createClass({
             this.props.addDoctor ?
 
                 <MyDoctorAddShared handleShowClick={this.handleAddClick}
-                                   data={this.props.newDoctor} {...this.props}
-                                   saveButtonName="Adicionar" hideFormSign="Hide form" isEditModule={isEditModule}
+                                   data={this.props.newDoctor}
+                                   {...this.props}
+                                   saveButtonName="Adicionar"
+                                   hideFormSign="Hide form"
+                                   isEditModule={isEditModule}
                                    wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
                                    wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}
                                    myDoctors={this.props.myDoctors}

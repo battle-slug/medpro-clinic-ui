@@ -375,7 +375,7 @@ var MyDoctorEditSharedComponent = React.createClass({
         var redText = {
             color: 'red'
         };
-
+console.log("this.props.data.kids",this.props.data.kids);
         return (
             <form className="doctor-form">
                 <fieldset>
@@ -413,13 +413,13 @@ var MyDoctorEditSharedComponent = React.createClass({
                         </div>
 
                         <div className="doctor-form__item doctor-form-options__item">
-                            <input type="checkbox" id={"check2"+this.props.data.doctorprofile_id}
+                            <input type="checkbox" id={"check22"+this.props.data.doctorprofile_id}
                                    name="doctor-form-checkbox"
-                                   сhecked={this.props.data.kids}
+                                   checked={this.props.data.kids}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'kids')}/>
-                            <label htmlFor={"check2"+this.props.data.doctorprofile_id}>Medico para as
-                                crianças</label>
+                            <label htmlFor={"check22"+this.props.data.doctorprofile_id}>Para criancas</label>
                         </div>
+
 
                         <div className="doctor-form__item doctor-form-options__item">
                             <input type="checkbox" id={"check3"+this.props.data.doctorprofile_id}
@@ -495,13 +495,18 @@ var MyDoctorEditSharedComponent = React.createClass({
                                onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
                     </div>
                 </fieldset>
-                <input type="checkbox" id="show-edit-vacation-1" className="show-input show-input--vacation"/>
-                <label htmlFor="show-edit-vacation-1" className="show-label show-label--vacation"></label>
+                <input type="checkbox" id={'show-edit-vacation-1-'+this.props.data.doctorprofile_id}
+                       className="show-input show-input--vacation"/>
+                <label htmlFor={'show-edit-vacation-1-'+this.props.data.doctorprofile_id}
+                       className="show-label show-label--vacation"></label>
                 <VacationsComponent {...this.props}/>
 
-                <input type="checkbox" id="show-edit-schedule-1" className="show-input show-input--schedule"/>
-                <label htmlFor="show-edit-schedule-1" className="show-label show-label--schedule"></label>
-                <Horario {...this.props}/>
+                <input type="checkbox" id={'show-edit-schedule-1-'+this.props.data.doctorprofile_id}
+                       className="show-input show-input--schedule"/>
+                <label htmlFor={'show-edit-schedule-1-' + this.props.data.doctorprofile_id}
+                       className="show-label show-label--schedule"></label>
+                <Horario
+                    {...this.props}/>
 
                 <button className="btn doctor-form__btn"
                         onClick={this.handleSaveButtonClick}>

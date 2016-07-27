@@ -9,7 +9,7 @@ var moment = require('moment');
 require('moment/locale/pt');
 import Calendar from './calendar.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './actions.js'
-
+import {EMPTY_SCHEDULE} from './constants.js'
 
 var AddedDaySchedule = React.createClass({
     render: function () {
@@ -92,17 +92,18 @@ var DayList = React.createClass({
         var isEditModule = this.props.isEditModule;
         var newDoctor = this.props.newDoctor;
         var doctorEdit = this.props.doctorEdit;
+        var doctorData = this.props.data;
         if (!this.props.even) {
             for (var i = 1; i < 8; i++) {
                 dayNodes.push(<Day key={i} dayNumber={i} dayName={dayNames[i%7]} dispatch={dispatch}
                                    isEditModule={isEditModule}
-                                   newDoctor={newDoctor} doctorEdit={doctorEdit}/>);
+                                   newDoctor={newDoctor} doctorEdit={doctorEdit} doctorData={doctorData}/>);
             }
         } else {
             for (i = 8; i < 15; i++) {
                 dayNodes.push(<Day key={i} dayNumber={i} dayName={dayNames[i%7]} dispatch={dispatch}
                                    isEditModule={isEditModule}
-                                   newDoctor={newDoctor} doctorEdit={doctorEdit}/>);
+                                   newDoctor={newDoctor} doctorEdit={doctorEdit} doctorData={doctorData}/>);
             }
         }
         return (
@@ -122,11 +123,12 @@ var Day = React.createClass({
     },
 
     componentWillReceiveProps: function (nextProps) {
-        if (nextProps.doctorEdit.allIntervals != undefined && this.state.addedIntervals != undefined && this.state.addedIntervals.length === 0) {
-            var days = nextProps.doctorEdit.allIntervals;
+        if (nextProps.doctorData.allIntervals != undefined && this.state.addedIntervals != undefined && this.state.addedIntervals.length === 0) {
+            var days = nextProps.doctorData.allIntervals;
             var addedIntervals = [];
             for (var i = 0; i < days.length; i++) {
                 if (days[i].dayNumber === this.props.dayNumber) {
+
                     addedIntervals = addedIntervals.concat(days[i].intervals);
                 }
             }
@@ -289,7 +291,6 @@ var Day = React.createClass({
                     interval: undefined,
                     iniciointerval: undefined,
                     fiminterval: undefined
-
                 });
                 ReactDOM.findDOMNode(this.refs.inicio).value = "";
                 ReactDOM.findDOMNode(this.refs.fim).value = "";
@@ -427,9 +428,6 @@ var Day = React.createClass({
     },
 
     render: function () {
-        var redText = {
-            color: 'red'
-        };
 
         var redBorder = {
             boxShadow: 'inset 0 0 0 1px red'
@@ -480,18 +478,122 @@ var Day = React.createClass({
 
 
 var Horario = React.createClass({
+
+    getInitialState: function () {
+
+        return {
+            wrongFields: {
+                //doctorProfileId: this.props.data.doctorProfileId ? false : true,
+                //'patient.name': true,
+                //'patient.address': true,
+                //'patient.insuranceNumber': true,
+                //'patient.birthDate': true,
+                //'patient.phone': true,
+                //'patient.email': true,
+                //'time': true
+            },
+            //month: moment(),
+            //selectedDate: moment().startOf("day"),
+            //hours: [],
+            schedule: EMPTY_SCHEDULE,
+            month: moment(),
+            selectedDate: moment().startOf("day"),
+            hours: [],
+
+        }
+    },
+
+    componentWillReceiveProps: function (nextProps) {
+        console.log("componentWillReceiveProps");
+        var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
+        console.log("prevSchedule", prevSchedule);
+        var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
+        console.log("nextSchedule", nextSchedule);
+        if (prevSchedule != nextSchedule && nextSchedule.days.length>0) {
+            console.log("prevSchedule != nextSchedule");
+            this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
+        }
+    },
+
+    previousMonth: function () {
+        var month = this.state.month.add(-1, "M");
+        this.getCalendarData(this.props.data.schedule,this.props.data.vacations, month.month(), month.year());
+        this.setState({month: month, hours: []});
+    },
+
+    nextMonth: function () {
+        var month = this.state.month.add(1, "M");
+        this.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
+        this.setState({month: month, hours: []});
+    },
+
+    selectDate: function (day) {
+        this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
+        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
+        tempData.startTime = null;
+        tempData.endTime = null;
+        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+    },
+
+    selectTime: function (hour) {
+        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-HH:mm Z");
+
+        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-HH:mm Z");
+
+        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
+        tempData.startTime = startDate.toDate();
+        tempData.endTime = endDate.toDate();
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        tempWrongFields.time = false;
+        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+        this.setState({selectedTime: hour.start, wrongFields: tempWrongFields})
+    },
+
+    getCalendarData: function (schedule, vacations, month, year) {
+        console.log(month, year);
+        //var el = document.getElementById("spinner");
+        //el.classList.remove("invisible");
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        $.ajax({
+            url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
+            dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            },
+            type: 'POST',
+            data: JSON.stringify({schedule: schedule, vacations: vacations}),
+            cache: false,
+            success: function (data) {
+                //el.classList.add("invisible");
+                console.log("Received new schedule from the server", data);
+
+                this.setState({
+                    schedule: data,
+                    hours: this.state.selected == undefined ? [] : data[this.state.selected.date() - 1].spans
+                });
+            }.bind(this),
+            error: function (xhr, status, err) {
+                //el.classList.add("invisible");
+                //for (var key in err) {
+                var node = document.createElement("LI");
+                var textnode = document.createTextNode("Error getting schedule");
+                node.appendChild(textnode);
+                document.getElementById("alert-fail-messages").appendChild(node);
+                //}
+                var alertElement = document.getElementById("alert-fail");
+                alertElement.classList.remove("invisible");
+                console.error(this.props.url, status, err.toString());
+                this.setState({schedule: [], hours: []});
+            }.bind(this)
+        });
+
+    },
+
     render: function () {
-        var redText = {
-            color: 'red'
-        };
 
-        var redBorder = {
-            color: 'red',
-            border: '1px solid red'
-
-        };
         return (
-
 
             <section className="schedule">
 
@@ -523,9 +625,18 @@ var Horario = React.createClass({
                     <DayList even={false} {...this.props}/>
                 </div>
 
-                <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
-                          doctorData = {this.props.data}
-                          selected={moment().startOf("day")}/>
+                <Calendar selectDate={this.selectDate}
+                          nextMonth={this.nextMonth}
+                          previousMonth={this.previousMonth}
+                          selectTime={this.selectTime}
+                          selectedTime={this.state.selectedTime}
+                          schedule={this.state.schedule}
+                          hours={this.state.hours}
+                          month={this.state.month}
+                          selectedDate={this.state.selectedDate}
+                          invalidInput={this.state.wrongFields.time}
+                          forEdit={true}/>
+
             </section>
 
         );

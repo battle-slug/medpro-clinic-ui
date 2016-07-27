@@ -3,41 +3,123 @@ var ReactDOM = require('react-dom');
 var Select = require('react-select');
 var moment = require('moment');
 require('moment/locale/pt');
-import Calendar from './calendarAppointments.js'
+import Calendar from './calendar.js'
 import{setValueToState, renderOption, renderValue} from './utils.js'
 import {EMPTY_SCHEDULE} from './constants.js'
-import {setEditAppointment, setNewAppointment, setAppointments} from './actions.js'
+import {setEditAppointment, setEditAppointmentTempFields, setNewAppointment, setAppointments} from './actions.js'
 import {removeBusyFromChosenDate} from './utils.js'
 
 var AppointmentEditSharedComponent = React.createClass({
 
+
+    componentDidMount: function () {
+        console.log('componentDidMount');
+        // If passed data is existing appointment, get its full details.
+        this.props.currentAppointmentId === this.props.editAppointmentFlag ? this.getAppointmentDetails() : {};
+    },
+
+    // java.util.Date is passed from the backend as timestamp, so it needs to be formatted as human readable.
+    addBirthDateOnFirstRender: function (data) {
+        var m = moment(data.patient.birthDate).format("DD/MM/YYYY");
+
+        data.patient.birthDate = m;
+
+        return data
+    },
+
+    // Get appointment details by appointment id, get computed schedule for calendar rendering.
+    getAppointmentDetails: function () {
+        console.log('getAppointmentDetails');
+        $.ajax({
+            url: "/api/getAppointmentDetails?id=" + this.props.currentAppointmentId,
+            dataType: 'json',
+            cache: false,
+            success: function (data) {
+                this.props.dispatch(setEditAppointment(this.addBirthDateOnFirstRender(data)));
+                this.props.dispatch(setEditAppointmentTempFields(data));
+                this.getInitialCalendarData(data.doctorProfileId, data.startTime);
+                var el = document.getElementById("spinner");
+                el.classList.add("invisible");
+            }.bind(this),
+            error: function (xhr, status, err) {
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
+    },
+
+    getInitialCalendarData: function (doctorProfileId, startTime) {
+
+        var appDate = moment.utc(startTime);
+        console.log('getInitialCalendarData', appDate);
+        $.ajax({
+            url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + appDate.month() + "&year=" + appDate.year(),
+            dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            type: 'GET',
+            cache: false,
+            success: function (data) {
+                // We need to set busy = true for the appointment time in the schedule to be able mark it chosen and
+                // make it available for re-choose in the Calendar.
+                var dataWithCorrectedBusy = removeBusyFromChosenDate(data, appDate);
+                var selectedTime = appDate.utc().format('HH:mm');
+                this.setState({
+                    month: appDate,
+                    schedule: dataWithCorrectedBusy,
+                    hours: data[appDate.utc().format('DD') - 1].spans,
+                    selectedDate: appDate.utc().startOf('day'),
+                    selectedTime: selectedTime
+                });
+
+            }.bind(this),
+            error: function (xhr, status, err) {
+                var node = document.createElement("LI");
+                var textnode = document.createTextNode("Error getting schedule");
+                node.appendChild(textnode);
+                document.getElementById("alert-fail-messages").appendChild(node);
+                var alertElement = document.getElementById("alert-fail");
+                alertElement.classList.remove("invisible");
+                console.error(this.props.url, status, err.toString());
+                this.setState({schedule: EMPTY_SCHEDULE, hours: [], selectedTime: undefined, selectedDate: undefined});
+            }.bind(this)
+        });
+    },
+
+
     getInitialState: function () {
-        console.log('getInitialState', this.props);
+
         return {
             wrongFields: {
-                //doctorProfileId: this.props.data.doctorProfileId ? false : true,
-                //'patient.name': true,
-                //'patient.address': true,
-                //'patient.insuranceNumber': true,
-                //'patient.birthDate': true,
-                //'patient.phone': true,
-                //'patient.email': true,
-                //'time': true
             },
-            //month: moment(),
-            //selectedDate: moment().startOf("day"),
-            //hours: [],
-            schedule: this.props.schedule,
-            month: this.props.month == undefined ? moment() : this.props.month,
-            selectedDate: this.props.selectedDate == undefined ? moment().startOf("day") : this.props.selectedDate,
-            hours: this.props.hours == undefined ? [] : this.props.hours,
-            selectedTime: this.props.selectedTime
+            schedule: EMPTY_SCHEDULE,
+            month: moment(),
+            selectedDate: moment().startOf("day"),
+            hours: []
         }
     },
 
+    // Every time this component receives new props the doctorprofile id should be checked. If it's the same as
+    // stored for this appointment, the calendar should be restored to show current appointment date. Otherwise
+    // information about chosen data should be cleared.
     componentWillReceiveProps: function (nextProps) {
         if (this.props.data.doctorProfileId != nextProps.data.doctorProfileId && nextProps.data.doctorProfileId != undefined && nextProps.data.doctorProfileId != '' && nextProps.data.doctorProfileId > -1) {
+            if (nextProps.data.doctorProfileId == this.props.editAppointmentTempFields.doctorProfileId) {
+                var appDate = moment.utc(this.props.editAppointmentTempFields.startTime);
 
+                var selectedTime = appDate.utc().format('HH:mm');
+                console.log('componentWillReceiveProps date:', appDate, selectedTime);
+                this.setState({
+                    selectedDate: appDate.utc().startOf("day"),
+                    selectedTime: selectedTime
+                })
+            } else {
+                this.setState({
+                    selectedDate: undefined,
+                    selectedTime: undefined
+                })
+            }
             this.getCalendarData(nextProps.data.doctorProfileId, this.state.month.month(), this.state.month.year());
         }
     },
@@ -55,7 +137,7 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     selectDate: function (day) {
-        this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
+        this.setState({month: day.date, selectedDate: day.date, hours: day.hours, selectedTime: undefined});
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.startTime = null;
         tempData.endTime = null;
@@ -63,12 +145,12 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     selectTime: function (hour) {
-        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-HH:mm Z");
-
-        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-HH:mm Z");
+        var startDate = moment.utc(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start, "YYYY-MM-DD-HH:mm");
+        var endDate = moment.utc(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end, "YYYY-MM-DD-HH:mm Z");
 
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.startTime = startDate.toDate();
+        console.log(startDate, tempData.startTime);
         tempData.endTime = endDate.toDate();
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         tempWrongFields.time = false;
@@ -78,6 +160,7 @@ var AppointmentEditSharedComponent = React.createClass({
 
 
     getCalendarData: function (doctorProfileId, monthNumber, yearNumber) {
+        console.log('getCalendarData', doctorProfileId, this.props.editAppointmentTempFields);
         $.ajax({
             url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + monthNumber + "&year=" + yearNumber,
             dataType: 'json',
@@ -90,10 +173,18 @@ var AppointmentEditSharedComponent = React.createClass({
             success: function (data) {
                 var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
                 //tempWrongFields.time = true;
+                if (doctorProfileId == this.props.editAppointmentTempFields.doctorProfileId && monthNumber==moment.utc(this.props.editAppointmentTempFields.startTime).month()) {
+                    var dataWithCorrectedBusy = removeBusyFromChosenDate(data, moment(this.props.editAppointmentTempFields.startTime));
+                    tempWrongFields.time=false;
+                }
+                else {
+                    var dataWithCorrectedBusy = data;
+                }
+
                 this.setState({
-                    schedule: data,
+                    schedule: dataWithCorrectedBusy,
                     hours: this.state.selectedDate == undefined ? [] : data[this.state.selectedDate.date() - 1].spans,
-                    wrongFields: tempWrongFields,
+                    wrongFields: tempWrongFields
                     //selectedTime: undefined
                 });
 
@@ -117,6 +208,11 @@ var AppointmentEditSharedComponent = React.createClass({
         });
     },
 
+    //componentWillUnmount: function () {
+    //
+    //},
+
+    // Handler function for both Insurance Company select and Doctor Profile select.
     onChangeSelect (fieldName, value) {
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
@@ -125,8 +221,7 @@ var AppointmentEditSharedComponent = React.createClass({
         tempWrongFields.time = fieldName === 'doctorProfileId' && value === '' ? true : tempWrongFields.time;
         fieldName === 'doctorProfileId' ? this.setState({
             wrongFields: tempWrongFields,
-            //selectedDate: moment().startOf("day"),
-            schedule: EMPTY_SCHEDULE,
+            //schedule: EMPTY_SCHEDULE,
             hours: []
         }) : this.setState({
             wrongFields: tempWrongFields
@@ -225,10 +320,10 @@ var AppointmentEditSharedComponent = React.createClass({
                 break;
 
             case 'boolean':
-                console.log('case boolean', this.props.data.id, fieldName, rule, value);
+
                 switch (fieldName) {
                     case 'occuredByClinic':
-                        console.log('case occuredByClinic', this.props.data.id, fieldName, rule, value);
+
                         this.dispatchFields('occuredByClinic', false, true);
                         break;
                     case 'notOccuredByClinic':
@@ -267,19 +362,26 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     /*
-
+    Converting pure text date to the full date format suitable for deserialization on backend.
      */
-    addBirthDateOnSave: function (data) {
-        var m = moment(data.patient.birthDate, "DD/MM/YYYY", true).toDate();
+    addBirthDateOnSave: function (birthDate) {
+        return moment.utc(birthDate, "DD/MM/YYYY", true).toDate();
+    },
 
-        data.patient.birthDate = m;
 
-        return data
+    prepareForSaving: function (data) {
+        data.patient.birthDate = this.addBirthDateOnSave(data.patient.birthDate);
+        if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
+            data.created = undefined;
+            data.startTime =moment.utc(data.startTime, "YYYY-MM-DD-HH:mm").toDate();
+            data.endTime = moment.utc(data.endTime, "YYYY-MM-DD-HH:mm Z").toDate();
+        }
     },
 
     handleSaveButtonClick: function (event) {
 
         event.preventDefault();
+
         if (!this.checkBeforeSave()) {
             var node = document.createElement("LI");
             var textnode = document.createTextNode("Error, please check entered data");
@@ -295,6 +397,9 @@ var AppointmentEditSharedComponent = React.createClass({
             });
             return;
         }
+        else {
+            this.prepareForSaving();
+        }
         var el = document.getElementById("spinner");
         el.classList.remove("invisible");
         var tokenValue = $("meta[name='_csrf']").attr("content");
@@ -308,7 +413,7 @@ var AppointmentEditSharedComponent = React.createClass({
                 'X-CSRF-TOKEN': tokenValue
             },
             type: 'POST',
-            data: JSON.stringify(this.addBirthDateOnSave(JSON.parse(JSON.stringify(this.props.data)))),
+            data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
             cache: false,
             success: function (data) {
                 el.classList.add("invisible");
@@ -375,6 +480,7 @@ var AppointmentEditSharedComponent = React.createClass({
     render: function () {
         //console.log("This wrong fields: ", this.state.wrongFields);
         //console.log("This props fields: ", this.props);
+        //console.log('current state', this.state);
         return (
 
             <form className="appointment-form">
@@ -534,7 +640,9 @@ var AppointmentEditSharedComponent = React.createClass({
                                       month={this.state.month}
                                       selectedDate={this.state.selectedDate}
                                       invalidInput={this.state.wrongFields.time}
-                                      forEdit={true}/>
+                                      forEdit={true}
+                                      editAppointmentTempFields={this.props.editAppointmentTempFields}
+                                      editAppointmentTemp={this.props.editAppointment}/>
                         </div>
                     </div>
                 </fieldset>

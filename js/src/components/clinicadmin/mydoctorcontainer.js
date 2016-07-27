@@ -27,12 +27,12 @@ var MyDoctor = React.createClass({
 
                         <div className="rating">
                             <div className="rating-block">
-                                <sup className="rating__name">Rating</sup>
+                                <span className="rating__name">Rating</span>
                                 <span className="rating__value">{this.props.data.rating}</span>
-                                <sup className="rating__overall">/10</sup>
+                                <span className="rating__overall">/10</span>
                             </div>
                             <div className="rating-block">
-                                <sup className="rating__name">Avaliações</sup>
+                                <span className="rating__name">Avaliações</span>
                                 <span className="rating__value">{this.props.data.reviewsNumber}</span>
                             </div>
                         </div>
@@ -87,13 +87,26 @@ var MyDoctorContainer = React.createClass({
                 deletedMessages: []
             })
         },
+
+        markWhichIntervalsAreOfThisDoctorProfile: function (data) {
+            for (var i = 0; i < data.allIntervals.length; i++) {
+                if (data.allIntervals[i].doctorprofile_id = data.doctorprofile_id) {
+                    for (var j = 0; j < data.allIntervals[i].intervals.length; j++) {
+                        data.allIntervals[i].intervals[j].doctorprofile_id = data.doctorprofile_id;
+                    }
+                }
+            }
+            return data;
+        },
+
         getDoctorProfileDetails: function () {
             $.ajax({
                 url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id,
                 dataType: 'json',
                 cache: false,
                 success: function (data) {
-                    this.props.dispatch(setDoctorEdit(data));
+                    var dataWithIntervals = this.markWhichIntervalsAreOfThisDoctorProfile(data);
+                    this.props.dispatch(setDoctorEdit(dataWithIntervals));
                     var el = document.getElementById("spinner");
                     el.classList.add("invisible");
                 }.bind(this),
@@ -232,9 +245,10 @@ var MyDoctorContainer = React.createClass({
                         <div className="doctor-form__item doctor-form__name">
                             <label>{this.props.data.firstName} {this.props.data.lastName}</label>
                             <a className="edit" onClick={this.handleDeleteClick}><i className="fa fa-trash"
-                                                                                      aria-hidden="true"></i>Tirar
+                                                                                    aria-hidden="true"></i>Tirar
                                 médico
                             </a>
+
                             <div className="rating">
                                 <div className="rating-block">
                                     <span className="rating__name">Rating</span>
@@ -254,9 +268,6 @@ var MyDoctorContainer = React.createClass({
         }
     })
     ;
-
-
-
 
 
 module.exports = MyDoctorContainer;

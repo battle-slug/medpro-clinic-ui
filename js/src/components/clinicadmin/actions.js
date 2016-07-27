@@ -208,6 +208,15 @@ export function setEditAppointment(editAppointment) {
     }
 };
 
+
+export function setEditAppointmentTempFields(editAppointmentTempFields) {
+    return {
+        type: 'EDIT_APPOINTMENT_TEMP_FIELDS',
+        data: editAppointmentTempFields
+    }
+};
+
+
 export function setEditAppointmentFlag(editAppointmentFlag) {
     return {
         type: 'EDIT_APPOINTMENT_FLAG',

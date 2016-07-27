@@ -13,6 +13,7 @@ var AppointmentsList = React.createClass({
         var editAppointmentFlag = this.props.editAppointmentFlag;
         var optionsDoctors = this.props.optionsDoctors;
         var optionsIns = this.props.optionsIns;
+        var editAppointmentTempFields=this.props.editAppointmentTempFields;
         var appointmentsNodes = this.props.appointments.map(function (appointment) {
             return (
                 <ExistingAppointmentContainer key={appointment.id}
@@ -21,7 +22,8 @@ var AppointmentsList = React.createClass({
                                               optionsIns={optionsIns}
                                               dispatch={dispatch}
                                               editAppointmentFlag={editAppointmentFlag}
-                                              editAppointment={editAppointment}>
+                                              editAppointment={editAppointment}
+                                              editAppointmentTempFields={editAppointmentTempFields}>
                 </ExistingAppointmentContainer>
             );
         });

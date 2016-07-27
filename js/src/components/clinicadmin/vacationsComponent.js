@@ -91,15 +91,16 @@ var VacationsComponent = React.createClass({
     //},
 
     handleVacationStartChange (date) {
+        console.log('handleVacationStartChange', date);
         this.setState({
-            startingdate: date
+            startingdate: moment(date)
         })
     },
 
     handleVacationEndChange (date) {
-
+        console.log('handleVacationEndChange', date);
         this.setState({
-            endingdate: date
+            endingdate: moment(date)
         })
     },
 
@@ -153,7 +154,7 @@ var VacationsComponent = React.createClass({
 
         var startingdate = this.state.startingdate;
         var endingdate = this.state.endingdate;
-        if (!startingdate.isBefore(endingdate)) {
+        if (startingdate.isAfter(endingdate)) {
             this.setState({
                 endingdateWrong: true,
                 startingdateWrong: true
@@ -175,6 +176,7 @@ var VacationsComponent = React.createClass({
     },
 
     addVacation: function () {
+        console.log('addVacation');
         var allParamsSet = this.areAllParamsSet();
         if (allParamsSet) {
             var overlapping = this.overlapping();
@@ -189,7 +191,7 @@ var VacationsComponent = React.createClass({
                 addedVacations.push(newVacation);
                 this.setState({
                     startingdate: undefined,
-                    endingdate: undefined,
+                    endingdate: undefined
                 });
 
                 this.updateDoctorWithVacations(addedVacations);
@@ -206,7 +208,7 @@ var VacationsComponent = React.createClass({
 
 
     updateDoctorWithVacations(newVacations) {
-
+console.log('updateDoctorWithVacations');
         var tempDoctor;
         if (this.props.isEditModule) {
             tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));

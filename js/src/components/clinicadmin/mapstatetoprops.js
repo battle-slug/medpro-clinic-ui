@@ -31,6 +31,7 @@ export function mapStateToProps(state) {
         appointmentsFilter: state.appointmentsFilter,
         newAppointment: state.newAppointment,
         editAppointment: state.editAppointment,
+        editAppointmentTempFields: state.editAppointmentTempFields,
         editAppointmentFlag: state.editAppointmentFlag,
         wrongFieldsInEditAppointment: state.wrongFieldsInEditAppointment,
         wrongFieldsInNewAppointment: state.wrongFieldsInNewAppointment
