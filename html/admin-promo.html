@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<title>Promoções | MEDPRO</title>
+
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+	<link rel="stylesheet" type="text/css" href="../css/full.css">
+
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/jquery-ui.min.js"></script>
+</head>
+
+<body>
+
+  <div class="shadow-layer invisible">
+      <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+  </div>
+  <div class="container">
+    <header class="page-header">
+      <!-- Header menu -->
+      <!-- Special class for making 100% width red underline, like it was painted in the maket -->
+      <nav class="header-nav promo-active">
+        <ul class="header-nav-list">
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Informação do clínica</span></a>
+          </li>
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Médicos</span></a>
+          </li>
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Marcações</span></a>
+          </li>
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
+          </li>
+          <li>
+            <a class="header-nav-list__item" href="#"><span>Estatistica</span></a>
+          </li>
+        </ul>
+        <a class="header-nav__promo" href="#">Promoções</a>
+      </nav>
+    </header>
+
+    <section class="main">
+      <section class="main-header">
+        <a href="#" class="logo-admin"></a>
+        <div class="select-search">
+          <!-- Select-1 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Especialidade</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+          <!-- Select-2 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Valid</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+        </div>
+        <div class="select-period">
+					<span class="select-period__label">Choose period</span>
+					<!-- Datepicker-1 -->
+					<div class="rdt">
+						<!-- Temporarily removed rdtOpen -->
+						<input type="text" class="form-control" value="">
+						<div class="rdtPicker">
+							<div class="rdtDays">
+								<table>
+									<thead>
+										<tr>
+											<th class="rdtPrev"><span>‹</span></th>
+											<th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+											<th class="rdtNext"><span>›</span></th>
+										</tr>
+										<tr>
+											<th class="dow">Su</th>
+											<th class="dow">Mo</th>
+											<th class="dow">Tu</th>
+											<th class="dow">We</th>
+											<th class="dow">Th</th>
+											<th class="dow">Fr</th>
+											<th class="dow">Sa</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td data-value="26" class="rdtDay rdtOld">26</td>
+											<td data-value="27" class="rdtDay rdtOld">27</td>
+											<td data-value="28" class="rdtDay rdtOld">28</td>
+											<td data-value="29" class="rdtDay rdtOld">29</td>
+											<td data-value="30" class="rdtDay rdtOld">30</td>
+											<td data-value="1" class="rdtDay rdtToday">1</td>
+											<td data-value="2" class="rdtDay">2</td>
+										</tr>
+										<tr>
+											<td data-value="3" class="rdtDay">3</td>
+											<td data-value="4" class="rdtDay">4</td>
+											<td data-value="5" class="rdtDay">5</td>
+											<td data-value="6" class="rdtDay">6</td>
+											<td data-value="7" class="rdtDay">7</td>
+											<td data-value="8" class="rdtDay">8</td>
+											<td data-value="9" class="rdtDay">9</td>
+										</tr>
+										<tr>
+											<td data-value="10" class="rdtDay">10</td>
+											<td data-value="11" class="rdtDay">11</td>
+											<td data-value="12" class="rdtDay">12</td>
+											<td data-value="13" class="rdtDay">13</td>
+											<td data-value="14" class="rdtDay">14</td>
+											<td data-value="15" class="rdtDay">15</td>
+											<td data-value="16" class="rdtDay">16</td>
+										</tr>
+										<tr>
+											<td data-value="17" class="rdtDay">17</td>
+											<td data-value="18" class="rdtDay">18</td>
+											<td data-value="19" class="rdtDay">19</td>
+											<td data-value="20" class="rdtDay">20</td>
+											<td data-value="21" class="rdtDay">21</td>
+											<td data-value="22" class="rdtDay rdtActive">22</td>
+											<td data-value="23" class="rdtDay">23</td>
+										</tr>
+										<tr>
+											<td data-value="24" class="rdtDay">24</td>
+											<td data-value="25" class="rdtDay">25</td>
+											<td data-value="26" class="rdtDay">26</td>
+											<td data-value="27" class="rdtDay">27</td>
+											<td data-value="28" class="rdtDay">28</td>
+											<td data-value="29" class="rdtDay">29</td>
+											<td data-value="30" class="rdtDay">30</td>
+										</tr>
+										<tr>
+											<td data-value="31" class="rdtDay">31</td>
+											<td data-value="1" class="rdtDay rdtNew">1</td>
+											<td data-value="2" class="rdtDay rdtNew">2</td>
+											<td data-value="3" class="rdtDay rdtNew">3</td>
+											<td data-value="4" class="rdtDay rdtNew">4</td>
+											<td data-value="5" class="rdtDay rdtNew">5</td>
+											<td data-value="6" class="rdtDay rdtNew">6</td>
+										</tr>
+									</tbody>
+									<tfoot>
+										<tr>
+											<td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+										</tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					</div>
+					<!-- Datepicker-2 -->
+					<div class="rdt">
+						<!-- Temporarily removed rdtOpen -->
+						<input type="text" class="form-control" value="">
+						<div class="rdtPicker">
+							<div class="rdtDays">
+								<table>
+									<thead>
+										<tr>
+											<th class="rdtPrev"><span>‹</span></th>
+											<th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+											<th class="rdtNext"><span>›</span></th>
+										</tr>
+										<tr>
+											<th class="dow">Su</th>
+											<th class="dow">Mo</th>
+											<th class="dow">Tu</th>
+											<th class="dow">We</th>
+											<th class="dow">Th</th>
+											<th class="dow">Fr</th>
+											<th class="dow">Sa</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td data-value="26" class="rdtDay rdtOld">26</td>
+											<td data-value="27" class="rdtDay rdtOld">27</td>
+											<td data-value="28" class="rdtDay rdtOld">28</td>
+											<td data-value="29" class="rdtDay rdtOld">29</td>
+											<td data-value="30" class="rdtDay rdtOld">30</td>
+											<td data-value="1" class="rdtDay rdtToday">1</td>
+											<td data-value="2" class="rdtDay">2</td>
+										</tr>
+										<tr>
+											<td data-value="3" class="rdtDay">3</td>
+											<td data-value="4" class="rdtDay">4</td>
+											<td data-value="5" class="rdtDay">5</td>
+											<td data-value="6" class="rdtDay">6</td>
+											<td data-value="7" class="rdtDay">7</td>
+											<td data-value="8" class="rdtDay">8</td>
+											<td data-value="9" class="rdtDay">9</td>
+										</tr>
+										<tr>
+											<td data-value="10" class="rdtDay">10</td>
+											<td data-value="11" class="rdtDay">11</td>
+											<td data-value="12" class="rdtDay">12</td>
+											<td data-value="13" class="rdtDay">13</td>
+											<td data-value="14" class="rdtDay">14</td>
+											<td data-value="15" class="rdtDay">15</td>
+											<td data-value="16" class="rdtDay">16</td>
+										</tr>
+										<tr>
+											<td data-value="17" class="rdtDay">17</td>
+											<td data-value="18" class="rdtDay">18</td>
+											<td data-value="19" class="rdtDay">19</td>
+											<td data-value="20" class="rdtDay">20</td>
+											<td data-value="21" class="rdtDay">21</td>
+											<td data-value="22" class="rdtDay rdtActive">22</td>
+											<td data-value="23" class="rdtDay">23</td>
+										</tr>
+										<tr>
+											<td data-value="24" class="rdtDay">24</td>
+											<td data-value="25" class="rdtDay">25</td>
+											<td data-value="26" class="rdtDay">26</td>
+											<td data-value="27" class="rdtDay">27</td>
+											<td data-value="28" class="rdtDay">28</td>
+											<td data-value="29" class="rdtDay">29</td>
+											<td data-value="30" class="rdtDay">30</td>
+										</tr>
+										<tr>
+											<td data-value="31" class="rdtDay">31</td>
+											<td data-value="1" class="rdtDay rdtNew">1</td>
+											<td data-value="2" class="rdtDay rdtNew">2</td>
+											<td data-value="3" class="rdtDay rdtNew">3</td>
+											<td data-value="4" class="rdtDay rdtNew">4</td>
+											<td data-value="5" class="rdtDay rdtNew">5</td>
+											<td data-value="6" class="rdtDay rdtNew">6</td>
+										</tr>
+									</tbody>
+									<tfoot>
+										<tr>
+											<td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+										</tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+      </section>
+      <section class="main-content">
+        <a class="add-edit">
+					<i class="fa fa-plus" aria-hidden="true"></i>
+					<span>Adicionar novo marcação</span>
+				</a>
+        <form class="promo-form">
+          <!-- Cancel and close form -->
+          <a class="cancel">
+            <i class="fa fa-close" aria-hidden="true"></i>
+            <span>Fechar forma e acabar mudanças</span>
+          </a>
+          <fieldset>
+            <legend class="promo-form__title header-form">New promo</legend>
+            <div class="promo-form-container">
+              <div class="promo-form-block promo-form-block-left">
+                <div class="promo-form__item">
+                  <label for="1">Nome do promoção<sup>*</sup></label>
+                  <input type="text" id="1" placeholder="Do something">
+                </div>
+              </div>
+              <div class="promo-form-block promo-form-block-right">
+                <div class="promo-form__item">
+                  <label>Validade da promoção<sup>*</sup></label>
+                  <!-- Datepicker-validate -->
+                  <div class="rdt">
+                    <!-- Temporarily removed rdtOpen -->
+                    <input type="text" class="form-control" value="">
+                    <div class="rdtPicker">
+                      <div class="rdtDays">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th class="rdtPrev"><span>‹</span></th>
+                              <th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+                              <th class="rdtNext"><span>›</span></th>
+                            </tr>
+                            <tr>
+                              <th class="dow">Su</th>
+                              <th class="dow">Mo</th>
+                              <th class="dow">Tu</th>
+                              <th class="dow">We</th>
+                              <th class="dow">Th</th>
+                              <th class="dow">Fr</th>
+                              <th class="dow">Sa</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td data-value="26" class="rdtDay rdtOld">26</td>
+                              <td data-value="27" class="rdtDay rdtOld">27</td>
+                              <td data-value="28" class="rdtDay rdtOld">28</td>
+                              <td data-value="29" class="rdtDay rdtOld">29</td>
+                              <td data-value="30" class="rdtDay rdtOld">30</td>
+                              <td data-value="1" class="rdtDay rdtToday">1</td>
+                              <td data-value="2" class="rdtDay">2</td>
+                            </tr>
+                            <tr>
+                              <td data-value="3" class="rdtDay">3</td>
+                              <td data-value="4" class="rdtDay">4</td>
+                              <td data-value="5" class="rdtDay">5</td>
+                              <td data-value="6" class="rdtDay">6</td>
+                              <td data-value="7" class="rdtDay">7</td>
+                              <td data-value="8" class="rdtDay">8</td>
+                              <td data-value="9" class="rdtDay">9</td>
+                            </tr>
+                            <tr>
+                              <td data-value="10" class="rdtDay">10</td>
+                              <td data-value="11" class="rdtDay">11</td>
+                              <td data-value="12" class="rdtDay">12</td>
+                              <td data-value="13" class="rdtDay">13</td>
+                              <td data-value="14" class="rdtDay">14</td>
+                              <td data-value="15" class="rdtDay">15</td>
+                              <td data-value="16" class="rdtDay">16</td>
+                            </tr>
+                            <tr>
+                              <td data-value="17" class="rdtDay">17</td>
+                              <td data-value="18" class="rdtDay">18</td>
+                              <td data-value="19" class="rdtDay">19</td>
+                              <td data-value="20" class="rdtDay">20</td>
+                              <td data-value="21" class="rdtDay">21</td>
+                              <td data-value="22" class="rdtDay rdtActive">22</td>
+                              <td data-value="23" class="rdtDay">23</td>
+                            </tr>
+                            <tr>
+                              <td data-value="24" class="rdtDay">24</td>
+                              <td data-value="25" class="rdtDay">25</td>
+                              <td data-value="26" class="rdtDay">26</td>
+                              <td data-value="27" class="rdtDay">27</td>
+                              <td data-value="28" class="rdtDay">28</td>
+                              <td data-value="29" class="rdtDay">29</td>
+                              <td data-value="30" class="rdtDay">30</td>
+                            </tr>
+                            <tr>
+                              <td data-value="31" class="rdtDay">31</td>
+                              <td data-value="1" class="rdtDay rdtNew">1</td>
+                              <td data-value="2" class="rdtDay rdtNew">2</td>
+                              <td data-value="3" class="rdtDay rdtNew">3</td>
+                              <td data-value="4" class="rdtDay rdtNew">4</td>
+                              <td data-value="5" class="rdtDay rdtNew">5</td>
+                              <td data-value="6" class="rdtDay rdtNew">6</td>
+                            </tr>
+                          </tbody>
+                          <tfoot>
+                            <tr>
+                              <td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+                            </tr>
+                          </tfoot>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="promo-form__item">
+              <label for="1">Nome do promoção<sup>*</sup></label>
+              <input type="text" id="1" placeholder="Do something">
+            </div> -->
+
+            <div class="promo-form__item">
+              <label>Especialidade</label>
+              <!-- Select -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<div class="Select-placeholder">Select...</div>
+									<div class="Select-input" style="display: inline-block;">
+										<input style="width: 5px; box-sizing: content-box;">
+										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+									</div>
+									<span class="Select-arrow-zone">
+											<span class="Select-arrow"></span>
+									</span>
+								</div>
+							</div>
+              <!-- Chosen specialities -->
+							<div class="chosen-specs">
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+								<div class="chosen-specs__item">
+									<span>Especialidade</span><span class="Select-clear-zone"></span>
+								</div>
+							</div>
+            </div>
+
+            <div class="promo-form__item">
+              <label for="4">Informação</label>
+              <textarea id="4" placeholder="Do something">
+                Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.
+Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência,
+disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+              </textarea>
+            </div>
+
+            <div class="promo-form__item promo-form__image">
+							<label>Imagem</label>
+              <!-- Preview is a half of banner size -->
+							<img src="http://img1.liveinternet.ru/images/attach/b/2/20/786/20786721_Kopiya_1179929959_89616.jpg"
+              alt="Imagem" width="520" height="150">
+							<div class="upload-image">
+								<input type="file" id="211">
+								<label for="211">
+									<i class="fa fa-pencil" aria-hidden="true"></i>Escolher imagem</label>
+								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
+							</div>
+						</div>
+
+            <button class="btn promo-form__btn">
+  						<span>Adicionar</span>
+  					</button>
+
+          </fieldset>
+        </form>
+        <!-- Promotions area -->
+        <!-- Promotion-1 -->
+        <section class="promotion">
+          <div class="promotion-block">
+            <!-- This hack helps us to align text vertically -->
+            <div class="align-wrapper">
+              <h2 class="promotion__title">Promoção 1</h2>
+              <div class="promotion__specs">
+                <span>Urologia</span>,
+                <span>Andrologia</span>
+              </div>
+            </div>
+            <div class="promotion__valid">
+              <span class="promotion__valid-text">valido até</span>
+              <span class="promotion__valid-date">12 de desembro 2015</span>
+            </div>
+          </div>
+          <div class="promotion__banner">
+            <img src="http://img1.liveinternet.ru/images/attach/b/2/20/786/20786721_Kopiya_1179929959_89616.jpg" alt="Write your alternative text here" width="520" height="150">
+          </div>
+          <p class="promotion__describe">
+            Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção
+erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+          </p>
+        </section>
+        <!-- Promotion-2 -->
+        <section class="promotion">
+          <div class="promotion-block">
+            <!-- This hack helps us to align text vertically -->
+            <div class="align-wrapper">
+              <h2 class="promotion__title">Promoção 1</h2>
+              <div class="promotion__specs">
+                <span>Urologia</span>,
+                <span>Andrologia</span>
+              </div>
+            </div>
+            <div class="promotion__valid">
+              <span class="promotion__valid-text">valido até</span>
+              <span class="promotion__valid-date">12 de desembro 2015</span>
+            </div>
+          </div>
+          <div class="promotion__banner">
+            <img src="http://img1.liveinternet.ru/images/attach/b/2/20/786/20786721_Kopiya_1179929959_89616.jpg" alt="Write your alternative text here" width="520" height="150">
+          </div>
+          <p class="promotion__describe">
+            Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção
+erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+          </p>
+        </section>
+
+        <!-- Pagination -->
+				<ul class="page-nav">
+					<li class="page-nav__switch-page">
+						<a>
+							<i class="fa fa-angle-double-left" aria-hidden="true"></i>
+							<span>Primeira página</span>
+						</a>
+					</li>
+					<li class="page-nav__switch-page page-nav__switch-page--prev-next">
+						<a>
+							<i class="fa fa-angle-left" aria-hidden="true"></i>
+							<span>Página anterior</span>
+						</a>
+					</li>
+					<li class="page-nav__item">
+						<a>1</a>
+					</li>
+					<li class="page-nav__item page-nav__item--skip">
+						<span>...</span>
+					</li>
+					<li class="page-nav__item">
+						<a>6</a>
+					</li>
+					<li class="page-nav__item page-nav__item--active">
+						<a>7</a>
+					</li>
+					<li class="page-nav__item">
+						<a>8</a>
+					</li>
+					<li class="page-nav__item">
+						<a>9</a>
+					</li>
+					<li class="page-nav__item">
+						<a>10</a>
+					</li>
+					<li class="page-nav__item page-nav__item--skip">
+						<span>...</span>
+					</li>
+					<li class="page-nav__item">
+						<a>12</a>
+					</li>
+					<li class="page-nav__switch-page page-nav__switch-page--prev-next">
+						<a>
+							<span>Página seguinte</span>
+							<i class="fa fa-angle-right" aria-hidden="true"></i>
+						</a>
+					</li>
+					<li class="page-nav__switch-page">
+						<a>
+							<span>Última página</span>
+							<i class="fa fa-angle-double-right" aria-hidden="true"></i>
+						</a>
+					</li>
+				</ul>
+      </section>
+    </section>
+  </div>
+
+</body>
+</html>
