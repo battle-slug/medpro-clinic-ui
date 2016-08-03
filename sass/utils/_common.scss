@@ -231,7 +231,7 @@ body {
 		textarea {
 			@include flex-grow(1);
 			width: 100%;
-			min-height: 100px;
+			min-height: 150px; //Experiment
 		}
 		sup {
 			top: -5px; //Experiment
@@ -336,6 +336,7 @@ body {
 	}
 	&__file-name {
 		@include font-color($font-light, $font-14, $green); //Experiment
+		white-space: nowrap;
 		cursor: default;
 	}
 }

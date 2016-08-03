@@ -43,7 +43,7 @@
   &-block {
     @include flex-grow(1);
     &-left {
-      margin-right: 20px;
+      margin-right: 4%; //Experiment
     }
     &-right {
       input[type="text"] {
