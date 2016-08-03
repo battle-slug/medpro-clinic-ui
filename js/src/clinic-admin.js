@@ -322,7 +322,8 @@ var initialState = {
     wrongFieldsInMyUserInfo: {},
     optionsIns: [{"value": '1', "label": "Insurance1111"}, {"value": '2', "label": "Insurance 222"}],
     appointmentsFilter: {},
-    appointments: [{id: 1, patient: {}}]
+    appointments: [{id: 1, patient: {}}],
+    editAppointmentFlag: -1
 };
 
 function loadSpecialitiesFromServer(callback) {

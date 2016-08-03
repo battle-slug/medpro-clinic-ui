@@ -46,14 +46,32 @@ export function loadDataFromServer(url, callback1, callback2) {
 }
 
 export function removeBusyFromChosenDate(data, appDate) {
-    var hours = data[appDate.format('DD') - 1].spans;
-    for (var i = 0; i < hours.length; i++) {
-        if (hours[i].start === appDate.utc().format('HH:mm')) {
-            console.log('removeBusyFromChosenDate', appDate.utc().format('HH:mm'));
-            hours[i].busy = false;
-            break;
-        }
-    }
-    data[appDate.format('DD') - 1].spans = hours;
+    //var hours = data[appDate.format('DD') - 1].spans;
+    //for (var i = 0; i < hours.length; i++) {
+    //    if (hours[i].start === appDate.utc().format('HH:mm')) {
+    //        console.log('removeBusyFromChosenDate', appDate.utc().format('HH:mm'));
+    //        hours[i].busy = false;
+    //        break;
+    //    }
+    //}
+    //data[appDate.format('DD') - 1].spans = hours;
     return data;
+}
+
+export function showError(text) {
+    var node = document.createElement("LI");
+    var textNode = document.createTextNode(text);
+    node.appendChild(textNode);
+    document.getElementById("alert-fail-messages").appendChild(node);
+    var alertElement = document.getElementById("alert-fail");
+    alertElement.classList.remove("invisible");
+}
+
+export function showSuccess(text) {
+    var node = document.createElement("LI");
+    var textNode = document.createTextNode(text);
+    node.appendChild(textNode);
+    document.getElementById("alert-success-messages").appendChild(node);
+    var alertElement = document.getElementById("alert-success");
+    alertElement.classList.remove("invisible");
 }
