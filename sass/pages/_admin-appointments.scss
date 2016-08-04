@@ -100,7 +100,6 @@
 // Consultation block
 .consult {
   @include display-flex;
-  @include align-items(center);
   // We can't make it with box-shadows, like we always do, otherwise the borders will be hidden
   border-bottom: 1px solid $green;
   line-height: 2;
@@ -113,7 +112,11 @@
     }
   }
   &-block {
+    @include display-flex;
+    @include flex-direction(column);
+    @include justify-content(center);
     width: 25%;
+
     &--client {
       width: 30%; //Should be wider than other columns
       padding-bottom: 10px;
@@ -121,7 +124,6 @@
     &--edit {
       @include flex-grow(1);
       width: 20%; //Should be more narrow than other columns
-      line-height: 66px; //HELL!!
     }
     &:first-of-type {
       @include align-self(flex-start);

@@ -49,6 +49,7 @@
 		<section class="main">
 			<section class="main-header">
 				<a href="#" class="logo-admin"></a>
+				<!-- Search -->
 				<div class="select-search">
 					<!-- Select-1 -->
 					<div class="Select Select--single is-searchable">
@@ -129,6 +130,7 @@
 						</div>
 					</div>
 				</div>
+				<!-- Choosing period -->
 				<div class="select-period">
 					<span class="select-period__label">Choose period</span>
 					<!-- Datepicker-1 -->
@@ -580,65 +582,78 @@
 						<span>Marcar</span>
 					</button>
 				</form>
-				<!-- Consultation block_labels -->
-				<section class="consult consult-labels">
-					<div class="consult-block">
-						<div class="consult__title">Nome do médico</div>
-					</div>
-					<div class="consult-block consult-block--client">
-						<div class="consult__title">Nome do Cliente</div>
-					</div>
-					<div class="consult-block">
-						<div class="consult__title">Dia e hora do cinsulta</div>
-					</div>
-					<div class="consult-block consult-block--edit">
-						<div class="consult__title"></div>
-					</div>
-				</section>
-				<!-- Consultation block-1 -->
-				<section class="consult">
-					<div class="consult-block">
-						<div class="consult__item">Tiago Pereira</div>
-						<div class="consult__additional">Especialidade</div>
-					</div>
-					<div class="consult-block consult-block--client">
-						<div class="consult__item">Alex Demchine</div>
-						<div class="consult__additional">email</div>
-						<div class="consult__additional">telemóvel</div>
-					</div>
-					<div class="consult-block">
-						<!-- <div class="consult__title">Dia e hora do cinsulta</div> -->
-						<div class="consult__item">
-							<span>23/08/16</span>
-							<span class="consult__time">14H00</span>
+
+				<ul class="admin-list admin-list--appointments">
+					<!-- List of the block labels -->
+					<li class="admin-list-line admin-list-line--labels">
+						<!-- Doctor -->
+						<div class="admin-list-block">
+							<div class="admin-list__title">Nome do médico</div>
 						</div>
-					</div>
-					<div class="consult-block consult-block--edit">
-						<!-- <div class="consult__title"></div> -->
-						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</a>
-					</div>
-				</section>
-				<!-- Consultation block-2 -->
-				<section class="consult">
-					<div class="consult-block">
-						<div class="consult__item">Tiago Pereira</div>
-						<div class="consult__additional">Especialidade</div>
-					</div>
-					<div class="consult-block consult-block--client">
-						<div class="consult__item">Alex Demchine</div>
-						<div class="consult__additional">email</div>
-						<div class="consult__additional">telemóvel</div>
-					</div>
-					<div class="consult-block">
-						<div class="consult__item">
-							<span>23/08/16</span>
-							<span class="consult__time">14H00</span>
+						<!-- Client -->
+						<div class="admin-list-block">
+							<div class="admin-list__title">Nome do cliente</div>
 						</div>
-					</div>
-					<div class="consult-block consult-block--edit">
-						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</a>
-					</div>
-				</section>
+						<!-- Data -->
+						<div class="admin-list-block">
+							<div class="admin-list__title">Dia e hora do cinsulta</div>
+						</div>
+						<!-- Empty column -->
+						<div class="admin-list-block">
+							<div class="admin-list__title"></div>
+						</div>
+					</li>
+					<!-- New line -->
+					<li class="admin-list-line">
+						<!-- Doctor -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Tiago Pereira</div>
+							<div class="admin-list__additional">Especialidade</div>
+						</div>
+						<!-- Client -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Alex Demchine</div>
+							<div class="admin-list__additional">email</div>
+							<div class="admin-list__additional">telemóvel</div>
+						</div>
+						<!-- Data -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">
+								<span>12/08/16</span>
+								<span>8H00</span>
+							</div>
+						</div>
+						<!-- Show the opened review -->
+						<div class="admin-list-block">
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</a>
+						</div>
+					</li>
+					<!-- New line -->
+					<li class="admin-list-line">
+						<!-- Doctor -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Tiago Pereira</div>
+							<div class="admin-list__additional">Especialidade</div>
+						</div>
+						<!-- Client -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Alex Demchine</div>
+							<div class="admin-list__additional">email</div>
+							<div class="admin-list__additional">telemóvel</div>
+						</div>
+						<!-- Data -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">
+								<span>12/08/16</span>
+								<span>8H00</span>
+							</div>
+						</div>
+						<!-- Show the opened review -->
+						<div class="admin-list-block">
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</a>
+						</div>
+					</li>
+				</ul>
 				<!-- Pagination -->
 				<ul class="page-nav">
 					<li class="page-nav__switch-page">

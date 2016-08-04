@@ -1,0 +1,65 @@
+@charset "UTF-8";
+
+.review {
+  &-block {
+    padding: 10px 0;
+    &:first-of-type {
+      box-shadow: 0 1px 0 0 lighten($light-grey, 10%);
+    }
+  }
+  &__title {
+    @include font-color($font-medium, $font-16, $darkgreen);
+    line-height: 1.5; //Experiment
+  }
+  &__describe {
+    @include font-color($font-light, $font-14, $dark-grey-text);
+  }
+  .rating {
+    @include display-flex;
+    // Not good
+    @include hover-active-text($light-grey);
+    cursor: default;
+    &-block {
+      display: block;
+      margin-right: 50px;
+      &--total {
+        margin-left: auto;
+        // Not good!
+        margin-right: 0; //Reset .rating styles
+      }
+    }
+    &__item {
+      margin-right: 10px;
+      @include font-color($font-medium, $font-16, $darkgreen);
+      font-style: normal;
+    }
+    &__value {
+      @include font-color($font-medium, $font-24, $light-grey);
+    }
+  }
+  &-controls {
+    @include display-flex;
+    @include align-items(center);
+    padding: 0; //Reset .form styles
+
+    &-options {
+      @include display-flex;
+    }
+    &__item {
+      margin-bottom: 0; //Reset .form styles
+      span {
+        margin-right: 30px;
+        @include font-color($font-medium, $font-16, $dark-grey-text);
+      }
+      &:first-of-type {
+        margin-right: 50px;
+      }
+    }
+    .btn {
+      &.right {
+        margin-left: auto;
+        margin-right: 10px; //Experiment
+      }
+    }
+  }
+}

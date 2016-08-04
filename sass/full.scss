@@ -37,19 +37,23 @@
 @import "components/links-show-hide-blocks";
 // Pagination
 @import "components/pagination";
+// Generic lists
+@import "components/admin-list";
 // Pages
+@import "pages/admin-information-clinic";
+@import "pages/admin-doctors";
+@import "pages/admin-appointments";
+@import "pages/admin-statistics";
+@import "pages/admin-reviews";
+@import "pages/admin-promo";
+
 @import "pages/marcar_consulta";
 @import "pages/login";
 @import "pages/especialistas";
-@import "pages/admin-statistics";
 @import "pages/classificacao";
 @import "pages/index";
 @import "pages/especialistas_completo";
 @import "pages/clinicas";
 @import "pages/rating";
 @import "pages/promo_pagina";
-@import "pages/admin-promo";
-@import "pages/admin-doctors";
-@import "pages/admin-information-clinic";
 @import "pages/registration_clinica";
-@import "pages/admin-appointments";
