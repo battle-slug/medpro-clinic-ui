@@ -2,6 +2,31 @@
 
 .admin-list {
   &-line {
+    // Deleted appointment
+    &.disabled {
+      position: relative;
+      opacity: 1;
+      &:before {
+        @extend .mixin-pseudo;
+        content: "Eliminado";
+        transform: rotate(-90deg);
+        transform-origin: top left;
+        top: 68px; //Experiment
+        left: -18px; //Experiment
+        text-transform: uppercase;
+        opacity: 0.5;
+        @include font-color($font-medium, $font-12, $dark-grey-text);
+      }
+      & > * {
+        &:not(:last-of-type) {
+          opacity: 0.5;
+        }
+        a {
+          visibility: visible;
+          @include font-color($font-light, $font-14, $green);
+        }
+      }
+    }
     @include display-flex;
     @include flex-wrap(wrap);
     border-bottom: 1px solid $green;
