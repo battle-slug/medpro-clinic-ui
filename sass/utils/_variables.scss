@@ -11,10 +11,12 @@ $font-medium: 500;
 $font-bold: 600;
 
 // Размеры шрифтов
+$font-44: 44px;
 $font-24: 24px;
 $font-22: 22px;
 $font-20: 20px;
 $font-19: 19px;
+$font-18: 18px;
 $font-16: 16px;
 $font-14: 14px;
 $font-13: 13px;
@@ -28,7 +30,6 @@ $white: #FFF;
 $dirty-white: #F0F8F8;
 $black: #000;
 $cyan: #D1ECEE;
-// $cyan: lighten(#D1ECEE, 5%);
 $red: #EE1D24;
 $dark-red: darken($red, 10%);
 $green: #2BB673;

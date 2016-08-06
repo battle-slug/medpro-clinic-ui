@@ -16,11 +16,7 @@
 		@include overflow(100%);
 		text-overflow: clip;
 	}
-	// Для кнопки подтверждения
-	// &-confirm {
-	// 	width: 265px;
-	// 	margin: 0 auto;
-	// }
+
 	&:hover {
 		background: $darkgreen;
 	}

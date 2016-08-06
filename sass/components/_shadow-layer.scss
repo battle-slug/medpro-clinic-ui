@@ -1,5 +1,8 @@
 // Загрузка экрана после нажатия кнопки Сохранить
 .shadow-layer {
+	@include display-flex;
+	@include justify-content(center);
+	@include align-items(center);
 	position: fixed;
 	z-index: 99999;
 	top: 0;
