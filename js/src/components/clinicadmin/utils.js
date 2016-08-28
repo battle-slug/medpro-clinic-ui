@@ -45,33 +45,45 @@ export function loadDataFromServer(url, callback1, callback2) {
     });
 }
 
-export function removeBusyFromChosenDate(data, appDate) {
-    //var hours = data[appDate.format('DD') - 1].spans;
-    //for (var i = 0; i < hours.length; i++) {
-    //    if (hours[i].start === appDate.utc().format('HH:mm')) {
-    //        console.log('removeBusyFromChosenDate', appDate.utc().format('HH:mm'));
-    //        hours[i].busy = false;
-    //        break;
-    //    }
-    //}
-    //data[appDate.format('DD') - 1].spans = hours;
-    return data;
-}
 
-export function showError(text) {
-    var node = document.createElement("LI");
-    var textNode = document.createTextNode(text);
-    node.appendChild(textNode);
-    document.getElementById("alert-fail-messages").appendChild(node);
-    var alertElement = document.getElementById("alert-fail");
+export function showMessage(result, header, text) {
+    document.getElementById(result+'-text').appendChild(document.createTextNode(text));
+    document.getElementById(result+'-header').appendChild(document.createTextNode(header));
+    var alertElement = document.getElementById(result+"-alert");
     alertElement.classList.remove("invisible");
 }
 
-export function showSuccess(text) {
-    var node = document.createElement("LI");
-    var textNode = document.createTextNode(text);
-    node.appendChild(textNode);
-    document.getElementById("alert-success-messages").appendChild(node);
-    var alertElement = document.getElementById("alert-success");
-    alertElement.classList.remove("invisible");
+export function getAsyncSearchResults (url, fieldName, input, callback) {
+    console.log("getSearchResults", fieldName, url, input);
+    var result = {
+        complete: false
+    };
+    if (typeof(input) === 'string' && input.replace(/^\s+|\s+$/g, '').length != 0) {
+        input = input.toLowerCase();
+        $.ajax({
+            url: url + input,
+            dataType: 'json',
+            cache: false,
+            success: function (data) {
+                result.options = data;
+                this.setState({[fieldName]: result});
+                callback(null, result);
+            }.bind(this),
+            error: function (xhr, status, err) {
+                callback(err);
+            }.bind(this)
+        });
+    }
+    result.options = [];
+    callback(null, result);
+}
+
+export function findNameById(fielName, id) {
+    var options = this.state[fielName].options;
+    for (var i = 0; i < options.length; i++) {
+        if (options[i].value == id) {
+            return options[i].label;
+            break;
+        }
+    }
 }

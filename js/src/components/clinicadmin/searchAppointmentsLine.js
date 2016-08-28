@@ -5,98 +5,86 @@ import {} from './actions.js'
 var moment = require('moment');
 require('moment/locale/pt');
 var Datetime = require('react-datetime');
-import{formUrl, setValueToState, renderOption, renderValue, loadDataFromServer} from './utils.js'
+import{formUrl, setValueToState, renderOption, renderValue, loadDataFromServer, updateFilterValue,
+    getAsyncSearchResults, findNameById} from './utils.js'
 import {setAppointmentsFilter, setAppointments} from './actions.js'
 
 var HeaderWithSearchAppointmentsLine = React.createClass({
 
     propTypes: {
-        label: React.PropTypes.string,
-        searchable: React.PropTypes.bool,
+        label: React.PropTypes.string, searchable: React.PropTypes.bool
     },
 
     getInitialState()
     {
         return {
-            searchable: true,
-            speciality_id: this.props.appointmentsFilter.speciality_id,
-            doctor_id: this.props.appointmentsFilter.doctor_id,
-            patient_id: this.props.appointmentsFilter.patient_id,
+            searchable: true, specialityId: this.props.appointmentsFilter.specialityId,
+            patientFoundName: this.props.appointmentsFilter.patientFoundName,
+            doctorprofileId: this.props.appointmentsFilter.doctorprofileId,
+            patientId: this.props.appointmentsFilter.patientId,
             phone: this.props.appointmentsFilter.phone,
-            came: this.props.appointmentsFilter.came,
+            appointmentState: this.props.appointmentsFilter.appointmentState,
             orderBy: this.props.appointmentsFilter.orderBy,
             beginning: this.props.appointmentsFilter.beginning,
             end: this.props.appointmentsFilter.end,
-            patientCame: [
-                {value: 'true', label: 'yes'},
-                {value: 'false', label: 'no'},
-            ],
-            orderOptions: [
-                {value: 'date', label: 'by date'},
-                {value: 'doctor', label: 'by doctor'},
-                {value: 'patient', label: 'by patient'},
-                {value: 'phone', label: 'by phone'},
-                {value: 'speciality', label: 'by speciality'}
-            ]
+            appointmentStateOptions: [{value: 'ACTIVE', label: 'active'},
+                {value: 'deleted', label: 'cancelled'}, {value: 'all', label: 'all'}],
+            orderOptions: [{value: 'date', label: 'by date'}, {value: 'doctor', label: 'by doctor'},
+                {value: 'patient', label: 'by patient'}, {value: 'phone', label: 'by phone'}],
+
+            patientFound: '', phoneFound: ''
         };
     },
 
     componentWillUnmount: function () {
         this.props.dispatch(setAppointmentsFilter({
-            speciality_id: this.state.speciality_id,
-            doctor_id: this.state.doctor_id,
-            patient_id: this.state.patient_id,
-            phone: this.state.phone,
-            came: this.state.came,
-            orderBy: this.state.orderBy,
-            beginning: this.state.beginning,
-            end: this.state.end
+            specialityId: this.state.specialityId, doctorprofileId: this.state.doctorprofileId,
+            patientId: this.state.patientId, phone: this.state.phone,
+            appointmentState: this.state.appointmentState, orderBy: this.state.orderBy,
+            beginning: this.state.beginning, end: this.state.end,
+            patientFound: this.state.patientFound, phoneFound: this.state.phoneFound
         }))
     },
 
     componentDidUpdate: function (prevProps, prevState) {
         if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
-            var url = formUrl('/api/myappointments/', [
-                {
-                    name: 'speciality_id',
-                    value: this.state.speciality_id
-                },
-                {
-                    name: 'doctor_id',
-                    value: this.state.doctor_id
-                },
-                {
-                    name: 'patient_id',
-                    value: this.state.kids
-                },
-                {
-                    name: 'phone',
-                    value: this.state.home
-                },
-                {
-                    name: 'state',
-                    value: this.state.showInSearch
-                },
-                {
-                    name: 'orderBy',
-                    value: this.state.orderBy
-                },
-                {
-                    name: 'beginning',
-                    value: this.state.beginning == undefined?undefined:this.state.beginning.format("DD-MM-YYYY")
-                },
-                {
-                    name: 'end',
-                    value: this.state.end == undefined?undefined:this.state.end.format("DD-MM-YYYY")
-                }
-            ]);
+            var url = formUrl('/api/myappointments/', [{
+                name: 'doctorprofileId', value: this.state.doctorprofileId
+            }, {
+                name: 'patientId', value: this.state.patientId
+            }, {
+                name: 'specialityId', value: this.state.specialityId
+            }, {
+                name: 'phone', value: this.state.phone
+            }, {
+                name: 'appointmentState', value: this.state.appointmentState
+            }, {
+                name: 'orderBy', value: this.state.orderBy
+            }, {
+                name: 'beginning', value: this.state.beginning == undefined ? undefined :
+                    this.state.beginning.format("YYYY-MM-DD")
+            }, {
+                name: 'end',
+                value: this.state.end == undefined ? undefined : this.state.end.format("YYYY-MM-DD")
+            }]);
             loadDataFromServer(url, this.props.dispatch, setAppointments);
+        }
+    },
+
+    storeValueAndName: function (fieldName, value) {
+        switch (fieldName){
+            case 'patientId':
+                var name = findNameById.call(this, 'patientFound', value);
+                this.setState({patientId: value, patientFoundName: name})
         }
     },
 
 
 
+
+
     render: function () {
+        console.log('patientFoundName', this.state.patientFoundName);
         return (
             <section className="main-header">
                 <a href="#" className="logo-admin"></a>
@@ -106,8 +94,8 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
                     <Select ref="stateSelect"
                             options={this.props.optionsSpec}
                             optionRenderer={renderOption.bind(this)}
-                            value={this.state.speciality_id}
-                            onChange={setValueToState.bind(this, 'speciality_id')}
+                            value={this.state.specialityId}
+                            onChange={setValueToState.bind(this, 'specialityId')}
                             valueRenderer={renderValue.bind(this)}
                             searchable={this.state.searchable}
                             placeholder="especialidad"/>
@@ -116,44 +104,49 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
                     <Select ref="stateSelect"
                             options={this.props.optionsDoctors}
                             optionRenderer={renderOption.bind(this)}
-                            value={this.state.doctor_id}
-                            onChange={setValueToState.bind(this, 'doctor_id')}
+                            value={this.state.doctorprofileId}
+                            onChange={setValueToState.bind(this, 'doctorprofileId')}
                             valueRenderer={renderValue.bind(this)}
                             searchable={this.state.searchable}
                             placeholder="medico"/>
 
 
                     <Select ref="stateSelect"
-                            options={this.state.showedInSearchOptions}
-                            optionRenderer={renderOption.bind(this)}
-                            value={this.state.showInSearch}
-                            onChange={setValueToState.bind(this, 'patient_id')}
-                            valueRenderer={renderValue.bind(this)}
-                            searchable={this.state.searchable}
-                            placeholder="client"/>
+                            asyncOptions={getAsyncSearchResults.bind(this, '/api/findPatientByName?input='
+            , 'patientFound')}
+                            value={this.state.patientFoundName}
+                            onChange={this.storeValueAndName.bind(this, 'patientId')}
+                            noResultsText="No result found"
+                            clearAllText="Clear value"
+                            searchingText="searching text"
+                            searchPromptText="start typing to search"
+                            placeholder="start typing"
+                            cacheAsyncResults={true}/>
 
                     <Select ref="stateSelect"
-                            options={this.state.kidsOptions}
-                            optionRenderer={renderOption.bind(this)}
-                            value={this.state.kids}
+                            asyncOptions={getAsyncSearchResults.bind(this, '/api/findPatientPhone?input=', 'phoneFound')}
+                            value={this.state.phone}
                             onChange={setValueToState.bind(this, 'phone')}
-                            valueRenderer={renderValue.bind(this)}
-                            searchable={this.state.searchable}
-                            placeholder="client phone"/>
+                            noResultsText="No result found"
+                            clearAllText="Clear value"
+                            searchingText="searching text"
+                            searchPromptText="start typing to search"
+                            placeholder="start typing"
+                            cacheAsyncResults={true}/>
 
                     <Select ref="stateSelect"
-                            options={this.state.showedInSearchOptions}
+                            options={this.state.appointmentStateOptions}
                             optionRenderer={renderOption.bind(this)}
-                            value={this.state.showInSearch}
-                            onChange={setValueToState.bind(this, 'came')}
+                            value={this.state.appointmentState}
+                            onChange={setValueToState.bind(this, 'appointmentState')}
                             valueRenderer={renderValue.bind(this)}
                             searchable={this.state.searchable}
-                            placeholder="came"/>
+                            placeholder="state"/>
 
                     <Select ref="stateSelect"
-                            options={this.state.kidsOptions}
+                            options={this.state.orderOptions}
                             optionRenderer={renderOption.bind(this)}
-                            value={this.state.kids}
+                            value={this.state.orderBy}
                             onChange={setValueToState.bind(this, 'orderBy')}
                             valueRenderer={renderValue.bind(this)}
                             searchable={this.state.searchable}
@@ -180,6 +173,5 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
         )
     }
 });
-
 
 module.exports = HeaderWithSearchAppointmentsLine;

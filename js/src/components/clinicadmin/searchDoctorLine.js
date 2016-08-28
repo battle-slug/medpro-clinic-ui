@@ -18,15 +18,15 @@ var SearchDoctorLine = React.createClass({
 
             showedInSearchOptions: [
                 {value: 'active', label: 'searchable'},
-                {value: 'inactive', label: 'not searchable'},
+                {value: 'inactive', label: 'not searchable'}
             ],
             kidsOptions: [
                 {value: 'true', label: 'for kids'},
-                {value: 'false', label: 'not for kids'},
+                {value: 'false', label: 'not for kids'}
             ],
             homeOptions: [
                 {value: 'true', label: 'for home'},
-                {value: 'false', label: 'not for home'},
+                {value: 'false', label: 'not for home'}
             ],
             orderOptions: [
                 {value: 'price', label: 'by price'},

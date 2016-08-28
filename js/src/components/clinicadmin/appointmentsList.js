@@ -15,7 +15,7 @@ var AppointmentsList = React.createClass({
         var optionsIns = this.props.optionsIns;
         var appointments = this.props.appointments;
         var editAppointmentTempFields = this.props.editAppointmentTempFields;
-        var appointmentsNodes = this.props.appointments.map(function (appointment) {
+        var appointmentsNodes = this.props.appointments.resultSet.map(function (appointment) {
             return (
                 <ExistingAppointmentContainer key={appointment.id}
                                               data={appointment}

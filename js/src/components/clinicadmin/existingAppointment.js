@@ -23,13 +23,13 @@ var ExistingAppointment = React.createClass({
         return (
             <section className="consult">
                 <div className="consult-block">
-                    <div className="consult__item">{this.findDoctorsName(this.props.data.doctorProfileId)}</div>
+                    <div className="consult__item">{this.props.data.doctorName}</div>
                     <div className="consult__additional"></div>
                 </div>
                 <div className="consult-block consult-block--client">
-                    <div className="consult__item">{this.props.data.patient.name}</div>
-                    <div className="consult__additional">{this.props.data.patient.email}</div>
-                    <div className="consult__additional">t: {this.props.data.patient.phone}</div>
+                    <div className="consult__item">{this.props.data.patientName}</div>
+                    <div className="consult__additional">{this.props.data.patientEmail}</div>
+                    <div className="consult__additional">t: {this.props.data.patientPhone}</div>
                 </div>
                 <div className="consult-block">
                     <div className="consult__item"><span>{moment.utc(this.props.data.startTime).format('DD/MM/YYYY')}</span><span

@@ -22,59 +22,65 @@ window.onload = init;
 
 var initialState = {
     tab: window.location.pathname,
-    optionsSpec: [{"value": 1, "label": "Anatomia Patológica"}, {"value": 2, "label": "Anestesiologia"}, {
-        "value": 3,
-        "label": "Angiologia e Cirurgia Vascular"
-    }, {"value": 4, "label": "Cardiologia"}, {"value": 5, "label": "Cardiologia Pediátrica"}, {
-        "value": 6,
-        "label": "Cirurgia Cardiotorácica"
-    }, {"value": 7, "label": "Cirurgia Geral"}, {"value": 8, "label": "Cirurgia Maxilo-Facial"}, {
-        "value": 9,
-        "label": "Cirurgia Pediátrica"
-    }, {"value": 10, "label": "Cirurgia Plástica Reconstrutiva e Estética"}, {
-        "value": 11,
-        "label": "Dermato-Venereologia"
-    }, {"value": 12, "label": "Doenças Infecciosas"}, {"value": 13, "label": "Endocrinologia"}, {
-        "value": 14,
-        "label": "Nutrição"
-    }, {"value": 15, "label": "Estomatologia"}, {"value": 16, "label": "Gastrenterologia"}, {
-        "value": 17,
-        "label": "Genética Médica"
-    }, {"value": 18, "label": "Ginecologia/Obstetrícia"}, {"value": 19, "label": "Imunoalergologia"}, {
-        "value": 20,
-        "label": "Imunohemoterapia"
-    }, {"value": 21, "label": "Hematologia Clínica"}, {"value": 22, "label": "Medicina Desportiva"}, {
-        "value": 23,
-        "label": "Medicina do Trabalho"
-    }, {"value": 24, "label": "Medicina Física e de Reabilitação"}, {
-        "value": 25,
-        "label": "Medicina Geral e Familiar"
-    }, {"value": 26, "label": "Medicina Interna"}, {"value": 27, "label": "Medicina Legal"}, {
-        "value": 28,
-        "label": "Medicina Nuclear"
-    }, {"value": 29, "label": "Medicina Tropical"}, {"value": 30, "label": "Nefrologia"}, {
-        "value": 31,
-        "label": "Neurocirurgia"
-    }, {"value": 32, "label": "Neurologia"}, {"value": 33, "label": "Neurorradiologia"}, {
-        "value": 34,
-        "label": "Oftalmologia"
-    }, {"value": 35, "label": "Oncologia Médica"}, {"value": 36, "label": "Ortopedia"}, {
-        "value": 37,
-        "label": "Otorrinolaringologia"
-    }, {"value": 38, "label": "Patologia Clínica"}, {"value": 39, "label": "Pediatria"}, {
-        "value": 40,
-        "label": "Pneumologia"
-    }, {"value": 41, "label": "Psiquiatria"}, {
-        "value": 42,
-        "label": "Psiquiatria da Infância e da Adolescência"
-    }, {"value": 43, "label": "Radiologia"}, {"value": 44, "label": "Radioncologia"}, {
-        "value": 45,
-        "label": "Reumatologia"
-    }, {"value": 46, "label": "Urologia"}, {"value": 47, "label": "Medicina Dentária"}],
-    optionsDoctors: [{"value": 2, "label": "2222 Pereira"}, {"value": 3, "label": "33333 Pereira"}, {
-        "value": 1,
-        "label": "11111 Pereira"
-    }],
+    optionsSpec: [{"value": 1, "label": "Anatomia Patológica"},
+        {"value": 2, "label": "Anestesiologia"}, {
+            "value": 3,
+            "label": "Angiologia e Cirurgia Vascular"
+        }, {"value": 4, "label": "Cardiologia"}, {"value": 5, "label": "Cardiologia Pediátrica"}, {
+            "value": 6,
+            "label": "Cirurgia Cardiotorácica"
+        }, {"value": 7, "label": "Cirurgia Geral"}, {"value": 8, "label": "Cirurgia Maxilo-Facial"},
+        {
+            "value": 9,
+            "label": "Cirurgia Pediátrica"
+        }, {"value": 10, "label": "Cirurgia Plástica Reconstrutiva e Estética"}, {
+            "value": 11,
+            "label": "Dermato-Venereologia"
+        }, {"value": 12, "label": "Doenças Infecciosas"}, {"value": 13, "label": "Endocrinologia"},
+        {
+            "value": 14,
+            "label": "Nutrição"
+        }, {"value": 15, "label": "Estomatologia"}, {"value": 16, "label": "Gastrenterologia"}, {
+            "value": 17,
+            "label": "Genética Médica"
+        }, {"value": 18, "label": "Ginecologia/Obstetrícia"},
+        {"value": 19, "label": "Imunoalergologia"}, {
+            "value": 20,
+            "label": "Imunohemoterapia"
+        }, {"value": 21, "label": "Hematologia Clínica"},
+        {"value": 22, "label": "Medicina Desportiva"}, {
+            "value": 23,
+            "label": "Medicina do Trabalho"
+        }, {"value": 24, "label": "Medicina Física e de Reabilitação"}, {
+            "value": 25,
+            "label": "Medicina Geral e Familiar"
+        }, {"value": 26, "label": "Medicina Interna"}, {"value": 27, "label": "Medicina Legal"}, {
+            "value": 28,
+            "label": "Medicina Nuclear"
+        }, {"value": 29, "label": "Medicina Tropical"}, {"value": 30, "label": "Nefrologia"}, {
+            "value": 31,
+            "label": "Neurocirurgia"
+        }, {"value": 32, "label": "Neurologia"}, {"value": 33, "label": "Neurorradiologia"}, {
+            "value": 34,
+            "label": "Oftalmologia"
+        }, {"value": 35, "label": "Oncologia Médica"}, {"value": 36, "label": "Ortopedia"}, {
+            "value": 37,
+            "label": "Otorrinolaringologia"
+        }, {"value": 38, "label": "Patologia Clínica"}, {"value": 39, "label": "Pediatria"}, {
+            "value": 40,
+            "label": "Pneumologia"
+        }, {"value": 41, "label": "Psiquiatria"}, {
+            "value": 42,
+            "label": "Psiquiatria da Infância e da Adolescência"
+        }, {"value": 43, "label": "Radiologia"}, {"value": 44, "label": "Radioncologia"}, {
+            "value": 45,
+            "label": "Reumatologia"
+        }, {"value": 46, "label": "Urologia"}, {"value": 47, "label": "Medicina Dentária"}],
+    optionsDoctors: [{"value": 2, "label": "2222 Pereira"}, {"value": 3, "label": "33333 Pereira"},
+        {
+            "value": 1,
+            "label": "11111 Pereira"
+        }],
     newAppointment: {
         "id": null,
         "startTime": null,
@@ -101,9 +107,7 @@ var initialState = {
         "doctorProfileId": null,
         "patient": {}
     },
-    editAppointmentTempFields: {
-
-    },
+    editAppointmentTempFields: {},
     newDoctor: {
         vacations: [],
         "doctorprofile_id": null,
@@ -320,9 +324,11 @@ var initialState = {
     },
     wrongFieldsInMyClinicInfo: {},
     wrongFieldsInMyUserInfo: {},
-    optionsIns: [{"value": '1', "label": "Insurance1111"}, {"value": '2', "label": "Insurance 222"}],
-    appointmentsFilter: {},
-    appointments: [{id: 1, patient: {}}],
+    optionsIns: [{"value": '1', "label": "Insurance1111"},
+        {"value": '2', "label": "Insurance 222"}],
+    appointmentsFilter: {phone: '',
+        patientFoundName:''},
+    appointments: {maxPage:1, resultSet: [{id: 1, patient: {}},{id: 2, patient: {}}, {id: 3, patient: {}}]},
     editAppointmentFlag: -1
 };
 
@@ -438,32 +444,45 @@ window.__INITIAL_STATE__ = initialState;
 const store = createStore(setTabReducer, window.__INITIAL_STATE__);
 
 function makeAlertSuccessInvisible() {
-    var myNode = document.getElementById("alert-success-messages");
-    while (myNode.firstChild) {
-        myNode.removeChild(myNode.firstChild);
+    var headerNode = document.getElementById("success-header");
+    while (headerNode.firstChild) {
+        headerNode.removeChild(headerNode.firstChild);
     }
-    var el = document.getElementById("alert-success");
+    var textNode = document.getElementById("success-text");
+    while (textNode.firstChild) {
+        textNode.removeChild(textNode.firstChild);
+    }
+    var el = document.getElementById("success-alert");
     el.classList.add("invisible");
 }
 
 function makeAlertFailInvisible() {
-    var myNode = document.getElementById("alert-fail-messages");
-    while (myNode.firstChild) {
-        myNode.removeChild(myNode.firstChild);
+    var headerNode = document.getElementById("fail-header");
+    while (headerNode.firstChild) {
+        headerNode.removeChild(headerNode.firstChild);
     }
-    var el = document.getElementById("alert-fail");
+    var textNode = document.getElementById("fail-text");
+    while (textNode.firstChild) {
+        textNode.removeChild(textNode.firstChild);
+    }
+    var el = document.getElementById("fail-alert");
     el.classList.add("invisible");
 }
 
 function init() {
     document.getElementById("alert-fail-close").addEventListener("click", makeAlertFailInvisible);
-    document.getElementById("alert-success-close").addEventListener("click", makeAlertSuccessInvisible);
+    document.getElementById("alert-success-close").addEventListener("click",
+        makeAlertSuccessInvisible);
+    document.getElementById("alert-fail-closeButton").addEventListener("click", makeAlertFailInvisible);
+    document.getElementById("alert-success-closeButton").addEventListener("click",
+        makeAlertSuccessInvisible);
 
     loadSpecialitiesFromServer(specDispatcher.bind(null, store));
-    loadMyDocsFromServer(myDocsDispatcher.bind(null, store), docOptionsDispatcher.bind(null, store));
+    loadMyDocsFromServer(myDocsDispatcher.bind(null, store),
+        docOptionsDispatcher.bind(null, store));
     loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
-};
+}
 
 
 var history = createBrowserHistory();
@@ -480,4 +499,4 @@ ReactDOM.render(
         </Router>
     </Provider >,
     document.getElementById("react_target")
-)
+);
