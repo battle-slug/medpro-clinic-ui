@@ -46,11 +46,24 @@ export function loadDataFromServer(url, callback1, callback2) {
 }
 
 
-export function showMessage(result, header, text) {
-    document.getElementById(result+'-text').appendChild(document.createTextNode(text));
-    document.getElementById(result+'-header').appendChild(document.createTextNode(header));
-    var alertElement = document.getElementById(result+"-alert");
+export function showMessage(name, header, text) {
+    document.getElementById(name+'-text').appendChild(document.createTextNode(text));
+    document.getElementById(name+'-header').appendChild(document.createTextNode(header));
+    var alertElement = document.getElementById(name+"-alert");
     alertElement.classList.remove("invisible");
+}
+
+export function hideMessage(name) {
+    var headerNode = document.getElementById(name+"-header");
+    while (headerNode.firstChild) {
+        headerNode.removeChild(headerNode.firstChild);
+    }
+    var textNode = document.getElementById(name+"-text");
+    while (textNode.firstChild) {
+        textNode.removeChild(textNode.firstChild);
+    }
+    var el = document.getElementById(name+"-alert");
+    el.classList.add("invisible");
 }
 
 export function getAsyncSearchResults (url, fieldName, input, callback) {

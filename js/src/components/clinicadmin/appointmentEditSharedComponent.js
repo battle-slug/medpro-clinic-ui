@@ -7,15 +7,47 @@ import Calendar from './calendar.js'
 import{setValueToState, renderOption, renderValue} from './utils.js'
 import {EMPTY_SCHEDULE} from './constants.js'
 import {setEditAppointment, setEditAppointmentTempFields, setNewAppointment, setAppointments} from './actions.js'
-import {removeBusyFromChosenDate, showMessage} from './utils.js'
+import {removeBusyFromChosenDate, showMessage, hideMessage} from './utils.js'
 
 var AppointmentEditSharedComponent = React.createClass({
 
     componentDidMount: function () {
         console.log('componentDidMount');
         // If passed data is existing appointment, get its full details.
-        this.props.currentAppointmentId === this.props.editAppointmentFlag ?
-            this.getAppointmentDetails(this.getCalendarData) : {};
+        if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
+            this.getAppointmentDetails(this.getCalendarData);
+            document.getElementById('confirm-text').appendChild(document.createTextNode(''));
+            document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar marcação?'));
+            document.getElementById('confirm-button').addEventListener("click",
+                this.handleDelete.bind(this, this.props.currentAppointmentId));
+        }
+    },
+
+    handleDelete: function (id) {
+        var el = document.getElementById("spinner");
+        el.classList.remove("invisible");
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        $.ajax({
+            url: "/api/cancelAppointment?id=" + id,
+            dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            },
+            type: 'DELETE',
+            cache: false,
+            success: function (data) {
+                el.classList.add("invisible");
+                hideMessage('confirm');
+                this.markCancelled(id);
+            }.bind(this),
+            error: function (xhr, status, err) {
+                el.classList.add("invisible");
+                hideMessage('confirm');
+                showMessage('fail', 'Failed to cancel the appointment', 'Try again later');
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
     },
 
     // java.util.Date is passed from the backend as timestamp, so it needs to be formatted as
@@ -686,8 +718,11 @@ var AppointmentEditSharedComponent = React.createClass({
                                     </div>
                                 </div>
                             </div>
-                            <a className="edit edit--cancel"><i className="fa fa-trash"
-                                                                aria-hidden="true"></i>De-marcar
+                            <a className="edit edit--cancel"
+                               onClick={showMessage.bind(null, 'confirm', 'Please confirm'
+                               + ' appointment cancellation', 'pizda')}><i
+                                className="fa fa-trash"
+                                aria-hidden="true"></i>De-marcar
                                 consulta</a>
                         </div>
 

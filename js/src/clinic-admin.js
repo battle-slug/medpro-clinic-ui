@@ -15,6 +15,7 @@ import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_MYINFO, URL_MYDOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
+import {hideMessage} from './components/clinicadmin/utils.js'
 var createStore = require('redux').createStore;
 //import {tabCreator, setSpecCreator} from './components/clinicadmin/actions.js'
 
@@ -443,18 +444,7 @@ window.__INITIAL_STATE__ = initialState;
 
 const store = createStore(setTabReducer, window.__INITIAL_STATE__);
 
-function makeAlertSuccessInvisible() {
-    var headerNode = document.getElementById("success-header");
-    while (headerNode.firstChild) {
-        headerNode.removeChild(headerNode.firstChild);
-    }
-    var textNode = document.getElementById("success-text");
-    while (textNode.firstChild) {
-        textNode.removeChild(textNode.firstChild);
-    }
-    var el = document.getElementById("success-alert");
-    el.classList.add("invisible");
-}
+
 
 function makeAlertFailInvisible() {
     var headerNode = document.getElementById("fail-header");
@@ -470,12 +460,16 @@ function makeAlertFailInvisible() {
 }
 
 function init() {
-    document.getElementById("alert-fail-close").addEventListener("click", makeAlertFailInvisible);
-    document.getElementById("alert-success-close").addEventListener("click",
-        makeAlertSuccessInvisible);
-    document.getElementById("alert-fail-closeButton").addEventListener("click", makeAlertFailInvisible);
-    document.getElementById("alert-success-closeButton").addEventListener("click",
-        makeAlertSuccessInvisible);
+    document.getElementById("fail-alert-close").addEventListener("click", hideMessage.bind(null, 'fail'));
+    document.getElementById("success-alert-close").addEventListener("click",
+        hideMessage.bind(null, 'success'));
+    document.getElementById("confirm-alert-close").addEventListener("click",
+        hideMessage.bind(null, 'confirm'));
+    document.getElementById("fail-alert-closeButton").addEventListener("click", hideMessage.bind(null, 'fail'));
+    document.getElementById("success-alert-closeButton").addEventListener("click",
+        hideMessage.bind(null, 'success'));
+    document.getElementById("confirm-alert-closeButton").addEventListener("click",
+        hideMessage.bind(null, 'confirm'));
 
     loadSpecialitiesFromServer(specDispatcher.bind(null, store));
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store),

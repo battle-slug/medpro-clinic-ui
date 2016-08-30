@@ -8,7 +8,7 @@ var Select = require('react-select');
 import MyDoctorAddShared from './MyDoctorEditSharedComponent.js'
 
 import {setEditDoctorFlag, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
-
+import {hideMessage, showMessage} from './utils.js'
 
 var MyDoctor = React.createClass({
 
@@ -16,13 +16,15 @@ var MyDoctor = React.createClass({
         return (
             <article className="doctor">
                 <div className="doctor__image">
-                    <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Doctor's name"
+                    <img src={'/resources/pics/' + this.props.data.image + '.png'}
+                         alt="Doctor's name"
                          title="Doctor's name" width="90"
                          height="90"/>
                 </div>
                 <div className="doctor-block">
                     <div className="doctor-title">
-                        <h2 className="doctor__name"><span>{this.props.data.firstName} {this.props.data.lastName}</span>
+                        <h2 className="doctor__name">
+                            <span>{this.props.data.firstName} {this.props.data.lastName}</span>
                         </h2>
 
                         <div className="rating">
@@ -33,7 +35,8 @@ var MyDoctor = React.createClass({
                             </div>
                             <div className="rating-block">
                                 <span className="rating__name">Avaliações</span>
-                                <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                                <span
+                                    className="rating__value">{this.props.data.reviewsNumber}</span>
                             </div>
                         </div>
                     </div>
@@ -42,9 +45,11 @@ var MyDoctor = React.createClass({
                     <div className="doctor__experience">
                         esperiência {new Date().getFullYear() - this.props.data.startedWorking} anos
                     </div>
-                    <div className="doctor__price">Preço:<span>{this.props.data.price.toFixed(2)} &euro;</span></div>
-                    <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
-                                                                                aria-hidden="true"></i>Editar
+                    <div className="doctor__price">
+                        Preço:<span>{this.props.data.price.toFixed(2)} &euro;</span></div>
+                    <a className="edit" onClick={this.props.handleEditClick}><i
+                        className="fa fa-pencil"
+                        aria-hidden="true"></i>Editar
                     </a>
 
                 </div>
@@ -53,39 +58,16 @@ var MyDoctor = React.createClass({
     }
 });
 
-var DeleteResultMessage = React.createClass({
-    render: function () {
-        return (
-            !this.props.justDeleted ? <div></div> : !this.props.deletedError ?
-                <div className="medicos-form__item"><label>deleted successfully</label></div> :
-                <DeleteResultMessages deletedMessages={this.props.deletedMessages}/>
-        )
-    }
-});
-
-var DeleteResultMessages = React.createClass({
-    render: function () {
-        var errorNodes = this.props.deletedMessages.map(function (message) {
-            return (
-                <div key={message} className="medicos-form__item" style="color: red"><label>{message}</label>
-                </div>
-            );
-        });
-
-        return <div>{errorNodes}</div>
-    }
-});
-
-
 var MyDoctorContainer = React.createClass({
 
         getInitialState: function () {
             return ({
-                edit: false,
-                justDeleted: false,
-                deletedError: false,
-                deletedMessages: []
+                edit: false, justDeleted: false, deletedError: false, deletedMessages: []
             })
+        },
+
+        componentDidMount: function () {
+
         },
 
         markWhichIntervalsAreOfThisDoctorProfile: function (data) {
@@ -101,16 +83,14 @@ var MyDoctorContainer = React.createClass({
 
         getDoctorProfileDetails: function () {
             $.ajax({
-                url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id,
-                dataType: 'json',
-                cache: false,
+                url: "/api/getDoctorProfileDetails?doctorProfile_id="
+                + this.props.data.doctorprofile_id, dataType: 'json', cache: false,
                 success: function (data) {
                     var dataWithIntervals = this.markWhichIntervalsAreOfThisDoctorProfile(data);
                     this.props.dispatch(setDoctorEdit(dataWithIntervals));
                     var el = document.getElementById("spinner");
                     el.classList.add("invisible");
-                }.bind(this),
-                error: function (xhr, status, err) {
+                }.bind(this), error: function (xhr, status, err) {
                     console.error(this.props.url, status, err.toString());
                 }.bind(this)
             });
@@ -120,32 +100,21 @@ var MyDoctorContainer = React.createClass({
             if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
                 this.props.dispatch(setEditDoctorFlag(-1));
                 this.props.dispatch(setDoctorEdit({
-                    specialities: [],
-                    doctorprofile_id: "",
-                    firstName: "",
-                    lastName: "",
-                    courses: "",
-                    education: "",
-                    services: "",
-                    "schedule": {
-                        "schedule_id": null,
-                        "clinic": null,
-                        "doctor": null,
-                        "created": null,
-                        "startingFrom": null,
-                        "validity": null,
-                        "days": []
-                    },
-                    vacations: [],
-                    startedWorking: "",
-                    description: "",
-                    price: "",
-                    stateName: ""
+                    specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
+                    courses: "", education: "", services: "", "schedule": {
+                        "schedule_id": null, "clinic": null, "doctor": null, "created": null,
+                        "startingFrom": null, "validity": null, "days": []
+                    }, vacations: [], startedWorking: "", description: "", price: "", stateName: ""
                 }));
-            } else {
+            }
+            else {
                 this.props.dispatch(setEditDoctorFlag(this.props.data.doctorprofile_id));
                 this.getDoctorProfileDetails();
-
+                console.log('this.props.doctorEditFlag === this.props.data.doctorprofile_id');
+                document.getElementById('confirm-text').appendChild(document.createTextNode(''));
+                document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar medico?'));
+                document.getElementById('confirm-button').addEventListener("click",
+                    this.handleDeleteClick.bind(this, this.props.data.doctorprofile_id));
             }
         },
 
@@ -172,56 +141,37 @@ var MyDoctorContainer = React.createClass({
             this.props.dispatch(setMyDocsCreator(tempDoctors));
         },
 
-        handleDeleteClick: function () {
+        handleDeleteClick: function (id) {
             var el = document.getElementById("spinner");
             el.classList.remove("invisible");
             var tokenValue = $("meta[name='_csrf']").attr("content");
             $.ajax({
-                url: "/api/deleteDoctor?doctorProfile_id=" + this.props.data.doctorprofile_id,
-                dataType: 'json',
-                headers: {
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': tokenValue
-                },
-                type: 'DELETE',
-                cache: false,
-                success: function (data) {
+                url: "/api/deleteDoctor?doctorProfile_id=" + id, dataType: 'json', headers: {
+                    'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
+                }, type: 'DELETE', cache: false, success: function (data) {
                     el.classList.add("invisible");
-                    for (var key in data) {
-                        var node = document.createElement("LI");
-                        var textnode = document.createTextNode(data[key]);
-                        node.appendChild(textnode);
-                        document.getElementById("alert-success-messages").appendChild(node);
-                    }
-                    var alertElement = document.getElementById("alert-success");
-                    alertElement.classList.remove("invisible");
                     this.setState({
-                        saveError: false,
-                        justSaved: true,
-                        saveMessages: data
+                        saveError: false, justSaved: true, saveMessages: data
                     });
                     this.setState({
-                        deletedError: false,
-                        justDeleted: true,
-                        deletedMessages: data
+                        deletedError: false, justDeleted: true, deletedMessages: data
                     });
-                    this.removeDeletedFromList(this.props.data.doctor_id)
-                }.bind(this),
-                error: function (xhr, status, err) {
+                    hideMessage('confirm');
+                    this.removeDeletedFromList(id);
+                    this.props.dispatch(setEditDoctorFlag(-1));
+                    this.props.dispatch(setDoctorEdit({
+                        specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
+                        courses: "", education: "", services: "", "schedule": {
+                            "schedule_id": null, "clinic": null, "doctor": null, "created": null,
+                            "startingFrom": null, "validity": null, "days": []
+                        }, vacations: [], startedWorking: "", description: "", price: "", stateName: ""
+                    }));
+                }.bind(this), error: function (xhr, status, err) {
                     el.classList.add("invisible");
-                    for (var key in err) {
-                        var node = document.createElement("LI");
-                        var textnode = document.createTextNode(err[key]);
-                        node.appendChild(textnode);
-                        document.getElementById("alert-fail-messages").appendChild(node);
-                    }
-                    var alertElement = document.getElementById("alert-fail");
-                    alertElement.classList.remove("invisible");
-                    console.log(xhr, status, err);
+                    hideMessage('confirm');
+                    showMessage('fail', 'Failed to delete the doctor', 'Try again later');
                     this.setState({
-                        deletedError: true,
-                        justDeleted: true,
-                        deletedMessages: err
+                        deletedError: true, justDeleted: true, deletedMessages: err
                     });
                     console.error(this.props.url, status, err.toString());
                 }.bind(this)
@@ -232,11 +182,15 @@ var MyDoctorContainer = React.createClass({
             var isEditModule = true;
             return (
                 this.props.doctorEditFlag === this.props.data.doctorprofile_id ?
-                    <MyDoctorAddShared handleShowClick={this.handleEditClick} data={this.props.doctorEdit}
-                                       dispatch={this.props.dispatch} doctorEditFlag={this.props.doctorEditFlag}
-                                       optionsSpec={this.props.optionsSpec} doctorEdit={this.props.doctorEdit}
+                    <MyDoctorAddShared handleShowClick={this.handleEditClick}
+                                       data={this.props.doctorEdit}
+                                       dispatch={this.props.dispatch}
+                                       doctorEditFlag={this.props.doctorEditFlag}
+                                       optionsSpec={this.props.optionsSpec}
+                                       doctorEdit={this.props.doctorEdit}
                                        newDoctor={this.props.newDoctor}
-                                       saveButtonName="Guardar" hideFormSign="Hide form and reset changes"
+                                       saveButtonName="Guardar"
+                                       hideFormSign="Hide form and reset changes"
                                        isEditModule={isEditModule}
                                        wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
                                        wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
@@ -244,8 +198,10 @@ var MyDoctorContainer = React.createClass({
 
                         <div className="doctor-form__item doctor-form__name">
                             <label>{this.props.data.firstName} {this.props.data.lastName}</label>
-                            <a className="edit" onClick={this.handleDeleteClick}><i className="fa fa-trash"
-                                                                                    aria-hidden="true"></i>Tirar
+                            <a className="edit"
+                               onClick={showMessage.bind(null, 'confirm', 'delete?', 'delete!')}><i
+                                className="fa fa-trash"
+                                aria-hidden="true"></i>Tirar
                                 médico
                             </a>
 
@@ -257,7 +213,8 @@ var MyDoctorContainer = React.createClass({
                                 </div>
                                 <div className="rating-block">
                                     <span className="rating__name">Avaliações</span>
-                                    <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                                    <span
+                                        className="rating__value">{this.props.data.reviewsNumber}</span>
                                 </div>
                             </div>
                         </div>
@@ -266,8 +223,6 @@ var MyDoctorContainer = React.createClass({
                     <MyDoctor handleEditClick={this.handleEditClick} {...this.props}/>
             );
         }
-    })
-    ;
-
+    });
 
 module.exports = MyDoctorContainer;
