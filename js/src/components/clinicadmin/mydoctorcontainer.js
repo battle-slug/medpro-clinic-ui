@@ -111,7 +111,8 @@ var MyDoctorContainer = React.createClass({
                 this.props.dispatch(setEditDoctorFlag(this.props.data.doctorprofile_id));
                 this.getDoctorProfileDetails();
                 console.log('this.props.doctorEditFlag === this.props.data.doctorprofile_id');
-                document.getElementById('confirm-text').appendChild(document.createTextNode(''));
+                document.getElementById('confirm-text').appendChild(document.createTextNode('are'
+                    + ' you sure?'));
                 document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar medico?'));
                 document.getElementById('confirm-button').addEventListener("click",
                     this.handleDeleteClick.bind(this, this.props.data.doctorprofile_id));
@@ -199,7 +200,7 @@ var MyDoctorContainer = React.createClass({
                         <div className="doctor-form__item doctor-form__name">
                             <label>{this.props.data.firstName} {this.props.data.lastName}</label>
                             <a className="edit"
-                               onClick={showMessage.bind(null, 'confirm', 'delete?', 'delete!')}><i
+                               onClick={showMessage.bind(null, 'confirm', '', '')}><i
                                 className="fa fa-trash"
                                 aria-hidden="true"></i>Tirar
                                 médico

@@ -16,7 +16,8 @@ var AppointmentEditSharedComponent = React.createClass({
         // If passed data is existing appointment, get its full details.
         if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
             this.getAppointmentDetails(this.getCalendarData);
-            document.getElementById('confirm-text').appendChild(document.createTextNode(''));
+            document.getElementById('confirm-text').appendChild(document.createTextNode('are you'
+                + ' sure?'));
             document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar marcação?'));
             document.getElementById('confirm-button').addEventListener("click",
                 this.handleDelete.bind(this, this.props.currentAppointmentId));
@@ -719,8 +720,7 @@ var AppointmentEditSharedComponent = React.createClass({
                                 </div>
                             </div>
                             <a className="edit edit--cancel"
-                               onClick={showMessage.bind(null, 'confirm', 'Please confirm'
-                               + ' appointment cancellation', 'pizda')}><i
+                               onClick={showMessage.bind(null, 'confirm', '', '')}><i
                                 className="fa fa-trash"
                                 aria-hidden="true"></i>De-marcar
                                 consulta</a>
