@@ -22,25 +22,60 @@
     <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 </div>
 <div id="react_target"></div>
-<div class="alert invisible" id="alert-success">
-    <div class="alert-success">
-        <div id="alert-success-messages">
-
-        </div>
-        <a class="alert__close" id="alert-success-close"> <i
-                class="fa fa-close" aria-hidden="true"></i>
+<!-- Alert_success -->
+<div id="success-alert" class="alert invisible">
+    <div class="alert-block alert-block--success">
+        <h2 class="alert__title">Sucesso</h2>
+        <p id="success-header" class="alert__text alert__text--additional"></p>
+        <p id="success-text" class="alert__text"></p>
+        <button id="success-alert-closeButton" class="btn btn--center">
+            <span>Fechar</span>
+        </button>
+        <a id="success-alert-close" class="alert__close"> <i class="fa fa-close"
+                                                             aria-hidden="true"></i>
         </a>
     </div>
 </div>
 
-<!-- Сообщение об ошибке -->
-<div class="alert invisible" id="alert-fail">
-    <div class="alert-fail">
-        <div id="alert-fail-messages">
+<!-- Alert_fail -->
+<div id="fail-alert" class="alert invisible">
+    <div class="alert-block alert-block--fail">
+        <h2 class="alert__title">
+            <span>Erro</span> <span class="thin"></span>
+        </h2>
+        <p id="fail-header" class="alert__text alert__text--additional"></p>
+        <p id="fail-text" class="alert__text"></p>
+        <p class="alert__text alert__text--error">
+            <span>Se o erro aparecer novamente, por favor escreva para o</span>
+            <a>Suporte ao Cliente</a>
+        </p>
+        <button id="fail-alert-closeButton" class="btn btn--center">
+            <span>Fechar</span>
+        </button>
+        <a id="fail-alert-close" class="alert__close"> <i class="fa fa-close"
+                                                          aria-hidden="true"></i>
+        </a>
+    </div>
+</div>
 
-        </div>
-        <a class="alert__close" id="alert-fail-close"> <i
-                class="fa fa-close" aria-hidden="true"></i>
+<!-- Alert_confirm -->
+<div id="confirm-alert" class="alert invisible">
+    <div class="alert-block alert-block--confirm">
+        <h2 id="confirm-header" class="alert__title"></h2>
+        <p id="confirm-text" class="alert__text alert__text--additional"></p>
+
+        <p class="alert__text alert__text--warning">
+            <span class="attention">Atenção!</span>
+            <span>Você não pode cancelar a sua escolha</span>
+        </p>
+        <button id="confirm-button" class="btn btn--yes">
+            <span>Sim</span>
+        </button>
+        <button id="confirm-alert-closeButton" class="btn btn--no">
+            <span>Não</span>
+        </button>
+        <a  id="confirm-alert-close" class="alert__close">
+            <i class="fa fa-close" aria-hidden="true"></i>
         </a>
     </div>
 </div>
