@@ -30,26 +30,30 @@ var AppointmentsList = React.createClass({
             );
         });
         return (
-            <div>
-                <section className="consult consult-labels">
-                    <div className="consult-block">
-                        <div className="consult__title">Nome do médico</div>
+            <ul className="admin-list admin-list--appointments">
+
+                <li className="admin-list-line admin-list-line--labels">
+
+                    <div className="admin-list-block">
+                        <div className="admin-list__title">Nome do médico</div>
                     </div>
-                    <div className="consult-block consult-block--client">
-                        <div className="consult__title">Nome do Cliente</div>
+
+                    <div className="admin-list-block">
+                        <div className="admin-list__title">Nome do cliente</div>
                     </div>
-                    <div className="consult-block">
-                        <div className="consult__title">Dia e hora do cinsulta</div>
+
+                    <div className="admin-list-block">
+                        <div className="admin-list__title">Dia e hora do cinsulta</div>
                     </div>
-                    <div className="consult-block consult-block--edit">
-                        <div className="consult__title"></div>
+
+                    <div className="admin-list-block">
+                        <div className="admin-list__title"></div>
                     </div>
-                </section>
+                </li>
                 {appointmentsNodes}
-            </div>
+            </ul>
         );
     }
 });
-
 
 module.exports = AppointmentsList;

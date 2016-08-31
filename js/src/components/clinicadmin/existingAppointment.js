@@ -21,63 +21,62 @@ var ExistingAppointment = React.createClass({
 
     render: function () {
         return (
-            <section className="consult">
-                <div className="consult-block">
-                    <div className="consult__item">{this.props.data.doctorName}</div>
-                    <div className="consult__additional"></div>
+            <li className={this.props.data.state==='ACTIVE'?"admin-list-line":"admin-list-line disabled"}>
+                <div className="admin-list-block">
+                    <div className="admin-list__item">{this.props.data.doctorName}</div>
+                    <div className="admin-list__additional"></div>
                 </div>
-                <div className="consult-block consult-block--client">
-                    <div className="consult__item">{this.props.data.patientName}</div>
-                    <div className="consult__additional">{this.props.data.patientEmail}</div>
-                    <div className="consult__additional">t: {this.props.data.patientPhone}</div>
-                </div>
-                <div className="consult-block">
-                    <div className="consult__item"><span>{moment.utc(this.props.data.startTime).format('DD/MM/YYYY')}</span><span
-                        className="consult__time">{moment.utc(this.props.data.startTime).format('HH:mm')}</span></div>
 
+                <div className="admin-list-block">
+                    <div className="admin-list__item">{this.props.data.patientName}</div>
+                    <div className="admin-list__additional">{this.props.data.patientEmail}</div>
+                    <div className="admin-list__additional">t: {this.props.data.patientPhone}</div>
                 </div>
-                <div className="consult-block consult-block--edit">
-                    <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
-                                                                                aria-hidden="true"></i>Ver e alterar
-                        dados</a>
+
+                <div className="admin-list-block">
+                    <div className="admin-list__item">
+                        <span>{moment.utc(this.props.data.startTime).format('DD/MM/YYYY')}</span>
+                        <span>{moment.utc(this.props.data.startTime).format('HH:mm')}</span>
+                    </div>
                 </div>
-            </section>
+
+                <div className="admin-list-block">
+                    <a className="edit" onClick={this.props.handleEditClick}><i class="fa fa-pencil"
+                                                                                aria-hidden="true"></i>Ver
+                        e alterar dados</a>
+                </div>
+            </li>
         );
     }
 });
 
-
 var ExistingAppointmentContainer = React.createClass({
-
 
     getInitialState: function () {
         return ({})
     },
-
 
     handleEditClick: function () {
         console.log('handleEditClick, this.props.data.id ', this.props.data.id);
         if (this.props.editAppointmentFlag === this.props.data.id) {
             this.props.dispatch(setEditAppointmentFlag(-1));
             this.props.dispatch(setEditAppointment(EMPTY_EDIT_APPOINTMENT));
-        } else {
+        }
+        else {
             this.props.dispatch(setEditAppointmentFlag(this.props.data.id));
         }
     },
 
     render: function () {
         return (
-            this.props.editAppointmentFlag === this.props.data.id ?
-                <AppointmentEditSharedComponent
-                    handleAddClick={this.handleEditClick}
-                    {...this.props}
-                    currentAppointmentId={this.props.data.id}
-                    data={this.props.editAppointment}
-                    /> :
-                <ExistingAppointment handleEditClick={this.handleEditClick} {...this.props}/>
+            this.props.editAppointmentFlag === this.props.data.id ? <AppointmentEditSharedComponent
+                handleAddClick={this.handleEditClick}
+                {...this.props}
+                currentAppointmentId={this.props.data.id}
+                data={this.props.editAppointment}
+                /> : <ExistingAppointment handleEditClick={this.handleEditClick} {...this.props}/>
         )
     }
 });
-
 
 module.exports = ExistingAppointmentContainer;

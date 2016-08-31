@@ -98,6 +98,7 @@ var MyDoctorContainer = React.createClass({
 
         handleEditClick: function () {
             if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
+                hideMessage('confirm');
                 this.props.dispatch(setEditDoctorFlag(-1));
                 this.props.dispatch(setDoctorEdit({
                     specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
@@ -111,9 +112,9 @@ var MyDoctorContainer = React.createClass({
                 this.props.dispatch(setEditDoctorFlag(this.props.data.doctorprofile_id));
                 this.getDoctorProfileDetails();
                 console.log('this.props.doctorEditFlag === this.props.data.doctorprofile_id');
-                document.getElementById('confirm-text').appendChild(document.createTextNode('are'
-                    + ' you sure?'));
-                document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar medico?'));
+                //document.getElementById('confirm-text').appendChild(document.createTextNode('are'
+                //    + ' you sure?'));
+                //document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar medico?'));
                 document.getElementById('confirm-button').addEventListener("click",
                     this.handleDeleteClick.bind(this, this.props.data.doctorprofile_id));
             }
@@ -126,7 +127,7 @@ var MyDoctorContainer = React.createClass({
             console.log("tempDoctors", tempDoctors);
             for (var i = tempDoctors.length - 1; i >= 0; i--) {
                 console.log("tempDoctors[i] ", i, " ", tempDoctors[i]);
-                if (tempDoctors[i].doctor_id == doctor_id) {
+                if (tempDoctors[i].doctorprofile_id == doctor_id) {
                     tempDoctors.splice(i, 1);
                     break;
                 }
@@ -151,14 +152,14 @@ var MyDoctorContainer = React.createClass({
                     'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
                 }, type: 'DELETE', cache: false, success: function (data) {
                     el.classList.add("invisible");
-                    this.setState({
-                        saveError: false, justSaved: true, saveMessages: data
-                    });
-                    this.setState({
-                        deletedError: false, justDeleted: true, deletedMessages: data
-                    });
+                    //this.setState({
+                    //    saveError: false, justSaved: true, saveMessages: data
+                    //});
+                    //this.setState({
+                    //    deletedError: false, justDeleted: true, deletedMessages: data
+                    //});
                     hideMessage('confirm');
-                    this.removeDeletedFromList(id);
+
                     this.props.dispatch(setEditDoctorFlag(-1));
                     this.props.dispatch(setDoctorEdit({
                         specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
@@ -167,6 +168,7 @@ var MyDoctorContainer = React.createClass({
                             "startingFrom": null, "validity": null, "days": []
                         }, vacations: [], startedWorking: "", description: "", price: "", stateName: ""
                     }));
+                    this.removeDeletedFromList(id);
                 }.bind(this), error: function (xhr, status, err) {
                     el.classList.add("invisible");
                     hideMessage('confirm');
@@ -200,7 +202,7 @@ var MyDoctorContainer = React.createClass({
                         <div className="doctor-form__item doctor-form__name">
                             <label>{this.props.data.firstName} {this.props.data.lastName}</label>
                             <a className="edit"
-                               onClick={showMessage.bind(null, 'confirm', '', '')}><i
+                               onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}><i
                                 className="fa fa-trash"
                                 aria-hidden="true"></i>Tirar
                                 médico
