@@ -45,6 +45,8 @@ var AppointmentEditSharedComponent = React.createClass({
         });
     },
 
+
+
     // java.util.Date is passed from the backend as timestamp, so it needs to be formatted as
     // human readable.
     addBirthDateOnFirstRender: function (data) {
@@ -100,7 +102,7 @@ var AppointmentEditSharedComponent = React.createClass({
 
     // Every time this component receives new props the doctorprofile id should be checked. If
     // it's the same as stored for this appointment, the calendar should be restored to show
-    // current appointment date. Otherwise information about chosen data should be cleared.
+    // current appointment date. Otherwise information about chosen date should be cleared.
     componentWillReceiveProps: function (nextProps) {
         var appDate = moment.utc(this.props.editAppointmentTempFields.startTime);
         if (this.props.data.doctorProfileId != nextProps.data.doctorProfileId
@@ -411,8 +413,9 @@ var AppointmentEditSharedComponent = React.createClass({
         //if (!/^[0-9]{9,9}$/.test(data.patient.insuranceNumber)) {
         //    tempWrongFieldsToUpdate['patient.insuranceNumber'] = true;
         //}
-        var m = moment.utc(data.startTime, "DD/MM/YYYY", true);
-        if (!m.isValid() || m.isBefore(moment.utc())) {
+        var m = moment.utc(data.startTime);
+        if (!m.isValid()) {
+            console.log('startTime field is not valid: ', data.startTime);
             tempWrongFieldsToUpdate['startTime'] = true;
         }
         if (!data.patient.name) {
@@ -433,6 +436,7 @@ var AppointmentEditSharedComponent = React.createClass({
 
         for (var key in tempWrongFieldsToUpdate) {
             if (tempWrongFieldsToUpdate[key]) {
+                console.log('found wrong field: ', key);
                 return false;
             }
         }
@@ -468,12 +472,17 @@ var AppointmentEditSharedComponent = React.createClass({
     handleSaveButtonClick: function (event) {
         console.log('handleSaveButtonClick', this.props.data);
         event.preventDefault();
-
+        // This component is not aware whether it's a new appointment or an existing one.
+        // If no date were changed - no date set, and this will be detected as a wrong input
+        // situation. To avoid this, before saving we set date to the existing one stored in a
+        // backup set of fields if this is an existing appointment and no date were changed.
+        //if (!this.props.data.startTime && this.props.currentAppointmentId === this.props.editAppointmentFlag) {
+        //    var tempFields = JSON.parse(JSON.stringify(this.props.data));
+        //    tempFields.startTime = moment.utc(this.props.editAppointmentTempFields.startTime);
+        //    this.props.dispatch(setEditAppointment(tempFields));
+        //}
         if (!this.checkBeforeSave(this.props.data)) {
-            showMessage('fail', 'Please fill all the inputs first', 'You a retarded.');
-            this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
-            });
+            showMessage('fail', 'Please fill all the inputs first', 'Really, do it right way.');
             return;
         }
 
@@ -510,13 +519,22 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     updateExistingAppointmentAfterSaving: function (data) {
-
-        console.log('updateExistingAppointmentAfterSaving 1', this.props.appointments);
         var tempAppointments = (JSON.parse(JSON.stringify(this.props.appointments)));
-        console.log('updateExistingAppointmentAfterSaving 2');
-        for (var i = 0; i < tempAppointments.length; i++) {
-            if (tempAppointments[i].id == data.id) {
-                tempAppointments[i] = data;
+        for (var i = 0; i < tempAppointments.resultSet.length; i++) {
+            if (tempAppointments.resultSet[i].id == data.id) {
+                tempAppointments.resultSet[i] = data;
+                break;
+            }
+        }
+        this.props.dispatch(setAppointments(tempAppointments));
+    },
+
+    markCancelled: function (id) {
+        console.log('tempAppointments, id', id, this.props.appointments);
+        var tempAppointments = (JSON.parse(JSON.stringify(this.props.appointments)));
+        for (var i = 0; i < tempAppointments.resultSet.length; i++) {
+            if (tempAppointments.resultSet[i].id == id) {
+                tempAppointments.resultSet[i].state='deleted';
                 break;
             }
         }
@@ -726,6 +744,8 @@ var AppointmentEditSharedComponent = React.createClass({
                                           previousMonth={this.previousMonth}
                                           selectTime={this.selectTime}
                                           selectedTime={this.state.selectedTime}
+                                    //will show selected date green if it's the past
+                                          alwaysShowSelectedDate={true}
                                           schedule={this.state.schedule}
                                           hours={this.state.hours}
                                           month={this.state.month}

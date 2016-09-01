@@ -41,7 +41,7 @@ var ExistingAppointment = React.createClass({
                 </div>
 
                 <div className="admin-list-block">
-                    <a className="edit" onClick={this.props.handleEditClick}><i class="fa fa-pencil"
+                    <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
                                                                                 aria-hidden="true"></i>Ver
                         e alterar dados</a>
                 </div>
