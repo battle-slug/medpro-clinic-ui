@@ -30,11 +30,14 @@ var Tabs = React.createClass({
                         </li>
                         <li className={this.props.tab === URL_MYAPPOINTMENTS || this.props.tab === URL_ROOT? "active" : ""}>
                             <a onClick={handleTab.bind(this, URL_MYAPPOINTMENTS)}
-                               className="header-nav-list__item"><span>Marcações</span></a>
+                                className="header-nav-list__item"><span>Marcações</span></a>
                         </li>
                     </ul>
                     <a onClick={handleTab.bind(this, 5)}
-                       className={this.props.tab === 5? "current" : "header-nav__promo"}>Promoções</a>
+                        className={this.props.tab === 5? "current" : "header-nav__promo"}>Promoções</a>
+                    <a className="header-nav__sign-out" title="Log out">
+                        <i className="fa fa-sign-out" aria-hidden="true"></i>
+                    </a>
                 </nav>
             </header>
         )

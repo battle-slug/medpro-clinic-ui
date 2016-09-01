@@ -214,6 +214,7 @@ body {
 }
 // Common styles for forms
 .form {
+	width: 100%; //It's necessary to stretch the element
 	padding: 10px 0;
 	&__item {
 		@include display-flex;
@@ -286,6 +287,9 @@ body {
 				}
 			}
 		}
+	}
+	&__btn {
+		margin: 0 auto;
 	}
 }
 

@@ -758,7 +758,7 @@ var AppointmentEditSharedComponent = React.createClass({
                         </div>
                     </fieldset>
 
-                    <button className="btn appointment-form__btn"
+                    <button className="btn form__btn"
                             onClick={this.handleSaveButtonClick}>
                         <span>{this.props.data.id === this.props.editAppointmentFlag ? 'Alterar' :
                             'Marcar'}</span>

@@ -1,7 +1,6 @@
 // Модальное окно для редактирования информации о клинике
 .modal {
   &-info-clinic {
-    // width: $content-width;
     margin: 0 auto;
     @extend .main;
     background: $white;
@@ -59,6 +58,9 @@
       margin-bottom: 30px;
       padding-top: 25px; //Based on the maket
       @extend .brd-top;
+    }
+    .form__btn {
+      margin-top: 30px;
     }
   }
 }

@@ -35,7 +35,7 @@
 		@include display-flex;
 		@include justify-content(space-between);
 	}
-	// Аватар профиля
+	// Profile avatar
 	&__image {
 		@include align-items(center);
 		img {
@@ -55,10 +55,7 @@
 	&__value {
 		@include font-color($font-light, $font-16, $dark-grey-text);
 	}
-	&__btn {
-		margin: 0 auto;
-	}
-	// Позиционирование календаря в форме
+	// Position the calendar in the form
 	.calendar {
 		margin: 50px auto 15px;
 	}

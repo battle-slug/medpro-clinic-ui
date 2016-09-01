@@ -508,7 +508,7 @@ console.log("this.props.data.kids",this.props.data.kids);
                 <Horario
                     {...this.props}/>
 
-                <button className="btn doctor-form__btn"
+                <button className="btn form__btn"
                         onClick={this.handleSaveButtonClick}>
                     <div>{this.props.saveButtonName}</div>
                 </button>

@@ -35,11 +35,6 @@
     @extend .brd;
     background: $white;
   }
-  &__btn {
-    margin: 0 auto;
-    max-width: 30%;
-    margin-top: 30px;
-  }
   &-contacts {
     @include display-flex;
     & > * {
@@ -52,8 +47,6 @@
     }
   }
   &-additional-block {
-    // padding-top: 25px;
-    // margin-bottom: 30px;
     .info-clinic {
       &__item, &__value {
         display: block;

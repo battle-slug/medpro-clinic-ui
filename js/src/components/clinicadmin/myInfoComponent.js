@@ -224,7 +224,7 @@ var MyInfoShow = React.createClass({
                                 className="info-clinic__value">{this.renderArrayToString(this.props.ClinicInfo.insuranceCompanies, "name")}</span>
                     </div>
                 </section>
-                <button className="btn info-clinic__btn" onClick={this.props.handleEditClick}>
+                <button className="btn form__btn" onClick={this.props.handleEditClick}>
                     <span>Editar</span>
                 </button>
             </section>
@@ -594,7 +594,7 @@ var MyInfoEditForm = React.createClass({
 
             <section className="modal-info-clinic">
                 <form className="modal-form">
-                    <a className="add-edit cancel" onClick={this.props.handleEditClick}>
+                    <a className="cancel" onClick={this.props.handleEditClick}>
                         <i className="fa fa-close" aria-hidden="true"></i>
                         <span>Fechar forma e acabar mudanças</span>
                     </a>
@@ -749,7 +749,7 @@ var MyInfoEditForm = React.createClass({
                         </div>
 
                     </fieldset>
-                    <button className="btn info-clinic__btn" onClick={this.handleSaveButtonClick}>
+                    <button className="btn form__btn" onClick={this.handleSaveButtonClick}>
                         <span>Guardar</span>
                     </button>
                     <a className="terms">Termos e condições do MedPRO</a>
