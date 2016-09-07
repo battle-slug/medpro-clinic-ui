@@ -1,5 +1,5 @@
 @charset "UTF-8";
-// Форма
+// Form
 .doctor-form {
 	position: relative;
 	@extend .form;
@@ -28,7 +28,7 @@
 			}
 		}
 		.comment {
-			margin-left: 40px; //По макету
+			margin-left: 40px; //Based on the maket
 		}
 	}
 	&-options {
@@ -134,7 +134,7 @@
 		&-day {
 			height: 40px;
 			&__title {
-				width: 8%; //Подгонка
+				width: 8%; //Experiment
 				text-transform: uppercase;
 			}
 		}
@@ -182,7 +182,7 @@
 		}
 	}
 }
-// Блок доктора
+// Doctor's block
 .doctor {
 	@include display-flex;
 	@include align-items(center);
@@ -225,7 +225,7 @@
 	}
 	&__specs {
 		width: 50%;
-		line-height: 1.5; //По просьбе трудящихся
+		line-height: 1.5; //Experiment
 		color: $green;
 	}
 	&__describe,
@@ -253,7 +253,7 @@
 		}
 	}
 }
-// Рейтинг доктора
+// Doctor's rating
 .rating {
 	font-style: italic;
 	color: $light-grey;

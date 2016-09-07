@@ -3,6 +3,11 @@
 // General style for the lists in the admin
 .admin-list {
   &-line {
+    @include display-flex;
+    @include flex-wrap(wrap); //We need to use this property because of the admin-reviews page
+    padding-left: 10px;
+    background: $white;
+    border-bottom: 1px solid $cyan;
     // Deleted appointment
     &.disabled {
       position: relative;
@@ -28,12 +33,9 @@
         }
       }
     }
-    @include display-flex;
-    @include flex-wrap(wrap);
-    border-bottom: 1px solid $green;
     &--labels {
+      background: $cyan;
       border-top: 1px solid $green;
-      border-bottom: 1px solid $dirty-white;
     }
   }
   &-block {
@@ -43,6 +45,8 @@
     @include flex-grow(1);
     text-align: center;
     width: 20%;
+    border-left: 1px solid $cyan;
+    // background: $white;
     &:first-of-type, &:nth-of-type(2) {
       @include align-self(flex-start);
       text-align: left;
@@ -51,9 +55,10 @@
         margin-bottom: 5px; //Experiment
       }
     }
-    &:nth-of-type(2), &:last-of-type {
-      background: $dirty-white;
+    &:first-of-type {
+      border-left: 0;
     }
+
     &:nth-of-type(2) {
       & > * {
         padding: 0 10px;
@@ -96,6 +101,33 @@
       }
       &:last-of-type {
         max-width: 20%;
+      }
+    }
+  }
+  &--registered-clinics {
+    .admin-list {
+      &-line {
+        @include flex-wrap(nowrap);
+        &--labels {
+          border-bottom: 0;
+        }
+      }
+      &-block {
+        &:first-of-type {
+          width: 30%;
+        }
+        &:nth-of-type(2) {
+          width: 20%;
+        }
+        &:nth-of-type(3) {
+          width: 12%;
+        }
+        &:nth-of-type(4), &:nth-of-type(5), &:nth-of-type(6), &:nth-of-type(7) {
+          width: 10%;
+        }
+        &:last-of-type {
+          width: 5%;
+        }
       }
     }
   }

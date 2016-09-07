@@ -1,6 +1,9 @@
 @charset "UTF-8";
 
 .review {
+  background: $cyan;
+  margin-left: -10px;
+  padding-left: 10px;
   &-block {
     padding: 10px 0;
     &:first-of-type {
@@ -58,7 +61,7 @@
     .btn {
       &.right {
         margin-left: auto;
-        margin-right: 10px; //Experiment
+        margin-right: 15px; //Experiment
       }
     }
   }

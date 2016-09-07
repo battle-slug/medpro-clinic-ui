@@ -125,6 +125,7 @@ body {
 .add-edit {
 	display: block;
 	@include font-color($font-medium, $font-24, $white);
+	margin-bottom: 10px;
 	background: $green;
 	line-height: 40px;
 	text-align: center;
@@ -196,22 +197,28 @@ body {
 		@include hover-active-text(darken($red, 10%));
 	}
 }
-// Logo in the client part
-.logo {
+// Logos
+.logo, .logo-admin {
 	display: block;
 	width: 95px;
 	height: 21px;
+}
+.logo-admin, .logo-superuser {
+	margin-left: auto;
+	margin-bottom: 10px;
+}
+// Logo in the client part
+.logo {
 	background: url("../images/logo.svg") no-repeat center center;
 }
 // Logo in the admin part
 .logo-admin {
-	display: block;
-	margin-left: auto;
-	margin-bottom: 10px;
-	width: 95px;
-	height: 21px;
 	background: url("../images/logo2.svg") no-repeat center center;
 }
+// //Logo in the superuser admin part
+// .logo-superuser {
+// 	background: url("../images/logo-superuser.svg") no-repeat center center;
+// }
 // Common styles for forms
 .form {
 	width: 100%; //It's necessary to stretch the element
@@ -407,6 +414,18 @@ body {
 	@include font-color($font-light, $font-12, $darkgreen);
 	@include hover-active-text($green);
 	font-style: italic;
+}
+
+.icon {
+	&-paid {
+		color: $yellow;
+	}
+	&-in-search, &-edit {
+		color: $green;
+	}
+	&-not-in-search {
+		color: $red;
+	}
 }
 //Not mine!
 #footer-container {
