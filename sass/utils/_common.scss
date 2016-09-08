@@ -223,6 +223,11 @@ body {
 .form {
 	width: 100%; //It's necessary to stretch the element
 	padding: 10px 0;
+	@extend .brd-top;
+	&__title {
+		margin: 0 auto;
+		@include font-color($font-20, $font-bold, $green);
+	}
 	&__item {
 		@include display-flex;
 		line-height: $common-form-input-height;
