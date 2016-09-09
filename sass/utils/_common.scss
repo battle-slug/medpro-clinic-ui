@@ -225,7 +225,9 @@ body {
 	padding: 10px 0;
 	@extend .brd-top;
 	&__title {
-		margin: 0 auto;
+		@include display-flex;
+		@include justify-content(center);
+		text-transform: uppercase;
 		@include font-color($font-20, $font-bold, $green);
 	}
 	&__item {
@@ -392,6 +394,14 @@ body {
 		.tip__text {
 			display: block;
 		}
+	}
+}
+
+// Warning text in the forms
+.warning-text {
+	@include font-color($font-light, $font-14, $dark-grey-text);
+	i {
+		color: $red;
 	}
 }
 // 100% width for some fields

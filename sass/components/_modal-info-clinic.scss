@@ -47,12 +47,9 @@
         margin-left: 10px; //Experiment
       }
       .btn {
-        @include display-flex;
-        @include justify-content(center);
         margin-left: auto;
         margin-right: 10px;
         @include font($font-light, $font-14);
-        text-transform: uppercase;
         line-height: $common-form-input-height;
       }
     }

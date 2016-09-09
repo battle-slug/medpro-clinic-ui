@@ -47,23 +47,22 @@
     }
   }
   &__switch-page {
+    position: relative;
     margin: 0 5px;
-    @include font-color($font-light, $font-12, $green);
+    @include font-color($font-light, $font-14, $green);
     @include hover-active-text($darkgreen);
-    & > a {
-      text-decoration: none;
-      i {
-        @include font($font-bold, $font-14);
-      }
-      span {
-        text-decoration: underline;
-      }
+    &--prev:before, &--next:after {
+      font-size: $font-18; //Because of the line height
+      top: 0;
+      cursor: pointer;
     }
-    &--prev-next {
-      font-size: $font-14;
-      i {
-        font-size: $font-16;
-      }
+    &--prev:before {
+      @include pseudo-icon("\f104");
+      left: -10px;
+    }
+    &--next:after {
+      @include pseudo-icon("\f105");
+      right: -10px;
     }
   }
 }
