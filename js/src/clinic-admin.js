@@ -158,7 +158,7 @@ var initialState = {
         {"value": '2', "label": "Insurance 222"}], appointmentsFilter: {
         phone: '', patientFoundName: ''
     }, appointments: {
-        "maxPage": 2, currentPage: 1, queryParams: {}, "resultSet": [{
+        "maxPage": 12, currentPage: 10, queryParams: {}, "resultSet": [{
             "id": 9, "startTime": 1469448000000, "doctorName": "1 Pereira", "doctorProfileId": 8,
             "patientName": "Aleksandr", "patientPhone": "1111111111",
             "patientEmail": "demchine@gmail.com", "state": "ACTIVE"

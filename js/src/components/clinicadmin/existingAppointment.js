@@ -69,12 +69,12 @@ var ExistingAppointmentContainer = React.createClass({
 
     render: function () {
         return (
-            this.props.editAppointmentFlag === this.props.data.id ? <AppointmentEditSharedComponent
+            this.props.editAppointmentFlag === this.props.data.id ? <li className="admin-list-line"><AppointmentEditSharedComponent
                 handleAddClick={this.handleEditClick}
                 {...this.props}
                 currentAppointmentId={this.props.data.id}
                 data={this.props.editAppointment}
-                /> : <ExistingAppointment handleEditClick={this.handleEditClick} {...this.props}/>
+                /></li> : <ExistingAppointment handleEditClick={this.handleEditClick} {...this.props}/>
         )
     }
 });

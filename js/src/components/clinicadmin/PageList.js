@@ -16,7 +16,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
         this.pageClassName = pageClassName;
         this.pageValue = pageValue;
         this.url = url;
-        this.current=current;
+        this.current = current;
     }
 
     if (maxPage > 1) {
@@ -31,8 +31,20 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
             //}));
         }
 
+        if (1 != currentPage) {
+            pages.push(new page(1, "page-nav__item", 1, false, {
+                to: pathname, query: formQuery(queryParams, 1)
+            }));
+            if (currentPage > 2) {
+                pages.push(new page('...', "page-nav__item", '...', true));
+            }
+        }
+        else if (1 == currentPage) {
+            pages.push(new page(1, "page-nav__item page-nav__item--active", 1, true));
+        }
+
         for (var i = currentPage - 3; i < currentPage + 4; i++) {
-            if (i > 0 && i <= maxPage && i != currentPage) {
+            if (i > 1 && i <= maxPage-1 && i != currentPage) {
                 pages.push(new page(i, "page-nav__item", i, false, {
                     to: pathname, query: formQuery(queryParams, i)
                 }));
@@ -42,7 +54,12 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
             }
         }
 
+
+
         if (currentPage < maxPage) {
+            if (maxPage-currentPage>1) {
+                pages.push(new page('...', "page-nav__item", '...', true));
+            }
             pages.push(new page('Página seguiente',
                 "page-nav__switch-page page-nav__switch-page--next", currentPage + 1, false, {
                     to: pathname, query: formQuery(queryParams, currentPage + 1)

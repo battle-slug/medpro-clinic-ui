@@ -572,7 +572,6 @@ var AppointmentEditSharedComponent = React.createClass({
         //console.log("This props fields: ", this.props);
         //console.log('current state', this.state);
         return (
-            <li className="admin-list-line">
                 <form className="appointment-form">
                     <a className="cancel" onClick={this.props.handleAddClick}>
                         <i className="fa fa-plus" aria-hidden="true"></i>
@@ -764,7 +763,6 @@ var AppointmentEditSharedComponent = React.createClass({
                             'Marcar'}</span>
                     </button>
                 </form>
-            </li>
         );
     }
 });

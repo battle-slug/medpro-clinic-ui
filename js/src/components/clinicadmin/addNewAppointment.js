@@ -32,8 +32,8 @@ var AddNewAppointment = React.createClass({
 
     render: function () {
         return (
-            this.props.showAddAppointmentFlag ? <ul><AppointmentEditSharedComponent handleAddClick={this.handleAddClick}
-                                                                                data={this.props.newAppointment} {...this.props}/></ul> :
+            this.props.showAddAppointmentFlag ? <AppointmentEditSharedComponent handleAddClick={this.handleAddClick}
+                                                                                data={this.props.newAppointment} {...this.props}/> :
                 <ShowOrHideAppointment handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }
