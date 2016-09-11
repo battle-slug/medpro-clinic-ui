@@ -26,16 +26,13 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
                 "page-nav__switch-page page-nav__switch-page--prev", currentPage - 1, false, {
                     to: pathname, query: formQuery(queryParams, currentPage - 1)
                 }));
-            //pages.push(new page("1", "page-nav__item", 1, {
-            //    to: pathname, query: formQuery(queryParams, 1)
-            //}));
         }
 
         if (1 != currentPage) {
             pages.push(new page(1, "page-nav__item", 1, false, {
                 to: pathname, query: formQuery(queryParams, 1)
             }));
-            if (currentPage > 2) {
+            if (currentPage > 4) {
                 pages.push(new page('...', "page-nav__item", '...', true));
             }
         }
@@ -43,7 +40,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
             pages.push(new page(1, "page-nav__item page-nav__item--active", 1, true));
         }
 
-        for (var i = currentPage - 3; i < currentPage + 4; i++) {
+        for (var i = currentPage - 2; i < currentPage + 3; i++) {
             if (i > 1 && i <= maxPage-1 && i != currentPage) {
                 pages.push(new page(i, "page-nav__item", i, false, {
                     to: pathname, query: formQuery(queryParams, i)
@@ -54,16 +51,20 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
             }
         }
 
-
-
         if (currentPage < maxPage) {
-            if (maxPage-currentPage>1) {
-                pages.push(new page('...', "page-nav__item", '...', true));
+            if (maxPage-currentPage>3) {
+                pages.push(new page('...', "page-nav__item", '...next', true));
             }
+            pages.push(new page(maxPage, "page-nav__item", maxPage, false, {
+                to: pathname, query: formQuery(queryParams, i)
+            }));
             pages.push(new page('Página seguiente',
                 "page-nav__switch-page page-nav__switch-page--next", currentPage + 1, false, {
                     to: pathname, query: formQuery(queryParams, currentPage + 1)
                 }));
+        }
+        else {
+            pages.push(new page(maxPage, "page-nav__item page-nav__item--active", maxPage, true));
         }
     }
     console.log('pages', pages);
@@ -93,11 +94,9 @@ var PageList = React.createClass({
 var Page = React.createClass({
     render: function () {
         return (
-            <li className={this.props.data.pageClassName}> {!this.props.data.current ?
+            <li className={this.props.data.pageClassName}>{!this.props.data.current ?
                 <Link to={`${this.props.data.url.to}`}
-                      query={this.props.data.url.query}>
-                    {this.props.data.pageText}
-                </Link> : <a>{this.props.data.pageText}</a>}
+                      query={this.props.data.url.query}>{this.props.data.pageText}</Link> : <a>{this.props.data.pageText}</a>}
             </li>
         );
     }
