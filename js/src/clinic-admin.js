@@ -4,6 +4,7 @@ var Router = require('react-router').Router;
 var Route = require('react-router').Route;
 var Provider = require('react-redux').Provider;
 var createBrowserHistory = require('history/lib/createBrowserHistory');
+//import { createHashHistory } from 'history';
 var moment = require('moment');
 require('moment/locale/pt');
 require("../../sass/full.scss");
@@ -15,7 +16,7 @@ import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_MYINFO, URL_MYDOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
-import {hideMessage} from './components/clinicadmin/utils.js'
+import {hideMessage, fetch} from './components/clinicadmin/utils.js'
 var createStore = require('redux').createStore;
 //import {tabCreator, setSpecCreator} from './components/clinicadmin/actions.js'
 
@@ -157,7 +158,7 @@ var initialState = {
         {"value": '2', "label": "Insurance 222"}], appointmentsFilter: {
         phone: '', patientFoundName: ''
     }, appointments: {
-        "maxPage": 1, "resultSet": [{
+        "maxPage": 2, currentPage: 1, queryParams: {}, "resultSet": [{
             "id": 9, "startTime": 1469448000000, "doctorName": "1 Pereira", "doctorProfileId": 8,
             "patientName": "Aleksandr", "patientPhone": "1111111111",
             "patientEmail": "demchine@gmail.com", "state": "ACTIVE"
@@ -250,7 +251,7 @@ function loadMyDocsFromServer(callback1, callback2) {
 function loadMyAppointmentsFromServer(callback1) {
 
     $.ajax({
-        url: "/api/myappointments", dataType: 'json', cache: false, success: function (data) {
+        url: "/api/clinic_administration/appointments", dataType: 'json', cache: false, success: function (data) {
 
             callback1(data);
 
@@ -299,6 +300,8 @@ function init() {
 }
 
 var history = createBrowserHistory();
+//var history = createHashHistory();
+history.listen(() => fetch(store, location));
 
 ReactDOM.render(<Provider store={store}>
         <Router history={history}>

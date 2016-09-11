@@ -15,7 +15,7 @@ var MyDoctorsList = React.createClass({
             var wrongFieldsInNewDoctor = this.props.wrongFieldsInNewDoctor;
             var optionsDoctors = this.props.optionsDoctors;
             var myDoctors = this.props.myDoctors;
-            var doctorNodes = this.props.myDoctors.map(function (doctor) {
+            var doctorNodes = this.props.myDoctors.resultSet.map(function (doctor) {
                 return (
                     <MyDoctorContainer key={doctor.doctor_id} data={doctor} optionsSpec={optionsSpec}
                                        dispatch={dispatch} doctorEditFlag={doctorEditFlag} newDoctor={newDoctor}

@@ -1,0 +1,89 @@
+var React = require('react');
+var Link = require('react-router').Link;
+
+function formQuery(queryParams, page) {
+    console.log('formQuery', queryParams, page);
+    var queryParamsCopy = JSON.parse(JSON.stringify(queryParams));
+    queryParamsCopy.page = page;
+    return queryParamsCopy;
+}
+
+function Pagination(pathname, currentPage, maxPage, queryParams) {
+    var pages = [];
+
+    function page(pageText, pageClassName, pageValue, current, url) {
+        this.pageText = pageText;
+        this.pageClassName = pageClassName;
+        this.pageValue = pageValue;
+        this.url = url;
+        this.current=current;
+    }
+
+    if (maxPage > 1) {
+
+        if (currentPage > 1) {
+            pages.push(new page("Página anterior",
+                "page-nav__switch-page page-nav__switch-page--prev", currentPage - 1, false, {
+                    to: pathname, query: formQuery(queryParams, currentPage - 1)
+                }));
+            //pages.push(new page("1", "page-nav__item", 1, {
+            //    to: pathname, query: formQuery(queryParams, 1)
+            //}));
+        }
+
+        for (var i = currentPage - 3; i < currentPage + 4; i++) {
+            if (i > 0 && i <= maxPage && i != currentPage) {
+                pages.push(new page(i, "page-nav__item", i, false, {
+                    to: pathname, query: formQuery(queryParams, i)
+                }));
+            }
+            else if (i == currentPage) {
+                pages.push(new page(i, "page-nav__item page-nav__item--active", i, true));
+            }
+        }
+
+        if (currentPage < maxPage) {
+            pages.push(new page('Página seguiente',
+                "page-nav__switch-page page-nav__switch-page--next", currentPage + 1, false, {
+                    to: pathname, query: formQuery(queryParams, currentPage + 1)
+                }));
+        }
+    }
+    console.log('pages', pages);
+    return (pages);
+}
+
+var PageList = React.createClass({
+    render: function () {
+
+        var data = Pagination(this.props.pathname, this.props.currentPage, this.props.maxPage,
+            this.props.queryParams);
+        var pageNodes = data.map(function (page) {
+            return (
+                <Page key={page.pageValue + page.pageText}
+                      data={page}>
+                </Page>
+            );
+        });
+
+        return (
+            <ul className="page-nav">
+                {pageNodes}
+            </ul>);
+    }
+});
+
+var Page = React.createClass({
+    render: function () {
+        return (
+            <li className={this.props.data.pageClassName}> {!this.props.data.current ?
+                <Link to={`${this.props.data.url.to}`}
+                      query={this.props.data.url.query}>
+                    {this.props.data.pageText}
+                </Link> : <a>{this.props.data.pageText}</a>}
+            </li>
+        );
+    }
+});
+
+module.exports = PageList;

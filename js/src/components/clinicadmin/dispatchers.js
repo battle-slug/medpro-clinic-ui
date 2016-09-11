@@ -1,5 +1,4 @@
 import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './actions.js'
-import setTabReducer from './reducers.js'
 
 export function  specDispatcher(store, optionsSpec) {
     store.dispatch(setSpecCreator(optionsSpec))

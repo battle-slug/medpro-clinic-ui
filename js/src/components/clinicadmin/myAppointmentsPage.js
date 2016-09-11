@@ -8,6 +8,7 @@ import Tabs from './tabs.js';
 import HeaderWithSearchAppointmentsLine from './searchAppointmentsLine.js'
 import AddNewAppointment from './addNewAppointment.js'
 import AppointmentsList from './appointmentsList.js'
+import PageList from './PageList.js'
 
 import {mapStateToProps} from './mapstatetoprops.js';
 
@@ -22,13 +23,16 @@ var MyAppointmentsContainer = React.createClass({
                     <section className="main-content">
                         <AddNewAppointment {...this.props}/>
                         <AppointmentsList {...this.props}/>
+                        <PageList maxPage={this.props.appointments.maxPage}
+                                  currentPage={this.props.appointments.currentPage}
+                                  queryParams={this.props.appointments.queryParams}
+                                  pathname={'/clinic_administration/appointments'}/>
                     </section>
                 </section>
             </div>
         );
     }
 });
-
 
 var MyAppointments = connect(mapStateToProps)(MyAppointmentsContainer);
 

@@ -48,7 +48,7 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
 
     componentDidUpdate: function (prevProps, prevState) {
         if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
-            var url = formUrl('/api/myappointments/', [{
+            var url = formUrl('/api/clinic_administration/appointments', [{
                 name: 'doctorprofileId', value: this.state.doctorprofileId
             }, {
                 name: 'patientId', value: this.state.patientId

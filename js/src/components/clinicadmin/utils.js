@@ -1,8 +1,11 @@
 var React = require('react');
 var moment = require('moment');
+import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './actions.js'
+
+
 
 export function formUrl(pathname, parameters) {
-    console.log('FormUrl parameters are ', parameters)
+    console.log('FormUrl parameters are ', parameters);
     var url = pathname
     for (var i = 0; i < parameters.length; i++) {
         if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
@@ -12,10 +15,9 @@ export function formUrl(pathname, parameters) {
             url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value)
         }
     }
-    console.log('FormUrl final url is ', url)
+    console.log('FormUrl final url is ', url);
     return url
 }
-
 
 export function setValueToState(name, value) {
     this.setState({
@@ -40,7 +42,7 @@ export function loadDataFromServer(url, callback1, callback2) {
             callback1(callback2(data));
         }.bind(this),
         error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            console.error(url, status, err.toString());
         }.bind(this)
     });
 }
@@ -98,5 +100,16 @@ export function findNameById(fielName, id) {
             return options[i].label;
             break;
         }
+    }
+}
+
+export function fetch(store, location) {
+    console.log("Location in fetch is ", location);
+    var url = "/api" + location.pathname + location.search;
+    if (location.pathname.indexOf("appointments") > -1) {
+        loadDataFromServer(url, store.dispatch, setAppointments);
+    }
+    else if (location.pathname.indexOf("doctors") > -1) {
+        loadDataFromServer(url,  store.dispatch, setMyDocsCreator);
     }
 }
