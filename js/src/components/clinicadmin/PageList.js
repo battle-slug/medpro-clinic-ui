@@ -33,7 +33,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
                 to: pathname, query: formQuery(queryParams, 1)
             }));
             if (currentPage > 4) {
-                pages.push(new page('...', "page-nav__item", '...', true));
+                pages.push(new page('...', "page-nav__item page-nav__item--skip", '...', true));
             }
         }
         else if (1 == currentPage) {
@@ -53,7 +53,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
 
         if (currentPage < maxPage) {
             if (maxPage-currentPage>3) {
-                pages.push(new page('...', "page-nav__item", '...next', true));
+                pages.push(new page('...', "page-nav__item page-nav__item--skip", '...next', true));
             }
             pages.push(new page(maxPage, "page-nav__item", maxPage, false, {
                 to: pathname, query: formQuery(queryParams, i)

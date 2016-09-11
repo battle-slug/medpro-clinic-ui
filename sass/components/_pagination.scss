@@ -7,39 +7,53 @@
   margin-top: 75px; //Not really sure
 
   &__item {
-    min-width: 30px; //Not like in maket
-    height: 30px; //Not like in maket
-    background: $white;
-    @extend .brd;
-    @include font-color($font-bold, $font-14, $green);
+    // min-width: 30px; //Not like in maket
+    // height: 30px; //Not like in maket
     margin: 0 2.5px;
     & > * {
       display: block;
       width: 100%;
+      min-width: 30px; //Not like in maket
+      height: 30px; //Not like in maket
       text-align: center;
+      background: $white;
+      @include font-color($font-bold, $font-14, $green);
+      @extend .brd;
       line-height: 30px;
       text-decoration: none;
     }
-    &--active {
-      background: $green;
-      color: $white;
-    }
-    &:hover {
+    &:hover > * {
       background: $darkgreen;
       box-shadow: inset 0 0 0 1px $darkgreen;
       color: $white;
     }
-    &:active {
+    &:active > *  {
       background: none;
       box-shadow: inset 0 0 0 1px darken($cyan, 10%);
       color: darken($cyan, 10%);
     }
+    &--active {
+      & > * {
+        background: $green;
+        color: $white;
+        cursor: default;
+      }
+      // Bad decision
+      &:hover > * {
+        background: $green;
+        box-shadow: none;
+        color: $white;
+      }
+    }
     &--skip {
-      font-size: $font-20; //Otherwise it's too small
-      box-shadow: none;
-      background: none;
+      & > * {
+        font-size: $font-20; //Otherwise it's too small
+        box-shadow: none;
+        background: none;
+        cursor: default;
+      }
       // It's very bad temporarily decision!
-      &:hover, &:active {
+      &:hover > *, &:active > * {
         box-shadow: none;
         background: none;
         color: $green;
@@ -47,20 +61,23 @@
     }
   }
   &__switch-page {
-    position: relative;
     margin: 0 5px;
-    @include font-color($font-light, $font-14, $green);
-    @include hover-active-text($darkgreen);
-    &--prev:before, &--next:after {
+    & > * {
+      position: relative;
+      @include font-color($font-light, $font-14, $green);
+      @include hover-active-text($darkgreen);
+      text-decoration: none;
+    }
+    &--prev > *:before, &--next > *:after {
       font-size: $font-18; //Because of the line height
       top: 0;
       cursor: pointer;
     }
-    &--prev:before {
+    &--prev > *:before {
       @include pseudo-icon("\f104");
       left: -10px;
     }
-    &--next:after {
+    &--next > *:after {
       @include pseudo-icon("\f105");
       right: -10px;
     }

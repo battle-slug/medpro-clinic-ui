@@ -740,7 +740,7 @@ body {
 /* line 79, ../sass/utils/_common.scss */
 .brd, .main, input[type="password"],
 input[type="text"],
-textarea, form .Select, .chosen-specs__item, .page-nav__item, .info-clinic__map, .stats__graph {
+textarea, form .Select, .chosen-specs__item, .page-nav__item > *, .info-clinic__map, .stats__graph {
   box-shadow: inset 0 0 0 1px #2BB673;
 }
 /* line 81, ../sass/utils/_common.scss */
@@ -2581,52 +2581,62 @@ td.rdtMonth:hover, td.rdtYear:hover {
 }
 /* line 9, ../sass/components/_pagination.scss */
 .page-nav__item {
+  margin: 0 2.5px;
+}
+/* line 13, ../sass/components/_pagination.scss */
+.page-nav__item > * {
+  display: block;
+  width: 100%;
   min-width: 30px;
   height: 30px;
+  text-align: center;
   background: #FFF;
   font-weight: 600;
   font-size: 14px;
   color: #2BB673;
-  margin: 0 2.5px;
-}
-/* line 16, ../sass/components/_pagination.scss */
-.page-nav__item > * {
-  display: block;
-  width: 100%;
-  text-align: center;
   line-height: 30px;
   text-decoration: none;
 }
-/* line 23, ../sass/components/_pagination.scss */
-.page-nav__item--active {
-  background: #2BB673;
-  color: #FFF;
-}
-/* line 27, ../sass/components/_pagination.scss */
-.page-nav__item:hover {
+/* line 26, ../sass/components/_pagination.scss */
+.page-nav__item:hover > * {
   background: #006737;
   box-shadow: inset 0 0 0 1px #006737;
   color: #FFF;
 }
-/* line 32, ../sass/components/_pagination.scss */
-.page-nav__item:active {
+/* line 33, ../sass/components/_pagination.scss */
+.page-nav__item:active > * {
   background: none;
   box-shadow: inset 0 0 0 1px #acdde0;
   color: #acdde0;
 }
-/* line 37, ../sass/components/_pagination.scss */
+/* line 40, ../sass/components/_pagination.scss */
+.page-nav__item--active > * {
+  background: #2BB673;
+  color: #FFF;
+  cursor: default;
+}
+/* line 46, ../sass/components/_pagination.scss */
+.page-nav__item--active:hover > * {
+  background: #2BB673;
+  box-shadow: none;
+  color: #FFF;
+}
+/* line 52, ../sass/components/_pagination.scss */
 .page-nav__item--skip {
+  box-shadow: none;
+  background: none;
+}
+/* line 55, ../sass/components/_pagination.scss */
+.page-nav__item--skip > * {
   font-size: 20px;
+}
+/* line 60, ../sass/components/_pagination.scss */
+.page-nav__item--skip:hover > *, .page-nav__item--skip:active > * {
   box-shadow: none;
   background: none;
+  color: #006737;
 }
-/* line 42, ../sass/components/_pagination.scss */
-.page-nav__item--skip:hover, .page-nav__item--skip:active {
-  box-shadow: none;
-  background: none;
-  color: #2BB673;
-}
-/* line 49, ../sass/components/_pagination.scss */
+/* line 68, ../sass/components/_pagination.scss */
 .page-nav__switch-page {
   position: relative;
   margin: 0 5px;
@@ -2642,13 +2652,28 @@ td.rdtMonth:hover, td.rdtYear:hover {
 .page-nav__switch-page:active {
   color: #acdde0;
 }
-/* line 54, ../sass/components/_pagination.scss */
+/* line 73, ../sass/components/_pagination.scss */
+.page-nav__switch-page > * {
+  font-weight: 300;
+  font-size: 14px;
+  color: #2BB673;
+  text-decoration: none;
+}
+/* line 34, ../sass/utils/_mixins.scss */
+.page-nav__switch-page > *:hover {
+  color: #006737;
+}
+/* line 38, ../sass/utils/_mixins.scss */
+.page-nav__switch-page > *:active {
+  color: #acdde0;
+}
+/* line 78, ../sass/components/_pagination.scss */
 .page-nav__switch-page--prev:before, .page-nav__switch-page--next:after {
   font-size: 18px;
   top: 0;
   cursor: pointer;
 }
-/* line 59, ../sass/components/_pagination.scss */
+/* line 83, ../sass/components/_pagination.scss */
 .page-nav__switch-page--prev:before {
   font-family: "FontAwesome";
   content: "";
@@ -2656,7 +2681,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   position: absolute;
   left: -10px;
 }
-/* line 63, ../sass/components/_pagination.scss */
+/* line 87, ../sass/components/_pagination.scss */
 .page-nav__switch-page--next:after {
   font-family: "FontAwesome";
   content: "";
