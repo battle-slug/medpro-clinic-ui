@@ -92,7 +92,8 @@ var initialState = {
         //startedWorkingWrong: true,
         //servicesWrong: true,
         //educationWrong: true
-    }, wrongFieldsInEditDoctor: {}, myDoctors: [{
+    }, wrongFieldsInEditDoctor: {},
+    myDoctors: {"maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
         vacations: [], "doctor_id": 2, "firstName": "2", "lastName": "Pereira",
         "startedWorking": 1962, "image": "test", "rating": 0, "services": "adfaf",
         "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
@@ -132,7 +133,9 @@ var initialState = {
             "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
             "address": "Braga,Avenida General Norton de Matos, 13-2º", "image": "sony", "price": 100
         }], "state": "ACTIVE", "regions": null
-    }], doctorEdit: {
+    }]},
+
+    doctorEdit: {
         vacations: [], specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
         courses: "", education: "", services: "", "schedule": {
             "schedule_id": null,
@@ -251,7 +254,8 @@ function loadMyDocsFromServer(callback1, callback2) {
 function loadMyAppointmentsFromServer(callback1) {
 
     $.ajax({
-        url: "/api/clinic_administration/appointments", dataType: 'json', cache: false, success: function (data) {
+        url: "/api/clinic_administration/appointments", dataType: 'json', cache: false,
+        success: function (data) {
 
             callback1(data);
 
@@ -304,11 +308,11 @@ var history = createBrowserHistory();
 history.listen(() => fetch(store, location));
 
 ReactDOM.render(<Provider store={store}>
-        <Router history={history}>
-            <Route path="/" component={MyAppointments}/>
-            <Route path="/clinic_administration/" component={MyAppointments}/>
-            <Route path="/clinic_administration/mydoctors" component={MyDoctors}/>
-            <Route path="/clinic_administration/myinfo" component={MyInfo}/>
-            <Route path="/clinic_administration/appointments" component={MyAppointments}/>
-        </Router>
-    </Provider >, document.getElementById("react_target"));
+    <Router history={history}>
+        <Route path="/" component={MyAppointments}/>
+        <Route path="/clinic_administration/" component={MyAppointments}/>
+        <Route path="/clinic_administration/mydoctors" component={MyDoctors}/>
+        <Route path="/clinic_administration/myinfo" component={MyInfo}/>
+        <Route path="/clinic_administration/appointments" component={MyAppointments}/>
+    </Router>
+</Provider >, document.getElementById("react_target"));
