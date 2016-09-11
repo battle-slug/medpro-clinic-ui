@@ -137,6 +137,9 @@ body {
 	&:active {
 		background: darken($cyan, 10%);
 	}
+	i {
+		margin-right: 5px;
+	}
 }
 // Button for adding the new lines
 .add-new-line {
@@ -223,6 +226,7 @@ body {
 .form {
 	width: 100%; //It's necessary to stretch the element
 	padding: 10px 0;
+	background: $cyan; //Just in case
 	@extend .brd-top;
 	&__title {
 		@include display-flex;

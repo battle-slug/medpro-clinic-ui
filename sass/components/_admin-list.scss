@@ -5,7 +5,7 @@
   &-line {
     @include display-flex;
     @include flex-wrap(wrap); //We need to use this property because of the admin-reviews page
-    padding-left: 10px;
+    // padding-left: 10px;
     background: $white;
     border-bottom: 1px solid $cyan;
     // Deleted appointment
@@ -56,6 +56,7 @@
       }
     }
     &:first-of-type {
+      padding-left: 10px;
       border-left: 0;
     }
 
