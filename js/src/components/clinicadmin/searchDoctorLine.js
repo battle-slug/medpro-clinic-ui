@@ -68,7 +68,7 @@ var SearchDoctorLine = React.createClass({
 
     componentDidUpdate: function (prevProps, prevState) {
         if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
-            var url = formUrl('/api/mydoctors/', [
+            var url = formUrl('/api/clinic_administration/doctors', [
                 {
                     name: 'speciality_id',
                     value: this.state.speciality_id

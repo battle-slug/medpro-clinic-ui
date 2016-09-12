@@ -236,7 +236,7 @@ function loadMyDocsFromServer(callback1, callback2) {
     }
 
     $.ajax({
-        url: "/api/mydoctors", dataType: 'json', cache: false, success: function (data) {
+        url: "/api/clinic_administration/doctors", dataType: 'json', cache: false, success: function (data) {
             var optionsDoctors = [];
             for (var i = 0; i < data.length; i++) {
                 optionsDoctors.push(new option(data[i].doctorprofile_id,

@@ -9,7 +9,7 @@ import SearchDoctorLine from './searchDoctorLine.js';
 import MyDoctor from './myDoctorContainer.js';
 import MyDoctorsList from './myDoctorsList.js';
 import MyDoctorAddContainer from './myDoctorAddNew.js'
-
+import PageList from './PageList.js'
 import {mapStateToProps} from './mapstatetoprops.js';
 
 var MyDoctorsContainer = React.createClass({
@@ -29,6 +29,10 @@ var MyDoctorsContainer = React.createClass({
                     <section className="main-content">
                         <MyDoctorAddContainer {...this.props}/>
                         <MyDoctorsList {...this.props}/>
+                        <PageList maxPage={this.props.myDoctors.maxPage}
+                                  currentPage={this.props.myDoctors.currentPage}
+                                  queryParams={this.props.myDoctors.queryParams}
+                                  pathname={'/clinic_administration/mydoctors'}/>
                     </section>
                 </section>
             </div>
