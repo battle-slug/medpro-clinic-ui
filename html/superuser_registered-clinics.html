@@ -615,7 +615,7 @@
                         <input type="text" id="8" placeholder="Escreve o hórario da clinica">
                     </div>
                 </fieldset>
-                <!-- Semantic block with legend -->
+                <!-- Send the new password to user -->
                 <fieldset>
                     <legend class="modal-form__title header-form">Repor palavra passe</legend>
                     <div class="modal-form__item">
@@ -627,7 +627,7 @@
           								</a>
                         </label>
                         <input type="text" id="9" placeholder="Do something">
-                        <button class="btn">
+                        <button class="btn btn--right">
                             <span>Repor palavra-passe</span>
                         </button>
                     </div>
@@ -640,63 +640,169 @@
                         </p>
                     </div>
                 </fieldset>
+                <!-- The other settings -->
+                <fieldset>
+                    <legend class="modal-form__title header-form">Outras definições</legend>
+                    <div class="modal-form__item">
+                        <label>Estado</label>
+                        <div class="form-options form-options-radio">
+                            <div class="form__item">
+                                <input type="radio" id="radio1" name="superuser-form-radio" checked>
+                                <label for="radio1">Inactiva</label>
+                            </div>
+                            <div class="form__item">
+                                <input type="radio" id="radio2" name="superuser-form-radio">
+                                <label for="radio2">Ativa</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-form__item">
+                        <label>Pacote</label>
+                        <!-- Select -->
+                        <div class="Select Select--single is-focused is-open is-searchable">
+                            <div class="Select-control">
+                                <div class="Select-placeholder">Select...</div>
+                                <div class="Select-input" style="display: inline-block;">
+                                    <input style="width: 5px; box-sizing: content-box;">
+                                    <div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+                                </div>
+                                <span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-form__item">
+                      <label>Validade do pacote</label>
+                      <!-- Date -->
+            					<div class="rdt">
+            						<!-- Temporarily removed rdtOpen -->
+            						<input type="text" class="form-control" value="">
+            						<div class="rdtPicker">
+            							<div class="rdtDays">
+            								<table>
+            									<thead>
+            										<tr>
+            											<th class="rdtPrev"><span>‹</span></th>
+            											<th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+            											<th class="rdtNext"><span>›</span></th>
+            										</tr>
+            										<tr>
+            											<th class="dow">Su</th>
+            											<th class="dow">Mo</th>
+            											<th class="dow">Tu</th>
+            											<th class="dow">We</th>
+            											<th class="dow">Th</th>
+            											<th class="dow">Fr</th>
+            											<th class="dow">Sa</th>
+            										</tr>
+            									</thead>
+            									<tbody>
+            										<tr>
+            											<td data-value="26" class="rdtDay rdtOld">26</td>
+            											<td data-value="27" class="rdtDay rdtOld">27</td>
+            											<td data-value="28" class="rdtDay rdtOld">28</td>
+            											<td data-value="29" class="rdtDay rdtOld">29</td>
+            											<td data-value="30" class="rdtDay rdtOld">30</td>
+            											<td data-value="1" class="rdtDay rdtToday">1</td>
+            											<td data-value="2" class="rdtDay">2</td>
+            										</tr>
+            										<tr>
+            											<td data-value="3" class="rdtDay">3</td>
+            											<td data-value="4" class="rdtDay">4</td>
+            											<td data-value="5" class="rdtDay">5</td>
+            											<td data-value="6" class="rdtDay">6</td>
+            											<td data-value="7" class="rdtDay">7</td>
+            											<td data-value="8" class="rdtDay">8</td>
+            											<td data-value="9" class="rdtDay">9</td>
+            										</tr>
+            										<tr>
+            											<td data-value="10" class="rdtDay">10</td>
+            											<td data-value="11" class="rdtDay">11</td>
+            											<td data-value="12" class="rdtDay">12</td>
+            											<td data-value="13" class="rdtDay">13</td>
+            											<td data-value="14" class="rdtDay">14</td>
+            											<td data-value="15" class="rdtDay">15</td>
+            											<td data-value="16" class="rdtDay">16</td>
+            										</tr>
+            										<tr>
+            											<td data-value="17" class="rdtDay">17</td>
+            											<td data-value="18" class="rdtDay">18</td>
+            											<td data-value="19" class="rdtDay">19</td>
+            											<td data-value="20" class="rdtDay">20</td>
+            											<td data-value="21" class="rdtDay">21</td>
+            											<td data-value="22" class="rdtDay rdtActive">22</td>
+            											<td data-value="23" class="rdtDay">23</td>
+            										</tr>
+            										<tr>
+            											<td data-value="24" class="rdtDay">24</td>
+            											<td data-value="25" class="rdtDay">25</td>
+            											<td data-value="26" class="rdtDay">26</td>
+            											<td data-value="27" class="rdtDay">27</td>
+            											<td data-value="28" class="rdtDay">28</td>
+            											<td data-value="29" class="rdtDay">29</td>
+            											<td data-value="30" class="rdtDay">30</td>
+            										</tr>
+            										<tr>
+            											<td data-value="31" class="rdtDay">31</td>
+            											<td data-value="1" class="rdtDay rdtNew">1</td>
+            											<td data-value="2" class="rdtDay rdtNew">2</td>
+            											<td data-value="3" class="rdtDay rdtNew">3</td>
+            											<td data-value="4" class="rdtDay rdtNew">4</td>
+            											<td data-value="5" class="rdtDay rdtNew">5</td>
+            											<td data-value="6" class="rdtDay rdtNew">6</td>
+            										</tr>
+            									</tbody>
+            									<tfoot>
+            										<tr>
+            											<td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+            										</tr>
+            									</tfoot>
+            								</table>
+            							</div>
+            						</div>
+            					</div>
+                    </div>
+                </fieldset>
                 <button class="btn form__btn">
                     <span>Guardar</span>
                 </button>
             </form>
         <!-- </section> -->
         <!-- Pagination -->
-				<ul class="page-nav">
-					<li class="page-nav__switch-page">
-						<a>
-							<i class="fa fa-angle-double-left" aria-hidden="true"></i>
-							<span>Primeira página</span>
-						</a>
-					</li>
-					<li class="page-nav__switch-page page-nav__switch-page--prev-next">
-						<a>
-							<i class="fa fa-angle-left" aria-hidden="true"></i>
-							<span>Página anterior</span>
-						</a>
+        <ul class="page-nav">
+					<!-- Previous page -->
+					<li class="page-nav__switch-page page-nav__switch-page--prev">
+						<a href="">Página anterior</a>
 					</li>
 					<li class="page-nav__item">
-						<a>1</a>
+						<a href="">1</a>
 					</li>
 					<li class="page-nav__item page-nav__item--skip">
-						<span>...</span>
+						<a>...</a>
 					</li>
 					<li class="page-nav__item">
-						<a>6</a>
+						<a href="">6</a>
 					</li>
 					<li class="page-nav__item page-nav__item--active">
-						<a>7</a>
+						<a href="">7</a>
 					</li>
 					<li class="page-nav__item">
-						<a>8</a>
+						<a href="">8</a>
 					</li>
 					<li class="page-nav__item">
-						<a>9</a>
+						<a href="">9</a>
 					</li>
 					<li class="page-nav__item">
-						<a>10</a>
+						<a href="">10</a>
 					</li>
 					<li class="page-nav__item page-nav__item--skip">
-						<span>...</span>
+						<a>...</a>
 					</li>
 					<li class="page-nav__item">
-						<a>12</a>
+						<a href="">12</a>
 					</li>
-					<li class="page-nav__switch-page page-nav__switch-page--prev-next">
-						<a>
-							<span>Página seguinte</span>
-							<i class="fa fa-angle-right" aria-hidden="true"></i>
-						</a>
-					</li>
-					<li class="page-nav__switch-page">
-						<a>
-							<span>Última página</span>
-							<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-						</a>
+					<!-- Next page -->
+					<li class="page-nav__switch-page page-nav__switch-page--next">
+						<a href="">Página seguinte</a>
 					</li>
 				</ul>
       </section>

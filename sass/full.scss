@@ -9,8 +9,10 @@
 @import "utils/variables";
 // Mixins and often used formulas
 @import "utils/mixins";
-// Общие стили
+// Common styles
 @import "utils/common";
+// Forms
+@import "components/form";
 // Selectboxes
 @import "components/selectboxes";
 // Selectboxes in forms

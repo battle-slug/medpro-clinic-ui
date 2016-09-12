@@ -4,7 +4,7 @@
   @include display-flex;
   @include justify-content(center);
   @include align-items(center);
-  margin-top: 75px; //Not really sure
+  margin-top: 50px; //Experiment
 
   &__item {
     // min-width: 30px; //Not like in maket
@@ -21,6 +21,7 @@
       @extend .brd;
       line-height: 30px;
       text-decoration: none;
+      @extend .smooth-hover;
     }
     &:hover > * {
       background: $darkgreen;
@@ -67,6 +68,7 @@
       @include font-color($font-light, $font-14, $green);
       @include hover-active-text($darkgreen);
       text-decoration: none;
+      @extend .smooth-hover;
     }
     &--prev > *:before, &--next > *:after {
       font-size: $font-18; //Because of the line height

@@ -648,7 +648,7 @@ var AppointmentEditSharedComponent = React.createClass({
                             className="header-form--lower">(consulta, exame)</span></legend>
                         <div className="appointment-form-container">
                             <div className="appointment-form-block appointment-form-block-left">
-                                <div className="appointment-form-options">
+                                <div className="form-options form-options-radio form-options--appointments">
                                     <div className="appointment-form__item">
                                         <input type="radio" id={'radio4'+this.props.data.id+'n1'}
                                                name="appointment-form-radio"
@@ -708,7 +708,7 @@ var AppointmentEditSharedComponent = React.createClass({
                                 <div className="appointment-form__item">
                                     <label>Cliente chegou</label>
 
-                                    <div className="appointment-form-options">
+                                    <div className="form-options form-options-radio form-options--appointments">
                                         <div className="appointment-form__item">
                                             <input type="radio"
                                                    id={'radio41'+this.props.data.id+'n1'}

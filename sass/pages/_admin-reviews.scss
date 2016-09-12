@@ -2,7 +2,6 @@
 
 .review {
   background: $cyan;
-  margin-left: -10px;
   padding-left: 10px;
   &-block {
     padding: 10px 0;
@@ -44,9 +43,18 @@
     @include display-flex;
     @include align-items(center);
     padding: 0; //Reset .form styles
+    box-shadow: none; //Reset .form styles
 
     &-options {
       @include display-flex;
+      width: 200px; //Experiment
+      // HELL!
+      .review-controls__item {
+        flex-grow: 1;
+        &:first-of-type {
+          margin-right: 0;
+        }
+      }
     }
     &__item {
       margin-bottom: 0; //Reset .form styles
@@ -56,12 +64,6 @@
       }
       &:first-of-type {
         margin-right: 50px;
-      }
-    }
-    .btn {
-      &.right {
-        margin-left: auto;
-        margin-right: 15px; //Experiment
       }
     }
   }

@@ -23,4 +23,10 @@
 	&:active {
 		background: darken($cyan, 10%);
 	}
+	&--right {
+		margin-left: auto;
+		margin-right: 10px;
+		@include font($font-light, $font-14);
+		line-height: $common-form-input-height;
+	}
 }

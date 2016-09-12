@@ -1,0 +1,122 @@
+@charset "UTF-8";
+
+// Common styles for forms
+.form {
+	width: 100%; //It's necessary to stretch the element
+	padding: 10px 0;
+	background: $cyan; //Just in case
+	@extend .brd-top;
+	&-options {
+    @include display-flex;
+    .form-item {
+      margin-bottom: 0; //Reset .form styles
+    }
+    &-radio {
+      width: $common-form-input-width;
+      .form__item {
+        flex-grow: 1;
+      }
+    }
+    // For the appoinments page
+    &--appointments {
+      margin-left: auto;
+    }
+	}
+	&__title {
+		@include display-flex;
+		@include justify-content(center);
+		text-transform: uppercase;
+		@include font-color($font-20, $font-bold, $green);
+	}
+	&__item {
+		@include display-flex;
+		line-height: $common-form-input-height;
+		margin-bottom: 10px;
+
+		label {
+			min-width: 20%;
+			@include font-color($font-medium, $font-16, $darkgreen);
+		}
+		input[type="text"], input[type="password"] {
+			width: $common-form-input-width;
+			max-height: $common-form-input-height;
+		}
+
+		textarea {
+			@include flex-grow(1);
+			width: 100%;
+			min-height: 150px; //Experiment
+		}
+		sup {
+			top: -5px; //Experiment
+			color: $red;
+		}
+
+		// Checkboxes and radiobuttons for forms
+    // , input[type="radio"] Experiment
+		input[type="checkbox"] {
+			& + label {
+				@extend .mixin-inline-block;
+				position: relative;
+				padding-right: 25px; //It gives margin 10px for label
+				cursor: pointer;
+				&:before {
+					@extend .mixin-pseudo;
+					top: ($common-form-input-height - 15px)/2;
+					right: 0;
+					width: 15px;
+					height: 15px;
+					box-shadow: inset 0 0 0 1px $green;
+				}
+			}
+			&:checked + label:after {
+				@extend .mixin-pseudo;
+				top: (15px - 7px)/2 + ($common-form-input-height - 15px)/2;
+				right: (15px - 7px)/2;
+				width: 7px;
+				height: 7px;
+				background: $green;
+			}
+		}
+    input[type="radio"] {
+      & + label {
+        width: 100%;
+        @extend .brd;
+        @extend .smooth-hover;
+      	@include font-color($font-light, $font-13, $dark-grey-text);
+        background: $white;
+        text-align: center;
+        cursor: pointer;
+      }
+      &:checked + label {
+        background: $green;
+        color: $white;
+      }
+    }
+		input[type="radio"] {
+			& + label {
+				&:before {
+					border-radius: 50%;
+				}
+			}
+			&:checked + label:after {
+				border-radius: 50%;
+			}
+		}
+		// Tips in forms
+		.tip {
+			&:hover {
+				outline: none;
+				i {
+					color: $green;
+				}
+				.tip__text {
+					display: block;
+				}
+			}
+		}
+	}
+	&__btn {
+		margin: 0 auto;
+	}
+}
