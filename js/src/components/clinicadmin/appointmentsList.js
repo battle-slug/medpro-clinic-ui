@@ -8,27 +8,16 @@ import {mapStateToProps} from './mapstatetoprops.js';
 var AppointmentsList = React.createClass({
 
     render: function () {
-        var editAppointment = this.props.editAppointment;
-        var dispatch = this.props.dispatch;
-        var editAppointmentFlag = this.props.editAppointmentFlag;
-        var optionsDoctors = this.props.optionsDoctors;
-        var optionsIns = this.props.optionsIns;
-        var appointments = this.props.appointments;
-        var editAppointmentTempFields = this.props.editAppointmentTempFields;
-        var appointmentsNodes = this.props.appointments.resultSet.map(function (appointment) {
-            return (
-                <ExistingAppointmentContainer key={appointment.id}
-                                              data={appointment}
-                                              optionsDoctors={optionsDoctors}
-                                              optionsIns={optionsIns}
-                                              dispatch={dispatch}
-                                              editAppointmentFlag={editAppointmentFlag}
-                                              editAppointment={editAppointment}
-                                              editAppointmentTempFields={editAppointmentTempFields}
-                                              appointments={appointments}>
-                </ExistingAppointmentContainer>
-            );
-        });
+        var appointmentsNodes = this.props.appointments.resultSet.map(appointment =>
+            <ExistingAppointmentContainer key={appointment.id}
+                                          data={appointment}
+                                          optionsDoctors={this.props.optionsDoctors}
+                                          optionsIns={this.props.optionsIns}
+                                          dispatch={this.props.dispatch}
+                                          editAppointmentFlag={this.props.editAppointmentFlag}
+                                          editAppointment={this.props.editAppointment}
+                                          editAppointmentTempFields={this.props.editAppointmentTempFields}
+                                          appointments={this.props.appointments}/>);
         return (
             <ul className="admin-list admin-list--appointments">
 

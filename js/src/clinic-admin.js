@@ -194,8 +194,7 @@ function loadSpecialitiesFromServer(callback) {
             var optionsSpec = [];
             for (var i = 0; i < data.length; i++) {
                 optionsSpec.push(new option(data[i].speciality_id, data[i].specName))
-            }
-            ;
+            };
             callback(optionsSpec);
         }.bind(this), error: function (xhr, status, err) {
             console.error(this.props.url, status, err.toString());

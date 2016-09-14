@@ -1,6 +1,3 @@
-/**
- * Created by fps on 20/04/16.
- */
 var React = require('react');
 var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
@@ -9,7 +6,7 @@ var Select = require('react-select');
 import Horario from './schedule.js'
 import VacationsComponent from './vacationsComponent.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
-
+import {removeBusyFromChosenDate, showMessage, hideMessage} from './utils.js'
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
@@ -21,6 +18,19 @@ var ImageName = React.createClass({
 
 var MyDoctorEditSharedComponent = React.createClass({
 
+
+    componentDidMount: function () {
+        // If passed data is existing doctor, get its full details.
+        if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
+            this.getAppointmentDetails(this.getCalendarData);
+            //document.getElementById('confirm-text').appendChild(document.createTextNode('are you'
+            //    + ' sure?'));
+            //document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar
+            // marcação?'));
+            document.getElementById('confirm-button').addEventListener("click",
+                this.handleDelete.bind(this, this.props.currentAppointmentId));
+        }
+    },
 
     getInitialState: function () {
         return ({
@@ -372,10 +382,6 @@ var MyDoctorEditSharedComponent = React.createClass({
 
 
     render: function () {
-        var redText = {
-            color: 'red'
-        };
-console.log("this.props.data.kids",this.props.data.kids);
         return (
             <form className="doctor-form">
                 <fieldset>
