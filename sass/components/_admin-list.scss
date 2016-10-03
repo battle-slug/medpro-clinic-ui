@@ -2,6 +2,7 @@
 
 // General style for the lists in the admin
 .admin-list {
+  margin-bottom: 10px;
   &-line {
     @include display-flex;
     @include flex-wrap(wrap); //We need to use this property because of the admin-reviews page
@@ -116,14 +117,23 @@
       &-block {
         &:first-of-type {
           width: 30%;
+          border-right: 1px solid $cyan;
         }
         &:nth-of-type(2) {
           width: 20%;
+          border-left: 0;
         }
         &:nth-of-type(3) {
           width: 12%;
         }
-        &:nth-of-type(4), &:nth-of-type(5), &:nth-of-type(6), &:nth-of-type(7) {
+        &:nth-of-type(4) {
+          width: 10%;
+        }
+        &.status {
+          max-width: 5%;
+          padding: 0 5px;
+        }
+        &:nth-of-type(8) {
           width: 10%;
         }
         &:last-of-type {

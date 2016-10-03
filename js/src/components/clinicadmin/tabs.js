@@ -4,7 +4,7 @@ var Link = require('react-router').Link;
 
 import {tabCreator} from './actions.js';
 
-import {URL_ROOT, URL_MYINFO, URL_MYDOCTORS, URL_MYAPPOINTMENTS} from './constants.js'
+import {URL_ROOT, URL_MYINFO, URL_MYDOCTORS, URL_MYAPPOINTMENTS, URL_REVIEWS} from './constants.js'
 
 
 function handleTab(tab) {
@@ -32,6 +32,10 @@ var Tabs = React.createClass({
                             <a onClick={handleTab.bind(this, URL_MYAPPOINTMENTS)}
                                 className="header-nav-list__item"><span>Marcações</span></a>
                         </li>
+                        <li className={this.props.tab === URL_REVIEWS? "active" : "" }>
+              						  <a onClick={handleTab.bind(this, URL_REVIEWS)}
+                                className="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
+              					</li>
                     </ul>
                     <a onClick={handleTab.bind(this, 5)}
                         className={this.props.tab === 5? "current" : "header-nav__promo"}>Promoções</a>
