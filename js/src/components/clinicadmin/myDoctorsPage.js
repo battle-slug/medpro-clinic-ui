@@ -17,7 +17,6 @@ var MyDoctorsContainer = React.createClass({
 
     render: function () {
         return (
-
             <div className="container">
                 <Tabs history={this.context.history} {...this.props}/>
 

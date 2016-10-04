@@ -12,17 +12,18 @@ import {mapStateToProps} from './mapstatetoprops.js';
 
 var ReviewsPageContainer = React.createClass({
     render: function () {
+        return (
         <div className="container">
-            <Tabs/>
+            <Tabs history={this.context.history} {...this.props}/>
 
             <section className="main">
                 <section className="main-header">
                     <a href="#" className="logo-admin"></a>
-                    <SearchDoctorLine/>
+                    <SearchDoctorLine {...this.props}/>
                 </section>
 
             </section>
-        </div>
+        </div>)
     }
 });
 
