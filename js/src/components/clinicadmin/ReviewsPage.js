@@ -12,8 +12,9 @@ import {mapStateToProps} from './mapstatetoprops.js';
 
 var ReviewsPageContainer = React.createClass({
     render: function () {
+      return (
         <div className="container">
-            <Tabs/>
+            <Tabs />
 
             <section className="main">
                 <section className="main-header">
@@ -23,6 +24,7 @@ var ReviewsPageContainer = React.createClass({
 
             </section>
         </div>
+      )
     }
 });
 
