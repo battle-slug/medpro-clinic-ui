@@ -34,6 +34,7 @@ export function mapStateToProps(state) {
         editAppointmentTempFields: state.editAppointmentTempFields,
         editAppointmentFlag: state.editAppointmentFlag,
         wrongFieldsInEditAppointment: state.wrongFieldsInEditAppointment,
-        wrongFieldsInNewAppointment: state.wrongFieldsInNewAppointment
+        wrongFieldsInNewAppointment: state.wrongFieldsInNewAppointment,
+        reviews: state.reviews
     };
 };

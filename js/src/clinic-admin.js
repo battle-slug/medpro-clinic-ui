@@ -179,7 +179,16 @@ var initialState = {
             'patientName': 'sdDsd', 'patientPhone': '1234567890',
             'patientEmail': 'demchine@mail.ru', 'state': 'deleted'
         }]
-    }, editAppointmentFlag: -1
+    }, editAppointmentFlag: -1,
+        reviews: {
+          'maxPage': 100, 'currentPage': 56, 'queryParams': {}, 'resultList': [
+            {'id': 10, 'doctorName': 'Tiago Jose Maria Pereira', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Alyona Goryushina',
+            'patientEmail': 'birra05@mail.ru', 'patientPhone': '+79267055862'},
+            {'id': 11, 'doctorName': 'Alexis Kurilov', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Alex Demchine',
+            'patientEmail': 'mail@mail.ru', 'patientPhone': '+15551234567'},
+            {'id': 12, 'doctorName': 'Very long long long almost endless name', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Patient name',
+            'patientEmail': '1234567mail@mail.ru', 'patientPhone': '77979879797977'}]
+        }
 };
 
 function loadSpecialitiesFromServer(callback) {

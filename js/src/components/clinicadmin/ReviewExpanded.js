@@ -1,10 +1,14 @@
 var React = require('react');
 
-var ReviewElement = React.createClass({
+var ReviewExpanded = React.createClass({
   render: function () {
       return (
         <section className="review">
           <div className="review-block">
+            <a className="cancel" onClick={this.props.handleShowReviewClick}>
+              <i className="fa fa-close" aria-hidden="true"></i>
+              <span>Fechar</span>
+            </a>
             <h2 className="review__title">Classificação do médico</h2>
             <p className="review__describe">
               Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.
@@ -47,7 +51,7 @@ var ReviewElement = React.createClass({
                 <span>O comentario foi ùtil</span>
                 <div className="review-controls-options">
                   <div className="review-controls__item form__item">
-                    <input type="radio" id="radio1" name="radio" checked/>
+                    <input type="radio" id="radio1" name="radio" defaultChecked/>
                     <label htmlFor="radio1">Sim</label>
                   </div>
                   <div className="review-controls__item form__item">
@@ -57,7 +61,7 @@ var ReviewElement = React.createClass({
                 </div>
               </div>
               <button className="btn btn--right">
-                <span>Fechar</span>
+                <span>Send</span>
               </button>
             </form>
           </div>
@@ -66,4 +70,4 @@ var ReviewElement = React.createClass({
   }
 });
 
-module.exports = ReviewElement;
+module.exports = ReviewExpanded;

@@ -1,11 +1,14 @@
 var React = require('react');
 
-import ReviewsListItem from './ReviewsListItem.js';
-import ReviewElement from './ReviewElement.js';
+import ReviewsItem from './ReviewsItem.js';
 
 var ReviewsList = React.createClass({
   render: function () {
-      var reviewsItemsNodes = <ReviewsListItem/>
+      var reviewsItemsNodes = this.props.reviews.resultList.map(review =>
+        <ReviewsItem  key={review.id}
+                      data={review}/>
+      );
+
       return (
           <ul className="admin-list admin-list--reviews">
 

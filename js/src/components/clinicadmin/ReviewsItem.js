@@ -1,21 +1,36 @@
 var React = require('react');
 
-import ReviewElement from './ReviewElement.js';
+import ReviewExpanded from './ReviewExpanded.js';
 
-var ReviewsListItem = React.createClass({
+var ReviewsItem = React.createClass({
+
+  getInitialState: function () {
+      return {
+        hideReview: true
+      }
+  },
+
+  handleShowReviewClick: function () {
+    console.log('test1', this.state);
+    var newState = this.state.hideReview === true ? false : true;
+    this.setState({
+      hideReview: newState
+    });
+  },
+
   render: function () {
       return (
         <li className="admin-list-line">
 
           <div className="admin-list-block">
-            <div className="admin-list__item">Tiago Pereira</div>
-            <div className="admin-list__additional">Especialidade</div>
+            <div className="admin-list__item">{this.props.data.doctorName}</div>
+            <div className="admin-list__additional">{this.props.data.doctorSpeciality}</div>
           </div>
 
           <div className="admin-list-block">
-            <div className="admin-list__item">Alex Demchine</div>
-            <div className="admin-list__additional">email</div>
-            <div className="admin-list__additional">telemóvel</div>
+            <div className="admin-list__item">{this.props.data.patientName}</div>
+            <div className="admin-list__additional">{this.props.data.patientEmail}</div>
+            <div className="admin-list__additional">{this.props.data.patientPhone}</div>
           </div>
 
           <div className="admin-list-block">
@@ -40,12 +55,13 @@ var ReviewsListItem = React.createClass({
           </div>
 
           <div className="admin-list-block">
-            <a className="edit"><i className="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</a>
+            <a className="edit" onClick={this.handleShowReviewClick}>
+            <i className="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</a>
           </div>
-          <ReviewElement/>
+          {this.state.hideReview ? '' : <ReviewExpanded handleShowReviewClick={this.handleShowReviewClick}/>}
         </li>
       )
   }
 });
 
-module.exports = ReviewsListItem;
+module.exports = ReviewsItem;

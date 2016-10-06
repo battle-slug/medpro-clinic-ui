@@ -13,6 +13,21 @@ import PageList from './PageList.js';
 import {mapStateToProps} from './mapstatetoprops.js';
 
 var ReviewsPageContainer = React.createClass({
+
+    // getInitialState: function () {
+    //     return {
+    //       hideReview: true
+    //     }
+    // },
+    //
+    // handleShowReviewClick: function () {
+    //   console.log('test1', this.state);
+    //   var newState = this.state.hideReview === true ? false : true;
+    //   this.setState({
+    //     hideReview: newState
+    //   });
+    // },
+
     render: function () {
         return (
         <div className="container">
@@ -24,10 +39,10 @@ var ReviewsPageContainer = React.createClass({
                     <SearchReviewsLine/>
                 </section>
                 <section className="main-content">
-                    <ReviewsList/>
-                    <PageList maxPage={this.props.appointments.maxPage}
-                              currentPage={this.props.appointments.currentPage}
-                              queryParams={this.props.appointments.queryParams}
+                    <ReviewsList reviews={this.props.reviews}/>
+                    <PageList maxPage={this.props.reviews.maxPage}
+                              currentPage={this.props.reviews.currentPage}
+                              queryParams={this.props.reviews.queryParams}
                               pathname={'/clinic_administration/reviews'}/>
                 </section>
 
