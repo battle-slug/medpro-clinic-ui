@@ -40,7 +40,7 @@ console.log('pagination: ', pathname, currentPage, maxPage, queryParams);
             pages.push(new page(1, "page-nav__item page-nav__item--active", 1, true));
         }
 
-        for (var i = currentPage - 2; i < currentPage + 3; i++) {
+        for (var i = currentPage - 2; i < currentPage + 3 && i < maxPage; i++) {
             if (i > 1 && i < maxPage && i != currentPage) {
                 pages.push(new page(i, "page-nav__item", i, false, {
                     to: pathname, query: formQuery(queryParams, i)
