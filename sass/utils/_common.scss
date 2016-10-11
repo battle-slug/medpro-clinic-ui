@@ -13,6 +13,14 @@ body {
 	font-family: $font-norm;
 }
 
+.clearfix {
+	&:after {
+		content: "";
+		display: table;
+		clear: both;
+	}
+}
+
 // Temporarу solution
 #header {
 	min-height: 100px;
@@ -196,7 +204,8 @@ body {
 .cancel {
 	@extend .mixin-inline-block;
 	margin-bottom: 10px;
-	padding: 5px 10px; //Experiment
+	padding: 0 10px; //Experiment
+	line-height: $common-form-input-height;
 	border-radius: 3px; //Experiment
 	background: $red;
 	@include font-color($font-medium, $font-16, $white);
