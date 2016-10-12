@@ -1,0 +1,16 @@
+// Error 404 page
+
+.error {
+  padding-top: 250px;
+  padding-bottom: 200px;
+  background: $white;
+  text-align: center;
+
+  &__title {
+    @include font-color($font-medium, $font-40, $green);
+    text-transform: uppercase;
+  }
+  &__text {
+    @include font-color($font-light, $font-16, $dark-grey-text);
+  }
+}

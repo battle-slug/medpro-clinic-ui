@@ -2,24 +2,73 @@
 // Common styles
 html {
 	// min-height: 100vh;
+	 overflow-y: scroll;
 }
 body {
 	position: relative;
-	// min-height: 100vh;
-	background-color: white;
-	// @include display-flex;
-	// @include flex-direction(column);
-	// @include justify-content(space-between);
+	background-color: $white;
 	background-image: url("../images/main_bg.png");
 }
 * {
 	font-family: $font-norm;
 }
+
+.clearfix {
+	&:after {
+		content: "";
+		display: table;
+		clear: both;
+	}
+}
+
+// Temporarу solution
+#header {
+	min-height: 100px;
+	@include display-flex;
+	@include align-items(center);
+	background: $white;
+
+	.wrapper {
+		@include display-flex;
+		@include justify-content(space-between);
+		width: $content-width;
+		margin: 0 auto;
+	}
+
+	.search {
+		position: relative;
+		@include font-color($font-medium, $font-14, $green);
+		line-height: 28px;
+		text-decoration: none;
+		&:after {
+			@extend .mixin-pseudo;
+			background: url(../images/search-icon.svg) no-repeat right center;
+			width: 28px;
+			height: 28px;
+			top: 0;
+			right: -35px;
+		}
+	}
+	.lang {
+		@include font-color($font-light, $font-14, $cyan);
+
+		a {
+			color: $green;
+			text-decoration: none;
+		}
+	}
+}
+
 // Common container for all admin pages
 .container {
 	margin: 30px auto;
 	width: $content-width;
 	@include flex-grow(1);
+
+	&--error {
+		margin: 0 auto;
+		background: $white;
+	}
 }
 .main {
 	padding: 20px 25px;
@@ -131,6 +180,7 @@ body {
 	text-align: center;
 	text-transform: uppercase;
 	text-decoration: none;
+	@extend .smooth-hover;
 	&:hover {
 		background: $darkgreen;
 	}
@@ -154,7 +204,8 @@ body {
 .cancel {
 	@extend .mixin-inline-block;
 	margin-bottom: 10px;
-	padding: 5px 10px; //Experiment
+	padding: 0 10px; //Experiment
+	line-height: $common-form-input-height;
 	border-radius: 3px; //Experiment
 	background: $red;
 	@include font-color($font-medium, $font-16, $white);
@@ -277,7 +328,7 @@ body {
 	i {
 		position: relative; //Нужно только, чтобы задать элементу z-index повыше
 		z-index: 110;
-		color: $cyan;
+		color: darken($cyan, 10%);
 		cursor: pointer;
 		margin-left: 5px; //Experiment
 		&:hover {
@@ -292,10 +343,12 @@ body {
 		padding: 20px 12px 15px;
 		top: 0;
 		left: 0;
-		background: $cyan;
+		background: $white;
+		@extend .brd;
 		border-radius: 5px;
 		line-height: 1.5;
 		@include font-color($font-light, $font-13, $dark-grey-text);
+		white-space: nowrap;
 	}
 	// Click shows tip
 	&:focus {
@@ -314,6 +367,7 @@ body {
 	@include font-color($font-light, $font-14, $dark-grey-text);
 	i {
 		color: $red;
+		margin-right: 5px;
 	}
 }
 // 100% width for some fields
@@ -354,48 +408,62 @@ body {
 		color: $red;
 	}
 }
-//Not mine!
-#footer-container {
-	width: 100%;
-	@include display-flex;
-	@include flex-direction(column);
-	@include justify-content(flex-start);
-	color: white;
-	.logo {
-		display: block;
-		width: 95px;
-		height: 21px;
-		margin: 20px auto;
+
+.status {
+	position: relative;
+	&--paid, &--in-search, &--not-in-search {
+		&:before {
+			left: 35%; //Experiment
+		}
 	}
-	> div {
-		background-color: $cyan;
-		height: 30px;
-		line-height: 30px;
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(center);
-		@include align-items(center);
-		&.links {
-			@include font-color($font-light, $font-12, $green);
-			text-align: center;
-			a {
-				@include font-color($font-light, $font-12, $green);
-				text-decoration: none;
-				margin: 0 10px;
+	&--paid {
+		&:before {
+			@include pseudo-icon("\f153");
+			color: $yellow;
+		}
+	}
+	&--in-search {
+		&:before {
+			@include pseudo-icon("\f00c");
+			color: $green;
+		}
+	}
+	&--not-in-search {
+		&:before {
+			@include pseudo-icon("\f00d");
+			color: $red;
+		}
+	}
+	&-clinic {
+		& > * {
+			@extend .mixin-pseudo;
+			width: 16px;
+			height: 16px;
+			left: 30%;
+		}
+		&--inactive {
+			& > * {
+				content: url("../images/icon-status-inactive.svg");
 			}
 		}
-		&.socials {
-			text-align: center;
-			a {
-				margin: 0 10px;
+		&--completed {
+			& > * {
+				content: url("../images/icon-status-completed.svg");
 			}
 		}
-		&.copyright {
-			@include font-color($font-light, $font-12, $white);
-			text-align: center;
+		&--registered {
+			& > * {
+				content: url("../images/icon-status-registered.svg");
+			}
+		}
+		&--visited {
+			& > * {
+				content: url("../images/icon-status-visited.svg");
+			}
 		}
 	}
 }
+//Not mine!
 #search {
 	width: 100%;
 	height: 230px;

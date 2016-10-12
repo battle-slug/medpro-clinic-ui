@@ -1,0 +1,48 @@
+// Footer
+
+#footer-container {
+	width: 100%;
+	@include display-flex;
+	@include flex-direction(column);
+	@include justify-content(flex-start);
+  padding-top: 20px;
+  padding-bottom: 30px;
+	color: white;
+  background: $cyan;
+	.logo {
+		display: block;
+		width: 95px;
+		height: 21px;
+		margin: 20px auto;
+	}
+	> div {
+		// background-color: $cyan;
+		height: 30px;
+		line-height: 30px;
+		@include display-flex;
+		@include flex-direction(row);
+		@include justify-content(center);
+		@include align-items(center);
+		&.links {
+			@include font-color($font-light, $font-12, $green);
+      margin-bottom: 20px;
+			text-align: center;
+			a {
+				@include font-color($font-light, $font-12, $green);
+				text-decoration: none;
+				margin: 0 10px;
+			}
+		}
+		&.socials {
+      margin-bottom: 10px;
+			text-align: center;
+			a {
+				margin: 0 10px;
+			}
+		}
+		&.copyright {
+			@include font-color($font-light, $font-12, $white);
+			text-align: center;
+		}
+	}
+}

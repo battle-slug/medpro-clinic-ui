@@ -9,7 +9,7 @@
 	@include font($font-bold, $font-19);
 	color: $white;
 	border: 0;
-	transition: all 0.5s ease; //Для плавного наведения
+	@extend .smooth-hover;
 	& > * {
 		display: block;
 		transform: skewX(-30deg);

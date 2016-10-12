@@ -23,6 +23,8 @@
 @import "components/alert";
 // Header navigation
 @import "components/header-navigation";
+// Search selectboxes
+@import "components/search-line";
 // Common big green button
 @import "components/btn";
 // Calendar
@@ -33,6 +35,7 @@
 @import "components/modal-info-clinic";
 //Datepicker
 @import "components/react-datetime";
+
 // Vacation
 @import "components/vacation";
 // Links that opens schedule and vacation blocks
@@ -41,16 +44,22 @@
 @import "components/pagination";
 // Generic lists
 @import "components/admin-list";
+// Footer on the user pages
+@import "components/footer";
+
 // Pages
+
+// Admin
 @import "pages/admin-information-clinic";
 @import "pages/admin-doctors";
 @import "pages/admin-appointments";
 @import "pages/admin-statistics";
 @import "pages/admin-reviews";
 @import "pages/admin-promo";
-
+// Superuser
 @import "pages/superuser_registered-clinics";
-
+// User
+@import "pages/user_errors-404-500";
 @import "pages/marcar_consulta";
 @import "pages/login";
 @import "pages/especialistas";

@@ -9,29 +9,38 @@
   background: $white;
   @include font-color($font-light, $font-16, $dark-grey-text);
 
-  &-block {
-    &-left {
-      min-width: 15%;
-    }
-  }
-
   &-list {
     @include display-flex;
     @include justify-content(space-between);
     @include flex-wrap(wrap);
     @include font($font-light, $font-12);
     &__item {
+      @include flex-grow(1);
       width: 25%;
-      padding: 5px 0; //Experiment
+
+      &:last-of-type {
+        line-height: $common-form-input-height;
+      }
 
       img {
-        vertical-align: bottom; //Delete default margin on the bottom side
+        vertical-align: middle; //Delete default margin on the bottom side
       }
 
       i {
         width: 16px;
         text-align: center;
         @include font($font-light, $font-16);
+      }
+      span {
+        margin-left: 2px; //Experiment
+      }
+      .form__item {
+        margin-bottom: 0; //Reset styles
+        input[type="checkbox"] {
+          & + label {
+            @include font-color($font-light, $font-12, $dark-grey-text);
+          }
+        }
       }
     }
   }
