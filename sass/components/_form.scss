@@ -27,6 +27,21 @@
 		text-transform: uppercase;
 		@include font-color($font-20, $font-bold, $green);
 	}
+	&__header {
+		@include display-flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		width: 100%; //Otherwise the flexbox doesn't work
+		@include font-color($font-medium, $font-20, $grey);
+		text-transform: uppercase;
+		margin-bottom: 10px;
+		&--lower {
+			text-transform: lowercase;
+		}
+		.edit {
+			text-transform: none;
+		}
+	}
 	&__item {
 		@include display-flex;
 		line-height: $common-form-input-height;

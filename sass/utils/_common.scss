@@ -84,7 +84,7 @@ body {
 			box-shadow: 0 0 0 1px $green;
 			padding: 15px 10px;
 			.Select {
-				min-width: 120px;
+				min-width: 10%; //Experiment
 				line-height: 1.5;
 				margin-right: 10px;
 				&:first-child,
@@ -380,6 +380,7 @@ body {
 	}
 }
 // For headers in blocks and forms
+// We need to delete this syle in the future
 .header-form {
 	@include font-color($font-medium, $font-20, $grey);
 	text-transform: uppercase;

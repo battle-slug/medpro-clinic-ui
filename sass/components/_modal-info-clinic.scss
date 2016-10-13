@@ -14,9 +14,10 @@
       margin-bottom: 10px;
     }
     fieldset {
-      &:first-of-type {
+      &:not(:last-of-type) {
         @extend .brd-bottom;
         margin-bottom: 10px;
+        padding-bottom: 10px;
       }
     }
     &-list {
