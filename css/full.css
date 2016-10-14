@@ -804,7 +804,7 @@ textarea, .form__item input[type="radio"] + label, .modal-form__item input[type=
   box-shadow: inset 0 1px 0 0 #2BB673;
 }
 /* line 133, ../sass/utils/_common.scss */
-.brd-bottom, .modal-form fieldset:first-of-type, .modal-form-list__item span, .vacation .schedule-block-time__line div, .info-clinic-general-block, .schedule-block-time__line div:not(:first-child), .stats {
+.brd-bottom, .modal-form fieldset:not(:last-of-type), .modal-form-list__item span, .vacation .schedule-block-time__line div, .info-clinic-general-block, .schedule-block-time__line div:not(:first-child), .stats {
   box-shadow: inset 0 -1px 0 0 #2BB673;
 }
 /* line 136, ../sass/utils/_common.scss */
@@ -2343,18 +2343,19 @@ form .Select:hover .Select-input > input {
   margin-bottom: 10px;
 }
 /* line 17, ../sass/components/_modal-info-clinic.scss */
-.modal-form fieldset:first-of-type {
+.modal-form fieldset:not(:last-of-type) {
   margin-bottom: 10px;
+  padding-bottom: 10px;
 }
-/* line 22, ../sass/components/_modal-info-clinic.scss */
+/* line 23, ../sass/components/_modal-info-clinic.scss */
 .modal-form-list {
   margin-top: -10px;
 }
-/* line 26, ../sass/components/_modal-info-clinic.scss */
+/* line 27, ../sass/components/_modal-info-clinic.scss */
 .modal-form-list .modal-form__item {
   margin-bottom: 0;
 }
-/* line 30, ../sass/components/_modal-info-clinic.scss */
+/* line 31, ../sass/components/_modal-info-clinic.scss */
 .modal-form-list__item span {
   width: 315px;
   font-weight: 300;
@@ -2362,26 +2363,26 @@ form .Select:hover .Select-input > input {
   color: #6D6E71;
   text-align: center;
 }
-/* line 37, ../sass/components/_modal-info-clinic.scss */
+/* line 38, ../sass/components/_modal-info-clinic.scss */
 .modal-form-list__item:last-of-type span {
   box-shadow: none;
 }
-/* line 45, ../sass/components/_modal-info-clinic.scss */
+/* line 46, ../sass/components/_modal-info-clinic.scss */
 .modal-form__item .add-new-line, .modal-form__item .schedule-block__btn {
   width: 60px;
   margin-left: 10px;
 }
-/* line 52, ../sass/components/_modal-info-clinic.scss */
+/* line 53, ../sass/components/_modal-info-clinic.scss */
 .modal-form__image img {
   margin-right: 20px;
 }
-/* line 56, ../sass/components/_modal-info-clinic.scss */
+/* line 57, ../sass/components/_modal-info-clinic.scss */
 .modal-form-auth-block {
   margin-top: 15px;
   margin-bottom: 30px;
   padding-top: 25px;
 }
-/* line 62, ../sass/components/_modal-info-clinic.scss */
+/* line 63, ../sass/components/_modal-info-clinic.scss */
 .modal-form .form__btn {
   margin-top: 30px;
 }
@@ -3854,7 +3855,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
 /* line 3, ../sass/pages/_superuser_registered-clinics.scss */
 .legend {
   margin-bottom: 10px;
-  padding: 10px;
+  padding: 0 10px;
   background: #FFF;
   font-weight: 300;
   font-size: 16px;
@@ -3873,31 +3874,32 @@ td.rdtMonth:hover, td.rdtYear:hover {
   -ms-flex-positive: 1;
   flex-grow: 1;
   width: 25%;
+  line-height: 3;
 }
-/* line 21, ../sass/pages/_superuser_registered-clinics.scss */
+/* line 22, ../sass/pages/_superuser_registered-clinics.scss */
 .legend-list__item:last-of-type {
   line-height: 33px;
 }
-/* line 25, ../sass/pages/_superuser_registered-clinics.scss */
+/* line 26, ../sass/pages/_superuser_registered-clinics.scss */
 .legend-list__item img {
   vertical-align: middle;
 }
-/* line 29, ../sass/pages/_superuser_registered-clinics.scss */
+/* line 30, ../sass/pages/_superuser_registered-clinics.scss */
 .legend-list__item i {
   width: 16px;
   text-align: center;
   font-weight: 300;
   font-size: 16px;
 }
-/* line 34, ../sass/pages/_superuser_registered-clinics.scss */
+/* line 35, ../sass/pages/_superuser_registered-clinics.scss */
 .legend-list__item span {
   margin-left: 2px;
 }
-/* line 37, ../sass/pages/_superuser_registered-clinics.scss */
+/* line 38, ../sass/pages/_superuser_registered-clinics.scss */
 .legend-list__item .form__item, .legend-list__item .modal-form__item, .legend-list__item .info-clinic__item, .legend-list__item .doctor-form__item, .legend-list__item .appointment-form__item, .legend-list__item .promo-form__item {
   margin-bottom: 0;
 }
-/* line 40, ../sass/pages/_superuser_registered-clinics.scss */
+/* line 41, ../sass/pages/_superuser_registered-clinics.scss */
 .legend-list__item .form__item input[type="checkbox"] + label, .legend-list__item .modal-form__item input[type="checkbox"] + label, .legend-list__item .info-clinic__item input[type="checkbox"] + label, .legend-list__item .doctor-form__item input[type="checkbox"] + label, .legend-list__item .appointment-form__item input[type="checkbox"] + label, .legend-list__item .promo-form__item input[type="checkbox"] + label {
   font-weight: 300;
   font-size: 12px;

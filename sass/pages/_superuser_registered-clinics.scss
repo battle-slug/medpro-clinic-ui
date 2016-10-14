@@ -5,7 +5,7 @@
   @include justify-content(space-between);
   @include align-items(center);
   margin-bottom: 10px;
-  padding: 10px;
+  padding: 0 10px;
   background: $white;
   @include font-color($font-light, $font-16, $dark-grey-text);
 
@@ -17,6 +17,7 @@
     &__item {
       @include flex-grow(1);
       width: 25%;
+      line-height: 3;
 
       &:last-of-type {
         line-height: $common-form-input-height;
