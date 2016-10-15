@@ -133,4 +133,24 @@
 	&__btn {
 		margin: 0 auto;
 	}
+	// For the promo-page
+	&--promo-page {
+		.form__item {
+			.rdt {
+				input[type="text"] {
+					width: $common-form-input-width/2;
+				}
+			}
+			&--image {
+				@include flex-wrap(wrap);
+				img {
+					width: 520px; //Based on the maket
+					height: 150px; //Based on the maket
+				}
+				.upload-image {
+					margin-left: 20%;
+				}
+			}
+		}
+	}
 }

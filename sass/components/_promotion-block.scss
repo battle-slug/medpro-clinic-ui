@@ -1,0 +1,39 @@
+@charset "UTF-8";
+
+.promotion {
+	&__item {
+		@include display-flex;
+		@include flex-wrap(wrap);
+		padding: 10px 0; //Based on the maket
+		@extend .brd-top;
+	}
+	&__block {
+		@include display-flex;
+		@include flex-direction(column);
+		@include justify-content(space-between);
+		min-width: 20%;
+	}
+	&__title {
+		@include font-color($font-medium, $font-16, $darkgreen);
+		text-transform: uppercase;
+	}
+	&__specs {
+		@include font-color($font-light, $font-12, $green);
+		text-transform: lowercase;
+	}
+	&__valid {
+		@include font-color($font-medium, $font-14, $darkgreen);
+		&-text {
+			display: block;
+		}
+	}
+	&__describe {
+		margin-top: 10px;
+		@include font-color($font-light, $font-12, $dark-grey-text);
+	}
+	&:last-of-type {
+		box-shadow:
+			inset 0 -1px 0 0 $green,
+			inset 0 1px 0 0 $green,
+	}
+}

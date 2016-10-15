@@ -35,7 +35,6 @@
 @import "components/modal-info-clinic";
 //Datepicker
 @import "components/react-datetime";
-
 // Vacation
 @import "components/vacation";
 // Links that opens schedule and vacation blocks
@@ -44,18 +43,18 @@
 @import "components/pagination";
 // Generic lists
 @import "components/admin-list";
+//Promotion block
+@import "components/promotion-block";
 // Footer on the user pages
 @import "components/footer";
 
 // Pages
-
 // Admin
 @import "pages/admin-information-clinic";
 @import "pages/admin-doctors";
 @import "pages/admin-appointments";
 @import "pages/admin-statistics";
 @import "pages/admin-reviews";
-@import "pages/admin-promo";
 // Superuser
 @import "pages/superuser_registered-clinics";
 // User
