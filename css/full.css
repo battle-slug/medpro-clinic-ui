@@ -10,7 +10,7 @@
     Display
  */
 /* line 13, ../sass/utils/_sass-flexbox.scss */
-#header, #header .wrapper, .main-header .select-search, #search #search-container, #search #search-container .buttons, .rating-stars, .form-options, .form__title, .form__header, .form__item, .modal-form__item, .info-clinic__item, .doctor-form__item, .appointment-form__item, .promo-form__item, .Select-control, .shadow-layer, .alert, .alert-info-block, .header-nav, .header-nav-list, .select-period, .calendar, .calendar-week, .calendar-times, .calendar-legend, .chosen-specs, .show-input--vacation:checked ~ .vacation, .show-input--schedule:checked ~ .schedule, .page-nav, .admin-list-line, .admin-list-block, .admin-list--appointments .admin-list-block:nth-of-type(3) > *, .rating-line, #footer-container, #footer-container > div, .info-clinic-contacts, .info-clinic-contacts > *, .doctor-form__title, .doctor-form-options, .schedule, .schedule-info, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor-title, .doctor__name, .appointment-form-container, .appointment-form__item .date-block, .appointment-form-options, .consult, .consult-block, .stats, .stats-graph .stats-rating, .review .rating, .review-controls, .review-controls-options, .promo-form-container, .promotion, .promotion-block, .legend, .legend-list, #div_marcar_consulta, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_login .agree, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_classificacao .agree, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao, #div_rating .identificacao > div, #div_rating .person, #div_rating .person > div, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_registration_clinica, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .agree {
+#header, #header .wrapper, .main-header .select-search, #search #search-container, #search #search-container .buttons, .rating-stars, .form-options, .form__title, .form__header, .form__item, .modal-form__item, .info-clinic__item, .doctor-form__item, .appointment-form__item, .promo-form__item, .Select-control, .shadow-layer, .alert, .alert-info-block, .header-nav, .header-nav__list, .select-period, .calendar, .calendar-week, .calendar-times, .calendar-legend, .chosen-specs, .show-input--vacation:checked ~ .vacation, .show-input--schedule:checked ~ .schedule, .page-nav, .admin-list-line, .admin-list-block, .admin-list--appointments .admin-list-block:nth-of-type(3) > *, .rating-line, #footer-container, #footer-container > div, .info-clinic-contacts, .info-clinic-contacts > *, .doctor-form__title, .doctor-form-options, .schedule, .schedule-info, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor-title, .doctor__name, .appointment-form-container, .appointment-form__item .date-block, .appointment-form-options, .consult, .consult-block, .stats, .stats-graph .stats-rating, .review .rating, .review-controls, .review-controls-options, .promo-form-container, .promotion, .promotion-block, .legend, .legend-list, #div_marcar_consulta, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_login .agree, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_classificacao .agree, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao, #div_rating .identificacao > div, #div_rating .person, #div_rating .person > div, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_registration_clinica, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .agree {
   display: -webkit-box;
   display: -moz-box;
   display: -webkit-flexbox;
@@ -637,7 +637,7 @@ th {
 }
 
 /* line 44, ../sass/utils/_mixins.scss */
-.mixin-pseudo, #header .search:after, .status-clinic > *, .form__item input[type="checkbox"] + label:before, .modal-form__item input[type="checkbox"] + label:before, .info-clinic__item input[type="checkbox"] + label:before, .doctor-form__item input[type="checkbox"] + label:before, .appointment-form__item input[type="checkbox"] + label:before, .promo-form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .modal-form__item input[type="checkbox"]:checked + label:after, .info-clinic__item input[type="checkbox"]:checked + label:after, .doctor-form__item input[type="checkbox"]:checked + label:after, .appointment-form__item input[type="checkbox"]:checked + label:after, .promo-form__item input[type="checkbox"]:checked + label:after, .calendar-legend span:after, .admin-list-line.disabled:before, .schedule:before, .schedule-block-left:before, .schedule-block-left:after, .header-nav.promo-active:after {
+.mixin-pseudo, #header .search:after, .status-clinic > *, .form__item input[type="checkbox"] + label:before, .modal-form__item input[type="checkbox"] + label:before, .info-clinic__item input[type="checkbox"] + label:before, .doctor-form__item input[type="checkbox"] + label:before, .appointment-form__item input[type="checkbox"] + label:before, .promo-form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .modal-form__item input[type="checkbox"]:checked + label:after, .info-clinic__item input[type="checkbox"]:checked + label:after, .doctor-form__item input[type="checkbox"]:checked + label:after, .appointment-form__item input[type="checkbox"]:checked + label:after, .promo-form__item input[type="checkbox"]:checked + label:after, .header-nav--promo-active:after, .calendar-legend span:after, .admin-list-line.disabled:before, .schedule:before, .schedule-block-left:before, .schedule-block-left:after {
   content: "";
   display: block;
   position: absolute;
@@ -1916,20 +1916,89 @@ form .Select:hover .Select-input > input {
   background: #acdde0;
 }
 
-/* line 2, ../sass/components/_header-navigation.scss */
+/* line 3, ../sass/components/_header-navigation.scss */
 .header-nav {
-  padding-right: 25px;
+  padding-right: 10px;
 }
-/* line 6, ../sass/components/_header-navigation.scss */
-.header-nav-list {
+/* line 8, ../sass/components/_header-navigation.scss */
+.header-nav--promo-active {
+  position: relative;
+}
+/* line 10, ../sass/components/_header-navigation.scss */
+.header-nav--promo-active:after {
+  width: 100%;
+  height: 8px;
+  left: 0;
+  bottom: -8px;
+  background: #EE1D24;
+}
+/* line 20, ../sass/components/_header-navigation.scss */
+.header-nav__list {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
   -moz-flex-grow: 1;
   -ms-flex-positive: 1;
   flex-grow: 1;
 }
-/* line 9, ../sass/components/_header-navigation.scss */
-.header-nav-list__item {
+/* line 25, ../sass/components/_header-navigation.scss */
+.header-nav__item {
+  max-width: 130px;
+}
+/* line 27, ../sass/components/_header-navigation.scss */
+.header-nav__item:first-of-type {
+  padding-left: 12px;
+  background: #FFF;
+  box-shadow: inset 1px 0 0 0 #2BB673;
+  max-width: 220px;
+}
+/* line 32, ../sass/components/_header-navigation.scss */
+.header-nav__item:first-of-type:hover {
+  color: #FFF;
+  background: #006737;
+  cursor: pointer;
+  box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #006737;
+}
+/* line 39, ../sass/components/_header-navigation.scss */
+.header-nav__item:first-of-type:hover .header-nav__link {
+  color: inherit;
+  background: inherit;
+  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737;
+}
+/* line 48, ../sass/components/_header-navigation.scss */
+.header-nav__item:first-of-type:active {
+  color: #2BB673;
+  background: #D1ECEE;
+  cursor: pointer;
+  box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #2BB673;
+}
+/* line 55, ../sass/components/_header-navigation.scss */
+.header-nav__item:first-of-type:active .header-nav__link {
+  color: inherit;
+  background: inherit;
+  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673;
+}
+/* line 67, ../sass/components/_header-navigation.scss */
+.header-nav__item--active .header-nav__link {
+  background: #D1ECEE;
+  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #D1ECEE;
+}
+/* line 73, ../sass/components/_header-navigation.scss */
+.header-nav__item--active .header-nav__link:hover {
+  background: #006737;
+  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737;
+}
+/* line 80, ../sass/components/_header-navigation.scss */
+.header-nav__item--active .header-nav__link:active {
+  background: #D1ECEE;
+  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673;
+}
+/* line 88, ../sass/components/_header-navigation.scss */
+.header-nav__item--active:first-of-type {
+  background: #D1ECEE;
+  box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #D1ECEE;
+}
+/* line 97, ../sass/components/_header-navigation.scss */
+.header-nav__link {
   display: block;
   width: 100%;
   padding: 0 15px;
@@ -1942,8 +2011,8 @@ form .Select:hover .Select-input > input {
   text-decoration: none;
   transform: skewX(30deg);
 }
-/* line 21, ../sass/components/_header-navigation.scss */
-.header-nav-list__item > * {
+/* line 109, ../sass/components/_header-navigation.scss */
+.header-nav__link-text {
   display: block;
   transform: skewX(-30deg);
   max-width: 100%;
@@ -1952,74 +2021,17 @@ form .Select:hover .Select-input > input {
   white-space: nowrap;
   text-overflow: clip;
 }
-/* line 27, ../sass/components/_header-navigation.scss */
-.header-nav-list__item:hover {
+/* line 115, ../sass/components/_header-navigation.scss */
+.header-nav__link:hover {
   color: #FFF;
   background: #006737;
 }
-/* line 31, ../sass/components/_header-navigation.scss */
-.header-nav-list__item:active {
+/* line 119, ../sass/components/_header-navigation.scss */
+.header-nav__link:active {
   color: #2BB673;
   background: #D1ECEE;
 }
-/* line 36, ../sass/components/_header-navigation.scss */
-.header-nav-list li {
-  max-width: 130px;
-}
-/* line 39, ../sass/components/_header-navigation.scss */
-.header-nav-list li.active .header-nav-list__item {
-  background: #D1ECEE;
-  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #D1ECEE;
-}
-/* line 45, ../sass/components/_header-navigation.scss */
-.header-nav-list li.active .header-nav-list__item:hover {
-  background: #006737;
-  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737;
-}
-/* line 52, ../sass/components/_header-navigation.scss */
-.header-nav-list li.active .header-nav-list__item:active {
-  background: #D1ECEE;
-  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673;
-}
-/* line 61, ../sass/components/_header-navigation.scss */
-.header-nav-list li:first-of-type {
-  padding-left: 12px;
-  background: #FFF;
-  box-shadow: inset 1px 0 0 0 #2BB673;
-  max-width: 220px;
-}
-/* line 66, ../sass/components/_header-navigation.scss */
-.header-nav-list li:first-of-type.active {
-  background: #D1ECEE;
-  box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #D1ECEE;
-}
-/* line 72, ../sass/components/_header-navigation.scss */
-.header-nav-list li:first-of-type:hover {
-  color: #FFF;
-  background: #006737;
-  cursor: pointer;
-  box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #006737;
-}
-/* line 79, ../sass/components/_header-navigation.scss */
-.header-nav-list li:first-of-type:hover .header-nav-list__item {
-  color: inherit;
-  background: inherit;
-  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737;
-}
-/* line 88, ../sass/components/_header-navigation.scss */
-.header-nav-list li:first-of-type:active {
-  color: #2BB673;
-  background: #D1ECEE;
-  cursor: pointer;
-  box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #2BB673;
-}
-/* line 95, ../sass/components/_header-navigation.scss */
-.header-nav-list li:first-of-type:active .header-nav-list__item {
-  color: inherit;
-  background: inherit;
-  box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673;
-}
-/* line 107, ../sass/components/_header-navigation.scss */
+/* line 124, ../sass/components/_header-navigation.scss */
 .header-nav__promo {
   padding: 0 10px;
   background: #EE1D24;
@@ -2030,15 +2042,15 @@ form .Select:hover .Select-input > input {
   text-transform: uppercase;
   text-decoration: none;
 }
-/* line 115, ../sass/components/_header-navigation.scss */
+/* line 132, ../sass/components/_header-navigation.scss */
 .header-nav__promo:hover {
   background: #2BB673;
 }
-/* line 118, ../sass/components/_header-navigation.scss */
+/* line 135, ../sass/components/_header-navigation.scss */
 .header-nav__promo:active {
   background: #D1ECEE;
 }
-/* line 122, ../sass/components/_header-navigation.scss */
+/* line 139, ../sass/components/_header-navigation.scss */
 .header-nav__sign-out {
   margin-left: 20px;
   font-size: 26px;
@@ -3768,20 +3780,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   margin-right: 50px;
 }
 
-/* line 5, ../sass/pages/_admin-promo.scss */
-.header-nav.promo-active {
-  position: relative;
-}
-/* line 7, ../sass/pages/_admin-promo.scss */
-.header-nav.promo-active:after {
-  width: 100%;
-  height: 8px;
-  left: 0;
-  bottom: -8px;
-  background: #EE1D24;
-}
-
-/* line 24, ../sass/pages/_admin-promo.scss */
+/* line 9, ../sass/pages/_admin-promo.scss */
 .promo-form-block {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -3789,65 +3788,65 @@ td.rdtMonth:hover, td.rdtYear:hover {
   -ms-flex-positive: 1;
   flex-grow: 1;
 }
-/* line 26, ../sass/pages/_admin-promo.scss */
+/* line 11, ../sass/pages/_admin-promo.scss */
 .promo-form-block-left {
   margin-right: 3%;
 }
-/* line 36, ../sass/pages/_admin-promo.scss */
+/* line 21, ../sass/pages/_admin-promo.scss */
 .promo-form__item .rdt input[type="text"] {
   width: 145px;
 }
-/* line 43, ../sass/pages/_admin-promo.scss */
+/* line 28, ../sass/pages/_admin-promo.scss */
 .promo-form__image img {
   width: 520px;
   height: 150px;
   margin-right: 20px;
 }
-/* line 48, ../sass/pages/_admin-promo.scss */
+/* line 33, ../sass/pages/_admin-promo.scss */
 .promo-form__image .upload-image {
   margin-left: 20%;
 }
 
-/* line 54, ../sass/pages/_admin-promo.scss */
+/* line 39, ../sass/pages/_admin-promo.scss */
 .promotion {
   padding: 10px 0;
 }
-/* line 59, ../sass/pages/_admin-promo.scss */
+/* line 44, ../sass/pages/_admin-promo.scss */
 .promotion-block {
   min-width: 20%;
 }
-/* line 65, ../sass/pages/_admin-promo.scss */
+/* line 50, ../sass/pages/_admin-promo.scss */
 .promotion__title {
   font-weight: 500;
   font-size: 16px;
   color: #006737;
   text-transform: uppercase;
 }
-/* line 69, ../sass/pages/_admin-promo.scss */
+/* line 54, ../sass/pages/_admin-promo.scss */
 .promotion__specs {
   font-weight: 300;
   font-size: 12px;
   color: #2BB673;
   text-transform: lowercase;
 }
-/* line 73, ../sass/pages/_admin-promo.scss */
+/* line 58, ../sass/pages/_admin-promo.scss */
 .promotion__valid {
   font-weight: 500;
   font-size: 14px;
   color: #006737;
 }
-/* line 75, ../sass/pages/_admin-promo.scss */
+/* line 60, ../sass/pages/_admin-promo.scss */
 .promotion__valid-text {
   display: block;
 }
-/* line 79, ../sass/pages/_admin-promo.scss */
+/* line 64, ../sass/pages/_admin-promo.scss */
 .promotion__describe {
   margin-top: 10px;
   font-weight: 300;
   font-size: 12px;
   color: #6D6E71;
 }
-/* line 83, ../sass/pages/_admin-promo.scss */
+/* line 68, ../sass/pages/_admin-promo.scss */
 .promotion:last-of-type {
   box-shadow: inset 0 -1px 0 0 #2BB673, inset 0 1px 0 0 #2BB673;
 }

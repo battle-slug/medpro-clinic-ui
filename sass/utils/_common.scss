@@ -380,7 +380,7 @@ body {
 	}
 }
 // For headers in blocks and forms
-// We need to delete this syle in the future
+// We need to delete this style in the future
 .header-form {
 	@include font-color($font-medium, $font-20, $grey);
 	text-transform: uppercase;
