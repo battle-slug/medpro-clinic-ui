@@ -17,19 +17,6 @@ var ImageName = React.createClass({
 
 var MyDoctorEditSharedComponent = React.createClass({
 
-    componentDidMount: function () {
-        // If passed data is existing doctor, get its full details.
-        if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
-            this.getAppointmentDetails(this.getCalendarData);
-            //document.getElementById('confirm-text').appendChild(document.createTextNode('are you'
-            //    + ' sure?'));
-            //document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar
-            // marcação?'));
-            document.getElementById('confirm-button').addEventListener("click",
-                this.handleDelete.bind(this, this.props.currentAppointmentId));
-        }
-    },
-
     getInitialState: function () {
         return ({
             searchable: true, selectSpecValue: undefined, multi: true, selectedSpecs: [],
