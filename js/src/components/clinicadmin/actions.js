@@ -27,6 +27,7 @@ export function currentSpecIdCreator(specialityId) {
 };
 
 export function setDocOptionsCreator(optionsDoctors) {
+    console.log('options doctors in action: ',optionsDoctors);
     return {
         type: 'ADD_DOCS',
         data: optionsDoctors

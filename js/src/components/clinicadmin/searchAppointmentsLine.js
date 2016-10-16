@@ -114,13 +114,13 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
                     <Select ref="stateSelect"
                             asyncOptions={getAsyncSearchResults.bind(this, '/api/findPatientByName?input='
             , 'patientFound')}
-                            value={this.state.patientFoundName}
-                            onChange={this.storeValueAndName.bind(this, 'patientId')}
+                            value={this.state.patient}
+                            onChange={setValueToState.bind(this, 'patient')}
                             noResultsText="No result found"
                             clearAllText="Clear value"
                             searchingText="searching text"
                             searchPromptText="start typing to search"
-                            placeholder="start typing"
+                            placeholder="patient name"
                             cacheAsyncResults={true}/>
 
                     <Select ref="stateSelect"
@@ -131,7 +131,7 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
                             clearAllText="Clear value"
                             searchingText="searching text"
                             searchPromptText="start typing to search"
-                            placeholder="start typing"
+                            placeholder="patient phone"
                             cacheAsyncResults={true}/>
 
                     <Select ref="stateSelect"

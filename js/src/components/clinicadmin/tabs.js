@@ -4,7 +4,7 @@ var Link = require('react-router').Link;
 
 import {tabCreator} from './actions.js';
 
-import {URL_ROOT, URL_MYINFO, URL_MYDOCTORS, URL_MYAPPOINTMENTS} from './constants.js'
+import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS} from './constants.js'
 
 
 function handleTab(tab) {
@@ -19,21 +19,21 @@ var Tabs = React.createClass({
             <header className="page-header">
                 <nav className="header-nav">
                     <ul className="header-nav__list">
-                        <li className={this.props.tab === URL_MYINFO? "header-nav__item header-nav__item--active" : "header-nav__item"}>
-                            <a onClick={handleTab.bind(this, URL_MYINFO)}
+                        <li className={this.props.tab === URL_INFO? "header-nav__item header-nav__item--active" : "header-nav__item"}>
+                            <a onClick={handleTab.bind(this, URL_INFO)}
                                className="header-nav__link">
                                <span className="header-nav__link-text">Informação do clínica</span>
                             </a>
                         </li>
-                        <li className={this.props.tab === URL_MYDOCTORS? "header-nav__item header-nav__item--active" : "header-nav__item"}>
-                            <a onClick={handleTab.bind(this, URL_MYDOCTORS)}
+                        <li className={this.props.tab === URL_DOCTORS? "header-nav__item header-nav__item--active" : "header-nav__item"}>
+                            <a onClick={handleTab.bind(this, URL_DOCTORS)}
                                className="header-nav__link">
                                <span className="header-nav__link-text">Médicos</span>
                             </a>
                         </li>
-                        <li className={this.props.tab === URL_MYAPPOINTMENTS
+                        <li className={this.props.tab === URL_APPOINTMENTS
                           || this.props.tab === URL_ROOT? "header-nav__item header-nav__item--active" : "header-nav__item"}>
-                            <a onClick={handleTab.bind(this, URL_MYAPPOINTMENTS)}
+                            <a onClick={handleTab.bind(this, URL_APPOINTMENTS)}
                                 className="header-nav__link">
                                 <span className="header-nav__link-text">Marcações</span>
                             </a>

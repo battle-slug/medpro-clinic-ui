@@ -122,6 +122,7 @@ var SearchDoctorLine = React.createClass({
     },
 
     render: function () {
+        console.log('this.props.optionsDoctors', this.props.optionsDoctors);
         return (
 
                 <div className="select-search">

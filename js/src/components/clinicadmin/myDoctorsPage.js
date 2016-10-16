@@ -32,7 +32,7 @@ var MyDoctorsContainer = React.createClass({
                         <PageList maxPage={this.props.myDoctors.maxPage}
                                   currentPage={this.props.myDoctors.currentPage}
                                   queryParams={this.props.myDoctors.queryParams}
-                                  pathname={'/clinic_administration/mydoctors'}/>
+                                  pathname={'/clinic_administration/doctors'}/>
                     </section>
                 </section>
             </div>

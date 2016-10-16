@@ -15,7 +15,7 @@ import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
 
 import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
-import {URL_MYINFO, URL_MYDOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
+import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
 import {hideMessage, fetch} from './components/clinicadmin/utils.js'
 var createStore = require('redux').createStore;
 //import {tabCreator, setSpecCreator} from './components/clinicadmin/actions.js'
@@ -226,7 +226,7 @@ function getInsuranceCompanies(callback) {
     });
 }
 
-function loadMyDocsFromServer(callback1, callback2) {
+function loadMyDocsFromServer(callback1) {
 
     function option(value, label, color) {
         this.value = value;
@@ -243,7 +243,29 @@ function loadMyDocsFromServer(callback1, callback2) {
             }
             ;
             callback1(data);
-            callback2(optionsDoctors);
+        }.bind(this), error: function (xhr, status, err) {
+            console.error(this.props.url, status, err.toString());
+        }.bind(this)
+    });
+}
+
+function loadDoctorsOptionsFromServer(callback1) {
+
+    function option(value, label, color) {
+        this.value = value;
+        this.label = label;
+        this.color = color;
+    }
+
+    $.ajax({
+        url: "/api/clinic_administration/doctorNames", dataType: 'json', cache: false, success: function (data) {
+            var optionsDoctors = [];
+            for (var i = 0; i < data.length; i++) {
+                optionsDoctors.push(new option(data[i].id,
+                    data[i].name))
+            }
+            ;
+            callback1(data);
         }.bind(this), error: function (xhr, status, err) {
             console.error(this.props.url, status, err.toString());
         }.bind(this)
@@ -296,8 +318,7 @@ function init() {
         hideMessage.bind(null, 'confirm'));
 
     loadSpecialitiesFromServer(specDispatcher.bind(null, store));
-    loadMyDocsFromServer(myDocsDispatcher.bind(null, store),
-        docOptionsDispatcher.bind(null, store));
+    loadMyDocsFromServer(myDocsDispatcher.bind(null, store));
     loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
 }
@@ -310,8 +331,8 @@ ReactDOM.render(<Provider store={store}>
     <Router history={history}>
         <Route path="/" component={MyAppointments}/>
         <Route path="/clinic_administration/" component={MyAppointments}/>
-        <Route path="/clinic_administration/mydoctors" component={MyDoctors}/>
-        <Route path="/clinic_administration/myinfo" component={MyInfo}/>
+        <Route path="/clinic_administration/doctors" component={MyDoctors}/>
+        <Route path="/clinic_administration/info" component={MyInfo}/>
         <Route path="/clinic_administration/appointments" component={MyAppointments}/>
     </Router>
 </Provider >, document.getElementById("react_target"));

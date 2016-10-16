@@ -5,6 +5,7 @@ export function  specDispatcher(store, optionsSpec) {
 };
 
 export function  docOptionsDispatcher(store, optionsDoctors) {
+    console.log('options doctors in docOptionsDispatcher: ',optionsDoctors);
     store.dispatch(setDocOptionsCreator(optionsDoctors))
 };
 

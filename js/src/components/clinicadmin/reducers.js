@@ -24,6 +24,7 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'ADD_DOCS':
+            console.log('options doctors in reducer: ',action.data);
             return {
                 ...state,
                 optionsDoctors: action.data
