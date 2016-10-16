@@ -34,6 +34,7 @@ export function renderValue(option) {
 }
 
 export function loadDataFromServer(url, callback1, callback2) {
+    console.log("Loading from server", url);
     $.ajax({
         url: url,
         dataType: 'json',

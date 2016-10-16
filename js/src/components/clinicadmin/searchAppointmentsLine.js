@@ -51,7 +51,7 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
             var url = formUrl('/api/clinic_administration/appointments', [{
                 name: 'doctorprofileId', value: this.state.doctorprofileId
             }, {
-                name: 'patientId', value: this.state.patientId
+                name: 'name', value: this.state.patient
             }, {
                 name: 'specialityId', value: this.state.specialityId
             }, {

@@ -18,7 +18,7 @@ import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
 import {hideMessage, fetch} from './components/clinicadmin/utils.js'
 var createStore = require('redux').createStore;
-//import {tabCreator, setSpecCreator} from './components/clinicadmin/actions.js'
+import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './components/clinicadmin/actions.js'
 
 window.onload = init;
 
@@ -249,7 +249,7 @@ function loadMyDocsFromServer(callback1) {
     });
 }
 
-function loadDoctorsOptionsFromServer(callback1) {
+function loadDoctorsOptionsFromServer(callback1, callback2) {
 
     function option(value, label, color) {
         this.value = value;
@@ -258,14 +258,8 @@ function loadDoctorsOptionsFromServer(callback1) {
     }
 
     $.ajax({
-        url: "/api/clinic_administration/doctorNames", dataType: 'json', cache: false, success: function (data) {
-            var optionsDoctors = [];
-            for (var i = 0; i < data.length; i++) {
-                optionsDoctors.push(new option(data[i].id,
-                    data[i].name))
-            }
-            ;
-            callback1(data);
+        url: "/api/doctorOptions", dataType: 'json', cache: false, success: function (data) {
+            callback1(callback2(data));
         }.bind(this), error: function (xhr, status, err) {
             console.error(this.props.url, status, err.toString());
         }.bind(this)
@@ -319,6 +313,7 @@ function init() {
 
     loadSpecialitiesFromServer(specDispatcher.bind(null, store));
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store));
+    loadDoctorsOptionsFromServer(store.dispatch, setDocOptionsCreator);
     loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
 }
