@@ -15,9 +15,7 @@ var ImageName = React.createClass({
 
 });
 
-
 var MyDoctorEditSharedComponent = React.createClass({
-
 
     componentDidMount: function () {
         // If passed data is existing doctor, get its full details.
@@ -34,26 +32,18 @@ var MyDoctorEditSharedComponent = React.createClass({
 
     getInitialState: function () {
         return ({
-            searchable: true,
-            selectSpecValue: undefined,
-            multi: true,
-            selectedSpecs: [],
-            insCompList: [],
-            selectedIns: [],
-            priceWrong: true,
-            firstNameWrong: true,
-            lastNameWrong: true,
-            nifWrong: true,
-            saveMessages: []
+            searchable: true, selectSpecValue: undefined, multi: true, selectedSpecs: [],
+            insCompList: [], selectedIns: [], priceWrong: true, firstNameWrong: true,
+            lastNameWrong: true, nifWrong: true, saveMessages: []
         })
     },
-
 
     updateSpecValue: function (newValue) {
         var tempValue = newValue == "" ? 'all' : newValue;
         if (tempValue === 'all' || this.valueExists(this.props.data.specialities, tempValue)) {
             this.setState(this.state);
-        } else {
+        }
+        else {
             var specName = this.getSpecName(tempValue);
             var newSpec = {speciality_id: tempValue, specName: specName};
             if (this.props.data.doctorprofile_id == undefined) {
@@ -88,10 +78,13 @@ var MyDoctorEditSharedComponent = React.createClass({
     deleteSelectedSpec: function (id) {
         var toDelete = (JSON.parse(JSON.stringify(this.props.data.specialities)));
         var selectedSpecs = this.deleteFromSpecsArrayById(toDelete, id);
-        selectedSpecs.length == 0 ? this.setState({selectedSpecsEmpty: true}) : this.setState({selectedSpecsEmpty: false});
+        selectedSpecs.length == 0 ? this.setState({selectedSpecsEmpty: true}) :
+            this.setState({selectedSpecsEmpty: false});
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.specialities = selectedSpecs;
-        this.props.data.doctorprofile_id == undefined ? this.props.dispatch(setNewDoctor(tempData)) : this.props.dispatch(setDoctorEdit(tempData));
+        this.props.data.doctorprofile_id == undefined ?
+            this.props.dispatch(setNewDoctor(tempData)) :
+            this.props.dispatch(setDoctorEdit(tempData));
         if (selectedSpecs.length === 0) {
             if (this.props.data.doctorprofile_id == undefined) {
                 var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
@@ -124,13 +117,17 @@ var MyDoctorEditSharedComponent = React.createClass({
 
     valueExists (array, id) {
         for (var i = 0; i < array.length; i++) {
-            if (array[i].speciality_id === id) return true
+            if (array[i].speciality_id === id) {
+                return true
+            }
         }
         return false
     },
 
     renderSelectedSpecs: function (specs) {
-        if (specs === undefined || specs === null) return;
+        if (specs === undefined || specs === null) {
+            return;
+        }
         var deleteSelectedSpec = this.deleteSelectedSpec;
         var specNodes = specs.map(function (spec) {
             return (<div className="chosen-specs__item" key={spec.speciality_id}>
@@ -138,17 +135,16 @@ var MyDoctorEditSharedComponent = React.createClass({
                                                   onClick={deleteSelectedSpec.bind(null, spec.speciality_id)}></span>
             </div>);
         });
-        return <div className="chosen-specs">{specNodes}</div>;
+        return <div className="chosen-specs">{specNodes.length === 0 ? 'no options chosen' :
+            specNodes}</div>;
     },
 
     onFileChange: function (e) {
         e.target.files[0].size > 200000 ? this.setState({
             logoName: "Sorry, file size should not exceed 200 kb"
-        }) :
-            this.setState({
-                logoName: e.target.files[0].name,
-                logoFile: e.target.files[0]
-            })
+        }) : this.setState({
+            logoName: e.target.files[0].name, logoFile: e.target.files[0]
+        })
     },
 
     getBase64Image: function (imgElem) {
@@ -196,9 +192,9 @@ var MyDoctorEditSharedComponent = React.createClass({
         else {
             var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
         }
-        if ((fieldName === "firstName" || fieldName === "lastName" ) && this.props.data.doctor_id == -1 || fieldName === "description" ||
-            fieldName === "services" || fieldName === "startedWorking" || fieldName === "education"
-        ) {
+        if ((fieldName === "firstName" || fieldName === "lastName" ) && this.props.data.doctor_id
+            == -1 || fieldName === "description" || fieldName === "services" || fieldName
+            === "startedWorking" || fieldName === "education") {
             if (value == undefined || value.length === 0) {
 
                 tempFieldsState[fieldName + 'Wrong'] = true;
@@ -242,61 +238,24 @@ var MyDoctorEditSharedComponent = React.createClass({
 
         var tempDocOptions = (JSON.parse(JSON.stringify(this.props.optionsDoctors)));
         tempDocOptions.push({
-            value: data.doctor_id,
-            label: data.firstName + ' ' + data.lastName
+            value: data.doctor_id, label: data.firstName + ' ' + data.lastName
         });
         this.props.dispatch(setWrongFieldsInNewDoctor({
-            firstNameWrong: true,
-            lastNameWrong: true,
-            nifWrong: true,
-            priceWrong: true,
-            descriptionWrong: true,
-            startedWorkingWrong: true,
-            servicesWrong: true,
+            firstNameWrong: true, lastNameWrong: true, nifWrong: true, priceWrong: true,
+            descriptionWrong: true, startedWorkingWrong: true, servicesWrong: true,
             educationWrong: true
         }));
         this.props.dispatch(setDocOptionsCreator(tempDocOptions));
         this.props.dispatch(setNewDoctor({
-            "firstName": "",
-            "lastName": "",
-            "doctorprofile_id": null,
-            "startedWorking": "",
-            "image": null,
-            "rating": null,
-            "services": "",
-            "courses": "",
-            "nif": "",
-            "reviewsNumber": null,
-            "description": "",
-            "education": "",
-            "kids": false,
-            "home": false,
-            "price": "",
-            "specialitiesInString": "",
-            "reviews": [],
-            "clinic": null,
-            "created": null,
-            "doctorBase": null,
-            "specialities": [],
-            "state": null,
-            "region": null,
-            "schedule": {
-                "schedule_id": null,
-                "clinic": null,
-                "doctor": null,
-                "created": null,
-                "startingFrom": null,
-                "validity": null,
-                "days": []
-            },
-            "clinic_id": null,
-            "doctor_id": -1,
-            "firstName": "",
-            "lastName": "",
-            "stateName": null,
-            "name": "",
-            "region_id": null,
-            "allIntervals": []
+            "firstName": "", "lastName": "", "doctorprofile_id": null, "startedWorking": "",
+            "image": null, "rating": null, "services": "", "courses": "", "nif": "",
+            "reviewsNumber": null, "description": "", "education": "", "kids": false, "home": false,
+            "price": "", "specialitiesInString": "", "reviews": [], "clinic": null, "created": null,
+            "doctorBase": null, "specialities": [], "state": null, "region": null, "schedule": {
+                "schedule_id": null, "clinic": null, "doctor": null, "created": null,
+                "startingFrom": null, "validity": null, "days": []
+            }, "clinic_id": null, "doctor_id": -1, "firstName": "", "lastName": "",
+            "stateName": null, "name": "", "region_id": null, "allIntervals": []
         }));
     },
 
@@ -317,7 +276,6 @@ var MyDoctorEditSharedComponent = React.createClass({
         return true;
     },
 
-
     handleSaveButtonClick: function (event) {
         console.log("handleSaveButtonClick", event);
         event.preventDefault();
@@ -330,29 +288,21 @@ var MyDoctorEditSharedComponent = React.createClass({
             var alertElement = document.getElementById("alert-fail");
             alertElement.classList.remove("invisible");
             this.setState({
-                saveError: true,
-                justSaved: true,
-                saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
             });
             return;
         }
-
 
         var el = document.getElementById("spinner");
         el.classList.remove("invisible");
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
-            url: this.props.data.doctorprofile_id == undefined ? "/api/createDoctor" : "/api/saveDoctor",
-            dataType: 'json',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
+            url: this.props.data.doctorprofile_id == undefined ? "/api/createDoctor" :
+                "/api/saveDoctor", dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
-            },
-            type: 'POST',
-            data: JSON.stringify(this.props.data),
-            cache: false,
+            }, type: 'POST', data: JSON.stringify(this.props.data), cache: false,
             success: function (data) {
                 el.classList.add("invisible");
                 console.log(data);
@@ -365,8 +315,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                 if (this.props.data.doctorprofile_id == undefined) {
                     this.updateMyDoctorsAfterSavingNew(data);
                 }
-            }.bind(this),
-            error: function (xhr, status, err) {
+            }.bind(this), error: function (xhr, status, err) {
                 el.classList.add("invisible");
                 for (var key in err) {
                     var node = document.createElement("LI");
@@ -379,7 +328,6 @@ var MyDoctorEditSharedComponent = React.createClass({
             }.bind(this)
         });
     },
-
 
     render: function () {
         return (
@@ -395,7 +343,8 @@ var MyDoctorEditSharedComponent = React.createClass({
 
                     <div className="doctor-form__item doctor-form__image">
                         <label>Imagem</label>
-                        <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem" width="70"
+                        <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem"
+                             width="70"
                              height="70"/>
 
                         <div className="upload-image">
@@ -403,7 +352,8 @@ var MyDoctorEditSharedComponent = React.createClass({
                                    onChange={this.onFileChange}/>
                             <label htmlFor="2"><i className="fa fa-pencil" aria-hidden="true"></i>Escolher
                                 imagem</label>
-                            {this.state.logoName === undefined ? "" : <ImageName logoName={this.state.logoName}/>}
+                            {this.state.logoName === undefined ? "" :
+                                <ImageName logoName={this.state.logoName}/>}
                         </div>
                     </div>
 
@@ -414,7 +364,8 @@ var MyDoctorEditSharedComponent = React.createClass({
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.home}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'home')}/>
-                            <label htmlFor={"check1"+this.props.data.doctorprofile_id}>Atendimento ao
+                            <label htmlFor={"check1"+this.props.data.doctorprofile_id}>Atendimento
+                                ao
                                 domicilio</label>
                         </div>
 
@@ -423,7 +374,8 @@ var MyDoctorEditSharedComponent = React.createClass({
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.kids}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'kids')}/>
-                            <label htmlFor={"check22"+this.props.data.doctorprofile_id}>Para criancas</label>
+                            <label htmlFor={"check22"+this.props.data.doctorprofile_id}>Para
+                                criancas</label>
                         </div>
 
 
@@ -432,14 +384,15 @@ var MyDoctorEditSharedComponent = React.createClass({
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.stateName ==='ACTIVE'}
                                    onChange={this.addFieldToNewDoctor.bind(this, 'stateName')}/>
-                            <label htmlFor={"check3"+this.props.data.doctorprofile_id}>Mostrar na perquisa</label>
+                            <label htmlFor={"check3"+this.props.data.doctorprofile_id}>Mostrar na
+                                perquisa</label>
 
                         </div>
                     </div>
 
-                    <div className="doctor-form__item">
-                        <label
-                            style={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?redText:{}}>Especialidade</label>
+                    <div
+                        className={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        <label>Especialidade</label>
                         <Select ref="stateSelect"
                                 value={undefined}
                                 options={this.props.optionsSpec}
@@ -449,38 +402,37 @@ var MyDoctorEditSharedComponent = React.createClass({
 
                             />
 
-                        {this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length === 0 ?
-                            <div className="comment" style={redText}>No
-                                specialities
-                                chosen</div> : this.renderSelectedSpecs(this.props.data.specialities)}
+                        {this.renderSelectedSpecs(this.props.data.specialities)}
 
                     </div>
 
-                    <div className="doctor-form__item">
-                        <label htmlFor="3"
-                               style={this.props.data.description.length > 0?{}:redText}>Informação</label>
+                    <div
+                        className={this.props.data.description.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        <label htmlFor="3">Informação</label>
                         <textarea id="3"
                                   value={this.props.data.description}
                                   onChange={this.addFieldToNewDoctor.bind(this, 'description')}></textarea>
                     </div>
 
-                    <div className="doctor-form__item">
-                        <label
-                            style={this.props.data.startedWorking.toString().length>0?{}:redText}>Esperiência</label>
+                    <div
+                        className={this.props.data.startedWorking.toString().length==0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        <label>Esperiência</label>
                         <input type="text"
                                value={this.props.data.startedWorking}
                                onChange={this.addFieldToNewDoctor.bind(this, 'startedWorking')}/>
                     </div>
 
-                    <div className="doctor-form__item">
-                        <label style={this.props.data.services.length > 0?{}:redText}>Servicos</label>
+                    <div
+                        className={this.props.data.services.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        <label>Servicos</label>
                         <input type="text"
                                value={this.props.data.services}
                                onChange={this.addFieldToNewDoctor.bind(this, 'services')}/>
                     </div>
 
-                    <div className="doctor-form__item">
-                        <label style={this.props.data.education.length > 0?{}:redText}>Formação</label>
+                    <div
+                        className={this.props.data.education.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        <label>Formação</label>
                         <input type="text"
                                value={this.props.data.education}
                                onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
@@ -493,9 +445,9 @@ var MyDoctorEditSharedComponent = React.createClass({
                                onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
                     </div>
 
-                    <div className="doctor-form__item">
-                        <label
-                            style={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?redText:{}}>Preço</label>
+                    <div
+                        className={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        <label>Preço</label>
                         <input type="text"
                                value={this.props.data.price}
                                onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
@@ -524,6 +476,4 @@ var MyDoctorEditSharedComponent = React.createClass({
     }
 });
 
-module.exports
-    =
-    MyDoctorEditSharedComponent;
+module.exports = MyDoctorEditSharedComponent;
