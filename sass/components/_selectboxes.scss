@@ -51,9 +51,10 @@
 	}
 	// the <input> element users type in
 	&-input {
-		width: 100%;
+		width: 96%; //Experiment
 		outline: none;
 		& > input {
+			max-width: 96%; //Experiment
 			border: 0;
 			box-shadow: none;
 		}
@@ -137,10 +138,12 @@
 	// options
 	&-noresults,
 	&-option {
+		@include display-flex;
+		@include align-items(center);
+		min-height: $common-form-input-height;
+		padding: 5px 7px; //Experiment
+		line-height: 1.5;
 		color: $dark-grey-text;
-		line-height: $common-form-input-height;
-		// padding: 5px 10px;
-		padding-left: 10px;
 	}
 	&-option {
 		cursor: pointer;

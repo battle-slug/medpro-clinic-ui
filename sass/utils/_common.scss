@@ -86,15 +86,17 @@ body {
 			.Select {
 				min-width: 10%; //Experiment
 				line-height: 1.5;
-				margin-right: 10px;
+				margin-right: 5px; //Experiment
 				&:first-child,
 				&:nth-child(2) {
-					@include flex-grow(1);
+					// @include flex-grow(1);
+					@include flex-basis(50%);
 				}
 				&:last-child {
 					margin-right: 0;
 					.Select-menu-outer {
-						width: 100%;
+						width: 200%;
+						right: 0;
 					}
 				}
 				&.is-disabled > .Select-control {}
@@ -107,7 +109,7 @@ body {
 				}
 				&-placeholder,
 				&-value {
-					@include overflow(140px);
+					@include overflow(90%);
 				}
 				&-arrow-zone {
 					padding-top: 2px; //Experiment

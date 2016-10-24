@@ -111,7 +111,7 @@
 							</div>
 							<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
 						</div>
-						<!-- <div class="Select-menu-outer">
+						<div class="Select-menu-outer">
 								<div class="Select-menu">
 									<div class="Select-option State-ACT">Australian Capital Territory</div>
 									<div class="Select-option State-NSW">New South Wales</div>
@@ -122,7 +122,7 @@
 									<div class="Select-option State-Tas">Tasmania</div>
 									<div class="Select-option State-NT">Northern Territory</div>
 								</div>
-							</div> -->
+							</div>
 					</div>
 					<!-- Select-4 -->
 					<!-- Opened, has value -->
@@ -166,16 +166,33 @@
 						</div>
 					</div>
 					<!-- Select-6 -->
-					<div class="Select Select--single is-searchable">
+					<!-- Last select, has value -->
+					<div class="Select Select--single is-focused is-open is-searchable has-value">
+						<input type="hidden" name="selected-state" value="victoria">
+
 						<div class="Select-control">
-							<div class="Select-placeholder">Ordenar por</div>
-							<div class="Select-input">
-								<input>
+							<div class="Select-value State-Vic"><span class="Select-value-label">Victoria</span></div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
 							</div>
-							<span class="Select-arrow-zone">
-									<span class="Select-arrow"></span>
-							</span>
+							<span class="Select-clear-zone" title="Clear value" aria-label="Clear value">
+									<span class="Select-clear">×</span>
+							</span><span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
 						</div>
+						<div class="Select-menu-outer">
+								<div class="Select-menu">
+									<div class="Select-option State-ACT is-selected is-focused">Australian Capital Territory Australian Capital Territory</div>
+									<div class="Select-option State-NSW">New South Wales New South Wales New South Wales</div>
+									<div class="Select-option State-Vic">Victoria</div>
+									<div class="Select-option State-Qld">Queensland Queensland Queensland Queensland</div>
+									<div class="Select-option State-WA">Western Australia</div>
+									<div class="Select-option State-SA">South Australia</div>
+									<div class="Select-option State-Tas">Tasmania</div>
+									<div class="Select-option State-NT">Northern Territory</div>
+								</div>
+							</div>
 					</div>
 
 				</div>
