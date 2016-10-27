@@ -21,7 +21,7 @@
       @extend .brd;
       line-height: 30px;
       text-decoration: none;
-      @extend .smooth-hover;
+      @include smooth-hover(all);
     }
     &:hover > * {
       background: $darkgreen;
@@ -68,7 +68,8 @@
       @include font-color($font-light, $font-14, $green);
       @include hover-active-text($darkgreen);
       text-decoration: none;
-      @extend .smooth-hover;
+      // @extend .smooth-hover;
+      @include smooth-hover(all);
     }
     &--prev > *:before, &--next > *:after {
       font-size: $font-18; //Because of the line height

@@ -13,6 +13,7 @@
       .form__item {
         flex-grow: 1;
 				margin-bottom: 0; //Reset .form styles
+				@include smooth-hover(all);
       }
     }
     // For the appoinments page
@@ -54,6 +55,7 @@
 		input[type="text"], input[type="password"] {
 			width: $common-form-input-width;
 			max-height: $common-form-input-height;
+			padding: 0 10px;
 		}
 
 		textarea {
@@ -96,7 +98,8 @@
       & + label {
         width: 100%;
         @extend .brd;
-        @extend .smooth-hover;
+        // @extend .smooth-hover;
+				@include smooth-hover(box-shadow);
       	@include font-color($font-light, $font-13, $dark-grey-text);
         background: $white;
         text-align: center;

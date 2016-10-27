@@ -2925,74 +2925,78 @@ td.rdtMonth:hover, td.rdtYear:hover {
 .admin-list-block:nth-of-type(2) > * {
   padding: 0 10px;
 }
-/* line 73, ../sass/components/_admin-list.scss */
+/* line 69, ../sass/components/_admin-list.scss */
+.admin-list-block .edit, .admin-list-block .upload-image input[type="file"] + label, .upload-image .admin-list-block input[type="file"] + label {
+  font-size: 16px;
+}
+/* line 76, ../sass/components/_admin-list.scss */
 .admin-list--reviews .admin-list-block:nth-of-type(3) {
   max-width: 10%;
 }
-/* line 76, ../sass/components/_admin-list.scss */
+/* line 79, ../sass/components/_admin-list.scss */
 .admin-list--reviews .admin-list-block:nth-of-type(4) {
   min-width: 25%;
 }
-/* line 78, ../sass/components/_admin-list.scss */
+/* line 81, ../sass/components/_admin-list.scss */
 .admin-list--reviews .admin-list-block:nth-of-type(4) > * {
   padding: 0 10px;
 }
-/* line 82, ../sass/components/_admin-list.scss */
+/* line 85, ../sass/components/_admin-list.scss */
 .admin-list--reviews .admin-list-block:last-of-type {
   min-width: 20%;
 }
-/* line 89, ../sass/components/_admin-list.scss */
+/* line 92, ../sass/components/_admin-list.scss */
 .admin-list--appointments .admin-list-block:nth-of-type(2) {
   min-width: 30%;
 }
-/* line 92, ../sass/components/_admin-list.scss */
+/* line 95, ../sass/components/_admin-list.scss */
 .admin-list--appointments .admin-list-block:nth-of-type(3) {
   min-width: 15%;
 }
-/* line 98, ../sass/components/_admin-list.scss */
+/* line 101, ../sass/components/_admin-list.scss */
 .admin-list--appointments .admin-list-block:nth-of-type(3) > * span:last-of-type {
   color: #221E1F;
 }
-/* line 104, ../sass/components/_admin-list.scss */
+/* line 107, ../sass/components/_admin-list.scss */
 .admin-list--appointments .admin-list-block:last-of-type {
   max-width: 20%;
 }
-/* line 113, ../sass/components/_admin-list.scss */
+/* line 116, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-line--labels {
   border-bottom: 0;
 }
-/* line 118, ../sass/components/_admin-list.scss */
+/* line 121, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-block:first-of-type {
   width: 30%;
   border-right: 1px solid #D1ECEE;
 }
-/* line 122, ../sass/components/_admin-list.scss */
+/* line 125, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-block:nth-of-type(2) {
   width: 20%;
   border-left: 0;
 }
-/* line 126, ../sass/components/_admin-list.scss */
+/* line 129, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-block:nth-of-type(3) {
   width: 12%;
 }
-/* line 129, ../sass/components/_admin-list.scss */
+/* line 132, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-block:nth-of-type(4) {
   width: 10%;
 }
-/* line 132, ../sass/components/_admin-list.scss */
+/* line 135, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-block.status {
   max-width: 5%;
   padding: 0 5px;
 }
-/* line 136, ../sass/components/_admin-list.scss */
+/* line 139, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-block:nth-of-type(8) {
   width: 10%;
 }
-/* line 139, ../sass/components/_admin-list.scss */
+/* line 142, ../sass/components/_admin-list.scss */
 .admin-list--registered-clinics .admin-list-block:last-of-type {
   width: 5%;
 }
-/* line 145, ../sass/components/_admin-list.scss */
+/* line 148, ../sass/components/_admin-list.scss */
 .admin-list__title {
   height: 32px;
   background: #D1ECEE;
@@ -3001,7 +3005,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   color: #006737;
   line-height: 2;
 }
-/* line 151, ../sass/components/_admin-list.scss */
+/* line 154, ../sass/components/_admin-list.scss */
 .admin-list__item {
   font-weight: 500;
   font-size: 16px;
@@ -3011,28 +3015,28 @@ td.rdtMonth:hover, td.rdtYear:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* line 159, ../sass/components/_admin-list.scss */
+/* line 162, ../sass/components/_admin-list.scss */
 .admin-list__additional {
   font-weight: 300;
   font-size: 12px;
   color: #6D6E71;
   line-height: 1.5;
 }
-/* line 162, ../sass/components/_admin-list.scss */
+/* line 165, ../sass/components/_admin-list.scss */
 .admin-list__additional:last-of-type {
   margin-bottom: 10px;
 }
 
-/* line 168, ../sass/components/_admin-list.scss */
+/* line 171, ../sass/components/_admin-list.scss */
 .rating-line {
   color: #2BB673;
 }
-/* line 172, ../sass/components/_admin-list.scss */
+/* line 175, ../sass/components/_admin-list.scss */
 .rating-line__title {
   font-weight: 300;
   font-size: 10px;
 }
-/* line 175, ../sass/components/_admin-list.scss */
+/* line 178, ../sass/components/_admin-list.scss */
 .rating-line__value {
   text-align: center;
   font-weight: 500;

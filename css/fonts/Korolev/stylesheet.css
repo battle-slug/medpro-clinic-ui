@@ -117,7 +117,7 @@
     font-family: 'Korolev';
     src: url('korolev_thin-webfont.eot');
     src: url('korolev_thin-webfont.eot?#iefix') format('embedded-opentype'),
-         url('korolev_thin-webfont.woff2') format('woff2'),
+       s  url('korolev_thin-webfont.woff2') format('woff2'),
          url('korolev_thin-webfont.woff') format('woff'),
          url('korolev_thin-webfont.ttf') format('truetype'),
          url('korolev_thin-webfont.svg#korolevthin') format('svg');

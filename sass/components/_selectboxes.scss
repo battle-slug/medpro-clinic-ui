@@ -95,7 +95,7 @@
 			color: $light-grey;
 			top: 10px; //Experiment
 			left: 0;
-			@extend .smooth-hover;
+			@include smooth-hover(all);
 		}
 	}
 	&-clear {
