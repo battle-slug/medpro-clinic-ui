@@ -126,18 +126,12 @@
           width: 20%;
           border-left: 0;
         }
-        &:nth-of-type(3) {
-          width: 12%;
-        }
-        &:nth-of-type(4) {
-          width: 10%;
+        &:nth-of-type(3), &:nth-of-type(4), &:nth-of-type(5) {
+          width: 15%;
         }
         &.status {
           max-width: 5%;
           padding: 0 5px;
-        }
-        &:nth-of-type(8) {
-          width: 10%;
         }
         &:last-of-type {
           width: 5%;
