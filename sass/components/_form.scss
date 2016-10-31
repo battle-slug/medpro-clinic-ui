@@ -98,7 +98,6 @@
       & + label {
         width: 100%;
         @extend .brd;
-        // @extend .smooth-hover;
 				@include smooth-hover(box-shadow);
       	@include font-color($font-light, $font-13, $dark-grey-text);
         background: $white;
@@ -155,5 +154,9 @@
 				}
 			}
 		}
+	}
+	// For the user-rating page
+	&--user-rating {
+		box-shadow: none; //Reset styles
 	}
 }

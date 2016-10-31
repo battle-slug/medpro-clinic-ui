@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Classificação | MEDPRO</title>
+
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+	<link rel="stylesheet" type="text/css" href="../css/user_rating.css">
+
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/jquery-ui.min.js"></script>
+</head>
+<body>
+
+	<div class="shadow-layer invisible">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+
+	<div class="container container--user">
+		<!-- Header -->
+		<header id="header">
+			<a href="/" class="logo-admin"></a>
+	  </header>
+		<!-- Main -->
+		<section class="main">
+			<!-- <section class="main-header">
+				<a href="#" class="logo-admin"></a>
+			</section> -->
+			<section class="main-content">
+				<form class="form form--user-rating">
+					<!-- Doctor's rating -->
+					<fieldset>
+						<legend class="form__header">Classifique o médico</legend>
+						<section class="doctor doctor--user-rating">
+							<!-- Image -->
+							<div class="doctor__image">
+								<img src="../images/person/photo1.png" alt="Doctor's name" width="115" height="115">
+							</div>
+							<div class="doctor__block">
+								<!-- Title and additional info -->
+								<div class="doctor__data">
+									<h2 class="doctor__name">
+										<span>Tiago Pereira</span>
+									</h2>
+									<div class="doctor__specs">
+										<span>urologia</span>
+										<span>cirurgia</span>
+										<span>andrologia</span>
+										<span>urologia</span>
+										<span>andrologia</span>
+										<span>cirurgia</span>
+										<span>andrologia</span>
+										<span>urologia</span>
+										<span>cirurgia</span>
+										<span>andrologia</span>
+									</div>
+								</div>
+								<!-- Contacts -->
+								<div class="doctor__contacts">
+									<div class="doctor__fields">
+										<span class="doctor__fields-title">Clinica</span>
+										<span class="doctor__fields-data">Central Clinica oftalmologica de Santa Braga</span>
+									</div>
+									<div class="doctor__fields">
+										<span class="doctor__fields-title">Address</span>
+										<span class="doctor__fields-data">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
+									</div>
+									<div class="doctor__fields">
+										<span class="doctor__fields-title">Hora escolhida</span>
+										<span class="doctor__fields-data">Hora</span>
+									</div>
+								</div>
+							</div>
+						</section>
+						<!-- Rate the item -->
+						<div class="form__item">
+							<label>Avaliação global</label>
+							<div class="score-points">
+								<input type="radio" name="score-point-doctor" value="1" id="score-point-1" checked>
+								<label for="score-point-1"></label>
+								<input type="radio" name="score-point-doctor" value="2" id="score-point-2">
+								<label for="score-point-2"></label>
+								<input type="radio" name="score-point-doctor" value="3" id="score-point-3">
+								<label for="score-point-3"></label>
+								<input type="radio" name="score-point-doctor" value="4" id="score-point-4">
+								<label for="score-point-4"></label>
+								<input type="radio" name="score-point-doctor" value="5" id="score-point-5">
+								<label for="score-point-5"></label>
+							</div>
+						</div>
+						<div class="form__item">
+							<label for="111111">Comentario</label>
+							<textarea id="111111" name="comment" placeholder="Write your comment here"></textarea>
+						</div>
+					</fieldset>
+					<!-- Clinic's rating -->
+					<fieldset>
+						<legend class="form__header">Classifique a clínica</legend>
+						<section class="doctor doctor--user-rating">
+							<!-- Image -->
+							<div class="doctor__image doctor__image--clinic-image">
+								<img src="../images/person/photo1.png" alt="Doctor's name" width="115" height="115">
+							</div>
+							<div class="doctor__block">
+								<!-- <div class="wrapper"> -->
+									<!-- Title and additional info -->
+									<div class="doctor__data">
+										<h2 class="doctor__name">
+											<span>Apple Clinic</span>
+										</h2>
+									</div>
+									<div class="doctor__contacts">
+										<div class="doctor__fields">
+											<span class="doctor__fields-title">Address</span>
+											<span class="doctor__fields-data">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
+										</div>
+									</div>
+								<!-- </div> -->
+								<p class="doctor__describe">
+									Clínica moderna "Apple" fornece seus pacientes com serviços de qualidade nas seguintes áreas: Diagnóstico, mammalogy,
+	cosmetologia, ambulância, medicina regenerativa, dispanzerizatsiya, ginecologia, traumatologia e muito mais. Os médicos
+	do centro são bastante experiente e competente, e capaz de lidar com os procedimentos de qualquer complexidade.
+								</p>
+							</div>
+						</section>
+						<!-- Rate the item -->
+						<div class="form__item">
+							<label>Avaliação global</label>
+							<div class="score-points">
+								<input type="radio" name="score-point-clinic" value="1" id="score-point-11" checked>
+								<label for="score-point-11"></label>
+								<input type="radio" name="score-point-clinic" value="2" id="score-point-21">
+								<label for="score-point-21"></label>
+								<input type="radio" name="score-point-clinic" value="3" id="score-point-31">
+								<label for="score-point-31"></label>
+								<input type="radio" name="score-point-clinic" value="4" id="score-point-41">
+								<label for="score-point-41"></label>
+								<input type="radio" name="score-point-clinic" value="5" id="score-point-51">
+								<label for="score-point-51"></label>
+							</div>
+						</div>
+						<div class="form__item">
+							<label for="111111">Comentario</label>
+							<textarea id="111111" name="comment" placeholder="Write your comment here"></textarea>
+						</div>
+					</fieldset>
+					<button class="btn form__btn">
+						<span>Confirmar</span>
+					</button>
+				</form>
+			</section>
+		</section>
+		<!-- Footer -->
+		<footer id="footer-container">
+	    <div class="links">
+	      <a href="#">Sobre nos</a> |
+	      <a href="#">FAQ</a> |
+	      <a href="#">Termos e condições</a> |
+	      <a href="#">Programma dos parceiros</a> |
+	      <a href="#">Contatos</a>
+	    </div>
+
+	    <div class="socials">
+	      <a href="#"><img src="../images/facebook31.svg"></a>
+	      <a href="#"><img src="../images/twitter21.svg"></a>
+	      <a href="#"><img src="../images/linkedin24.svg"></a>
+	      <a href="#"><img src="../images/google120.svg"></a>
+	    </div>
+
+	    <div class="copyright">All rights reserved. Copyright © 2016 - MedPRO LDA.</div>
+	  </footer>
+	</div>
+
+	<div id="success-alert" class="alert invisible">
+	    <div class="alert-block alert-block--success">
+	        <h2 class="alert__title">Muito obrigado pela sua opinião!</h2>
+	        <!-- <p id="success-header" class="alert__text alert__text--additional"></p> -->
+	        <p id="success-text" class="alert__text"></p>
+	        <button id="success-alert-closeButton" class="btn btn--center">
+	            <span>Fechar</span>
+	        </button>
+	        <a id="success-alert-close" class="alert__close"> <i class="fa fa-close"
+	                                                             aria-hidden="true"></i>
+	        </a>
+	    </div>
+	</div>
+
+</body>
+</html>
