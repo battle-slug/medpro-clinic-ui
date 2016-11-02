@@ -257,16 +257,13 @@
 		        headerNode.removeChild(headerNode.firstChild);
 		    }
 				headerNode.innerHTML = header;
-
 		    var textNode = document.querySelector('#' + name + '-text');
 		    while (textNode.firstChild) {
 		        textNode.removeChild(textNode.firstChild);
 		    }
 				textNode.innerHTML = text;
-
 		    var alertElement = document.querySelector('#' + name + '-alert');
 		    alertElement.classList.remove('invisible');
-
 				closeAlert(name);
 		};
 
@@ -275,12 +272,10 @@
 			while (headerNode.firstChild) {
 					headerNode.removeChild(headerNode.firstChild);
 			}
-
 			var textNode = document.querySelector('#' + name + '-text');
 			while (textNode.firstChild) {
 					textNode.removeChild(textNode.firstChild);
 			}
-
 			var alertElement = document.querySelector('#' + name + '-alert');
 			alertElement.classList.add('invisible');
 		};
@@ -313,7 +308,6 @@
 		};
 
 		sendButton.addEventListener('click', saveScores);
-
 	});
 
 	</script>
