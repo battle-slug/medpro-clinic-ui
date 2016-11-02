@@ -13,10 +13,11 @@
 
 	<script src="../js/jquery-1.11.3.min.js"></script>
 	<script src="../js/jquery-ui.min.js"></script>
+
 </head>
 <body>
 
-	<div class="shadow-layer invisible">
+	<div class="shadow-layer invisible" id="spinner">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
 
@@ -31,7 +32,7 @@
 				<a href="#" class="logo-admin"></a>
 			</section> -->
 			<section class="main-content">
-				<form class="form form--user-rating">
+				<form class="form form--user-rating" id="form-user-rating">
 					<!-- Doctor's rating -->
 					<fieldset>
 						<legend class="form__header">Classifique o médico</legend>
@@ -94,7 +95,7 @@
 						</div>
 						<div class="form__item">
 							<label for="111111">Comentario</label>
-							<textarea id="111111" name="comment" placeholder="Write your comment here"></textarea>
+							<textarea id="111111" name="comment-doctor" placeholder="Write your comment here"></textarea>
 						</div>
 					</fieldset>
 					<!-- Clinic's rating -->
@@ -144,11 +145,11 @@
 							</div>
 						</div>
 						<div class="form__item">
-							<label for="111111">Comentario</label>
-							<textarea id="111111" name="comment" placeholder="Write your comment here"></textarea>
+							<label for="22222">Comentario</label>
+							<textarea id="22222" name="comment-clinic" placeholder="Write your comment here"></textarea>
 						</div>
 					</fieldset>
-					<button class="btn form__btn">
+					<button class="btn form__btn" id="btn">
 						<span>Confirmar</span>
 					</button>
 				</form>
@@ -175,19 +176,147 @@
 	  </footer>
 	</div>
 
+	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">
 	    <div class="alert-block alert-block--success">
-	        <h2 class="alert__title">Muito obrigado pela sua opinião!</h2>
-	        <!-- <p id="success-header" class="alert__text alert__text--additional"></p> -->
+	        <h2 class="alert__title">Sucesso</h2>
+	        <p id="success-header" class="alert__text alert__text--additional"></p>
 	        <p id="success-text" class="alert__text"></p>
 	        <button id="success-alert-closeButton" class="btn btn--center">
-	            <span>Fechar</span>
+	            <span class="btn__item">Fechar</span>
 	        </button>
 	        <a id="success-alert-close" class="alert__close"> <i class="fa fa-close"
 	                                                             aria-hidden="true"></i>
 	        </a>
 	    </div>
 	</div>
+
+	<!-- Alert_fail -->
+	<div id="fail-alert" class="alert invisible">
+	    <div class="alert-block alert-block--fail">
+	        <h2 class="alert__title">
+	            <span>Erro</span> <span class="thin"></span>
+	        </h2>
+	        <p id="fail-header" class="alert__text alert__text--additional"></p>
+	        <p id="fail-text" class="alert__text"></p>
+	        <p class="alert__text alert__text--error">
+	            <span>Se o erro aparecer novamente, por favor escreva para o</span>
+	            <a>Suporte ao Cliente</a>
+	        </p>
+	        <button id="fail-alert-closeButton" class="btn btn--center">
+	            <span class="btn__item">Fechar</span>
+	        </button>
+	        <a id="fail-alert-close" class="alert__close"> <i class="fa fa-close"
+	                                                          aria-hidden="true"></i>
+	        </a>
+	    </div>
+	</div>
+
+	<script>
+	$(document).ready(function() {
+		var spinner = document.querySelector('#spinner');
+		var showSpinner = spinner.classList.remove('invisible');
+		var hideSpinner = spinner.classList.add('invisible');
+		var sendButton = document.querySelector('#btn');
+		var formItems =  document.querySelectorAll('input, textarea');
+		var alertPopup = document.querySelectorAll('.alert');
+
+		var dataScores = function() {
+			var formData = function() {
+				var dataForm = [];
+				for(var i = 0; i < formItems.length; i++) {
+					if(formItems[i].checked || formItems[i].value.length > 1) {
+						var dataValues = {
+							name: formItems[i].name,
+							value: formItems[i].value
+						};
+						dataForm.push(dataValues);
+					};
+				}
+				return dataForm;
+			};
+			return {
+				scores: formData()
+			}
+		};
+
+		var closeAlert = function(name) {
+			for(var i = 0; i < alertPopup.length; i++) {
+				alertPopup[i].addEventListener('click', function(event) {
+					var element = event.target;
+					if(element.classList.contains('btn__item') || element.classList.contains('fa-close')) {
+						hideMessage(name);
+					}
+				});
+			}
+		};
+
+		var showMessage = function(name, header, text) {
+		    var headerNode = document.querySelector('#' + name + '-header');
+		    while (headerNode.firstChild) {
+		        headerNode.removeChild(headerNode.firstChild);
+		    }
+				headerNode.innerHTML = header;
+
+		    var textNode = document.querySelector('#' + name + '-text');
+		    while (textNode.firstChild) {
+		        textNode.removeChild(textNode.firstChild);
+		    }
+				textNode.innerHTML = text;
+
+		    var alertElement = document.querySelector('#' + name + '-alert');
+		    alertElement.classList.remove('invisible');
+
+				closeAlert(name);
+		};
+
+		var hideMessage = function(name) {
+			var headerNode = document.querySelector('#' + name + '-header');
+			while (headerNode.firstChild) {
+					headerNode.removeChild(headerNode.firstChild);
+			}
+
+			var textNode = document.querySelector('#' + name + '-text');
+			while (textNode.firstChild) {
+					textNode.removeChild(textNode.firstChild);
+			}
+
+			var alertElement = document.querySelector('#' + name + '-alert');
+			alertElement.classList.add('invisible');
+		};
+
+		var saveScores = function(event) {
+			event.preventDefault();
+			showSpinner;
+			console.log('stringify', JSON.stringify(dataScores()));
+
+			$.ajax({
+            url: '/',
+						dataType: 'json',
+						headers: {
+                'Accept': 'application/json',
+								'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': ''
+            },
+						type: 'POST',
+						data: JSON.stringify(dataScores()),
+						cache: false,
+            success: function (data) {
+                hideSpinner;
+                showMessage('success', 'Success', 'Your comment was received');
+            }.bind(this),
+            error: function (xhr, status, err) {
+                hideSpinner;
+                showMessage('fail', 'Error', 'Your comment could not be sent');
+            }.bind(this)
+        });
+		};
+
+		sendButton.addEventListener('click', saveScores);
+
+	});
+
+	</script>
 
 </body>
 </html>
