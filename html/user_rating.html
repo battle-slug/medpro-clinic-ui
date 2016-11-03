@@ -215,40 +215,26 @@
 	<script>
 	$(document).ready(function() {
 		var spinner = document.querySelector('#spinner');
-		var showSpinner = spinner.classList.remove('invisible');
-		var hideSpinner = spinner.classList.add('invisible');
 		var sendButton = document.querySelector('#btn');
 		var formItems =  document.querySelectorAll('input, textarea');
 		var alertPopup = document.querySelectorAll('.alert');
 
-		var dataScores = function() {
-			var formData = function() {
-				var dataForm = [];
-				for(var i = 0; i < formItems.length; i++) {
-					if(formItems[i].checked || formItems[i].value.length > 1) {
-						var dataValues = {
-							name: formItems[i].name,
-							value: formItems[i].value
-						};
-						dataForm.push(dataValues);
-					};
-				}
-				return dataForm;
-			};
-			return {
-				scores: formData()
-			}
+		var showSpinner = function() {
+			spinner.classList.remove('invisible');
 		};
 
-		var closeAlert = function(name) {
-			for(var i = 0; i < alertPopup.length; i++) {
-				alertPopup[i].addEventListener('click', function(event) {
-					var element = event.target;
-					if(element.classList.contains('btn__item') || element.classList.contains('fa-close')) {
-						hideMessage(name);
-					}
-				});
+		var hideSpinner = function() {
+			spinner.classList.add('invisible');
+		};
+
+		var getFormData = function() {
+			var dataValues = {};
+			for(var i = 0; i < formItems.length; i++) {
+				if(formItems[i].checked || formItems[i].value.length > 1) {
+					dataValues[formItems[i].name] = formItems[i].value;
+				};
 			}
+			return dataValues;
 		};
 
 		var showMessage = function(name, header, text) {
@@ -280,10 +266,25 @@
 			alertElement.classList.add('invisible');
 		};
 
+		var closeAlert = function(name) {
+			for(var i = 0; i < alertPopup.length; i++) {
+				alertPopup[i].addEventListener('click', function(event) {
+					var element = event.target;
+					if(element.classList.contains('btn') || element.classList.contains('btn__item') || element.classList.contains('fa-close')) {
+						hideMessage(name);
+					}
+				});
+			}
+		};
+
+		var redirectMain = function(delay) {
+			setTimeout('document.location.href="/"', delay);
+		};
+
 		var saveScores = function(event) {
 			event.preventDefault();
-			showSpinner;
-			console.log('stringify', JSON.stringify(dataScores()));
+			showSpinner();
+			console.log(JSON.stringify(getFormData()));
 
 			$.ajax({
             url: '/',
@@ -294,15 +295,17 @@
                 'X-CSRF-TOKEN': ''
             },
 						type: 'POST',
-						data: JSON.stringify(dataScores()),
+						data: JSON.stringify(getFormData()),
 						cache: false,
             success: function (data) {
-                hideSpinner;
-                showMessage('success', 'Success', 'Your comment was received');
+                hideSpinner();
+                // showMessage('success', 'Success', 'Your comment was received');
             }.bind(this),
             error: function (xhr, status, err) {
-                hideSpinner;
-                showMessage('fail', 'Error', 'Your comment could not be sent');
+                hideSpinner();
+                // showMessage('fail', 'Error', 'Your comment could not be sent');
+								showMessage('success', 'Success', 'You will be redirected in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>');
+								redirectMain(5000);
             }.bind(this)
         });
 		};
