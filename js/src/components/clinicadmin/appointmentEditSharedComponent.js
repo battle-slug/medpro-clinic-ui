@@ -108,14 +108,13 @@ var AppointmentEditSharedComponent = React.createClass({
         if (this.props.data.doctorProfileId != nextProps.data.doctorProfileId
             && nextProps.data.doctorProfileId != undefined && nextProps.data.doctorProfileId != ''
             && nextProps.data.doctorProfileId > -1) {
-            console.log('componentWillReceiveProps', this.props.data.doctorProfileId,
-                nextProps.data.doctorProfileId);
+
             if (nextProps.data.doctorProfileId
                 == this.props.editAppointmentTempFields.doctorProfileId && this.state.month.month()
                 == appDate.month() && this.state.month.year() == appDate.year()) {
 
                 var selectedTime = appDate.utc().format('HH:mm');
-                console.log('componentWillReceiveProps second if:', appDate, selectedTime);
+
                 this.setState({
                     schedule: this.props.editAppointmentTempFields.currentCalendar,
                     selectedDate: appDate.utc().startOf("day"), selectedTime: selectedTime,
@@ -168,7 +167,7 @@ var AppointmentEditSharedComponent = React.createClass({
 
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.startTime = startDate.toDate();
-        console.log(startDate, tempData.startTime);
+
         tempData.endTime = endDate.toDate();
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         tempWrongFields.startTime = false;
@@ -180,7 +179,7 @@ var AppointmentEditSharedComponent = React.createClass({
 
     getCalendarData: function (doctorProfileId, monthNumber, yearNumber) {
         if (this.state.firstRender) {
-            console.log('getCalendarData returning as this is the first render');
+
             this.setState({
                 firstRender: false
             });
@@ -195,7 +194,7 @@ var AppointmentEditSharedComponent = React.createClass({
                 'I have never seen such a stupid' + ' person');
         }
         else {
-            console.log('getCalendarData', doctorProfileId, this.props.editAppointmentTempFields);
+
             $.ajax({
                 url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + monthNumber
                 + "&year=" + yearNumber, dataType: 'json', headers: {
@@ -206,7 +205,7 @@ var AppointmentEditSharedComponent = React.createClass({
 
                     if (doctorProfileId != this.props.editAppointmentTempFields.doctorProfileId
                         || monthNumber != appDate.month()) {
-                        console.log('getCalendarData using received calendarData');
+
                         this.setState({
                             schedule: data, hours: this.state.selectedDate == undefined ? [] :
                                 data[this.state.selectedDate.date() - 1].spans,
@@ -215,7 +214,7 @@ var AppointmentEditSharedComponent = React.createClass({
                         });
                     }
                     else {
-                        console.log('getCalendarData using stored calendarData');
+
                         var selectedTime = appDate.utc().format('HH:mm');
 
                         this.setState({
@@ -254,10 +253,10 @@ var AppointmentEditSharedComponent = React.createClass({
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         tempData[fieldName] = value;
-        console.log('onChangeSelect', '|' + value + '|', fieldName);
+
         if (value === undefined || value === null || value === '' || value.length === 0) {
 
-            console.log('onChangeSelect value empty');
+
             tempWrongFields[fieldName] = true;
             if (fieldName === 'doctorProfileId') {
                 tempWrongFields.time = true;
@@ -273,7 +272,7 @@ var AppointmentEditSharedComponent = React.createClass({
             }
         }
         else {
-            console.log('onChangeSelect value not empty');
+
             tempWrongFields[fieldName] = false;
             this.setState({
                 wrongFields: tempWrongFields
@@ -293,7 +292,7 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     dispatchFields: function (fieldName, wrong, value) {
-        console.log('dispatchFields', this.props.data.id, fieldName, wrong, value);
+
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var tempFields = JSON.parse(JSON.stringify(this.props.data));
         var fieldNames = fieldName.split('.');
@@ -378,8 +377,9 @@ var AppointmentEditSharedComponent = React.createClass({
 
                 switch (fieldName) {
                     case 'occuredByClinic':
-
+                        this.markAppointmentOccured();
                         this.dispatchFields('occuredByClinic', false, true);
+
                         break;
                     case 'notOccuredByClinic':
                         this.dispatchFields('occuredByClinic', false, false);
@@ -470,7 +470,7 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     handleSaveButtonClick: function (event) {
-        console.log('handleSaveButtonClick', this.props.data);
+
         event.preventDefault();
         // This component is not aware whether it's a new appointment or an existing one.
         // If no date were changed - no date set, and this will be detected as a wrong input
@@ -518,6 +518,45 @@ var AppointmentEditSharedComponent = React.createClass({
         });
     },
 
+    markAppointmentOccured: function() {
+console.log("markAppointmentOccured");
+        event.preventDefault();
+
+        if (this.props.data.id == undefined) {
+            showMessage('fail', 'Please save the appointment before');
+            return;
+        }
+
+        var el = document.getElementById("spinner");
+        el.classList.remove("invisible");
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+
+        $.ajax({
+            url: "/api/markAppointmentOccured?id="+this.props.data.id, dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            }, type: 'POST',
+            data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
+            cache: false, success: function (data) {
+                el.classList.add("invisible");
+                showMessage('success', 'Appointment altered successfully',
+                    'Message to the patient inviting to leave a review sent. It will be'
+                    + ' both populated in your dashboard and available online to your potential'
+                    + ' clients immediately after the patient completes it.');
+            }.bind(this), error: function (xhr, status, err) {
+                el.classList.add("invisible");
+                switch (err.toString) {
+                    case 'Forbidden':
+                        showMessage('fail', 'Not logged in', 'Please log in first you idiot.');
+                        break;
+                    default:
+                        showMessage('fail', 'Failed altering appointment',
+                            'Please try in a year, we' + ' have no' + ' idea what is going on');
+                }
+            }.bind(this)
+        });
+    },
+
     updateExistingAppointmentAfterSaving: function (data) {
         var tempAppointments = (JSON.parse(JSON.stringify(this.props.appointments)));
         for (var i = 0; i < tempAppointments.resultSet.length; i++) {
@@ -530,7 +569,7 @@ var AppointmentEditSharedComponent = React.createClass({
     },
 
     markCancelled: function (id) {
-        console.log('tempAppointments, id', id, this.props.appointments);
+
         var tempAppointments = (JSON.parse(JSON.stringify(this.props.appointments)));
         for (var i = 0; i < tempAppointments.resultSet.length; i++) {
             if (tempAppointments.resultSet[i].id == id) {
@@ -703,6 +742,10 @@ var AppointmentEditSharedComponent = React.createClass({
                                 <div className="appointment-form__item">
                                     <label htmlFor="9">Numero de cartão<sup>*</sup></label>
                                     <input type="text" id="9"/>
+                                </div>
+
+                                <div className="appointment-form__item">
+                                    Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent. There is no way to cancel this operation.
                                 </div>
 
                                 <div className="appointment-form__item">
