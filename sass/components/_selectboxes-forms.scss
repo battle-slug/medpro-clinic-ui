@@ -1,20 +1,24 @@
 // Селекты в формах
 form {
   .Select {
-    min-width: $common-form-input-width;
+    width: $common-form-input-width;
     height: $common-form-input-height; //For safety
+    min-width: $common-form-input-width;
     line-height: $common-form-input-height;
+    margin-bottom: 10px;
     padding: 0 10px;
     @extend .brd;
-    @extend .smooth-hover;
+    @include smooth-hover(box-shadow);
     &-placeholder {
       @include font-color($font-light, $font-13, $dark-grey-text);
     }
     &-input {
       & > input {
+        height: 33px;
         line-height: inherit;
         box-shadow: inset 0 1px 0 0 $green, inset 0 -1px 0 0 $green;
-        @extend .smooth-hover;
+        // @extend .smooth-hover;
+        @include smooth-hover(box-shadow);
       }
     }
     &-arrow-zone {

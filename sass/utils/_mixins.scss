@@ -29,6 +29,10 @@
 	white-space: nowrap;
 }
 
+@mixin smooth-hover($property) {
+  transition: $property 0.5s ease;
+}
+
 // Hover and active states for text
 @mixin hover-active-text($color) {
 	&:hover {

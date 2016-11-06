@@ -13,7 +13,7 @@
     margin-left: 10px;
     margin-bottom: 10px;
     @extend .brd;
-    @extend .smooth-hover;
+    @include smooth-hover(all);
     cursor: pointer;
     &:last-child {
       margin-right: 0;

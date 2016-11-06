@@ -128,7 +128,7 @@
 		text-align: center;
 		text-transform: uppercase;
 		text-decoration: none;
-		@extend .smooth-hover;
+		@include smooth-hover(background);
 		&:hover {
 			background: $green;
 		}
