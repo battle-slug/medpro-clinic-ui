@@ -744,9 +744,9 @@ console.log("markAppointmentOccured");
                                     <input type="text" id="9"/>
                                 </div>
 
-                                <div className="appointment-form__item">
+                                <span className="form__item form__item--notice">
                                     Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent. There is no way to cancel this operation.
-                                </div>
+                                </span>
 
                                 <div className="appointment-form__item">
                                     <label>Cliente chegou</label>

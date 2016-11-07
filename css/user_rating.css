@@ -1675,24 +1675,29 @@ img.photo_small {
 .form__item .tip:hover .tip__text {
   display: block;
 }
-/* line 135, ../sass/components/_form.scss */
+/* line 134, ../sass/components/_form.scss */
+.form__item--notice {
+  line-height: 1.2;
+  color: #A6A9AB;
+}
+/* line 139, ../sass/components/_form.scss */
 .form__btn {
   margin: 0 auto;
 }
-/* line 142, ../sass/components/_form.scss */
+/* line 146, ../sass/components/_form.scss */
 .form--promo-page .form__item .rdt input[type="text"] {
   width: 157.5px;
 }
-/* line 148, ../sass/components/_form.scss */
+/* line 152, ../sass/components/_form.scss */
 .form--promo-page .form__item--image img {
   width: 520px;
   height: 150px;
 }
-/* line 152, ../sass/components/_form.scss */
+/* line 156, ../sass/components/_form.scss */
 .form--promo-page .form__item--image .upload-image {
   margin-left: 20%;
 }
-/* line 159, ../sass/components/_form.scss */
+/* line 163, ../sass/components/_form.scss */
 .form--user-rating {
   box-shadow: none;
 }

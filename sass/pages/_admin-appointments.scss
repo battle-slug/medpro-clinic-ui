@@ -10,11 +10,13 @@
     @include justify-content(space-between);
   }
   &-block {
-    @include flex-grow(1);
+
     &-left {
+      @include flex-grow(1);
       margin-right: 4%; //Experiment
     }
     &-right {
+      width: $calendar-width;
       input[type="text"] {
         max-width: 205px;
       }
