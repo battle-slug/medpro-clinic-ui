@@ -5,8 +5,7 @@ var Datetime = require('react-datetime');
 var SearchStatisticsLine = React.createClass({
   render: function() {
     return(
-      <section className="main-header">
-        <a href="#" className="logo-admin"></a>
+      <div className="select">
         <div className="select-search">
           <Select/>
           <Select/>
@@ -16,7 +15,7 @@ var SearchStatisticsLine = React.createClass({
           <Datetime/>
           <Datetime/>
         </div>
-      </section>
+      </div>
     )
   }
 });
