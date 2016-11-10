@@ -3,76 +3,78 @@
 <head>
     <meta charset="UTF-8">
 
-    <link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
-  	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="css/fonts/font-awesome/css/font-awesome.min.css">
+  	<link rel="stylesheet" type="text/css" href="css/fonts/Korolev/stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="css/spinner.min.css">
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script async src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 
     <title>Document</title>
 </head>
 <body>
-<div class="shadow-layer invisible" id="spinner">
-    <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
-</div>
-<div id="react_target"></div>
-<!-- Alert_success -->
-<div id="success-alert" class="alert invisible">
-    <div class="alert-block alert-block--success">
-        <h2 class="alert__title">Sucesso</h2>
-        <p id="success-header" class="alert__text alert__text--additional"></p>
-        <p id="success-text" class="alert__text"></p>
-        <button id="success-alert-closeButton" class="btn btn--center">
-            <span>Fechar</span>
-        </button>
-        <a id="success-alert-close" class="alert__close"> <i class="fa fa-close"
-                                                             aria-hidden="true"></i>
-        </a>
-    </div>
-</div>
+  <div class="shadow-layer invisible" id="spinner">
+      <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+  </div>
+  <div id="react_target"></div>
+  <!-- Alert_success -->
+  <div id="success-alert" class="alert invisible">
+      <div class="alert-block alert-block--success">
+          <h2 class="alert__title">Sucesso</h2>
+          <p id="success-header" class="alert__text alert__text--additional"></p>
+          <p id="success-text" class="alert__text"></p>
+          <button id="success-alert-closeButton" class="btn btn--center">
+              <span>Fechar</span>
+          </button>
+          <a id="success-alert-close" class="alert__close"> <i class="fa fa-close"
+                                                               aria-hidden="true"></i>
+          </a>
+      </div>
+  </div>
 
-<!-- Alert_fail -->
-<div id="fail-alert" class="alert invisible">
-    <div class="alert-block alert-block--fail">
-        <h2 class="alert__title">
-            <span>Erro</span> <span class="thin"></span>
-        </h2>
-        <p id="fail-header" class="alert__text alert__text--additional"></p>
-        <p id="fail-text" class="alert__text"></p>
-        <p class="alert__text alert__text--error">
-            <span>Se o erro aparecer novamente, por favor escreva para o</span>
-            <a>Suporte ao Cliente</a>
-        </p>
-        <button id="fail-alert-closeButton" class="btn btn--center">
-            <span>Fechar</span>
-        </button>
-        <a id="fail-alert-close" class="alert__close"> <i class="fa fa-close"
-                                                          aria-hidden="true"></i>
-        </a>
-    </div>
-</div>
+  <!-- Alert_fail -->
+  <div id="fail-alert" class="alert invisible">
+      <div class="alert-block alert-block--fail">
+          <h2 class="alert__title">
+              <span>Erro</span> <span class="thin"></span>
+          </h2>
+          <p id="fail-header" class="alert__text alert__text--additional"></p>
+          <p id="fail-text" class="alert__text"></p>
+          <p class="alert__text alert__text--error">
+              <span>Se o erro aparecer novamente, por favor escreva para o</span>
+              <a>Suporte ao Cliente</a>
+          </p>
+          <button id="fail-alert-closeButton" class="btn btn--center">
+              <span>Fechar</span>
+          </button>
+          <a id="fail-alert-close" class="alert__close"> <i class="fa fa-close"
+                                                            aria-hidden="true"></i>
+          </a>
+      </div>
+  </div>
 
-<!-- Alert_confirm -->
-<div id="confirm-alert" class="alert invisible">
-    <div class="alert-block alert-block--confirm">
-        <h2 id="confirm-header" class="alert__title"></h2>
-        <p id="confirm-text" class="alert__text alert__text--additional"></p>
+  <!-- Alert_confirm -->
+  <div id="confirm-alert" class="alert invisible">
+      <div class="alert-block alert-block--confirm">
+          <h2 id="confirm-header" class="alert__title"></h2>
+          <p id="confirm-text" class="alert__text alert__text--additional"></p>
 
-        <p class="alert__text alert__text--warning">
-            <span class="attention">Atenção!</span>
-            <span>Você não pode cancelar a sua escolha</span>
-        </p>
-        <button id="confirm-button" class="btn btn--yes">
-            <span>Sim</span>
-        </button>
-        <button id="confirm-alert-closeButton" class="btn btn--no">
-            <span>Não</span>
-        </button>
-        <a  id="confirm-alert-close" class="alert__close">
-            <i class="fa fa-close" aria-hidden="true"></i>
-        </a>
-    </div>
-</div>
+          <p class="alert__text alert__text--warning">
+              <span class="attention">Atenção!</span>
+              <span>Você não pode cancelar a sua escolha</span>
+          </p>
+          <button id="confirm-button" class="btn btn--yes">
+              <span>Sim</span>
+          </button>
+          <button id="confirm-alert-closeButton" class="btn btn--no">
+              <span>Não</span>
+          </button>
+          <a  id="confirm-alert-close" class="alert__close">
+              <i class="fa fa-close" aria-hidden="true"></i>
+          </a>
+      </div>
+  </div>
 
-<script src="adminbundle.js"></script>
+  <script src="js/src/spinner.js"></script>
+  <script src="adminbundle.js"></script>
 </body>
 </html>

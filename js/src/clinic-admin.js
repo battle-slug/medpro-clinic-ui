@@ -323,11 +323,11 @@ var history = createBrowserHistory();
 history.listen(() => fetch(store, location));
 
 ReactDOM.render(<Provider store={store}>
-    <Router history={history}>
-        <Route path="/" component={MyAppointments}/>
-        <Route path="/clinic_administration/" component={MyAppointments}/>
-        <Route path="/clinic_administration/doctors" component={MyDoctors}/>
-        <Route path="/clinic_administration/info" component={MyInfo}/>
-        <Route path="/clinic_administration/appointments" component={MyAppointments}/>
-    </Router>
-</Provider >, document.getElementById("react_target"));
+      <Router history={history}>
+          <Route path="/" component={MyAppointments}/>
+          <Route path="/clinic_administration/" component={MyAppointments}/>
+          <Route path="/clinic_administration/doctors" component={MyDoctors}/>
+          <Route path="/clinic_administration/info" component={MyInfo}/>
+          <Route path="/clinic_administration/appointments" component={MyAppointments}/>
+      </Router>
+    </Provider>, document.getElementById("react_target"));

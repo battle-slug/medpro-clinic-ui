@@ -1,0 +1,14 @@
+@charset "UTF-8";
+
+@import "utils/flexbox";
+@import "utils/sass-flexbox";
+// Reset browsers settings
+@import "utils/reset";
+// Variables
+@import "utils/variables";
+// Mixins and often used formulas
+@import "utils/mixins";
+// Common styles
+@import "utils/common";
+// Downloading screen
+@import "components/shadow-layer";
