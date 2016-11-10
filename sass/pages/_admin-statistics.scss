@@ -1,16 +1,34 @@
 @charset "UTF-8";
 // Statistics in admin area
 .stats {
-	@include display-flex;
-	@include justify-content(space-between);
-	padding: 20px 0;
-	padding-right: 20px;
-	line-height: 1; //Otherwise browser makes huge line-height
-	@extend .brd-bottom;
-	&:last-of-type {
-		box-shadow: none;
+	&__item {
+		@include display-flex;
+		@include justify-content(space-between);
+		padding: 20px 0;
+		padding-right: 20px;
+		line-height: 1; //Otherwise browser makes huge line-height
+		@extend .brd-bottom;
+		&:last-of-type {
+			box-shadow: none;
+		}
+		// Styles for graph block
+		&--graph {
+			display: block;
+			.stats {
+				&__title {
+					margin-bottom: 10px;
+				}
+				&-rating {
+					@include display-flex;
+					align-items: baseline;
+				}
+				&__current-month {
+					flex-grow: 1;
+				}
+			}
+		}
 	}
-	&-block {
+	&__block {
 		&-name {
 			margin-left: 60px; //Based on maket
 			line-height: 1.2;
@@ -72,22 +90,6 @@
 		&__reviews-number {
 			@include font-color($font-medium, 26px, $light-grey);
 			bottom: 60px;
-		}
-	}
-	// Styles for graph block
-	&-graph {
-		display: block;
-		.stats {
-			&__title {
-				margin-bottom: 10px;
-			}
-			&-rating {
-				@include display-flex;
-				align-items: baseline;
-			}
-			&__current-month {
-				flex-grow: 1;
-			}
 		}
 	}
 }
