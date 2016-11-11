@@ -611,42 +611,41 @@ console.log("markAppointmentOccured");
         //console.log("This props fields: ", this.props);
         //console.log('current state', this.state);
         return (
-                <form className="appointment-form">
+                <form className="form form--appointments-page">
                     <a className="cancel" onClick={this.props.handleAddClick}>
                         <i className="fa fa-plus" aria-hidden="true"></i>
                         <span>{this.props.data.id === this.props.editAppointmentFlag ?
                             'Discard changes and hide the form' : 'Hide novo marcação'}</span>
                     </a>
                     <fieldset>
-                        <legend className="appointment-form__title header-form">
-                            <span>Identificação</span>&nbsp;<span
-                            className="header-form--lower">pessoal e contactos</span>
+                        <legend className="form__header">
+                            <span>Identificação&nbsp;<span className="header-form--lower">pessoal e contactos</span></span>
                         </legend>
-                        <div className="appointment-form-container">
-                            <div className="appointment-form-block appointment-form-block-left">
+                        <div className="form__container">
+                            <div className="form__block form__block--left">
 
                                 <div
-                                    className={this.state.wrongFields['patient.name']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields['patient.name']?'form__item invalid-input':'form__item'}>
                                     <label htmlFor="1">Nome completo<sup>*</sup></label>
                                     <input type="text" id="1" value={this.props.data.patient.name}
                                            onChange={this.addFieldToComponentState.bind(null, 'patient.name', 'notNull')}/>
                                 </div>
 
                                 <div
-                                    className={this.state.wrongFields['patient.address']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields['patient.address']?'form__item invalid-input':'form__item'}>
                                     <label htmlFor="2">Morada<sup>*</sup></label>
                                     <input type="text" id="2"
                                            value={this.props.data.patient.address}
                                            onChange={this.addFieldToComponentState.bind(null, 'patient.address', 'notNull')}/>
                                 </div>
                                 <div
-                                    className={this.state.wrongFields['patient.nif']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields['patient.nif']?'form__item invalid-input':'form__item'}>
                                     <label htmlFor="31">NIF<sup>*</sup></label>
                                     <input type="text" id="31" value={this.props.data.patient.nif}
                                            onChange={this.addFieldToComponentState.bind(null, 'patient.nif', 'nif')}/>
                                 </div>
                                 <div
-                                    className={this.state.wrongFields['patient.insuranceNumber']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields['patient.insuranceNumber']?'form__item invalid-input':'form__item'}>
                                     <label htmlFor="3">Numero utente
                                         <br/>de saúde<sup>*</sup></label>
                                     <input type="text" id="3"
@@ -655,9 +654,9 @@ console.log("markAppointmentOccured");
                                 </div>
                             </div>
 
-                            <div className="appointment-form-block appointment-form-block-right">
+                            <div className="form__block form__block--right">
                                 <div
-                                    className={this.state.wrongFields['patient.birthDate']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields['patient.birthDate']?'form__item invalid-input':'form__item'}>
                                     <label htmlFor="4">Data nascimento<sup>*</sup></label>
 
                                     <input type="text" id="4"
@@ -666,13 +665,13 @@ console.log("markAppointmentOccured");
                                 </div>
 
                                 <div
-                                    className={this.state.wrongFields['patient.phone']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields['patient.phone']?'form__item invalid-input':'form__item'}>
                                     <label htmlFor="5">Contacto telefónico<sup>*</sup></label>
                                     <input type="text" id="5" value={this.props.data.patient.phone}
                                            onChange={this.addFieldToComponentState.bind(null, 'patient.phone', 'phone')}/>
                                 </div>
                                 <div
-                                    className={this.state.wrongFields['patient.email']?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields['patient.email']?'form__item invalid-input':'form__item'}>
                                     <label htmlFor="6">Email<sup>*</sup></label>
                                     <input type="text" id="6" value={this.props.data.patient.email}
                                            onChange={this.addFieldToComponentState.bind(null, 'patient.email', 'email')}/>
@@ -682,13 +681,14 @@ console.log("markAppointmentOccured");
                     </fieldset>
 
                     <fieldset>
-                        <legend className="appointment-form__title header-form">
-                            <span>Pedido de marcação</span>&nbsp;<span
-                            className="header-form--lower">(consulta, exame)</span></legend>
-                        <div className="appointment-form-container">
-                            <div className="appointment-form-block appointment-form-block-left">
-                                <div className="form-options form-options-radio form-options--appointments">
-                                    <div className="appointment-form__item">
+                        <legend className="form__header">
+                            <span>Pedido de marcação&nbsp;<span
+                            className="header-form--lower">(consulta, exame)</span></span>
+                        </legend>
+                        <div className="form__container">
+                            <div className="form__block form__block--left">
+                                <div className="form__options form__options--radio">
+                                    <div className="form__item">
                                         <input type="radio" id={'radio4'+this.props.data.id+'n1'}
                                                name="appointment-form-radio"
                                                checked={this.props.data.firstConsultation}
@@ -697,7 +697,7 @@ console.log("markAppointmentOccured");
                                             consulta</label>
                                     </div>
 
-                                    <div className="appointment-form__item">
+                                    <div className="form__item">
                                         <input type="radio" id={'radio5'+this.props.data.id+'n2'}
                                                name="appointment-form-radio"
                                                checked={!this.props.data.firstConsultation}
@@ -707,7 +707,7 @@ console.log("markAppointmentOccured");
                                     </div>
                                 </div>
                                 <div
-                                    className={this.state.wrongFields.doctorProfileId?'appointment-form__item invalid-input':'appointment-form__item'}>
+                                    className={this.state.wrongFields.doctorProfileId?'form__item invalid-input':'form__item'}>
                                     <label>Nome do médico<sup>*</sup></label>
 
                                     <Select ref="stateSelect"
@@ -720,13 +720,13 @@ console.log("markAppointmentOccured");
                                             placeholder="Nome do médico"/>
                                 </div>
 
-                                <div className="appointment-form__item">
+                                <div className="form__item">
                                     <label htmlFor="7">Obcervações</label>
                                 <textarea id="7" value={this.props.data.comments}
                                           onChange={this.addFieldToComponentState.bind(null, 'comments', 'notNull')}></textarea>
                                 </div>
 
-                                <div className="appointment-form__item">
+                                <div className="form__item">
                                     <label>Seguro subsistema<sup>*</sup></label>
 
                                     <Select ref="stateSelect"
@@ -739,7 +739,7 @@ console.log("markAppointmentOccured");
                                             placeholder="Seguro subsistema"/>
                                 </div>
 
-                                <div className="appointment-form__item">
+                                <div className="form__item">
                                     <label htmlFor="9">Numero de cartão<sup>*</sup></label>
                                     <input type="text" id="9"/>
                                 </div>
@@ -748,11 +748,11 @@ console.log("markAppointmentOccured");
                                     Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent. There is no way to cancel this operation.
                                 </span>
 
-                                <div className="appointment-form__item">
+                                <div className="form__item">
                                     <label>Cliente chegou</label>
 
-                                    <div className="form-options form-options-radio form-options--appointments">
-                                        <div className="appointment-form__item">
+                                    <div className="form__options form__options--radio">
+                                        <div className="form__item">
                                             <input type="radio"
                                                    id={'radio41'+this.props.data.id+'n1'}
                                                    name="appointment-form-checkbox"
@@ -761,7 +761,7 @@ console.log("markAppointmentOccured");
                                             <label
                                                 htmlFor={'radio41'+this.props.data.id+'n1'}>Sim</label>
                                         </div>
-                                        <div className="appointment-form__item">
+                                        <div className="form__item">
                                             <input type="radio"
                                                    id={'radio41'+this.props.data.id+'n2'}
                                                    name="appointment-form-checkbox"
@@ -780,7 +780,7 @@ console.log("markAppointmentOccured");
                                     consulta</a>
                             </div>
 
-                            <div className="appointment-form-block appointment-form-block-right">
+                            <div className="form__block form__block--right">
                                 <Calendar selectDate={this.selectDate}
                                           nextMonth={this.nextMonth}
                                           previousMonth={this.previousMonth}

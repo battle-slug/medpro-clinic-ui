@@ -10,7 +10,7 @@
     Display
  */
 /* line 13, ../sass/utils/_sass-flexbox.scss */
-#header, #header .wrapper, .main-header .select-search, #search #search-container, #search #search-container .buttons, .alert, .alert-info-block, .form-options, .form__title, .form__header, .form__item, .score-points, .shadow-layer, .doctor, .doctor-title, .doctor__name, .doctor--user-rating .doctor__block, #footer-container, #footer-container > div {
+#header, #header .wrapper, .main-header .select-search, #search #search-container, #search #search-container .buttons, .alert, .alert-info-block, .form__options, .form__title, .form__header, .form__item, .form--appointments-page .form__container, .score-points, .shadow-layer, .doctor, .doctor-title, .doctor__name, .doctor--user-rating .doctor__block, #footer-container, #footer-container > div {
   display: -webkit-box;
   display: -moz-box;
   display: -webkit-flexbox;
@@ -97,7 +97,7 @@
 }
 
 /* line 211, ../sass/utils/_sass-flexbox.scss */
-#header .wrapper, .main-header .select-search, .form__header, .score-points, .doctor-title, .doctor__name, .doctor--user-rating, .doctor--user-rating .doctor__block {
+#header .wrapper, .main-header .select-search, .form__header, .form--appointments-page .form__container, .form--appointments-page .form__item, .score-points, .doctor-title, .doctor__name, .doctor--user-rating, .doctor--user-rating .doctor__block {
   -webkit-box-pack: justify;
   -moz-box-pack: justify;
   -webkit-flex-pack: justify;
@@ -1546,17 +1546,17 @@ img.photo_small {
   background: #D1ECEE;
 }
 /* line 11, ../sass/components/_form.scss */
-.form-options-radio {
+.form__options--radio {
   width: 315px;
 }
 /* line 13, ../sass/components/_form.scss */
-.form-options-radio .form__item {
+.form__options--radio .form__item {
   flex-grow: 1;
   margin-bottom: 0;
   transition: all 0.5s ease;
 }
 /* line 20, ../sass/components/_form.scss */
-.form-options--appointments {
+.form__options--appointments {
   margin-left: auto;
   margin-bottom: 10px;
 }
@@ -1700,6 +1700,41 @@ img.photo_small {
 /* line 163, ../sass/components/_form.scss */
 .form--user-rating {
   box-shadow: none;
+}
+/* line 174, ../sass/components/_form.scss */
+.form--appointments-page .form__block--left {
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  margin-right: 4%;
+}
+/* line 178, ../sass/components/_form.scss */
+.form--appointments-page .form__block--right {
+  width: 360px;
+}
+/* line 180, ../sass/components/_form.scss */
+.form--appointments-page .form__block--right input[type="text"] {
+  max-width: 205px;
+}
+/* line 185, ../sass/components/_form.scss */
+.form--appointments-page .form__block .calendar {
+  margin-left: auto;
+}
+/* line 188, ../sass/components/_form.scss */
+.form--appointments-page .form__block .calendar-times__time .status {
+  cursor: pointer;
+}
+/* line 195, ../sass/components/_form.scss */
+.form--appointments-page .form__item textarea {
+  max-width: 315px;
+  min-height: 125px;
+}
+/* line 200, ../sass/components/_form.scss */
+.form--appointments-page .form__options {
+  margin-left: auto;
+  margin-bottom: 10px;
 }
 
 /* line 4, ../sass/components/_score-points.scss */

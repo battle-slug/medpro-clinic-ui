@@ -6,9 +6,9 @@
 	padding: 10px 0;
 	background: $cyan; //Just in case
 	@extend .brd-top;
-	&-options {
+	&__options {
     @include display-flex;
-    &-radio {
+    &--radio {
       width: $common-form-input-width;
       .form__item {
         flex-grow: 1;
@@ -162,5 +162,45 @@
 	// For the user-rating page
 	&--user-rating {
 		box-shadow: none; //Reset styles
+	}
+	// For the appointments-page
+	&--appointments-page {
+		.form {
+			&__container {
+				@include display-flex;
+				@include justify-content(space-between);
+			}
+			&__block {
+				&--left {
+					@include flex-grow(1);
+		      margin-right: 4%; //Experiment
+				}
+				&--right {
+					width: $calendar-width;
+		      input[type="text"] {
+		        max-width: 205px;
+		      }
+				}
+				// Align the calendar on the right side
+		    .calendar {
+		      margin-left: auto;
+		      // Clickable time
+		      &-times__time .status {
+		        cursor: pointer;
+		      }
+		    }
+			}
+			&__item {
+				@include justify-content(space-between);
+				textarea {
+		      max-width: $common-form-input-width;
+		      min-height: 125px;
+		    }
+			}
+			&__options {
+				margin-left: auto;
+				margin-bottom: 10px;
+			}
+		}
 	}
 }
