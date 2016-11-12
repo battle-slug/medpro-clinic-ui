@@ -16,11 +16,6 @@
 				@include smooth-hover(all);
       }
     }
-    // For the appoinments page
-    &--appointments {
-      margin-left: auto;
-			margin-bottom: 10px;
-    }
 	}
 	&__title {
 		@include display-flex;
@@ -136,8 +131,43 @@
 			color: $grey;
 		}
 	}
+	// For the pages without inputs and other form's stuff
+	&__value {
+		@include font-color($font-light, $font-16, $dark-grey-text);
+	}
 	&__btn {
 		margin: 0 auto;
+	}
+	// For the doctors-page
+	&--doctors-page {
+		.form {
+			&__item {
+				label {
+					&.or {
+						text-transform: uppercase;
+						color: $green;
+					}
+				}
+				&--name {
+					.rating {
+						margin-left: auto;
+					}
+				}
+				&--image {
+					@include align-items(center);
+					img {
+						margin-right: 20px;
+						border-radius: 50%;
+					}
+				}
+			}
+			&__options {
+				@include justify-content(space-between);
+			}
+		}
+		.calendar {
+			margin: 50px auto 15px;
+		}
 	}
 	// For the promo-page
 	&--promo-page {

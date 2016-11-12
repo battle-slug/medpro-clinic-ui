@@ -222,7 +222,7 @@ var MyDoctorAddNew = React.createClass({
                                    wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}
                                    myDoctors={this.props.myDoctors}
                                    optionsDoctors={this.props.optionsDoctors}>
-                    <div className="doctor-form__item">
+                    <div className="form__item">
                         <label>Find nome or NIF</label>
                         <Select
                             asyncOptions={this.getSearchResults}
@@ -236,10 +236,10 @@ var MyDoctorAddNew = React.createClass({
                             cacheAsyncResults={true}/>
                     </div>
 
-                    <div className="doctor-form__item">
+                    <div className="form__item">
                         <label>OR</label>
                     </div>
-                    <div className="doctor-form__item">
+                    <div className="form__item">
                         <label
                             style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.firstName.length>0?{}:redText}
                             >enter
@@ -247,7 +247,7 @@ var MyDoctorAddNew = React.createClass({
                         <input type="text" value={this.props.newDoctor.firstName}
                                onChange={this.addFieldToNewDoctor.bind(this, 'firstName')}/>
                     </div>
-                    <div className="doctor-form__item">
+                    <div className="form__item">
                         <label
                             style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.lastName.length>0?{}:redText}>enter
                             new last name</label>
@@ -256,7 +256,7 @@ var MyDoctorAddNew = React.createClass({
                                onChange={this.addFieldToNewDoctor.bind(this, 'lastName')}/>
                     </div>
 
-                    <div className="doctor-form__item">
+                    <div className="form__item">
                         <label
                             style={this.props.newDoctor.doctor_id > -1?{}:this.props.newDoctor.nif.length>0?{}:redText}>enter
                             new NIF</label>

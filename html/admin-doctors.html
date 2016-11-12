@@ -199,11 +199,11 @@
 					<span>Adicionar novo médico</span>
 				</a>
 
-				<form class="doctor-form">
+				<form class="form form--doctors-page">
 					<!-- Semantic block with legend -->
 					<fieldset>
-						<legend class="doctor-form__title header-form">Doctor information</legend>
-						<div class="doctor-form__item">
+						<legend class="form__header">Doctor information</legend>
+						<div class="form__item">
 							<label>Escolher nome</label>
 							<!-- Селект -->
 							<div class="Select Select--single is-focused is-open is-searchable">
@@ -218,7 +218,7 @@
 							</div>
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label>Escolher NIF</label>
 							<div class="Select Select--single is-focused is-open is-searchable">
 								<div class="Select-control">
@@ -237,26 +237,26 @@
 							</div>
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label class="or">ou</label>
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="111">Escreve o nome</label>
 							<input type="text" id="111" placeholder="Do something">
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="121">Escreve o apelido</label>
 							<input type="text" id="121" placeholder="Do something">
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="131">Escreve o NIF</label>
 							<input type="text" id="131" placeholder="Do something">
 						</div>
 
-						<div class="doctor-form__item doctor-form__image">
+						<div class="form__item form__item--image">
 							<label>Imagem</label>
 							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
 							<div class="upload-image">
@@ -268,22 +268,22 @@
 						</div>
 
 						<!-- Checkbox in form -->
-						<div class="doctor-form-options">
-							<div class="doctor-form__item">
+						<div class="form__options">
+							<div class="form__item">
 								<input type="checkbox" id="check1" name="doctor-form-checkbox">
 								<label for="check1">Atendimento ao domicilio</label>
 							</div>
-							<div class="doctor-form__item">
+							<div class="form__item">
 								<input type="checkbox" id="check2" name="doctor-form-checkbox">
 								<label for="check2">Medico para as crianças</label>
 							</div>
-							<div class="doctor-form__item">
+							<div class="form__item">
 								<input type="checkbox" id="check3" name="doctor-form-checkbox">
 								<label for="check3">Mostrar na perquisa</label>
 							</div>
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label>Especialidade</label>
 							<!-- Селект -->
 							<div class="Select Select--single is-focused is-open is-searchable">
@@ -331,23 +331,23 @@
 							</div>
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="3">Informação</label>
 							<textarea id="3" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
 								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="4">Esperiência</label>
 							<input type="text" id="4" placeholder="Do something">
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="5">Servicos</label>
 							<input type="text" id="5" placeholder="Do something">
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label>Formação</label>
 							<!-- Select -->
 							<div class="Select Select--single is-searchable">
@@ -364,12 +364,12 @@
 							</div>
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="6">Cursos</label>
 							<input type="text" id="6" placeholder="Do something">
 						</div>
 
-						<div class="doctor-form__item">
+						<div class="form__item">
 							<label for="7">Preço</label>
 							<input type="text" id="7" placeholder="Do something">
 						</div>
@@ -1117,258 +1117,259 @@
 					</button>
 				</form>
 
-				<!-- Doctor block -->
-				<article class="doctor">
-					<div class="doctor__image">
-						<img src="../images/person/photo1.png" alt="Doctor's name" width="90" height="90">
-					</div>
-					<div class="doctor-block">
-						<div class="doctor-title">
-							<h2 class="doctor__name">
-								<span>Tiago Pereira</span>
-							</h2>
-							<!-- Rating -->
-							<div class="rating">
-								<div class="rating-block">
-									<span class="rating__name">Rating</span>
-									<span class="rating__value">10</span>
-									<span class="rating__overall">/10</span>
-								</div>
-								<div class="rating-block">
-									<span class="rating__name">Avaliações</span>
-									<span class="rating__value">8</span>
-								</div>
-							</div>
+				<ul>
+					<!-- Doctor block -->
+					<li class="doctor">
+						<div class="doctor__image">
+							<img src="../images/person/photo1.png" alt="Doctor's name" width="90" height="90">
 						</div>
-						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
-						<div class="doctor__experience">esperiência 33 anos</div>
-						<div class="doctor__price">Preço:<span>49 €</span></div>
-						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
-					</div>
-				</article>
-
-				<form class="doctor-form">
-					<!-- Cancel and close form -->
-					<a class="cancel">
-						<i class="fa fa-close" aria-hidden="true"></i>
-						<span>Fechar forma e acabar mudanças</span>
-					</a>
-
-					<!-- Semantic block with legend -->
-					<fieldset>
-						<legend class="doctor-form__title header-form">
-							<span>Doctor information</span>
-							<a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a>
-						</legend>
-						<!-- Name in doctor block -->
-						<div class="doctor-form__item doctor-form__name">
-							<label>Nome do médico</label>
-							<span class="doctor-form__value">Tiago Pereira</span>
-							<!-- <a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a> -->
-							<div class="rating">
-								<div class="rating-block">
-									<span class="rating__name">Rating</span>
-									<span class="rating__value">9</span>
-									<span class="rating__overall">/10</span>
-								</div>
-								<div class="rating-block">
-									<span class="rating__name">Avaliações</span>
-									<span class="rating__value">12</span>
-								</div>
-							</div>
-						</div>
-
-						<div class="doctor-form__item doctor-form__image">
-							<label>Imagem</label>
-							<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
-							<div class="upload-image">
-								<input type="file" id="13">
-								<label for="13"><i class="fa fa-pencil" aria-hidden="true"></i>Escolher imagem</label>
-								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
-							</div>
-						</div>
-
-						<!-- Checkboxes in form -->
-						<div class="doctor-form-options">
-							<div class="doctor-form__item">
-								<input type="checkbox" id="check4" name="doctor-form-checkbox">
-								<label for="check4">Atendimento ao domicilio</label>
-							</div>
-							<div class="doctor-form__item">
-								<input type="checkbox" id="check5" name="doctor-form-checkbox">
-								<label for="check5">Medico para as crianças</label>
-							</div>
-							<div class="doctor-form__item">
-								<input type="checkbox" id="check6" name="doctor-form-checkbox">
-								<label for="check6">Mostrar na perquisa</label>
-							</div>
-						</div>
-
-						<div class="doctor-form__item">
-							<label>Especialidade</label>
-							<!-- Select -->
-							<div class="Select Select--single is-searchable">
-								<div class="Select-control">
-									<div class="Select-placeholder">Select...</div>
-									<div class="Select-input" style="display: inline-block;">
-										<input style="width: 5px; box-sizing: content-box;">
-										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+						<div class="doctor-block">
+							<div class="doctor-title">
+								<h2 class="doctor__name">
+									<span>Tiago Pereira</span>
+								</h2>
+								<!-- Rating -->
+								<div class="rating">
+									<div class="rating-block">
+										<span class="rating__name">Rating</span>
+										<span class="rating__value">10</span>
+										<span class="rating__overall">/10</span>
 									</div>
-									<span class="Select-arrow-zone">
-											<span class="Select-arrow"></span>
-									</span>
-								</div>
-							</div>
-							<!-- Chosen specialities -->
-							<div class="chosen-specs">
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-								<div class="chosen-specs__item">
-									<span>Especialidade</span><span class="Select-clear-zone"></span>
-								</div>
-							</div>
-						</div>
-
-						<div class="doctor-form__item">
-							<label for="8">Informação</label>
-							<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
-						</div>
-
-						<div class="doctor-form__item">
-							<label for="9">Esperiência</label>
-							<input type="text" id="9" placeholder="Do something">
-						</div>
-
-						<div class="doctor-form__item">
-							<label for="10">Servicos</label>
-							<input type="text" id="10" placeholder="Do something">
-						</div>
-
-						<div class="doctor-form__item">
-							<label>Formação</label>
-							<!-- Select -->
-							<div class="Select Select--single is-searchable">
-								<div class="Select-control">
-									<div class="Select-placeholder">Select...</div>
-									<div class="Select-input" style="display: inline-block;">
-										<input style="width: 5px; box-sizing: content-box;">
-										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+									<div class="rating-block">
+										<span class="rating__name">Avaliações</span>
+										<span class="rating__value">8</span>
 									</div>
-									<span class="Select-arrow-zone">
-											<span class="Select-arrow"></span>
-									</span>
 								</div>
 							</div>
+							<div class="doctor__specs">urologia, cirurgia, andrologia</div>
+							<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
+							<div class="doctor__experience">esperiência 33 anos</div>
+							<div class="doctor__price">Preço:<span>49 €</span></div>
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
 						</div>
 
-						<div class="doctor-form__item">
-							<label for="11">Cursos</label>
-							<input type="text" id="11" placeholder="Do something">
-						</div>
+					</li>
+					<li>
+						<form class="form form--doctors-page">
+							<!-- Cancel and close form -->
+							<a class="cancel">
+								<i class="fa fa-close" aria-hidden="true"></i>
+								<span>Fechar forma e acabar mudanças</span>
+							</a>
 
-						<div class="doctor-form__item">
-							<label for="12">Preço</label>
-							<input type="text" id="12" placeholder="Do something">
-						</div>
-					</fieldset>
-
-					<button class="btn form__btn">
-						<span>Guardar</span>
-					</button>
-				</form>
-
-				<!-- Doctor block -->
-				<article class="doctor">
-					<div class="doctor__image">
-						<img src="../images/person/photo1.png" alt="Doctor's name" width="90" height="90">
-					</div>
-					<div class="doctor-block">
-						<div class="doctor-title">
-							<h2 class="doctor__name">
-								<span>Tiago Pereira</span>
-							</h2>
-							<!-- Rating -->
-							<div class="rating">
-								<div class="rating-block">
-									<span class="rating__name">Rating</span>
-									<span class="rating__value">10</span>
-									<span class="rating__overall">/10</span>
+							<!-- Semantic block with legend -->
+							<fieldset>
+								<legend class="form__header">
+									<span>Doctor information</span>
+									<a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a>
+								</legend>
+								<!-- Name in doctor block -->
+								<div class="form__item form__item--name">
+									<label>Nome do médico</label>
+									<span class="form__value">Tiago Pereira</span>
+									<!-- <a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Tirar médico</a> -->
+									<div class="rating">
+										<div class="rating-block">
+											<span class="rating__name">Rating</span>
+											<span class="rating__value">9</span>
+											<span class="rating__overall">/10</span>
+										</div>
+										<div class="rating-block">
+											<span class="rating__name">Avaliações</span>
+											<span class="rating__value">12</span>
+										</div>
+									</div>
 								</div>
-								<div class="rating-block">
-									<span class="rating__name">Avaliações</span>
-									<span class="rating__value">8</span>
+
+								<div class="form__item form__item--image">
+									<label>Imagem</label>
+									<img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
+									<div class="upload-image">
+										<input type="file" id="13">
+										<label for="13"><i class="fa fa-pencil" aria-hidden="true"></i>Escolher imagem</label>
+										<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
+									</div>
+								</div>
+
+								<!-- Checkboxes in form -->
+								<div class="form__options">
+									<div class="form__item">
+										<input type="checkbox" id="check4" name="doctor-form-checkbox">
+										<label for="check4">Atendimento ao domicilio</label>
+									</div>
+									<div class="form__item">
+										<input type="checkbox" id="check5" name="doctor-form-checkbox">
+										<label for="check5">Medico para as crianças</label>
+									</div>
+									<div class="form__item">
+										<input type="checkbox" id="check6" name="doctor-form-checkbox">
+										<label for="check6">Mostrar na perquisa</label>
+									</div>
+								</div>
+
+								<div class="form__item">
+									<label>Especialidade</label>
+									<!-- Select -->
+									<div class="Select Select--single is-searchable">
+										<div class="Select-control">
+											<div class="Select-placeholder">Select...</div>
+											<div class="Select-input" style="display: inline-block;">
+												<input style="width: 5px; box-sizing: content-box;">
+												<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+											</div>
+											<span class="Select-arrow-zone">
+													<span class="Select-arrow"></span>
+											</span>
+										</div>
+									</div>
+									<!-- Chosen specialities -->
+									<div class="chosen-specs">
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+										<div class="chosen-specs__item">
+											<span>Especialidade</span><span class="Select-clear-zone"></span>
+										</div>
+									</div>
+								</div>
+
+								<div class="form__item">
+									<label for="8">Informação</label>
+									<textarea id="8" placeholder="">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+										e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
+								</div>
+
+								<div class="form__item">
+									<label for="9">Esperiência</label>
+									<input type="text" id="9" placeholder="Do something">
+								</div>
+
+								<div class="form__item">
+									<label for="10">Servicos</label>
+									<input type="text" id="10" placeholder="Do something">
+								</div>
+
+								<div class="form__item">
+									<label>Formação</label>
+									<!-- Select -->
+									<div class="Select Select--single is-searchable">
+										<div class="Select-control">
+											<div class="Select-placeholder">Select...</div>
+											<div class="Select-input" style="display: inline-block;">
+												<input style="width: 5px; box-sizing: content-box;">
+												<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+											</div>
+											<span class="Select-arrow-zone">
+													<span class="Select-arrow"></span>
+											</span>
+										</div>
+									</div>
+								</div>
+
+								<div class="form__item">
+									<label for="11">Cursos</label>
+									<input type="text" id="11" placeholder="Do something">
+								</div>
+
+								<div class="form__item">
+									<label for="12">Preço</label>
+									<input type="text" id="12" placeholder="Do something">
+								</div>
+							</fieldset>
+
+							<button class="btn form__btn">
+								<span>Guardar</span>
+							</button>
+						</form>
+					</li>
+					<!-- Doctor block -->
+					<li class="doctor">
+						<div class="doctor__image">
+							<img src="../images/person/photo1.png" alt="Doctor's name" width="90" height="90">
+						</div>
+						<div class="doctor-block">
+							<div class="doctor-title">
+								<h2 class="doctor__name">
+									<span>Tiago Pereira</span>
+								</h2>
+								<!-- Rating -->
+								<div class="rating">
+									<div class="rating-block">
+										<span class="rating__name">Rating</span>
+										<span class="rating__value">10</span>
+										<span class="rating__overall">/10</span>
+									</div>
+									<div class="rating-block">
+										<span class="rating__name">Avaliações</span>
+										<span class="rating__value">8</span>
+									</div>
 								</div>
 							</div>
+							<div class="doctor__specs">urologia, cirurgia, andrologia</div>
+							<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
+							<div class="doctor__experience">esperiência 33 anos</div>
+							<div class="doctor__price">Preço:<span>49 €</span></div>
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
 						</div>
-						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
-						<div class="doctor__experience">esperiência 33 anos</div>
-						<div class="doctor__price">Preço:<span>49 €</span></div>
-						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
-					</div>
-				</article>
-
-				<!-- Doctor block -->
-				<article class="doctor">
-					<div class="doctor__image">
-						<img src="../images/person/photo1.png" alt="Doctor's name" width="90" height="90">
-					</div>
-					<div class="doctor-block">
-						<div class="doctor-title">
-							<h2 class="doctor__name">
-								<span>Tiago Pereira</span>
-							</h2>
-							<!-- Rating -->
-							<div class="rating">
-								<div class="rating-block">
-									<span class="rating__name">Rating</span>
-									<span class="rating__value">10</span>
-									<span class="rating__overall">/10</span>
-								</div>
-								<div class="rating-block">
-									<span class="rating__name">Avaliações</span>
-									<span class="rating__value">8</span>
+					</li>
+					<!-- Doctor block -->
+					<li class="doctor">
+						<div class="doctor__image">
+							<img src="../images/person/photo1.png" alt="Doctor's name" width="90" height="90">
+						</div>
+						<div class="doctor-block">
+							<div class="doctor-title">
+								<h2 class="doctor__name">
+									<span>Tiago Pereira</span>
+								</h2>
+								<!-- Rating -->
+								<div class="rating">
+									<div class="rating-block">
+										<span class="rating__name">Rating</span>
+										<span class="rating__value">10</span>
+										<span class="rating__overall">/10</span>
+									</div>
+									<div class="rating-block">
+										<span class="rating__name">Avaliações</span>
+										<span class="rating__value">8</span>
+									</div>
 								</div>
 							</div>
+							<div class="doctor__specs">urologia, cirurgia, andrologia</div>
+							<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
+								e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
+							<div class="doctor__experience">esperiência 33 anos</div>
+							<div class="doctor__price">Preço:<span>49 €</span></div>
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
 						</div>
-						<div class="doctor__specs">urologia, cirurgia, andrologia</div>
-						<p class="doctor__describe">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária,
-							e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</p>
-						<div class="doctor__experience">esperiência 33 anos</div>
-						<div class="doctor__price">Preço:<span>49 €</span></div>
-						<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Editar</a>
-					</div>
-				</article>
-
+					</li>
+				</ul>
 			</section>
 		</section>
 	</div>

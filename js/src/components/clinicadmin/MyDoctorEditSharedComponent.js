@@ -318,17 +318,25 @@ var MyDoctorEditSharedComponent = React.createClass({
 
     render: function () {
         return (
-            <form className="doctor-form">
+            <form className="form form--doctors-page">
+                <a className="cancel">
+                    <i className="fa fa-close" aria-hidden="true"></i>
+                    <span onClick={this.props.handleShowClick}>{this.props.hideFormSign}</span>
+                </a>
                 <fieldset>
-                    <a className="cancel">
-                        <i className="fa fa-pencil" aria-hidden="true"></i>
-                        <span onClick={this.props.handleShowClick}>{this.props.hideFormSign}</span>
-                    </a>
-                    <legend className="doctor-form__title header-form">Doctor information</legend>
+                    <legend className="form__header">
+                      <span>Doctor information</span>
+                      <a className="edit edit--cancel"
+                         onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}><i
+                          className="fa fa-trash"
+                          aria-hidden="true"></i>Tirar
+                          médico
+                      </a>
+                    </legend>
 
                     {this.props.children}
 
-                    <div className="doctor-form__item doctor-form__image">
+                    <div className="form__item form__item--image">
                         <label>Imagem</label>
                         <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem"
                              width="70"
@@ -344,9 +352,9 @@ var MyDoctorEditSharedComponent = React.createClass({
                         </div>
                     </div>
 
-                    <div className="doctor-form-options">
+                    <div className="form__options">
 
-                        <div className="doctor-form__item doctor-form-options__item">
+                        <div className="form__item">
                             <input type="checkbox" id={"check1"+this.props.data.doctorprofile_id}
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.home}
@@ -356,7 +364,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                                 domicilio</label>
                         </div>
 
-                        <div className="doctor-form__item doctor-form-options__item">
+                        <div className="form__item">
                             <input type="checkbox" id={"check22"+this.props.data.doctorprofile_id}
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.kids}
@@ -366,7 +374,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                         </div>
 
 
-                        <div className="doctor-form__item doctor-form-options__item">
+                        <div className="form__item">
                             <input type="checkbox" id={"check3"+this.props.data.doctorprofile_id}
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.stateName ==='ACTIVE'}
@@ -378,7 +386,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                     </div>
 
                     <div
-                        className={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        className={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?"form__item invalid-input":"form__item"}>
                         <label>Especialidade</label>
                         <Select ref="stateSelect"
                                 value={undefined}
@@ -394,7 +402,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                     </div>
 
                     <div
-                        className={this.props.data.description.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        className={this.props.data.description.length == 0?"form__item invalid-input":"form__item"}>
                         <label htmlFor="3">Informação</label>
                         <textarea id="3"
                                   value={this.props.data.description}
@@ -402,7 +410,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                     </div>
 
                     <div
-                        className={this.props.data.startedWorking.toString().length==0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        className={this.props.data.startedWorking.toString().length==0?"form__item invalid-input":"form__item"}>
                         <label>Esperiência</label>
                         <input type="text"
                                value={this.props.data.startedWorking}
@@ -410,7 +418,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                     </div>
 
                     <div
-                        className={this.props.data.services.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        className={this.props.data.services.length == 0?"form__item invalid-input":"form__item"}>
                         <label>Servicos</label>
                         <input type="text"
                                value={this.props.data.services}
@@ -418,14 +426,14 @@ var MyDoctorEditSharedComponent = React.createClass({
                     </div>
 
                     <div
-                        className={this.props.data.education.length == 0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        className={this.props.data.education.length == 0?"form__item invalid-input":"form__item"}>
                         <label>Formação</label>
                         <input type="text"
                                value={this.props.data.education}
                                onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
                     </div>
 
-                    <div className="doctor-form__item">
+                    <div className="form__item">
                         <label>Cursos</label>
                         <input type="text"
                                value={this.props.data.courses}
@@ -433,7 +441,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                     </div>
 
                     <div
-                        className={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?"doctor-form__item invalid-input":"doctor-form__item"}>
+                        className={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?"form__item invalid-input":"form__item"}>
                         <label>Preço</label>
                         <input type="text"
                                value={this.props.data.price}

@@ -97,7 +97,7 @@
 }
 
 /* line 211, ../sass/utils/_sass-flexbox.scss */
-#header .wrapper, .main-header .select-search, .form__header, .form--appointments-page .form__container, .form--appointments-page .form__item, .score-points, .doctor-title, .doctor__name, .doctor--user-rating, .doctor--user-rating .doctor__block {
+#header .wrapper, .main-header .select-search, .form__header, .form--doctors-page .form__options, .form--appointments-page .form__container, .form--appointments-page .form__item, .score-points, .doctor-title, .doctor__name, .doctor--user-rating, .doctor--user-rating .doctor__block {
   -webkit-box-pack: justify;
   -moz-box-pack: justify;
   -webkit-flex-pack: justify;
@@ -111,7 +111,7 @@
     Align items
  */
 /* line 258, ../sass/utils/_sass-flexbox.scss */
-#header, .alert, .form__header, .shadow-layer, .doctor, .doctor__name, #footer-container > div {
+#header, .alert, .form__header, .form--doctors-page .form__item--image, .shadow-layer, .doctor, .doctor__name, #footer-container > div {
   -webkit-box-align: center;
   -ms-flex-align: center;
   -webkit-align-items: center;
@@ -1556,18 +1556,13 @@ img.photo_small {
   transition: all 0.5s ease;
 }
 /* line 20, ../sass/components/_form.scss */
-.form__options--appointments {
-  margin-left: auto;
-  margin-bottom: 10px;
-}
-/* line 25, ../sass/components/_form.scss */
 .form__title {
   text-transform: uppercase;
   font-weight: 20px;
   font-size: 600;
   color: #2BB673;
 }
-/* line 31, ../sass/components/_form.scss */
+/* line 26, ../sass/components/_form.scss */
 .form__header {
   width: 100%;
   font-weight: 500;
@@ -1576,33 +1571,33 @@ img.photo_small {
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-/* line 39, ../sass/components/_form.scss */
+/* line 34, ../sass/components/_form.scss */
 .form__header--lower {
   text-transform: lowercase;
 }
-/* line 42, ../sass/components/_form.scss */
+/* line 37, ../sass/components/_form.scss */
 .form__header .edit, .form__header .upload-image input[type="file"] + label, .upload-image .form__header input[type="file"] + label {
   text-transform: none;
 }
-/* line 46, ../sass/components/_form.scss */
+/* line 41, ../sass/components/_form.scss */
 .form__item {
   line-height: 33px;
   margin-bottom: 10px;
 }
-/* line 51, ../sass/components/_form.scss */
+/* line 46, ../sass/components/_form.scss */
 .form__item label {
   min-width: 20%;
   font-weight: 500;
   font-size: 16px;
   color: #006737;
 }
-/* line 55, ../sass/components/_form.scss */
+/* line 50, ../sass/components/_form.scss */
 .form__item input[type="text"], .form__item input[type="password"] {
   width: 315px;
   max-height: 33px;
   padding: 0 10px;
 }
-/* line 61, ../sass/components/_form.scss */
+/* line 56, ../sass/components/_form.scss */
 .form__item textarea {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -1612,18 +1607,18 @@ img.photo_small {
   width: 100%;
   min-height: 150px;
 }
-/* line 66, ../sass/components/_form.scss */
+/* line 61, ../sass/components/_form.scss */
 .form__item sup {
   top: -5px;
   color: #EE1D24;
 }
-/* line 73, ../sass/components/_form.scss */
+/* line 68, ../sass/components/_form.scss */
 .form__item input[type="checkbox"] + label {
   position: relative;
   padding-right: 20px;
   cursor: pointer;
 }
-/* line 78, ../sass/components/_form.scss */
+/* line 73, ../sass/components/_form.scss */
 .form__item input[type="checkbox"] + label:before {
   top: 9px;
   right: 0;
@@ -1631,7 +1626,7 @@ img.photo_small {
   height: 15px;
   box-shadow: inset 0 0 0 1px #2BB673;
 }
-/* line 87, ../sass/components/_form.scss */
+/* line 82, ../sass/components/_form.scss */
 .form__item input[type="checkbox"]:checked + label:after {
   top: 13px;
   right: 4px;
@@ -1639,7 +1634,7 @@ img.photo_small {
   height: 7px;
   background: #2BB673;
 }
-/* line 98, ../sass/components/_form.scss */
+/* line 93, ../sass/components/_form.scss */
 .form__item input[type="radio"] + label {
   width: 100%;
   transition: box-shadow 0.5s ease;
@@ -1650,58 +1645,82 @@ img.photo_small {
   text-align: center;
   cursor: pointer;
 }
-/* line 107, ../sass/components/_form.scss */
+/* line 102, ../sass/components/_form.scss */
 .form__item input[type="radio"]:checked + label {
   background: #2BB673;
   color: #FFF;
 }
-/* line 114, ../sass/components/_form.scss */
+/* line 109, ../sass/components/_form.scss */
 .form__item input[type="radio"] + label:before {
   border-radius: 50%;
 }
-/* line 118, ../sass/components/_form.scss */
+/* line 113, ../sass/components/_form.scss */
 .form__item input[type="radio"]:checked + label:after {
   border-radius: 50%;
 }
-/* line 124, ../sass/components/_form.scss */
+/* line 119, ../sass/components/_form.scss */
 .form__item .tip:hover {
   outline: none;
 }
-/* line 126, ../sass/components/_form.scss */
+/* line 121, ../sass/components/_form.scss */
 .form__item .tip:hover i {
   color: #2BB673;
 }
-/* line 129, ../sass/components/_form.scss */
+/* line 124, ../sass/components/_form.scss */
 .form__item .tip:hover .tip__text {
   display: block;
 }
-/* line 134, ../sass/components/_form.scss */
+/* line 129, ../sass/components/_form.scss */
 .form__item--notice {
   line-height: 1.2;
   color: #A6A9AB;
 }
-/* line 139, ../sass/components/_form.scss */
+/* line 135, ../sass/components/_form.scss */
+.form__value {
+  font-weight: 300;
+  font-size: 16px;
+  color: #6D6E71;
+}
+/* line 138, ../sass/components/_form.scss */
 .form__btn {
   margin: 0 auto;
 }
 /* line 146, ../sass/components/_form.scss */
+.form--doctors-page .form__item label.or {
+  text-transform: uppercase;
+  color: #2BB673;
+}
+/* line 152, ../sass/components/_form.scss */
+.form--doctors-page .form__item--name .rating {
+  margin-left: auto;
+}
+/* line 158, ../sass/components/_form.scss */
+.form--doctors-page .form__item--image img {
+  margin-right: 20px;
+  border-radius: 50%;
+}
+/* line 168, ../sass/components/_form.scss */
+.form--doctors-page .calendar {
+  margin: 50px auto 15px;
+}
+/* line 176, ../sass/components/_form.scss */
 .form--promo-page .form__item .rdt input[type="text"] {
   width: 157.5px;
 }
-/* line 152, ../sass/components/_form.scss */
+/* line 182, ../sass/components/_form.scss */
 .form--promo-page .form__item--image img {
   width: 520px;
   height: 150px;
 }
-/* line 156, ../sass/components/_form.scss */
+/* line 186, ../sass/components/_form.scss */
 .form--promo-page .form__item--image .upload-image {
   margin-left: 20%;
 }
-/* line 163, ../sass/components/_form.scss */
+/* line 193, ../sass/components/_form.scss */
 .form--user-rating {
   box-shadow: none;
 }
-/* line 174, ../sass/components/_form.scss */
+/* line 204, ../sass/components/_form.scss */
 .form--appointments-page .form__block--left {
   -webkit-flex-grow: 1;
   -webkit-box-flex: 1;
@@ -1710,28 +1729,28 @@ img.photo_small {
   flex-grow: 1;
   margin-right: 4%;
 }
-/* line 178, ../sass/components/_form.scss */
+/* line 208, ../sass/components/_form.scss */
 .form--appointments-page .form__block--right {
   width: 360px;
 }
-/* line 180, ../sass/components/_form.scss */
+/* line 210, ../sass/components/_form.scss */
 .form--appointments-page .form__block--right input[type="text"] {
   max-width: 205px;
 }
-/* line 185, ../sass/components/_form.scss */
+/* line 215, ../sass/components/_form.scss */
 .form--appointments-page .form__block .calendar {
   margin-left: auto;
 }
-/* line 188, ../sass/components/_form.scss */
+/* line 218, ../sass/components/_form.scss */
 .form--appointments-page .form__block .calendar-times__time .status {
   cursor: pointer;
 }
-/* line 195, ../sass/components/_form.scss */
+/* line 225, ../sass/components/_form.scss */
 .form--appointments-page .form__item textarea {
   max-width: 315px;
   min-height: 125px;
 }
-/* line 200, ../sass/components/_form.scss */
+/* line 230, ../sass/components/_form.scss */
 .form--appointments-page .form__options {
   margin-left: auto;
   margin-bottom: 10px;

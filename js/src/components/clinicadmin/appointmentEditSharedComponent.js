@@ -613,7 +613,7 @@ console.log("markAppointmentOccured");
         return (
                 <form className="form form--appointments-page">
                     <a className="cancel" onClick={this.props.handleAddClick}>
-                        <i className="fa fa-plus" aria-hidden="true"></i>
+                        <i className="fa fa-close" aria-hidden="true"></i>
                         <span>{this.props.data.id === this.props.editAppointmentFlag ?
                             'Discard changes and hide the form' : 'Hide novo marcação'}</span>
                     </a>

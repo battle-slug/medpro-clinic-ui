@@ -1,7 +1,7 @@
 @charset "UTF-8";
 // Utilites
 // For flexbox
-@import "utils/flexbox";
+// @import "utils/flexbox";
 @import "utils/sass-flexbox";
 // Reset browsers settings
 @import "utils/reset";
@@ -29,6 +29,8 @@
 @import "components/search-line";
 // Common big green button
 @import "components/btn";
+// Schedule in the form
+@import "components/schedule";
 // Calendar
 @import "components/calendar";
 // Chosen specialities
@@ -47,7 +49,7 @@
 @import "components/admin-list";
 //Promotion block
 @import "components/promotion-block";
-//Promotion block
+//Doctor block
 @import "components/doctor-block";
 // Footer on the user pages
 @import "components/footer";
@@ -55,7 +57,6 @@
 // Pages
 // Admin
 @import "pages/admin-information-clinic";
-@import "pages/admin-doctors";
 @import "pages/admin-statistics";
 @import "pages/admin-reviews";
 // Superuser

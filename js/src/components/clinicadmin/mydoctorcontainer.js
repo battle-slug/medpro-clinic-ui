@@ -14,9 +14,9 @@ var MyDoctor = React.createClass({
 
     render: function () {
         return (
-            <article className="doctor">
+            <li className="doctor">
                 <div className="doctor__image">
-                    <img src={'/resources/pics/' + this.props.data.image + '.png'}
+                    <img src={'/images/person/' + this.props.data.image + '.png'}
                          alt="Doctor's name"
                          title="Doctor's name" width="90"
                          height="90"/>
@@ -53,7 +53,7 @@ var MyDoctor = React.createClass({
                     </a>
 
                 </div>
-            </article>
+            </li>
         );
     }
 });
@@ -199,14 +199,9 @@ var MyDoctorContainer = React.createClass({
                                        wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
 
 
-                        <div className="doctor-form__item doctor-form__name">
-                            <label>{this.props.data.firstName} {this.props.data.lastName}</label>
-                            <a className="edit"
-                               onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}><i
-                                className="fa fa-trash"
-                                aria-hidden="true"></i>Tirar
-                                médico
-                            </a>
+                        <div className="form__item form__item--name">
+                            <label>Nome do médico</label>
+                            <span className="form__value">{this.props.data.firstName} {this.props.data.lastName}</span>
 
                             <div className="rating">
                                 <div className="rating-block">

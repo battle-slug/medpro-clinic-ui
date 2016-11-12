@@ -17,7 +17,7 @@ var MyDoctorsList = React.createClass({
                                        myDoctors={this.props.myDoctors} />);
         }
         return (
-            <div>{doctorNodes}</div>
+            <ul>{doctorNodes}</ul>
         );
     }
 });

@@ -95,7 +95,7 @@ var initialState = {
     }, wrongFieldsInEditDoctor: {},
     myDoctors: {"maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
         vacations: [], "doctor_id": 2, "firstName": "2", "lastName": "Pereira",
-        "startedWorking": 1962, "image": "test", "rating": 0, "services": "adfaf",
+        "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfaf",
         "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
         "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
         "education": "adfadf", "kids": false, "home": false, "price": 100, "doctorprofile_id": 3,
@@ -107,7 +107,7 @@ var initialState = {
         }], "state": "ACTIVE", "regions": null
     }, {
         vacations: [], "doctor_id": 3, "firstName": "3", "lastName": "Pereira",
-        "startedWorking": 1962, "image": "test", "rating": 0, "services": "adfadfa",
+        "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfadfa",
         "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
         "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
         "education": "sfgsfg", "kids": false, "home": true, "price": 132, "doctorprofile_id": 1,
@@ -119,7 +119,7 @@ var initialState = {
         }], "state": "ACTIVE", "regions": null
     }, {
         vacations: [], "doctor_id": 1, "firstName": "1", "lastName": "Pereira",
-        "startedWorking": 1962, "image": "test", "rating": 0, "services": "adfafd",
+        "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfafd",
         "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
         "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
         "education": "adfaf", "kids": false, "home": false, "price": 100, "doctorprofile_id": 4,
