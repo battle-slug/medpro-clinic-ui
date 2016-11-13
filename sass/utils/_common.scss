@@ -144,6 +144,7 @@ body {
 		}
 	}
 }
+
 // Borders
 .brd {
 	box-shadow: inset 0 0 0 1px $green;
@@ -318,6 +319,15 @@ body {
 		box-shadow: inset 0 0 0 1px $red;
 	}
 }
+// Map on the information page in the admin part
+.map {
+	@extend .brd;
+	& > * {
+		width: 100%;
+		height: 265px;
+		border: 0;
+	}
+}
 
 // Upload image link
 .upload-image {
@@ -365,7 +375,7 @@ body {
 		@extend .brd;
 		border-radius: 5px;
 		line-height: 1.5;
-		@include font-color($font-light, $font-13, $dark-grey-text);
+		@include font-color($font-light, $font-14, $dark-grey-text);
 	}
 	// Click shows tip
 	&:focus {
@@ -381,19 +391,15 @@ body {
 
 // Warning text in the forms
 .warning-text {
+	@include display-flex;
+	@include align-items(baseline);
+	border: 1px solid $red;
+	padding: 5px;
 	@include font-color($font-light, $font-14, $dark-grey-text);
+	line-height: 1.5;
 	i {
 		color: $red;
 		margin-right: 5px;
-	}
-}
-// 100% width for some fields
-.full-width {
-	input,
-	textarea {
-		@include flex-grow(1);
-		// To be 100% sure
-		width: 100%;
 	}
 }
 // For headers in blocks and forms
@@ -404,6 +410,16 @@ body {
 	margin-bottom: 10px;
 	&--lower {
 		text-transform: lowercase;
+	}
+}
+.no-image {
+	@include display-flex;
+	@include justify-content(center);
+	@include align-items(center);
+	@extend .mixin-image-forms;
+	@extend .brd;
+	& > * {
+		@include font-color($font-medium, $font-30, $green);
 	}
 }
 // Terms link
@@ -606,7 +622,7 @@ textarea {
 	border: 0;
 	@extend .brd;
 	@include smooth-hover(box-shadow);
-	@include font-color($font-light, $font-13, $dark-grey-text);
+	@include font-color($font-light, $font-14, $dark-grey-text);
 	&:hover {
 		box-shadow: inset 0 0 0 2px $green;
 	}

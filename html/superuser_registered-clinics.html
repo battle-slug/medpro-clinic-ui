@@ -443,7 +443,7 @@
 				</ul>
         <!-- Modal window for edit clinic information -->
         <!-- Form -->
-        <form class="modal-form">
+        <form class="form form--modal">
             <h2 class="form__title">Registar/editar clínica</h2>
             <!-- Cancel and close form -->
             <a class="cancel">
@@ -454,70 +454,70 @@
             <fieldset>
                 <legend class="form__header">
                   <span>Informação da clínica</span>
-                  <a class="edit"><i class="fa fa-trash" aria-hidden="true"></i>Delete clinic</a>
+                  <a class="edit edit--cancel"><i class="fa fa-trash" aria-hidden="true"></i>Delete clinic</a>
                 </legend>
-                <div class="modal-form__item full-width">
+                <div class="form__item form__item--full-width">
                     <label for="1">Escreve o nome</label>
                     <input type="text" id="1" placeholder="Nome">
                 </div>
-                <div class="modal-form__item full-width">
+                <div class="form__item form__item--full-width">
                     <label for="2">Endereço</label>
                     <input type="text" id="2" placeholder="Escreve a morada">
                 </div>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label for="4">NIF</label>
                     <input type="text" id="4" placeholder="Escreve o NIF">
                 </div>
                 <!-- Contacts -->
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label for="3">Telefone</label>
                     <input type="text" id="3" placeholder="Escreve o telefone">
                     <a class="add-new-line">Adicionar</a>
                 </div>
                 <!-- Telephone numbers and emails list -->
-                <div class="modal-form-list">
+                <ul class="form__list">
                     <!-- List item -->
-                    <div class="modal-form__item modal-form-list__item">
+                    <li class="form__item">
+                        <label></label>
+                        <span>Telefone number</span>
+                        <a class="add-new-line">
+                          <i class="fa fa-trash" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <!-- List item -->
+                    <li class="form__item">
                         <label></label>
                         <span>Telefone number</span>
                         <a href="" class="add-new-line">
                           <i class="fa fa-trash" aria-hidden="true"></i>
                         </a>
-                    </div>
-                    <!-- List item -->
-                    <div class="modal-form__item modal-form-list__item">
-                        <label></label>
-                        <span>Telefone number</span>
-                        <a href="" class="add-new-line">
-                          <i class="fa fa-trash" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="modal-form__item">
+                    </li>
+                </ul>
+                <div class="form__item">
                     <label for="5">Contacto email</label>
                     <input type="text" id="5" placeholder="Escreve o email principal">
                     <a class="add-new-line">Adicionar</a>
                 </div>
                 <!-- Telephone numbers and emails list -->
-                <div class="modal-form-list">
+                <ul class="form__list">
                     <!-- List item -->
-                    <div class="modal-form__item modal-form-list__item">
+                    <li class="form__item">
                         <label></label>
                         <span>Email</span>
                         <a href="" class="add-new-line">
                           <i class="fa fa-trash" aria-hidden="true"></i>
                         </a>
-                    </div>
+                    </li>
                     <!-- List item -->
-                    <div class="modal-form__item modal-form-list__item">
+                    <li class="form__item">
                         <label></label>
                         <span>Email</span>
                         <a href="" class="add-new-line">
                           <i class="fa fa-trash" aria-hidden="true"></i>
                         </a>
-                    </div>
-                </div>
-                <div class="modal-form__item modal-form__image">
+                    </li>
+                </ul>
+                <div class="form__item form__item--image">
                     <label>Logotipo</label>
                     <img src="../images/person/photo1.png" alt="Imagem" width="70" height="70">
                     <div class="upload-image">
@@ -527,7 +527,7 @@
                         <span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
                     </div>
                 </div>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label>Especialidades</label>
                     <!-- Select -->
                     <div class="Select Select--single is-focused is-open is-searchable">
@@ -574,7 +574,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label>Seguro</label>
                     <!-- Select -->
                     <div class="Select Select--single is-focused is-open is-searchable">
@@ -621,12 +621,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label for="7">Informação</label>
                     <textarea id="7">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase
                         urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
                 </div>
-                <div class="modal-form__item full-width">
+                <div class="form__item full-width">
                     <label for="8">Hórario</label>
                     <input type="text" id="8" placeholder="Escreve o hórario da clinica">
                 </div>
@@ -634,7 +634,7 @@
             <!-- Send the new password to user -->
             <fieldset>
                 <legend class="modal-form__title header-form">Repor palavra passe</legend>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label for="9">
                       <span>Email</span>
                       <a class="tip" tabindex="0">
@@ -647,7 +647,7 @@
                         <span>Repor palavra-passe</span>
                     </button>
                 </div>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label></label>
                     <p class="warning-text">
                       <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
@@ -659,9 +659,9 @@
             <!-- The other settings -->
             <fieldset>
                 <legend class="modal-form__title header-form">Outras definições</legend>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label>Estado</label>
-                    <div class="form-options form-options-radio">
+                    <div class="form__options form__options--radio">
                         <div class="form__item">
                             <input type="radio" id="radio1" name="superuser-form-radio" checked>
                             <label for="radio1">Inactiva</label>
@@ -672,7 +672,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-form__item">
+                <div class="form__item">
                     <label>Pacote</label>
                     <!-- Select -->
                     <div class="Select Select--single is-focused is-open is-searchable">
@@ -686,7 +686,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-form__item">
+                <div class="form__item">
                   <label>Validade do pacote</label>
                   <!-- Date -->
         					<div class="rdt">

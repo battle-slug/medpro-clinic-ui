@@ -35,8 +35,6 @@
 @import "components/calendar";
 // Chosen specialities
 @import "components/chosen-specs";
-// Modal window_clinic information
-@import "components/modal-info-clinic";
 //Datepicker
 @import "components/react-datetime";
 // Vacation
@@ -53,10 +51,8 @@
 @import "components/doctor-block";
 // Footer on the user pages
 @import "components/footer";
-
 // Pages
 // Admin
-@import "pages/admin-information-clinic";
 @import "pages/admin-statistics";
 @import "pages/admin-reviews";
 // Superuser

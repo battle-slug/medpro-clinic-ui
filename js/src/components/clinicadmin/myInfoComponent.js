@@ -157,71 +157,73 @@ var MyInfoShow = React.createClass({
     render: function () {
 
         return (
-            <section>
-                <section className="info-clinic info-clinic-general-block">
-                    <h2 className="info-clinic__title header-form">General information</h2>
+            <section className="form form--info-page">
+                <section>
+                    <h2 className="form__header">General information</h2>
 
-                    <div className="info-clinic__item">
-                        <span className="info-clinic__label">Nome completo</span>
-                        <span className="info-clinic__value">{this.props.ClinicInfo.commercial_name}</span>
+                    <div className="form__item">
+                        <span className="form__label">Nome completo</span>
+                        <span className="form__value">{this.props.ClinicInfo.commercial_name}</span>
                     </div>
-                    <div className="info-clinic__item">
-                        <span className="info-clinic__label">Morada</span>
-                        <span className="info-clinic__value">{this.props.ClinicInfo.address}</span>
-                    </div>
-
-                    <div className="info-clinic-contacts">
-                        <div className="info-clinic__item">
-                            <span className="info-clinic__label">Email</span>
-                            <span className="info-clinic__value">{this.props.ClinicInfo.email}</span>
-                        </div>
-                        <div className="info-clinic__item">
-                            <span className="info-clinic__label">NIF</span>
-                            <span className="info-clinic__value">{this.props.ClinicInfo.nif}</span>
-                        </div>
-                        <div className="info-clinic__item">
-                            <span className="info-clinic__label">Contacto telefónico</span>
-                            <span className="info-clinic__value">{this.props.ClinicInfo.phone}</span>
-                        </div>
+                    <div className="form__item">
+                        <span className="form__label">Morada</span>
+                        <span className="form__value">{this.props.ClinicInfo.address}</span>
                     </div>
 
-                    <div className="info-clinic__item info-clinic__image">
-                        <span className="info-clinic__label">Logotipo</span>
-                        <img src={'/resources/pics/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70"
+                    <div className="form__item">
+                        <span className="form__label">NIF</span>
+                        <span className="form__value">{this.props.ClinicInfo.nif}</span>
+                    </div>
+
+                    <div className="form__item">
+                        <span className="form__label">Email</span>
+                        <span className="form__value">{this.props.ClinicInfo.email}</span>
+                    </div>
+
+                    <div className="form__item">
+                        <span className="form__label">Contacto telefónico</span>
+                        <span className="form__value">{this.props.ClinicInfo.phone}</span>
+                    </div>
+
+                    <div className="form__item form__item--image form__item--image-logo">
+                        <span className="form__label">Logotipo</span>
+                        <span className="no-image">
+                          <i className="fa fa-camera" aria-hidden="true"></i>
+                        </span>
+                        <img className="invisible" src={'/images/clinic/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70"
                              height="70"/>
                     </div>
 
-                    <div className="info-clinic__item">
-                        <span className="info-clinic__label">Informação</span>
+                    <div className="form__item">
+                        <span className="form__label">Informação</span>
 
-                        <p className="info-clinic__value info-clinic__value--info">{this.props.ClinicInfo.description}</p>
+                        <p className="form__value form__value--info">{this.props.ClinicInfo.description}</p>
                     </div>
-                    <div className="info-clinic__item">
-                        <span className="info-clinic__label">Hórario</span>
-                        <span className="info-clinic__value">{this.props.ClinicInfo.schedule}</span>
+                    <div className="form__item">
+                        <span className="form__label">Hórario</span>
+                        <span className="form__value">{this.props.ClinicInfo.schedule}</span>
                     </div>
 
-                    <iframe
-                        width="100%"
-                        height="265"
-                        frameBorder="1" style={{border: '1px solid #2BB673', color: '#2BB673'}}
-                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.ClinicInfo.address)}
-                        allowFullScreen>
-                    </iframe>
+                    <div className="map">
+                      <iframe
+                          src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.ClinicInfo.address)}
+                          allowFullScreen>
+                      </iframe>
+                    </div>
                 </section>
 
-                <section className="info-clinic-additional-block">
+                <section>
 
-                    <div className="info-clinic__item">
-                        <span className="info-clinic__label">Liste das especialidades</span>
+                    <div className="form__item">
+                        <span className="form__label">Liste das especialidades</span>
                         <span
-                            className="info-clinic__value">{this.renderArrayToString(this.props.ClinicInfo.specialities, "specName")}</span>
+                            className="form__value">{this.renderArrayToString(this.props.ClinicInfo.specialities, "specName")}</span>
                     </div>
 
-                    <div className="info-clinic__item">
-                        <span className="info-clinic__label">Liste das seguradores</span>
+                    <div className="form__item">
+                        <span className="form__label">Liste das seguradores</span>
                             <span
-                                className="info-clinic__value">{this.renderArrayToString(this.props.ClinicInfo.insuranceCompanies, "name")}</span>
+                                className="form__value">{this.renderArrayToString(this.props.ClinicInfo.insuranceCompanies, "name")}</span>
                     </div>
                 </section>
                 <button className="btn form__btn" onClick={this.props.handleEditClick}>
@@ -591,14 +593,14 @@ var MyInfoEditForm = React.createClass({
             boxShadow: 'inset 0 0 0 1px red'
         };
         return (
-            <form className="modal-form">
+            <form className="form form--modal">
                 <a className="cancel" onClick={this.props.handleEditClick}>
                     <i className="fa fa-close" aria-hidden="true"></i>
                     <span>Fechar forma e acabar mudanças</span>
                 </a>
                 <fieldset>
-                    <legend className="modal-form__title header-form">General information</legend>
-                    <div className="modal-form__item full-width">
+                    <legend className="form__header">General information</legend>
+                    <div className="form__item form__item--full-width">
                         <label htmlFor="1"
                                style={this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong?redText:{}}>Escreve
                             o nome</label>
@@ -606,37 +608,75 @@ var MyInfoEditForm = React.createClass({
                                type="text" id="1" placeholder="Nome" value={this.props.ClinicInfo.commercial_name}
                                onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'ClinicInfo')}/>
                     </div>
-                    <div className="modal-form__item full-width">
+                    <div className="form__item form__item--full-width">
                         <label htmlFor="2" style={this.props.wrongFieldsInMyClinicInfo.addressWrong?redText:{}}>Endereço</label>
                         <input style={this.props.wrongFieldsInMyClinicInfo.addressWrong?redBorder:{}} type="text"
                                id="2" placeholder="Escreve a morada"
                                value={this.props.ClinicInfo.address}
                                onChange={this.addFieldToInfo.bind(this, 'address','ClinicInfo')}/>
                     </div>
-                    <div className="modal-form__item">
-                        <label htmlFor="3" style={this.props.wrongFieldsInMyClinicInfo.phoneWrong?redText:{}}>Telefone</label>
-                        <input style={this.props.wrongFieldsInMyClinicInfo.phoneWrong?redBorder:{}} type="text"
-                               id="3" placeholder="Escreve o telefone"
-                               value={this.props.ClinicInfo.phone}
-                               onChange={this.addFieldToInfo.bind(this, 'phone','ClinicInfo')}/>
-                    </div>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label htmlFor="4"
                                style={this.props.wrongFieldsInMyClinicInfo.nifWrong?redText:{}}>NIF</label>
                         <input style={this.props.wrongFieldsInMyClinicInfo.nifWrong?redBorder:{}}
                                type="text" id="4" placeholder="Escreve o NIF" value={this.props.ClinicInfo.nif}
                                onChange={this.addFieldToInfo.bind(this, 'nif','ClinicInfo')}/>
                     </div>
-                    <div className="modal-form__item">
+
+                    <div className="form__item">
+                        <label htmlFor="3" style={this.props.wrongFieldsInMyClinicInfo.phoneWrong?redText:{}}>Telefone</label>
+                        <input style={this.props.wrongFieldsInMyClinicInfo.phoneWrong?redBorder:{}} type="text"
+                               id="3" placeholder="Escreve o telefone"
+                               value={this.props.ClinicInfo.phone}
+                               onChange={this.addFieldToInfo.bind(this, 'phone','ClinicInfo')}/>
+                        <a className="add-new-line">Adicionar</a>
+                    </div>
+
+                    <ul className="form__list invisible">
+                        <li className="form__item">
+                            <label></label>
+                            <span>Email</span>
+                            <a href="" className="add-new-line">
+                              <i className="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li className="form__item">
+                            <label></label>
+                            <span>Email</span>
+                            <a href="" className="add-new-line">
+                              <i className="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div className="form__item">
                         <label htmlFor="5" style={this.props.wrongFieldsInMyClinicInfo.emailWrong?redText:{}}>Contacto
                             email</label>
                         <input style={this.props.wrongFieldsInMyClinicInfo.emailWrong?redBorder:{}} type="text"
                                id="5" placeholder="Escreve o email principal"
                                value={this.props.ClinicInfo.email}
                                onChange={this.addFieldToInfo.bind(this, 'email','ClinicInfo')}/>
+                        <a className="add-new-line">Adicionar</a>
                     </div>
 
-                    <div className="modal-form__item">
+                    <ul className="form__list invisible">
+                        <li className="form__item">
+                            <label></label>
+                            <span>Email</span>
+                            <a href="" className="add-new-line">
+                              <i className="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li className="form__item">
+                            <label></label>
+                            <span>Email</span>
+                            <a href="" className="add-new-line">
+                              <i className="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div className="form__item">
                         <label>Region</label>
                         <Select ref="stateSelect"
                                 value={this.props.ClinicInfo.regions.region_id}
@@ -647,9 +687,12 @@ var MyInfoEditForm = React.createClass({
                                 placeholder="enter region"/>
                     </div>
 
-                    <div className="modal-form__item modal-form__image">
+                    <div className="form__item form__item--image form__item--image-logo">
                         <label>Logotipo</label>
-                        <img src={'/resources/pics/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70"
+                        <span className="no-image">
+                          <i className="fa fa-camera" aria-hidden="true"></i>
+                        </span>
+                        <img className="invisible" src={'/resources/pics/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70"
                              height="70"/>
 
                         <div className="upload-image">
@@ -662,7 +705,7 @@ var MyInfoEditForm = React.createClass({
                         </div>
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label>Especialidades</label>
                         <Select ref="stateSelect"
                                 value={undefined}
@@ -678,7 +721,7 @@ var MyInfoEditForm = React.createClass({
 
 
                     </div>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label>Seguro</label>
                         <Select ref="stateSelect"
                                 value={undefined}
@@ -693,12 +736,12 @@ var MyInfoEditForm = React.createClass({
                                 insurance companies
                                 chosen</div> : this.renderSelectedOptions("insuranceCompanies", this.props.ClinicInfo.insuranceCompanies)}
                     </div>
-                    <div className="modal-form__item full-width">
+                    <div className="form__item form__item--full-width">
                         <label htmlFor="7">Informação</label>
                         <textarea id="7" value={this.props.ClinicInfo.description}
                                   onChange={this.addFieldToInfo.bind(this, 'description','ClinicInfo')}></textarea>
                     </div>
-                    <div className="modal-form__item full-width">
+                    <div className="form__item form__item--full-width">
                         <label htmlFor="8"
                                style={this.props.wrongFieldsInMyClinicInfo.scheduleWrong ? redText : {}}>Hórario</label>
                         <input style={this.props.wrongFieldsInMyClinicInfo.scheduleWrong ? redBorder : {}}
@@ -709,16 +752,16 @@ var MyInfoEditForm = React.createClass({
 
                 </fieldset>
                 <fieldset>
-                    <legend className="modal-form__title header-form">Аuthorization information</legend>
+                    <legend className="form__header">Аuthorization information</legend>
 
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label style={this.props.wrongFieldsInMyUserInfo.emailWrong ? redText : {}} htmlFor="10">Mudar
                             o email<sup>*</sup></label>
                         <input style={this.props.wrongFieldsInMyUserInfo.emailWrong ? redBorder : {}} type="text"
                                id="10" placeholder="Do something" value={this.props.UserInfo.email}
                                onChange={this.addFieldToInfo.bind(this, 'email','UserInfo')}/>
                     </div>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label style={this.props.wrongFieldsInMyUserInfo.emailRepeatWrong ? redText : {}}
                                htmlFor="11">Confirme o email<sup>*</sup></label>
                         <input style={this.props.wrongFieldsInMyUserInfo.emailRepeatWrong ? redBorder : {}}
@@ -726,19 +769,19 @@ var MyInfoEditForm = React.createClass({
                                value={this.props.UserInfo.emailRepeat}
                                onChange={this.addFieldToInfo.bind(this, 'emailRepeat','UserInfo')}/>
                     </div>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label htmlFor="12">Password</label>
                         <input type="password" id="12" placeholder="Do something"
                                onChange={this.addFieldToInfo.bind(this, 'currentPassword','UserInfo')}/>
                     </div>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label style={this.props.wrongFieldsInMyUserInfo.passwordNewWrong ? redText : {}}
                                htmlFor="13">Mudar o password<sup>*</sup></label>
                         <input style={this.props.wrongFieldsInMyUserInfo.passwordNewWrong ? redBorder : {}}
                                type="password" id="13" placeholder="Do something"
                                onChange={this.addFieldToInfo.bind(this, 'passwordNew','UserInfo')}/>
                     </div>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label style={this.props.wrongFieldsInMyUserInfo.passwordNewRepeatWrong ? redText : {}}
                                htmlFor="14">Confirme o password<sup>*</sup></label>
                         <input style={this.props.wrongFieldsInMyUserInfo.passwordNewRepeatWrong ? redBorder : {}}

@@ -150,7 +150,7 @@ var initialState = {
 
     userInfo: {email: ""}, clinicInfo: {
         "clinic_id": null, "commercial_name": "",
-        "address": "Braga,Avenida General Norton de Matos, 13-2º", "gps_coord": "", "image": null,
+        "address": "Braga,Avenida General Norton de Matos, 13-2º", "gps_coord": "", "image": "clinic1",
         "rating": 0, "reviewsNumber": 0, "map": null, "network": true, "description": "",
         "schedule": "", "official_name": null, "nif": null, "cae": null, "postcode": null,
         "phone": null, "fax": null, "telemovel": null, "email": null, "web": null, "created": null,

@@ -338,7 +338,10 @@ var MyDoctorEditSharedComponent = React.createClass({
 
                     <div className="form__item form__item--image">
                         <label>Imagem</label>
-                        <img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem"
+                        <span className="no-image">
+                          <i className="fa fa-camera" aria-hidden="true"></i>
+                        </span>
+                        <img className="invisible" src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem"
                              width="70"
                              height="70"/>
 

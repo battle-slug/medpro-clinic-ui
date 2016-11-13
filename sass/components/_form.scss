@@ -6,6 +6,10 @@
 	padding: 10px 0;
 	background: $cyan; //Just in case
 	@extend .brd-top;
+	fieldset {
+		padding-bottom: 10px;
+		margin-bottom: 10px;
+	}
 	&__options {
     @include display-flex;
     &--radio {
@@ -21,12 +25,16 @@
 		@include display-flex;
 		@include justify-content(center);
 		text-transform: uppercase;
-		@include font-color($font-20, $font-bold, $green);
+		@include font-color($font-bold, $font-20, $green);
+		line-height: 2;
 	}
 	&__header {
-		@include display-flex;
-		@include justify-content(space-between);
-		@include align-items(center);
+		position: relative;
+		display: block;
+		// Display-flex doesn't work in Mozilla and Edge
+		// @include display-flex;
+		// @include justify-content(space-between);
+		// @include align-items(center);
 		width: 100%; //Otherwise the flexbox doesn't work
 		@include font-color($font-medium, $font-20, $grey);
 		text-transform: uppercase;
@@ -35,8 +43,15 @@
 			text-transform: lowercase;
 		}
 		.edit {
+			position: absolute;
+			top: 4px; //Experiment
+			right: 0;
 			text-transform: none;
 		}
+	}
+	&__label {
+		min-width: 20%;
+		@include font-color($font-medium, $font-16, $darkgreen);
 	}
 	&__item {
 		@include display-flex;
@@ -44,8 +59,7 @@
 		margin-bottom: 10px;
 
 		label {
-			min-width: 20%;
-			@include font-color($font-medium, $font-16, $darkgreen);
+			@extend .form__label;
 		}
 		input[type="text"], input[type="password"] {
 			width: $common-form-input-width;
@@ -94,7 +108,7 @@
         width: 100%;
         @extend .brd;
 				@include smooth-hover(box-shadow);
-      	@include font-color($font-light, $font-13, $dark-grey-text);
+      	@include font-color($font-light, $font-14, $dark-grey-text);
         background: $white;
         text-align: center;
         cursor: pointer;
@@ -130,11 +144,52 @@
 			line-height: 1.2; //Experiment
 			color: $grey;
 		}
+		&--image {
+			@include align-items(center);
+			img, .no-image {
+				@extend .mixin-image-forms;
+				border-radius: 50%;
+			}
+			&-logo {
+				img, .no-image {
+					border-radius: 0;
+				}
+			}
+		}
+		&--full-width {
+			input,
+			textarea {
+				@include flex-grow(1);
+				// To be 100% sure
+				width: 100%;
+			}
+		}
 	}
 	// For the pages without inputs and other form's stuff
 	&__value {
 		@include font-color($font-light, $font-16, $dark-grey-text);
+		&--info {
+			line-height: 1.5;
+		}
 	}
+	// For the telephones and emails lists
+  &__list {
+    margin-top: -10px;
+    .form__item {
+      margin-bottom: 0;
+      span {
+        width: $common-form-input-width;
+        @include font-color($font-light, $font-14, $dark-grey-text);
+        text-align: center;
+        @extend .brd-bottom;
+      }
+      &:last-of-type {
+        span {
+          box-shadow: none;
+        }
+      }
+    }
+  }
 	&__btn {
 		margin: 0 auto;
 	}
@@ -153,13 +208,6 @@
 						margin-left: auto;
 					}
 				}
-				&--image {
-					@include align-items(center);
-					img {
-						margin-right: 20px;
-						border-radius: 50%;
-					}
-				}
 			}
 			&__options {
 				@include justify-content(space-between);
@@ -167,6 +215,30 @@
 		}
 		.calendar {
 			margin: 50px auto 15px;
+		}
+	}
+	&--info-page {
+		section:first-of-type {
+			@extend .brd-bottom;
+	    padding-bottom: 10px;
+	    margin-bottom: 10px;
+		}
+	}
+	&--modal {
+		position: relative;
+		fieldset {
+      &:not(:last-of-type) {
+        @extend .brd-bottom;
+        // margin-bottom: 10px;
+      }
+    }
+		.form {
+			&__item {
+				.add-new-line {
+	        width: $schedule-block-item-width; //Experiment
+	        margin-left: 10px; //Experiment
+	      }
+			}
 		}
 	}
 	// For the promo-page
