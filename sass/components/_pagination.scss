@@ -1,10 +1,11 @@
 @charset "UTF-8";
 
 .page-nav {
+  margin-top: 50px; //Experiment
+
   @include display-flex;
   @include justify-content(center);
   @include align-items(center);
-  margin-top: 50px; //Experiment
 
   &__item {
     // min-width: 30px; //Not like in maket
@@ -15,49 +16,59 @@
       width: 100%;
       min-width: 30px; //Not like in maket
       height: 30px; //Not like in maket
-      text-align: center;
-      background: $white;
-      @include font-color($font-bold, $font-14, $green);
-      @extend .brd;
+
       line-height: 30px;
+      text-align: center;
       text-decoration: none;
+
+      background: $white;
+
+      @extend .brd;
+      @include font-color($font-bold, $font-14, $green);
       @include smooth-hover(all);
     }
     &:hover > * {
+      color: $white;
+
       background: $darkgreen;
       box-shadow: inset 0 0 0 1px $darkgreen;
-      color: $white;
     }
-    &:active > *  {
+    &:active > * {
+      color: darken($cyan, 10%);
+
       background: none;
       box-shadow: inset 0 0 0 1px darken($cyan, 10%);
-      color: darken($cyan, 10%);
     }
     &--active {
       & > * {
-        background: $green;
         color: $white;
+
+        background: $green;
         cursor: default;
       }
       // Bad decision
       &:hover > * {
+        color: $white;
+
         background: $green;
         box-shadow: none;
-        color: $white;
       }
     }
     &--skip {
       & > * {
         font-size: $font-20; //Otherwise it's too small
-        box-shadow: none;
+
         background: none;
+        box-shadow: none;
         cursor: default;
       }
       // It's very bad temporarily decision!
-      &:hover > *, &:active > * {
-        box-shadow: none;
-        background: none;
+      &:hover > *,
+      &:active > * {
         color: $green;
+
+        background: none;
+        box-shadow: none;
       }
     }
   }
@@ -65,24 +76,31 @@
     margin: 0 5px;
     & > * {
       position: relative;
+
+      text-decoration: none;
+
       @include font-color($font-light, $font-14, $green);
       @include hover-active-text($darkgreen);
-      text-decoration: none;
       // @extend .smooth-hover;
       @include smooth-hover(all);
     }
-    &--prev > *:before, &--next > *:after {
-      font-size: $font-18; //Because of the line height
+    &--prev > *:before,
+    &--next > *:after {
       top: 0;
+
+      font-size: $font-18; //Because of the line height
+
       cursor: pointer;
     }
     &--prev > *:before {
-      @include pseudo-icon("\f104");
       left: -10px;
+
+      @include pseudo-icon("\f104");
     }
     &--next > *:after {
-      @include pseudo-icon("\f105");
       right: -10px;
+
+      @include pseudo-icon("\f105");
     }
   }
 }

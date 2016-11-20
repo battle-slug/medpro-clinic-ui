@@ -2,122 +2,141 @@
 
 // Schedule styles
 .schedule {
-	@include display-flex;
-	@include flex-flow(row, wrap);
-	position: relative;
-	margin: 0 -15px 10px;
-	background: #fff;
-	& > div:not(.calendar) {
-		padding-left: 15px;
-		padding-right: 10px;
-	}
-	&:before {
-		@extend .mixin-pseudo;
-		width: 97%;
-		height: 2px;
-		left: 15px;
-		top: 32px + 48px - 10px;
-		background: $green;
-	}
-	&-info {
-		@include display-flex;
-		@include justify-content(space-between);
-		@include flex(1, 0, 100%);
-		font-size: 16px;
-		line-height: 32px;
-		background: $green;
-		color: $white;
-		&__text {
-			font-size: 12px;
-		}
-	}
-	&-block {
-		width: 50%;
-		color: $darkgreen;
-		&-left {
-			position: relative;
-			&:before {
-				@extend .mixin-pseudo;
-				right: 0;
-				width: 2px;
-				height: 100%;
-				background: $green;
-			}
-			&:after {
-				@extend .mixin-pseudo;
-				top: 100%;
-				right: -5px;
-				width: 0;
-				height: 0;
-				border-top: 20px solid $green;
-				border-left: 6px solid transparent;
-				border-right: 6px solid transparent;
-			}
-		}
-		&-right {
-			padding-left: 10px !important;
-		}
-		&-title {
-			font-size: 16px;
-			line-height: 3;
-		}
-		&-day,
-		&-labels, &-time__line {
-			@include display-flex;
-			@include align-items(center);
-		}
-		&-labels {
-			@include align-items(flex-start);
-			font-size: 8px;
-		}
-		&-day {
-			height: 40px;
-			&__title {
-				width: 8%; //Experiment
-				text-transform: uppercase;
-			}
-		}
-		&-time {
-			&__line {
-				text-align: center;
-				font-size: 9px;
-				line-height: 25px;
-				height: 25px;
-				div:not(:first-child) {
-					@extend .brd-bottom;
-				}
-				// Delete the green line in the last time line
-				&:last-of-type {
-					div {
-						box-shadow: none;
-					}
-				}
-			}
-		}
-		&__btn,
-		&__item {
-			width: $schedule-block-item-width;
-			flex-grow: 1;
-		}
-		&__item {
-			div,
-			input[type="text"] {
-				width: inherit;
-				margin: auto;
-			}
-			input[type="text"] {
-				line-height: 30px;
-			}
-			&-interval {
-				width: $schedule-block-interval-width;
-				input[type="text"] {
-					width: inherit;
-				}
-			}
-		}
-		&__btn {
-			// Button for adding the new lines
-			@extend .add-new-line;
-		}
-	}
+  position: relative;
+
+  margin: 0 -15px 10px;
+
+  background: #ffffff;
+
+  @include display-flex;
+  @include flex-flow(row, wrap);
+  & > div:not(.calendar) {
+    padding-right: 10px;
+    padding-left: 15px;
+  }
+  &:before {
+    top: 32px + 48px - 10px;
+    left: 15px;
+
+    width: 97%;
+    height: 2px;
+
+    background: $green;
+
+    @extend .mixin-pseudo;
+  }
+  &-info {
+    font-size: 16px;
+    line-height: 32px;
+    color: $white;
+
+    background: $green;
+
+    @include display-flex;
+    @include justify-content(space-between);
+    @include flex(1, 0, 100%);
+    &__text {
+      font-size: 12px;
+    }
+  }
+  &-block {
+    width: 50%;
+
+    color: $darkgreen;
+    &-left {
+      position: relative;
+      &:before {
+        right: 0;
+
+        width: 2px;
+        height: 100%;
+
+        background: $green;
+
+        @extend .mixin-pseudo;
+      }
+      &:after {
+        top: 100%;
+        right: -5px;
+
+        width: 0;
+        height: 0;
+
+        border-top: 20px solid $green;
+        border-right: 6px solid transparent;
+        border-left: 6px solid transparent;
+
+        @extend .mixin-pseudo;
+      }
+    }
+    &-right {
+      padding-left: 10px !important;
+    }
+    &-title {
+      font-size: 16px;
+      line-height: 3;
+    }
+    &-day,
+    &-labels,
+    &-time__line {
+      @include display-flex;
+      @include align-items(center);
+    }
+    &-labels {
+      font-size: 8px;
+
+      @include align-items(flex-start);
+    }
+    &-day {
+      height: 40px;
+      &__title {
+        width: 8%; //Experiment
+
+        text-transform: uppercase;
+      }
+    }
+    &-time {
+      &__line {
+        height: 25px;
+
+        font-size: 9px;
+        line-height: 25px;
+        text-align: center;
+        div:not(:first-child) {
+          @extend .brd-bottom;
+        }
+        // Delete the green line in the last time line
+        &:last-of-type {
+          div {
+            box-shadow: none;
+          }
+        }
+      }
+    }
+    &__btn,
+    &__item {
+      flex-grow: 1;
+      width: $schedule-block-item-width;
+    }
+    &__item {
+      div,
+      input[type="text"] {
+        width: inherit;
+        margin: auto;
+      }
+      input[type="text"] {
+        line-height: 30px;
+      }
+      &-interval {
+        width: $schedule-block-interval-width;
+        input[type="text"] {
+          width: inherit;
+        }
+      }
+    }
+    &__btn {
+      // Button for adding the new lines
+      @extend .add-new-line;
+    }
+  }
 }

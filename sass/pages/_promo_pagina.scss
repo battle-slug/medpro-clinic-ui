@@ -1,250 +1,284 @@
 @charset "UTF-8";
 
 #div_promo_pagina {
-	background-color: white;
+  background-color: white;
 
-	#header {
-		width: 850px;
-		margin: 0 auto;
-		height: 100px;
-		@include flex(0, 0, auto);
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
-		@include align-items(center);
+  #header {
+    width: 850px;
+    height: 100px;
+    margin: 0 auto;
 
-		.search {
-			font: normal 14px $font-norm;
-			color: $green;
-			text-decoration: none;
-			background: url(../images/search-icon.svg) no-repeat right center;
-			display: block;
-			height: 28px;
-			line-height: 28px;
-			width: 120px;
-		}
+    @include flex(0, 0, auto);
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
+    @include align-items(center);
 
-		.lang {
-			width: 120px;
-			text-align: right;
-			font: lighter 14px $font-norm;
-			color: $cyan;
+    .search {
+      display: block;
+      width: 120px;
+      height: 28px;
 
-			a {
-				color: $green;
-				text-decoration: none;
-			}
-		}
-	}
+      font: normal 14px $font-norm;
+      line-height: 28px;
+      color: $green;
+      text-decoration: none;
 
-	#main {
-		width: 850px;
-		margin: 0 auto;
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
+      background: url(../images/search-icon.svg) no-repeat right center;
+    }
 
-		.specs {
-			border-left: 2px solid $green;
-			margin: 10px 0;
-			width: 185px;
-			padding-left: 15px;
+    .lang {
+      width: 120px;
 
-			h1 {
-				font: normal 10px $font-norm;
-				color: $darkgreen;
-				margin-bottom: 5px;
-			}
+      font: lighter 14px $font-norm;
+      text-align: right;
+      color: $cyan;
 
-			a {
-				text-decoration: none;
-				color: $green;
-				font: normal 10px $font-norm;
-				display: block;
-			}
-		}
+      a {
+        color: $green;
+        text-decoration: none;
+      }
+    }
+  }
 
-		.info {
-			@include flex(1);
-			padding-right: 10px;
-			@include display-flex;
-			@include flex-direction(column);
-			@include justify-content(space-between);
+  #main {
+    width: 850px;
+    margin: 0 auto;
 
-			.breadcrumbs {
-				margin: 10px 0;
-				color: $grey;
-				font: normal 9px $font-norm;
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
 
-				a {
-					text-decoration: none;
-					color: $green;
-				}
-			}
+    .specs {
+      width: 185px;
+      margin: 10px 0;
+      padding-left: 15px;
 
-			h1 {
-				color: $darkgreen;
-				font: 500 16px $font-norm;
-			}
+      border-left: 2px solid $green;
 
-			h2 {
-				color: $dark-grey-text;
-				font: 300 14px $font-norm;
-			}
+      h1 {
+        margin-bottom: 5px;
 
-			.head {
-				border-top: 1px solid $cyan;
-				border-bottom: 1px solid $cyan;
-				height: 37px;
-				margin: 5px 0;
-				@include display-flex;
-				@include flex-direction(row);
-				@include justify-content(space-between);
-				@include align-items(center);
+        font: normal 10px $font-norm;
+        color: $darkgreen;
+      }
 
-				.medicos {
-					h1 {
-						font: normal 16px $font-norm;
-						color: white;
-						background-color: $green;
-						padding: 2px 6px;
-						text-align: center;
-						display: inline-block;
-					}
+      a {
+        display: block;
 
-					h2 {
-						font: normal 10px $font-norm;
-						color: $darkgreen;
-						display: inline-block;
-					}
-				}
+        font: normal 10px $font-norm;
+        color: $green;
+        text-decoration: none;
+      }
+    }
 
-				.order {
-					font: 500 italic 9px $font-norm;
-					color: $dark-grey-text;
+    .info {
+      padding-right: 10px;
 
-					a {
-						color: $grey;
-						margin-left: 10px;
-					}
-				}
+      @include flex(1);
+      @include display-flex;
+      @include flex-direction(column);
+      @include justify-content(space-between);
 
-				.checks {
-					font: 500 italic 9px $font-norm;
-					color: $grey;
-					line-height: 9px;
+      .breadcrumbs {
+        margin: 10px 0;
 
-					.selectbox {
-						border: 1px solid $green;
-						padding: 3px;
-						.sb-current {
-							border: 0;
-						}
-					}
-				}
-			}
+        font: normal 9px $font-norm;
+        color: $grey;
 
-			.promo {
-				@include display-flex;
-				@include flex-direction(column);
-				@include justify-content(flex-start);
-				margin: 10px 0;
-				padding-bottom: 10px;
-				border-bottom: 1px solid $cyan;
+        a {
+          color: $green;
+          text-decoration: none;
+        }
+      }
 
-				.title {
-					h1 {
-						color: $darkgreen;
-						font: 500 16px $font-norm;
-					}
+      h1 {
+        font: 500 16px $font-norm;
+        color: $darkgreen;
+      }
 
-					h2 {
-						color: $green;
-						font: 300 10px $font-norm;
-					}
-				}
+      h2 {
+        font: 300 14px $font-norm;
+        color: $dark-grey-text;
+      }
 
-				.info {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(space-between);
-					@include align-items(center);
-					.short {
-						@include display-flex;
-						@include flex-direction(column);
-						@include justify-content(center);
-						@include align-items(center);
-						margin-right: 10px;
-						color: $darkgreen;
-						h1 { font: 500 30px $font-norm; }
-						h2 {
-							font: 500 13px $font-norm;
-							color: $darkgreen;
-							margin: 0;
-							padding: 0;
-						}
-					}
+      .head {
+        height: 37px;
+        margin: 5px 0;
 
-					.banner {
-						height: 150px;
-					}
-				}
+        border-top: 1px solid $cyan;
+        border-bottom: 1px solid $cyan;
 
-				.description {
-					width: 630px;
-					padding-top: 10px;
-					color: $dark-grey-text;
-					font: 400 9px $font-norm;
-					text-align: justify;
-				}
-			}
+        @include display-flex;
+        @include flex-direction(row);
+        @include justify-content(space-between);
+        @include align-items(center);
 
-			.main-footer {
-				@include flex(1);
-				@include display-flex;
-				@include flex-direction(column);
-				@include justify-content(flex-end);
-				@include align-items(center);
+        .medicos {
+          h1 {
+            display: inline-block;
+            padding: 2px 6px;
 
-				.pagination {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(center);
-					@include align-items(center);
-					font: 700 14px $font-norm;
-					color: $green;
+            font: normal 16px $font-norm;
+            text-align: center;
+            color: white;
 
-					.first, .prev, .next, .last {
-						margin-left: 10px;
-						margin-right: 10px;
-						font: 500 9px $font-norm;
-					}
+            background-color: $green;
+          }
 
-					.page {
-						border: 2px solid $green;
-						margin: 0 3px;
-						font: 700 14px $font-norm;
-						text-align: center;
-						height: 20px;
-						width: 20px;
-						line-height: 20px;
-						display: block;
-						cursor: pointer;
-					}
+          h2 {
+            display: inline-block;
 
-					.current {
-						background-color: $green;
-						color: white;
-					}
-				}
+            font: normal 10px $font-norm;
+            color: $darkgreen;
+          }
+        }
 
-				.bottom-text {
-					margin-top: 20px;
-					color: $green;
-					text-align: center;
-					font: 500 12px $font-norm;
-				}
-			}
-		}
-	}
+        .order {
+          font: 500 italic 9px $font-norm;
+          color: $dark-grey-text;
+
+          a {
+            margin-left: 10px;
+
+            color: $grey;
+          }
+        }
+
+        .checks {
+          font: 500 italic 9px $font-norm;
+          line-height: 9px;
+          color: $grey;
+
+          .selectbox {
+            padding: 3px;
+
+            border: 1px solid $green;
+            .sb-current {
+              border: 0;
+            }
+          }
+        }
+      }
+
+      .promo {
+        margin: 10px 0;
+        padding-bottom: 10px;
+
+        border-bottom: 1px solid $cyan;
+
+        @include display-flex;
+        @include flex-direction(column);
+        @include justify-content(flex-start);
+
+        .title {
+          h1 {
+            font: 500 16px $font-norm;
+            color: $darkgreen;
+          }
+
+          h2 {
+            font: 300 10px $font-norm;
+            color: $green;
+          }
+        }
+
+        .info {
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(space-between);
+          @include align-items(center);
+          .short {
+            margin-right: 10px;
+
+            color: $darkgreen;
+
+            @include display-flex;
+            @include flex-direction(column);
+            @include justify-content(center);
+            @include align-items(center);
+            h1 {
+              font: 500 30px $font-norm;
+            }
+            h2 {
+              margin: 0;
+              padding: 0;
+
+              font: 500 13px $font-norm;
+              color: $darkgreen;
+            }
+          }
+
+          .banner {
+            height: 150px;
+          }
+        }
+
+        .description {
+          width: 630px;
+          padding-top: 10px;
+
+          font: 400 9px $font-norm;
+          text-align: justify;
+          color: $dark-grey-text;
+        }
+      }
+
+      .main-footer {
+        @include flex(1);
+        @include display-flex;
+        @include flex-direction(column);
+        @include justify-content(flex-end);
+        @include align-items(center);
+
+        .pagination {
+          font: 700 14px $font-norm;
+          color: $green;
+
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(center);
+          @include align-items(center);
+
+          .first,
+          .prev,
+          .next,
+          .last {
+            margin-right: 10px;
+            margin-left: 10px;
+
+            font: 500 9px $font-norm;
+          }
+
+          .page {
+            display: block;
+            width: 20px;
+            height: 20px;
+            margin: 0 3px;
+
+            font: 700 14px $font-norm;
+            line-height: 20px;
+            text-align: center;
+
+            border: 2px solid $green;
+            cursor: pointer;
+          }
+
+          .current {
+            color: white;
+
+            background-color: $green;
+          }
+        }
+
+        .bottom-text {
+          margin-top: 20px;
+
+          font: 500 12px $font-norm;
+          text-align: center;
+          color: $green;
+        }
+      }
+    }
+  }
 }

@@ -1,41 +1,44 @@
 @charset "UTF-8";
 
 #div_index {
-	background-color: white;
-	@include flex-grow(1);
-	@include display-flex;
-	@include flex_direction(column);
-	@include justify-content(space-between);
-	height: 100vh;
+  height: 100vh;
 
-	#counters {
-		width: 800px;
-		height: 100px;
-		margin: 0 auto;
-		padding: 10px 0;
+  background-color: white;
 
-		div {
-			width: 25%;
-			height: 100%;
-			display: block;
-			float: left;
-			text-align: right;
+  @include flex-grow(1);
+  @include display-flex;
+  @include flex_direction(column);
+  @include justify-content(space-between);
 
-			h1 {
-				font: 300 57px $font-comp;
-				color: $cyan;
-				line-height: 57px;
-			}
+  #counters {
+    width: 800px;
+    height: 100px;
+    margin: 0 auto;
+    padding: 10px 0;
 
-			h2 {
-				font: 100 15px $font-cond;
-				color: $cyan;
-				line-height: 15px;
-			}
-		}
-	}
+    div {
+      display: block;
+      float: left;
+      width: 25%;
+      height: 100%;
 
-	#search {
-		height: 270px;
-	}
+      text-align: right;
+
+      h1 {
+        font: 300 57px $font-comp;
+        line-height: 57px;
+        color: $cyan;
+      }
+
+      h2 {
+        font: 100 15px $font-cond;
+        line-height: 15px;
+        color: $cyan;
+      }
+    }
+  }
+
+  #search {
+    height: 270px;
+  }
 }

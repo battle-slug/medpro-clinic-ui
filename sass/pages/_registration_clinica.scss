@@ -1,174 +1,204 @@
 @charset "UTF-8";
 
 #div_registration_clinica {
-	background: white;
-	width: 850px;
-	margin: 30px auto;
-	@include display-flex;
-	@include flex-direction(column);
-	@include justify-content(flex-start);
+  width: 850px;
+  margin: 30px auto;
 
-	>div { margin: 10px; }
+  background: white;
 
-	.header {
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
+  @include display-flex;
+  @include flex-direction(column);
+  @include justify-content(flex-start);
 
-		div { width: 150px; }
+  > div {
+    margin: 10px;
+  }
 
-		.comment {
-			color: $darkgreen;
-			font: 400 italic 9px $font-norm;
-		}
+  .header {
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
 
-		.title {
-			color: $green;
-			font: 900 20px $font-norm;
-		}
+    div {
+      width: 150px;
+    }
 
-		.logo-container {
-			@include display-flex;
-			@include flex-direction(row);
-			@include justify-content(flex-end);
-		}
-	}
+    .comment {
+      font: 400 italic 9px $font-norm;
+      color: $darkgreen;
+    }
 
-	.main {
-		.fill { @include flex(1); }
+    .title {
+      font: 900 20px $font-norm;
+      color: $green;
+    }
 
-		button {
-			border: none;
-			display: inline-block;
-			width: 149px;
-			height: 30px;
-			text-align: center;
-			font: 600 14px $font-norm;
-			color: white;
-			background: url(../images/button-bg.svg) no-repeat center center;
-			text-decoration: none;
-			line-height: 30px;
-		}
+    .logo-container {
+      @include display-flex;
+      @include flex-direction(row);
+      @include justify-content(flex-end);
+    }
+  }
 
-		>div {
-			@include display-flex;
-			@include flex-direction(row);
-			@include justify-content(flex-start);
-			@include align-items(flex-start);
-			padding: 10px 0;
+  .main {
+    .fill {
+      @include flex(1);
+    }
 
-			>h1 {
-				color: $grey;
-				font: 600 18px $font-norm;
-				text-transform: uppercase;
-				>span {
-					text-transform: none;
-					font: 400 18px $font-norm;
-				}
-			}
+    button {
+      display: inline-block;
+      width: 149px;
+      height: 30px;
 
-			>* {
-				margin-left: 10px;
-				&:first-child { margin-left: 0; }
-			}
+      font: 600 14px $font-norm;
+      line-height: 30px;
+      text-align: center;
+      color: white;
+      text-decoration: none;
 
-			label {
-				font: 300 12px $font-norm;
-				color: $green;
-				display: block;
-				width: 120px;
-				line-height: 35px;
-			}
+      background: url(../images/button-bg.svg) no-repeat center center;
+      border: none;
+    }
 
-			input[type="text"], input[type="password"] {
-				width: 275px;
-				padding: 1px;
-			}
+    > div {
+      padding: 10px 0;
 
-			textarea {
-				width: 275px;
-				height: 80px;
-				padding: 1px;
-			}
+      @include display-flex;
+      @include flex-direction(row);
+      @include justify-content(flex-start);
+      @include align-items(flex-start);
 
-			.selectbox {
-				border: 1px solid $green;
-				height: 33px;
-				width: 275px;
-				padding: 1px;
-				.sb-current {
-					height: 33px;
-					border-bottom: 0;
-					line-height: 33px;
-				}
-			}
+      > h1 {
+        font: 600 18px $font-norm;
+        color: $grey;
+        text-transform: uppercase;
+        > span {
+          font: 400 18px $font-norm;
+          text-transform: none;
+        }
+      }
 
-			.width415 { width: 415px; }
+      > * {
+        margin-left: 10px;
+        &:first-child {
+          margin-left: 0;
+        }
+      }
 
-			.info {
-				width: 380px;
-				background-color: $cyan;
-				padding: 10px;
-				color: $green;
-				font: 300 12px $font-norm;
-			}
+      label {
+        display: block;
+        width: 120px;
 
-			.col {
-				@include display-flex;
-				@include flex-direction(column);
-				@include justify-content(flex-start);
-				@include align-items(flex-start);
-				>div {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(flex-start);
-					@include align-items(flex-start);
-					margin-top: 10px;
-					&:first-child { margin-top: 0; }
-					input { margin-left: 10px; }
-				}
-			}
+        font: 300 12px $font-norm;
+        line-height: 35px;
+        color: $green;
+      }
 
-			.captcha {
-				border: 1px solid $green;
-				width: 180px;
-				height: 70px;
-				margin-left: 10px;
-			}
-		}
-	}
+      input[type="text"],
+      input[type="password"] {
+        width: 275px;
+        padding: 1px;
+      }
 
-	.agree {
-		@include display-flex;
-		@include flex-direction(column);
-		@include justify-content(flex-start);
-		@include align-items(center);
+      textarea {
+        width: 275px;
+        height: 80px;
+        padding: 1px;
+      }
 
-		div {
-			margin-bottom: 15px;
-			label {
-				font: 400 italic 9px $font-norm;
-				color: $darkgreen;
+      .selectbox {
+        width: 275px;
+        height: 33px;
+        padding: 1px;
 
-				a {
-					color: $grey;
-				}
-			}
+        border: 1px solid $green;
+        .sb-current {
+          height: 33px;
 
-			input[type="checkbox"] + label {
-				background-position: left center;
-				padding-left: 15px;
-			}
+          line-height: 33px;
 
-		}
+          border-bottom: 0;
+        }
+      }
 
-		button {
-			border: none;
-			background: url(../images/button-agree.svg) no-repeat center center;
-			width: 294px;
-			height: 43px;
-			color: white;
-			font: 700 19px $font-norm;
-		}
-	}
+      .width415 {
+        width: 415px;
+      }
+
+      .info {
+        width: 380px;
+        padding: 10px;
+
+        font: 300 12px $font-norm;
+        color: $green;
+
+        background-color: $cyan;
+      }
+
+      .col {
+        @include display-flex;
+        @include flex-direction(column);
+        @include justify-content(flex-start);
+        @include align-items(flex-start);
+        > div {
+          margin-top: 10px;
+
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(flex-start);
+          @include align-items(flex-start);
+          &:first-child {
+            margin-top: 0;
+          }
+          input {
+            margin-left: 10px;
+          }
+        }
+      }
+
+      .captcha {
+        width: 180px;
+        height: 70px;
+        margin-left: 10px;
+
+        border: 1px solid $green;
+      }
+    }
+  }
+
+  .agree {
+    @include display-flex;
+    @include flex-direction(column);
+    @include justify-content(flex-start);
+    @include align-items(center);
+
+    div {
+      margin-bottom: 15px;
+      label {
+        font: 400 italic 9px $font-norm;
+        color: $darkgreen;
+
+        a {
+          color: $grey;
+        }
+      }
+
+      input[type="checkbox"] + label {
+        padding-left: 15px;
+
+        background-position: left center;
+      }
+    }
+
+    button {
+      width: 294px;
+      height: 43px;
+
+      font: 700 19px $font-norm;
+      color: white;
+
+      background: url(../images/button-agree.svg) no-repeat center center;
+      border: none;
+    }
+  }
 }

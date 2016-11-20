@@ -29,20 +29,20 @@ $font-9: 9px;
 $font-8: 8px;
 
 // Colors
-$white: #FFF;
-$dirty-white: #F0F8F8;
-$black: #000;
-$cyan: #D1ECEE;
-$red: #EE1D24;
+$white: #ffffff;
+$dirty-white: #f0f8f8;
+$black: #000000;
+$cyan: #d1ecee;
+$red: #ee1d24;
 $dark-red: darken($red, 10%);
-$green: #2BB673;
+$green: #2bb673;
 $darkgreen: #006737;
-$yellow: #FFCC66;
-$grey: #A6A9AB;
-$dark-grey-text: #6D6E71;
-$dark-grey-edit: #221E1F; //Для кнопки Добавить нового доктора
+$yellow: #ffcc66;
+$grey: #a6a9ab;
+$dark-grey-text: #6d6e71;
+$dark-grey-edit: #221e1f; //Для кнопки Добавить нового доктора
 $light-grey: #939598; //Для цены и рейтинга в блоке .doctor
-$lightgreen: #C6E5CF;
+$lightgreen: #c6e5cf;
 
 // Размеры
 $content-width: 900px; //Ширина рабочей области

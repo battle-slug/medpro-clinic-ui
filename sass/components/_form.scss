@@ -2,186 +2,221 @@
 
 // Common styles for forms
 .form {
-	width: 100%; //It's necessary to stretch the element
-	padding: 10px 0;
-	background: $cyan; //Just in case
-	@extend .brd-top;
-	fieldset {
-		padding-bottom: 10px;
-		margin-bottom: 10px;
-	}
-	&__options {
+  width: 100%; //It's necessary to stretch the element
+  padding: 10px 0;
+
+  background: $cyan; //Just in case
+
+  @extend .brd-top;
+  fieldset {
+    margin-bottom: 10px;
+  }
+  &__options {
     @include display-flex;
     &--radio {
       width: $common-form-input-width;
       .form__item {
         flex-grow: 1;
-				margin-bottom: 0; //Reset .form styles
-				@include smooth-hover(all);
+        margin-bottom: 0; //Reset .form styles
+
+        @include smooth-hover(all);
       }
     }
-	}
-	&__title {
-		@include display-flex;
-		@include justify-content(center);
-		text-transform: uppercase;
-		@include font-color($font-bold, $font-20, $green);
-		line-height: 2;
-	}
-	&__header {
-		position: relative;
-		display: block;
-		// Display-flex doesn't work in Mozilla and Edge
-		// @include display-flex;
-		// @include justify-content(space-between);
-		// @include align-items(center);
-		width: 100%; //Otherwise the flexbox doesn't work
-		@include font-color($font-medium, $font-20, $grey);
-		text-transform: uppercase;
-		margin-bottom: 10px;
-		&--lower {
-			text-transform: lowercase;
-		}
-		.edit {
-			position: absolute;
-			top: 4px; //Experiment
-			right: 0;
-			text-transform: none;
-		}
-	}
-	&__label {
-		min-width: 20%;
-		@include font-color($font-medium, $font-16, $darkgreen);
-	}
-	&__item {
-		@include display-flex;
-		line-height: $common-form-input-height;
-		margin-bottom: 10px;
+  }
+  &__title {
+    margin-bottom: 20px;
 
-		label {
-			@extend .form__label;
-		}
-		input[type="text"], input[type="password"] {
-			width: $common-form-input-width;
-			max-height: $common-form-input-height;
-			padding: 0 10px;
-		}
+    line-height: 2;
+    text-transform: uppercase;
 
-		textarea {
-			@include flex-grow(1);
-			width: 100%;
-			min-height: 150px; //Experiment
-		}
-		sup {
-			top: -5px; //Experiment
-			color: $red;
-		}
+    @include font-color($font-medium, $font-20, $green);
+    @include justify-content(center);
+    @include display-flex;
+  }
+  &__header {
+    position: relative;
 
-		// Checkboxes and radiobuttons for forms
-		input[type="checkbox"] {
-			& + label {
-				@extend .mixin-inline-block;
-				position: relative;
-				padding-right: 20px; //It gives margin 10px for label
-				cursor: pointer;
-				&:before {
-					@extend .mixin-pseudo;
-					top: ($common-form-input-height - 15px)/2;
-					right: 0;
-					width: $common-form-checkbox-width-height;
-					height: $common-form-checkbox-width-height;
-					box-shadow: inset 0 0 0 1px $green;
-				}
-			}
-			&:checked + label:after {
-				@extend .mixin-pseudo;
-				top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
-				($common-form-input-height - $common-form-checkbox-width-height)/2;
-				right: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
-				width: $common-form-checkbox-pseudo-width-height;
-				height: $common-form-checkbox-pseudo-width-height;
-				background: $green;
-			}
-		}
+    display: block;
+    // Display-flex doesn't work in Mozilla and Edge
+    // @include display-flex;
+    // @include justify-content(space-between);
+    // @include align-items(center);
+    width: 100%; //Otherwise the flexbox doesn't work
+    margin-bottom: 10px;
+
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-20, $grey);
+    &--lower {
+      text-transform: lowercase;
+    }
+    .edit {
+      position: absolute;
+      top: 4px; //Experiment
+      right: 0;
+
+      text-transform: none;
+    }
+  }
+  &__label {
+    min-width: 20%;
+
+    @include font-color($font-medium, $font-16, $darkgreen);
+  }
+  &__item {
+    margin-bottom: 10px;
+
+    line-height: $common-form-input-height;
+
+    @include display-flex;
+
+    label {
+      @extend .form__label;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: $common-form-input-width;
+      max-height: $common-form-input-height;
+      padding: 0 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px; //Experiment
+
+      @include flex-grow(1);
+    }
+    sup {
+      top: -5px; //Experiment
+
+      color: $red;
+    }
+
+    // Checkboxes and radiobuttons for forms
+    input[type="checkbox"] {
+      & + label {
+        position: relative;
+
+        padding-right: 20px; //It gives margin 10px for label
+
+        cursor: pointer;
+
+        @extend .mixin-inline-block;
+        &:before {
+          top: ($common-form-input-height - 15px)/2;
+          right: 0;
+
+          width: $common-form-checkbox-width-height;
+          height: $common-form-checkbox-width-height;
+
+          box-shadow: inset 0 0 0 1px $green;
+
+          @extend .mixin-pseudo;
+        }
+      }
+      &:checked + label:after {
+        top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
+        ($common-form-input-height - $common-form-checkbox-width-height)/2;
+        right: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
+
+        width: $common-form-checkbox-pseudo-width-height;
+        height: $common-form-checkbox-pseudo-width-height;
+
+        background: $green;
+
+        @extend .mixin-pseudo;
+      }
+    }
     input[type="radio"] {
       & + label {
         width: 100%;
-        @extend .brd;
-				@include smooth-hover(box-shadow);
-      	@include font-color($font-light, $font-14, $dark-grey-text);
-        background: $white;
+
         text-align: center;
+
+        background: $white;
         cursor: pointer;
+
+        @extend .brd;
+        @include font-color($font-light, $font-14, $dark-grey-text);
+        @include smooth-hover(box-shadow);
       }
       &:checked + label {
-        background: $green;
         color: $white;
+
+        background: $green;
       }
     }
-		input[type="radio"] {
-			& + label {
-				&:before {
-					border-radius: 50%;
-				}
-			}
-			&:checked + label:after {
-				border-radius: 50%;
-			}
-		}
-		// Tips in forms
-		.tip {
-			&:hover {
-				outline: none;
-				i {
-					color: $green;
-				}
-				.tip__text {
-					display: block;
-				}
-			}
-		}
-		&--notice {
-			line-height: 1.2; //Experiment
-			color: $grey;
-		}
-		&--image {
-			@include align-items(center);
-			img, .no-image {
-				@extend .mixin-image-forms;
-				border-radius: 50%;
-			}
-			&-logo {
-				img, .no-image {
-					border-radius: 0;
-				}
-			}
-		}
-		&--full-width {
-			input,
-			textarea {
-				@include flex-grow(1);
-				// To be 100% sure
-				width: 100%;
-			}
-		}
-	}
-	// For the pages without inputs and other form's stuff
-	&__value {
-		@include font-color($font-light, $font-16, $dark-grey-text);
-		&--info {
-			line-height: 1.5;
-		}
-	}
-	// For the telephones and emails lists
+    input[type="radio"] {
+      & + label {
+        &:before {
+          border-radius: 50%;
+        }
+      }
+      &:checked + label:after {
+        border-radius: 50%;
+      }
+    }
+    // Tips in forms
+    .tip {
+      &:hover {
+        outline: none;
+        i {
+          color: $green;
+        }
+        .tip__text {
+          display: block;
+        }
+      }
+    }
+    &--notice {
+      line-height: 1.2; //Experiment
+      color: $grey;
+    }
+    &--image {
+      @include align-items(center);
+      img,
+      .no-image {
+        border-radius: 50%;
+
+        @extend .mixin-image-forms;
+      }
+      &-logo {
+        img,
+        .no-image {
+          border-radius: 0;
+        }
+      }
+    }
+    &--full-width {
+      input,
+      input[type="text"],
+      textarea {
+        // To be 100% sure
+        width: 100%;
+
+        @include flex-grow(1);
+      }
+    }
+  }
+  // For the pages without inputs and other form's stuff
+  &__value {
+    @include font-color($font-light, $font-16, $dark-grey-text);
+    &--info {
+      line-height: 1.5;
+    }
+  }
+  // For the telephones and emails lists
   &__list {
     margin-top: -10px;
     .form__item {
       margin-bottom: 0;
       span {
         width: $common-form-input-width;
-        @include font-color($font-light, $font-14, $dark-grey-text);
+
         text-align: center;
+
         @extend .brd-bottom;
+        @include font-color($font-light, $font-14, $dark-grey-text);
       }
       &:last-of-type {
         span {
@@ -190,119 +225,154 @@
       }
     }
   }
-	&__btn {
-		margin: 0 auto;
-	}
-	// For the doctors-page
-	&--doctors-page {
-		.form {
-			&__item {
-				label {
-					&.or {
-						text-transform: uppercase;
-						color: $green;
-					}
-				}
-				&--name {
-					.rating {
-						margin-left: auto;
-					}
-				}
-			}
-			&__options {
-				@include justify-content(space-between);
-			}
-		}
-		.calendar {
-			margin: 50px auto 15px;
-		}
-	}
-	&--info-page {
-		section:first-of-type {
-			@extend .brd-bottom;
-	    padding-bottom: 10px;
-	    margin-bottom: 10px;
-		}
-	}
-	&--modal {
-		position: relative;
-		fieldset {
+  &__login-help-block {
+    margin-top: 20px;
+
+    font-style: italic;
+
+    @include justify-content(space-between);
+    @include display-flex;
+    & > * {
+      @include font-color($font-light, $font-14, $darkgreen);
+    }
+  }
+  &__btn {
+    margin: 0 auto;
+  }
+  &--user-login {
+    width: 50%; //Experiment
+    margin: 0 auto;
+
+    box-shadow: none; //Reset style
+    .form {
+      &__item {
+        display: block;
+      }
+    }
+  }
+  // For the doctors-page
+  &--doctors-page {
+    .form {
+      &__item {
+        label {
+          &.or {
+            color: $green;
+            text-transform: uppercase;
+          }
+        }
+        &--name {
+          .rating {
+            margin-left: auto;
+          }
+        }
+      }
+      &__options {
+        @include justify-content(space-between);
+      }
+    }
+    .calendar {
+      margin: 50px auto 15px;
+    }
+  }
+  &--info-page {
+    section:first-of-type {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+
+      @extend .brd-bottom;
+    }
+    .map {
+      width: 100%;
+      height: 260px;
+
+      line-height: 260px;
+      text-align: center;
+
+      @extend .brd;
+    }
+  }
+  &--modal {
+    position: relative;
+    fieldset {
       &:not(:last-of-type) {
         @extend .brd-bottom;
         // margin-bottom: 10px;
       }
     }
-		.form {
-			&__item {
-				.add-new-line {
-	        width: $schedule-block-item-width; //Experiment
-	        margin-left: 10px; //Experiment
-	      }
-			}
-		}
-	}
-	// For the promo-page
-	&--promo-page {
-		.form__item {
-			.rdt {
-				input[type="text"] {
-					width: $common-form-input-width/2;
-				}
-			}
-			&--image {
-				@include flex-wrap(wrap);
-				img {
-					width: 520px; //Based on the maket
-					height: 150px; //Based on the maket
-				}
-				.upload-image {
-					margin-left: 20%;
-				}
-			}
-		}
-	}
-	// For the user-rating page
-	&--user-rating {
-		box-shadow: none; //Reset styles
-	}
-	// For the appointments-page
-	&--appointments-page {
-		.form {
-			&__container {
-				@include display-flex;
-				@include justify-content(space-between);
-			}
-			&__block {
-				&--left {
-					@include flex-grow(1);
-		      margin-right: 4%; //Experiment
-				}
-				&--right {
-					width: $calendar-width;
-		      input[type="text"] {
-		        max-width: 205px;
-		      }
-				}
-				// Align the calendar on the right side
-		    .calendar {
-		      margin-left: auto;
-		      // Clickable time
-		      &-times__time .status {
-		        cursor: pointer;
-		      }
-		    }
-			}
-			&__item {
-				@include justify-content(space-between);
-				textarea {
-		      max-width: $common-form-input-width;
-		      min-height: 125px;
-		    }
-			}
-			&__options {
-				margin-left: auto;
-				margin-bottom: 10px;
-			}
-		}
-	}
+    .form {
+      &__item {
+        .add-new-line {
+          width: $schedule-block-item-width; //Experiment
+          margin-left: 10px; //Experiment
+        }
+      }
+    }
+  }
+  // For the promo-page
+  &--promo-page {
+    .form__item {
+      .rdt {
+        input[type="text"] {
+          width: $common-form-input-width/2;
+        }
+      }
+      &--image {
+        @include flex-wrap(wrap);
+        img {
+          width: 520px; //Based on the maket
+          height: 150px; //Based on the maket
+
+          border-radius: 0;
+        }
+        .upload-image {
+          margin-left: 20%;
+        }
+      }
+    }
+  }
+  // For the user-rating page
+  &--user-rating {
+    box-shadow: none; //Reset styles
+  }
+  // For the appointments-page
+  &--appointments-page {
+    .form {
+      &__container {
+        @include justify-content(space-between);
+        @include display-flex;
+      }
+      &__block {
+        &--left {
+          margin-right: 4%; //Experiment
+
+          @include flex-grow(1);
+        }
+        &--right {
+          width: $calendar-width;
+          input[type="text"] {
+            max-width: 205px;
+          }
+        }
+        // Align the calendar on the right side
+        .calendar {
+          margin-left: auto;
+          // Clickable time
+          &-times__time .status {
+            cursor: pointer;
+          }
+        }
+      }
+      &__item {
+        @include justify-content(space-between);
+        textarea {
+          max-width: $common-form-input-width;
+          min-height: 125px;
+        }
+      }
+      &__options {
+        margin-bottom: 10px;
+        margin-left: auto;
+      }
+    }
+  }
 }

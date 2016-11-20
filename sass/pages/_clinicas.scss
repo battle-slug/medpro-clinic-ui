@@ -1,622 +1,713 @@
 @charset "UTF-8";
 
 #div_clinicas {
-	background-color: white;
-
-	#header {
-		width: 850px;
-		margin: 0 auto;
-		height: 100px;
-		@include flex(0, 0, auto);
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
-		@include align-items(center);
-
-		.search {
-			font: normal 14px $font-norm;
-			color: $green;
-			text-decoration: none;
-			background: url(../images/search-icon.svg) no-repeat right center;
-			display: block;
-			height: 28px;
-			line-height: 28px;
-			width: 120px;
-		}
-
-		.lang {
-			width: 120px;
-			text-align: right;
-			font: lighter 14px $font-norm;
-			color: $cyan;
-
-			a {
-				color: $green;
-				text-decoration: none;
-			}
-		}
-	}
-
-	#main {
-		width: 850px;
-		margin: 0 auto;
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
-
-		.info {
-			@include flex(1);
-			padding-right: 10px;
-			@include display-flex;
-			@include flex-direction(column);
-			@include justify-content(space-between);
-
-			.breadcrumbs {
-				margin: 10px 0;
-				color: $grey;
-				font: normal 9px $font-norm;
-
-				a {
-					text-decoration: none;
-					color: $green;
-				}
-			}
-
-			h1 {
-				color: $darkgreen;
-				font: 500 16px $font-norm;
-			}
-
-			h2 {
-				color: $dark-grey-text;
-				font: 300 14px $font-norm;
-				padding-bottom: 10px;
-			}
-
-			.note {
-				font: normal 9px $font-norm;
-				color: $dark-grey-text;
-
-				h1 {
-					font: normal 16px $font-norm;
-					color: $darkgreen;
-				}
-			}
-
-			.head {
-				border-top: 1px solid $cyan;
-				border-bottom: 1px solid $cyan;
-				height: 37px;
-				margin: 5px 0;
-				@include display-flex;
-				@include flex-direction(row);
-				@include justify-content(space-between);
-				@include align-items(center);
-
-				.medicos {
-					h1 {
-						font: normal 16px $font-norm;
-						color: white;
-						background-color: $green;
-						padding: 2px 6px;
-						text-align: center;
-						display: inline-block;
-					}
-
-					h2 {
-						font: normal 10px $font-norm;
-						color: $darkgreen;
-						display: inline-block;
-					}
-				}
-
-				.order {
-					font: 500 italic 9px $font-norm;
-					color: $dark-grey-text;
-
-					a {
-						color: $grey;
-						margin-left: 10px;
-					}
-				}
-
-				.checks {
-					font: 500 italic 9px $font-norm;
-					color: $grey;
-					line-height: 9px;
-
-					label {
-						margin-left: 10px;
-					}
-
-					input[type="checkbox"] {
-					}
-				}
-			}
-
-			.clinica {
-				@include display-flex;
-				@include flex-direction(row);
-				@include justify-content(flex-start);
-				@include align-items(flex-start);
-				border-bottom: 1px solid $cyan;
-				margin-top: 10px;
-
-				.photo_container {
-					@include display-flex;
-					@include flex-direction(column);
-					@include justify-content(flex-start);
-					@include align-items(center);
-
-					img {}
-					>div {
-						color: $darkgreen;
-						font: 600 10px $font-norm;
-					}
-				}
-
-				.info_container {
-					margin-left: 20px;
-					@include flex(1);
-					@include display-flex;
-					@include flex-direction(column);
-					@include justify-content(flex-start);
-
-					>div { margin-bottom: 10px; }
-
-					.ratings {
-						@include display-flex;
-						@include flex-direction(row);
-						@include justify-content(space-between);
-						@include align-items(center);
-
-						.name {
-							@include flex(1);
-							h1 {
-								color: $darkgreen;
-								font: 500 16px $font-norm;
-							}
-
-							h2 {
-								color: $green;
-								font: 300 10px $font-norm;
-							}
-						}
-
-						.rating {
-							width: 100px;
-							@include display-flex;
-							@include flex-direction(row);
-							@include justify-content(flex-end);
-							@include align-items(flex-start);
-							.title {
-								font: 300 italic 8px $font-norm;
-								color: $dark-grey-text;
-								margin-top: 10px;
-								margin-right: 5px;
-							}
-							.value {
-								font: 500 italic 26px $font-norm;
-								color: $dark-grey-text;
-								right: 100px;
-								margin-right: 2px;
-							}
-							.total {
-								font: 500 14px $font-norm;
-								color: $dark-grey-text;
-								margin-top: 3px;
-							}
-						}
-
-						.aval {
-							margin-left: 10px;
-							@include display-flex;
-							@include flex-direction(row);
-							@include justify-content(flex-end);
-							@include align-items(flex-start);
-							.title {
-								font: 300 italic 8px $font-norm;
-								color: $dark-grey-text;
-								margin-top: 10px;
-								margin-right: 5px;
-							}
-							.value {
-								font: 500 italic 26px $font-norm;
-								color: $dark-grey-text;
-							}
-						}
-					}
-
-					.descr {
-						width: 480px;
-						text-align: justify;
-						color: $dark-grey-text;
-						font: 300 9px $font-norm;
-					}
-
-					.buttons {
-						@include display-flex;
-						@include flex-direction(row);
-						@include justify-content(flex-start);
-						@include align-items(center);
-						.button {
-							display: inline-block;
-							width: 149px;
-							height: 30px;
-							text-align: center;
-							font: 600 14px $font-norm;
-							color: white;
-							background: url(../images/button-bg.svg) no-repeat center center;
-							text-decoration: none;
-							line-height: 30px;
-							margin: 10px 0;
-						}
-						.worktime {
-							margin-left: 30px;
-							font: 300 9px $font-norm;
-							color: $grey;
-							margin-top: 3px;
-							margin-right: 5px;
-						}
-					}
-
-					.list {
-						.row {
-							@include display-flex;
-							@include flex-direction(column);
-							@include justify-content(space-between);
-							@include align-items(flex-start);
-							border-bottom: 1px solid $cyan;
-							font: 300 12px $font-norm;
-							color: $dark-grey-text;
-							white-space: nowrap;
-							padding: 5px 0;
-
-							a {
-								font: 300 12px $font-norm;
-								color: $green;
-								text-decoration: none;
-							}
-
-							.price { color: $green; }
-
-							label {
-								font: 300 10px $font-norm;
-								color: $dark-grey-text;
-								white-space: nowrap;
-								background: none;
-								cursor: pointer;
-							}
-
-							input[type="checkbox"]:checked ~ div.map { display: block; }
-
-							.map { display: none; }
-
-							&:last-child { border-bottom: none; }
-						}
-					}
-				}
-			}
-
-
-			.completa {
-				@include display-flex;
-				@include flex-direction(column);
-				@include justify-content(flex-start);
-				@include align-items(flex-start);
-
-				.buttons {
-					margin: 10px 0;
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(flex-start);
-
-					a {
-						@include display-flex;
-						@include flex-direction(row);
-						@include justify-content(center);
-						@include align-items(center);
-						width: 110px;
-						height: 29px;
-						color: white;
-						font: 400 12px $font-norm;
-						text-decoration: none;
-						&.green { background: url(../images/button-green-bg.svg) no-repeat center center; }
-						&.cyan { background: url(../images/button-cyan-bg.svg) no-repeat center center; color: $green; }
-						&.red { background: url(../images/button-red-bg.svg) no-repeat center center; }
-						&:nth-child(n+2) { margin-left: -20px; }
-					}
-				}
-			}
-
-			.persons {
-				.person {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(flex-start);
-					@include align-items(flex-start);
-					border-bottom: 1px solid $cyan;
-					margin: 10px 0;
-
-					.photo_container {
-						@include display-flex;
-						@include flex-direction(column);
-						@include justify-content(flex-start);
-						@include align-items(center);
-
-						img {}
-						>div {
-							color: $darkgreen;
-							font: 600 10px $font-norm;
-						}
-					}
-
-					.info_container {
-						margin-left: 20px;
-						@include flex(1);
-						@include display-flex;
-						@include flex-direction(column);
-						@include justify-content(flex-start);
-
-						>div { margin-bottom: 10px; }
-
-						.ratings {
-							@include display-flex;
-							@include flex-direction(row);
-							@include justify-content(space-between);
-
-							.name {
-								@include flex(1);
-								h1 {
-									color: $darkgreen;
-									font: 500 16px $font-norm;
-								}
-
-								h2 {
-									color: $green;
-									font: 300 10px $font-norm;
-								}
-							}
-
-							.rating {
-								width: 100px;
-								@include display-flex;
-								@include flex-direction(row);
-								@include justify-content(flex-end);
-								@include align-items(flex-start);
-								.title {
-									font: 300 italic 8px $font-norm;
-									color: $dark-grey-text;
-									margin-top: 10px;
-									margin-right: 5px;
-								}
-								.value {
-									font: 500 italic 26px $font-norm;
-									color: $dark-grey-text;
-									right: 100px;
-									margin-right: 2px;
-								}
-								.total {
-									font: 500 14px $font-norm;
-									color: $dark-grey-text;
-									margin-top: 3px;
-								}
-							}
-
-
-							.aval {
-								margin-left: 10px;
-								@include display-flex;
-								@include flex-direction(row);
-								@include justify-content(flex-end);
-								@include align-items(flex-start);
-								.title {
-									font: 300 italic 8px $font-norm;
-									color: $dark-grey-text;
-									margin-top: 10px;
-									margin-right: 5px;
-								}
-								.value {
-									font: 500 italic 26px $font-norm;
-									color: $dark-grey-text;
-								}
-							}
-						}
-
-						.descr {
-							width: 480px;
-							text-align: justify;
-							color: $dark-grey-text;
-							font: 300 9px $font-norm;
-						}
-
-						.buttons {
-							@include display-flex;
-							@include flex-direction(row);
-							@include justify-content(flex-start);
-							@include align-items(center);
-							.button {
-								display: inline-block;
-								width: 149px;
-								height: 30px;
-								text-align: center;
-								font: 600 14px $font-norm;
-								color: white;
-								background: url(../images/button-bg.svg) no-repeat center center;
-								text-decoration: none;
-								line-height: 30px;
-								margin: 10px 0;
-							}
-							.price {
-								margin-left: 30px;
-								@include display-flex;
-								@include flex-direction(row);
-								@include justify-content(flex-start);
-								@include align-items(flex-start);
-								.title {
-									font: 300 9px $font-norm;
-									color: $grey;
-									margin-top: 3px;
-									margin-right: 5px;
-								}
-								.value {
-									font: 400 14px $font-norm;
-									color: $grey;
-								}
-							}
-						}
-					}
-				}
-			}
-
-			.similars {
-				@include display-flex;
-				@include flex-direction(row);
-				@include justify-content(flex-start);
-				@include align-items(center);
-				color: $darkgreen;
-
-				a {
-					color: $darkgreen;
-					font: 600 12px $font-norm;
-					text-decoration: none;
-				}
-
-				>div:first-child {
-					font: 600 16px $font-norm;
-				}
-
-				>div {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(flex-start);
-					@include align-items(center);
-					margin-left: 10px;
-					>div {
-						margin-left: 10px;
-						font: 500 10px $font-norm;
-					}
-				}
-			}
-
-			.promo {
-				@include display-flex;
-				@include flex-direction(column);
-				@include justify-content(flex-start);
-				margin: 10px 0;
-				padding-bottom: 10px;
-				border-bottom: 1px solid $cyan;
-
-				.title {
-					h1 {
-						color: $darkgreen;
-						font: 500 16px $font-norm;
-					}
-
-					h2 {
-						color: $green;
-						font: 300 10px $font-norm;
-					}
-				}
-
-				.info {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(space-between);
-					@include align-items(center);
-					.short {
-						@include display-flex;
-						@include flex-direction(column);
-						@include justify-content(center);
-						@include align-items(center);
-						margin-right: 10px;
-						color: $darkgreen;
-						h1 { font: 500 30px $font-norm; }
-						h2 {
-							font: 500 13px $font-norm;
-							color: $darkgreen;
-							margin: 0;
-							padding: 0;
-						}
-					}
-				}
-
-				.description {
-					width: 630px;
-					padding-top: 10px;
-					color: $dark-grey-text;
-					font: 400 9px $font-norm;
-					text-align: justify;
-				}
-			}
-
-			.main-footer {
-				@include flex(10);
-				@include display-flex;
-				@include flex-direction(column);
-				@include justify-content(flex-end);
-				@include align-items(center);
-
-				.pagination {
-					@include display-flex;
-					@include flex-direction(row);
-					@include justify-content(center);
-					@include align-items(center);
-					font: 700 14px $font-norm;
-					color: $green;
-
-					.first, .prev, .next, .last {
-						margin-left: 10px;
-						margin-right: 10px;
-						font: 500 9px $font-norm;
-					}
-
-					.page {
-						border: 2px solid $green;
-						margin: 0 3px;
-						font: 700 14px $font-norm;
-						text-align: center;
-						height: 20px;
-						width: 20px;
-						line-height: 20px;
-						display: block;
-						cursor: pointer;
-					}
-
-					.current {
-						background-color: $green;
-						color: white;
-					}
-				}
-
-				.bottom-text {
-					margin-top: 20px;
-					color: $green;
-					text-align: center;
-					font: 500 12px $font-norm;
-				}
-			}
-		}
-
-		.specs {
-			border-left: 2px solid $green;
-			margin: 10px 0;
-			width: 185px;
-			padding-left: 15px;
-
-			h1 {
-				font: normal 10px $font-norm;
-				color: $darkgreen;
-				margin-bottom: 5px;
-			}
-
-			a {
-				text-decoration: none;
-				color: $green;
-				font: normal 10px $font-norm;
-				display: block;
-			}
-		}
-
-	}
+  background-color: white;
+
+  #header {
+    width: 850px;
+    height: 100px;
+    margin: 0 auto;
+
+    @include flex(0, 0, auto);
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
+    @include align-items(center);
+
+    .search {
+      display: block;
+      width: 120px;
+      height: 28px;
+
+      font: normal 14px $font-norm;
+      line-height: 28px;
+      color: $green;
+      text-decoration: none;
+
+      background: url(../images/search-icon.svg) no-repeat right center;
+    }
+
+    .lang {
+      width: 120px;
+
+      font: lighter 14px $font-norm;
+      text-align: right;
+      color: $cyan;
+
+      a {
+        color: $green;
+        text-decoration: none;
+      }
+    }
+  }
+
+  #main {
+    width: 850px;
+    margin: 0 auto;
+
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
+
+    .info {
+      padding-right: 10px;
+
+      @include flex(1);
+      @include display-flex;
+      @include flex-direction(column);
+      @include justify-content(space-between);
+
+      .breadcrumbs {
+        margin: 10px 0;
+
+        font: normal 9px $font-norm;
+        color: $grey;
+
+        a {
+          color: $green;
+          text-decoration: none;
+        }
+      }
+
+      h1 {
+        font: 500 16px $font-norm;
+        color: $darkgreen;
+      }
+
+      h2 {
+        padding-bottom: 10px;
+
+        font: 300 14px $font-norm;
+        color: $dark-grey-text;
+      }
+
+      .note {
+        font: normal 9px $font-norm;
+        color: $dark-grey-text;
+
+        h1 {
+          font: normal 16px $font-norm;
+          color: $darkgreen;
+        }
+      }
+
+      .head {
+        height: 37px;
+        margin: 5px 0;
+
+        border-top: 1px solid $cyan;
+        border-bottom: 1px solid $cyan;
+
+        @include display-flex;
+        @include flex-direction(row);
+        @include justify-content(space-between);
+        @include align-items(center);
+
+        .medicos {
+          h1 {
+            display: inline-block;
+            padding: 2px 6px;
+
+            font: normal 16px $font-norm;
+            text-align: center;
+            color: white;
+
+            background-color: $green;
+          }
+
+          h2 {
+            display: inline-block;
+
+            font: normal 10px $font-norm;
+            color: $darkgreen;
+          }
+        }
+
+        .order {
+          font: 500 italic 9px $font-norm;
+          color: $dark-grey-text;
+
+          a {
+            margin-left: 10px;
+
+            color: $grey;
+          }
+        }
+
+        .checks {
+          font: 500 italic 9px $font-norm;
+          line-height: 9px;
+          color: $grey;
+
+          label {
+            margin-left: 10px;
+          }
+        }
+      }
+
+      .clinica {
+        margin-top: 10px;
+
+        border-bottom: 1px solid $cyan;
+
+        @include display-flex;
+        @include flex-direction(row);
+        @include justify-content(flex-start);
+        @include align-items(flex-start);
+
+        .photo_container {
+          @include display-flex;
+          @include flex-direction(column);
+          @include justify-content(flex-start);
+          @include align-items(center);
+
+
+          > div {
+            font: 600 10px $font-norm;
+            color: $darkgreen;
+          }
+        }
+
+        .info_container {
+          margin-left: 20px;
+
+          @include flex(1);
+          @include display-flex;
+          @include flex-direction(column);
+          @include justify-content(flex-start);
+
+          > div {
+            margin-bottom: 10px;
+          }
+
+          .ratings {
+            @include display-flex;
+            @include flex-direction(row);
+            @include justify-content(space-between);
+            @include align-items(center);
+
+            .name {
+              @include flex(1);
+              h1 {
+                font: 500 16px $font-norm;
+                color: $darkgreen;
+              }
+
+              h2 {
+                font: 300 10px $font-norm;
+                color: $green;
+              }
+            }
+
+            .rating {
+              width: 100px;
+
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(flex-end);
+              @include align-items(flex-start);
+              .title {
+                margin-top: 10px;
+                margin-right: 5px;
+
+                font: 300 italic 8px $font-norm;
+                color: $dark-grey-text;
+              }
+              .value {
+                right: 100px;
+
+                margin-right: 2px;
+
+                font: 500 italic 26px $font-norm;
+                color: $dark-grey-text;
+              }
+              .total {
+                margin-top: 3px;
+
+                font: 500 14px $font-norm;
+                color: $dark-grey-text;
+              }
+            }
+
+            .aval {
+              margin-left: 10px;
+
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(flex-end);
+              @include align-items(flex-start);
+              .title {
+                margin-top: 10px;
+                margin-right: 5px;
+
+                font: 300 italic 8px $font-norm;
+                color: $dark-grey-text;
+              }
+              .value {
+                font: 500 italic 26px $font-norm;
+                color: $dark-grey-text;
+              }
+            }
+          }
+
+          .descr {
+            width: 480px;
+
+            font: 300 9px $font-norm;
+            text-align: justify;
+            color: $dark-grey-text;
+          }
+
+          .buttons {
+            @include display-flex;
+            @include flex-direction(row);
+            @include justify-content(flex-start);
+            @include align-items(center);
+            .button {
+              display: inline-block;
+              width: 149px;
+              height: 30px;
+              margin: 10px 0;
+
+              font: 600 14px $font-norm;
+              line-height: 30px;
+              text-align: center;
+              color: white;
+              text-decoration: none;
+
+              background: url(../images/button-bg.svg) no-repeat center center;
+            }
+            .worktime {
+              margin-top: 3px;
+              margin-right: 5px;
+              margin-left: 30px;
+
+              font: 300 9px $font-norm;
+              color: $grey;
+            }
+          }
+
+          .list {
+            .row {
+              padding: 5px 0;
+
+              font: 300 12px $font-norm;
+              color: $dark-grey-text;
+              white-space: nowrap;
+
+              border-bottom: 1px solid $cyan;
+
+              @include display-flex;
+              @include flex-direction(column);
+              @include justify-content(space-between);
+              @include align-items(flex-start);
+
+              a {
+                font: 300 12px $font-norm;
+                color: $green;
+                text-decoration: none;
+              }
+
+              .price {
+                color: $green;
+              }
+
+              label {
+                font: 300 10px $font-norm;
+                color: $dark-grey-text;
+                white-space: nowrap;
+
+                background: none;
+                cursor: pointer;
+              }
+
+              input[type="checkbox"]:checked ~ div.map {
+                display: block;
+              }
+
+              .map {
+                display: none;
+              }
+
+              &:last-child {
+                border-bottom: none;
+              }
+            }
+          }
+        }
+      }
+
+
+      .completa {
+        @include display-flex;
+        @include flex-direction(column);
+        @include justify-content(flex-start);
+        @include align-items(flex-start);
+
+        .buttons {
+          margin: 10px 0;
+
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(flex-start);
+
+          a {
+            width: 110px;
+            height: 29px;
+
+            font: 400 12px $font-norm;
+            color: white;
+            text-decoration: none;
+
+            @include display-flex;
+            @include flex-direction(row);
+            @include justify-content(center);
+            @include align-items(center);
+            &.green {
+              background: url(../images/button-green-bg.svg) no-repeat center center;
+            }
+            &.cyan {
+              color: $green;
+
+              background: url(../images/button-cyan-bg.svg) no-repeat center center;
+            }
+            &.red {
+              background: url(../images/button-red-bg.svg) no-repeat center center;
+            }
+            &:nth-child(n+2) {
+              margin-left: -20px;
+            }
+          }
+        }
+      }
+
+      .persons {
+        .person {
+          margin: 10px 0;
+
+          border-bottom: 1px solid $cyan;
+
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(flex-start);
+          @include align-items(flex-start);
+
+          .photo_container {
+            @include display-flex;
+            @include flex-direction(column);
+            @include justify-content(flex-start);
+            @include align-items(center);
+
+
+            > div {
+              font: 600 10px $font-norm;
+              color: $darkgreen;
+            }
+          }
+
+          .info_container {
+            margin-left: 20px;
+
+            @include flex(1);
+            @include display-flex;
+            @include flex-direction(column);
+            @include justify-content(flex-start);
+
+            > div {
+              margin-bottom: 10px;
+            }
+
+            .ratings {
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(space-between);
+
+              .name {
+                @include flex(1);
+                h1 {
+                  font: 500 16px $font-norm;
+                  color: $darkgreen;
+                }
+
+                h2 {
+                  font: 300 10px $font-norm;
+                  color: $green;
+                }
+              }
+
+              .rating {
+                width: 100px;
+
+                @include display-flex;
+                @include flex-direction(row);
+                @include justify-content(flex-end);
+                @include align-items(flex-start);
+                .title {
+                  margin-top: 10px;
+                  margin-right: 5px;
+
+                  font: 300 italic 8px $font-norm;
+                  color: $dark-grey-text;
+                }
+                .value {
+                  right: 100px;
+
+                  margin-right: 2px;
+
+                  font: 500 italic 26px $font-norm;
+                  color: $dark-grey-text;
+                }
+                .total {
+                  margin-top: 3px;
+
+                  font: 500 14px $font-norm;
+                  color: $dark-grey-text;
+                }
+              }
+
+
+              .aval {
+                margin-left: 10px;
+
+                @include display-flex;
+                @include flex-direction(row);
+                @include justify-content(flex-end);
+                @include align-items(flex-start);
+                .title {
+                  margin-top: 10px;
+                  margin-right: 5px;
+
+                  font: 300 italic 8px $font-norm;
+                  color: $dark-grey-text;
+                }
+                .value {
+                  font: 500 italic 26px $font-norm;
+                  color: $dark-grey-text;
+                }
+              }
+            }
+
+            .descr {
+              width: 480px;
+
+              font: 300 9px $font-norm;
+              text-align: justify;
+              color: $dark-grey-text;
+            }
+
+            .buttons {
+              @include display-flex;
+              @include flex-direction(row);
+              @include justify-content(flex-start);
+              @include align-items(center);
+              .button {
+                display: inline-block;
+                width: 149px;
+                height: 30px;
+                margin: 10px 0;
+
+                font: 600 14px $font-norm;
+                line-height: 30px;
+                text-align: center;
+                color: white;
+                text-decoration: none;
+
+                background: url(../images/button-bg.svg) no-repeat center center;
+              }
+              .price {
+                margin-left: 30px;
+
+                @include display-flex;
+                @include flex-direction(row);
+                @include justify-content(flex-start);
+                @include align-items(flex-start);
+                .title {
+                  margin-top: 3px;
+                  margin-right: 5px;
+
+                  font: 300 9px $font-norm;
+                  color: $grey;
+                }
+                .value {
+                  font: 400 14px $font-norm;
+                  color: $grey;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .similars {
+        color: $darkgreen;
+
+        @include display-flex;
+        @include flex-direction(row);
+        @include justify-content(flex-start);
+        @include align-items(center);
+
+        a {
+          font: 600 12px $font-norm;
+          color: $darkgreen;
+          text-decoration: none;
+        }
+
+        > div:first-child {
+          font: 600 16px $font-norm;
+        }
+
+        > div {
+          margin-left: 10px;
+
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(flex-start);
+          @include align-items(center);
+          > div {
+            margin-left: 10px;
+
+            font: 500 10px $font-norm;
+          }
+        }
+      }
+
+      .promo {
+        margin: 10px 0;
+        padding-bottom: 10px;
+
+        border-bottom: 1px solid $cyan;
+
+        @include display-flex;
+        @include flex-direction(column);
+        @include justify-content(flex-start);
+
+        .title {
+          h1 {
+            font: 500 16px $font-norm;
+            color: $darkgreen;
+          }
+
+          h2 {
+            font: 300 10px $font-norm;
+            color: $green;
+          }
+        }
+
+        .info {
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(space-between);
+          @include align-items(center);
+          .short {
+            margin-right: 10px;
+
+            color: $darkgreen;
+
+            @include display-flex;
+            @include flex-direction(column);
+            @include justify-content(center);
+            @include align-items(center);
+            h1 {
+              font: 500 30px $font-norm;
+            }
+            h2 {
+              margin: 0;
+              padding: 0;
+
+              font: 500 13px $font-norm;
+              color: $darkgreen;
+            }
+          }
+        }
+
+        .description {
+          width: 630px;
+          padding-top: 10px;
+
+          font: 400 9px $font-norm;
+          text-align: justify;
+          color: $dark-grey-text;
+        }
+      }
+
+      .main-footer {
+        @include flex(10);
+        @include display-flex;
+        @include flex-direction(column);
+        @include justify-content(flex-end);
+        @include align-items(center);
+
+        .pagination {
+          font: 700 14px $font-norm;
+          color: $green;
+
+          @include display-flex;
+          @include flex-direction(row);
+          @include justify-content(center);
+          @include align-items(center);
+
+          .first,
+          .prev,
+          .next,
+          .last {
+            margin-right: 10px;
+            margin-left: 10px;
+
+            font: 500 9px $font-norm;
+          }
+
+          .page {
+            display: block;
+            width: 20px;
+            height: 20px;
+            margin: 0 3px;
+
+            font: 700 14px $font-norm;
+            line-height: 20px;
+            text-align: center;
+
+            border: 2px solid $green;
+            cursor: pointer;
+          }
+
+          .current {
+            color: white;
+
+            background-color: $green;
+          }
+        }
+
+        .bottom-text {
+          margin-top: 20px;
+
+          font: 500 12px $font-norm;
+          text-align: center;
+          color: $green;
+        }
+      }
+    }
+
+    .specs {
+      width: 185px;
+      margin: 10px 0;
+      padding-left: 15px;
+
+      border-left: 2px solid $green;
+
+      h1 {
+        margin-bottom: 5px;
+
+        font: normal 10px $font-norm;
+        color: $darkgreen;
+      }
+
+      a {
+        display: block;
+
+        font: normal 10px $font-norm;
+        color: $green;
+        text-decoration: none;
+      }
+    }
+  }
 }

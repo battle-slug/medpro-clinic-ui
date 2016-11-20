@@ -1,48 +1,120 @@
-// Footer
 
-#footer-container {
-	width: 100%;
-	@include display-flex;
-	@include flex-direction(column);
-	@include justify-content(flex-start);
+
+// Footer
+.page-footer {
+  width: 100%;
   padding-top: 20px;
   padding-bottom: 30px;
-	color: white;
+
+  color: white;
+
   background: $cyan;
-	.logo {
-		display: block;
-		width: 95px;
-		height: 21px;
-		margin: 20px auto;
-	}
-	> div {
-		// background-color: $cyan;
-		height: 30px;
-		line-height: 30px;
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(center);
-		@include align-items(center);
-		&.links {
-			@include font-color($font-light, $font-12, $green);
+
+  @include display-flex;
+  @include flex-direction(column);
+  @include justify-content(flex-start);
+  .logo {
+    display: block;
+    width: 95px;
+    height: 21px;
+    margin: 20px auto;
+  }
+  > div {
+    // background-color: $cyan;
+    height: 30px;
+
+    line-height: 30px;
+
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(center);
+    @include align-items(center);
+    &.links {
       margin-bottom: 20px;
-			text-align: center;
-			a {
-				@include font-color($font-light, $font-12, $green);
-				text-decoration: none;
-				margin: 0 10px;
-			}
-		}
-		&.socials {
+
+      text-align: center;
+
+      @include font-color($font-light, $font-12, $green);
+      a {
+        margin: 0 10px;
+
+        text-decoration: none;
+
+        @include font-color($font-light, $font-12, $green);
+      }
+    }
+    &.socials {
       margin-bottom: 10px;
-			text-align: center;
-			a {
-				margin: 0 10px;
-			}
-		}
-		&.copyright {
-			@include font-color($font-light, $font-12, $white);
-			text-align: center;
-		}
-	}
+
+      text-align: center;
+      a {
+        margin: 0 10px;
+      }
+    }
+    &.copyright {
+      text-align: center;
+
+      @include font-color($font-light, $font-12, $white);
+    }
+  }
+}
+
+// Not mine!
+
+#footer-container {
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 30px;
+
+  color: white;
+
+  background: $cyan;
+
+  @include display-flex;
+  @include flex-direction(column);
+  @include justify-content(flex-start);
+  .logo {
+    display: block;
+    width: 95px;
+    height: 21px;
+    margin: 20px auto;
+  }
+  > div {
+    // background-color: $cyan;
+    height: 30px;
+
+    line-height: 30px;
+
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(center);
+    @include align-items(center);
+    &.links {
+      margin-bottom: 20px;
+
+      text-align: center;
+
+      @include font-color($font-light, $font-12, $green);
+      a {
+        margin: 0 10px;
+
+        text-decoration: none;
+
+        @include font-color($font-light, $font-12, $green);
+      }
+    }
+    &.socials {
+      margin-bottom: 10px;
+
+      text-align: center;
+      a {
+        margin: 0 10px;
+      }
+    }
+    &.copyright {
+      text-align: center;
+
+      @include font-color($font-light, $font-12, $white);
+    }
+  }
 }

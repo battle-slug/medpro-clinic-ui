@@ -9,7 +9,9 @@
     @include display-flex;
     &__label {
       display: inline-block;
+
       line-height: $common-form-input-height;
+
       @include font-color($font-medium, $font-16, $darkgreen);
     }
     .rdt {
@@ -32,8 +34,9 @@
 
   .cancel {
     position: absolute;
-    margin: 0; //Reset styles
-    bottom: 0;
     right: 0;
+    bottom: 0;
+
+    margin: 0; //Reset styles
   }
 }

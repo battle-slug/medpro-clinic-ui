@@ -10,23 +10,26 @@
 @mixin font-color($weight, $size, $color) {
   font-weight: $weight;
   font-size: $size;
-	color: $color;
+  color: $color;
 }
 
 // Mixin for icon fonts, when it inserts in CSS
 @mixin pseudo-icon($code) {
-	font-family: "FontAwesome";
-	content: $code;
-	display: block;
-	position: absolute;
+  content: $code;
+  position: absolute;
+
+  display: block;
+
+  font-family: "FontAwesome";
 }
 
 // Overflow protection
 @mixin overflow($max-width) {
-	max-width: $max-width;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+  max-width: $max-width;
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 @mixin smooth-hover($property) {
@@ -35,25 +38,27 @@
 
 // Hover and active states for text
 @mixin hover-active-text($color) {
-	&:hover {
-		color: $color;
-	}
+  &:hover {
+    color: $color;
+  }
 
-	&:active {
-		color: darken($cyan, 10%);
-	}
+  &:active {
+    color: darken($cyan, 10%);
+  }
 }
 
 // Inheritance for pseudoelements
 .mixin-pseudo {
-	content: "";
-	display: block;
-	position: absolute;
+  content: "";
+  position: absolute;
+
+  display: block;
 }
 // Inheritance for inline-blocks
 .mixin-inline-block {
-	display: inline-block;
-	vertical-align: baseline;
+  display: inline-block;
+
+  vertical-align: baseline;
 }
 
 .mixin-image-forms {

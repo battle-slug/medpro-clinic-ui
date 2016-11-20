@@ -1,0 +1,22 @@
+@charset "UTF-8";
+// Utilites
+// For flexbox
+@import "utils/sass-flexbox";
+// Reset browsers settings
+@import "utils/reset";
+// Variables
+@import "utils/variables";
+// Mixins and often used formulas
+@import "utils/mixins";
+// Common styles
+@import "utils/common";
+// Downloading screen
+@import "components/shadow-layer";
+// Success or failure alert
+@import "components/alert";
+// Forms
+@import "components/form";
+// Common big green button
+@import "components/btn";
+// Footer on the user pages
+@import "components/footer";

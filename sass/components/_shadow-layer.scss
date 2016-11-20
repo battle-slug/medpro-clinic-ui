@@ -1,17 +1,21 @@
 // Загрузка экрана после нажатия кнопки Сохранить
 .shadow-layer {
-	@include display-flex;
-	@include justify-content(center);
-	@include align-items(center);
-	position: fixed;
-	z-index: 99999;
-	top: 0;
-	width: 100%;
-	height: 100%;
-	background: rgba(255, 255, 255, 0.8);
-	i {
-		margin: 30% 50%;
-		color: $green;
-		font-size: 100px;
-	}
+  position: fixed;
+  top: 0;
+  z-index: 99999;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  @include display-flex;
+  @include justify-content(center);
+  @include align-items(center);
+  i {
+    margin: 30% 50%;
+
+    font-size: 100px;
+    color: $green;
+  }
 }

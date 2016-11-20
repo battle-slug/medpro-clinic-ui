@@ -1,27 +1,35 @@
 // Success and fail alert
 .alert {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.6);
   // Centering
+
   @include display-flex;
   @include justify-content(center);
   @include align-items(center);
-  position: fixed;
-  z-index: 1000;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
   &-block {
     position: relative;
+
     min-width: 500px; //Wider than in the maket
     padding: 20px 25px 20px;
-    @include font-color($font-medium, $font-16, $dark-grey-edit);
+
+    font-size: 0;
     line-height: 1.5;
     text-align: center;
+
     background: $white;
-    font-size: 0;
+
+    @include font-color($font-medium, $font-16, $dark-grey-edit);
     .alert__title {
-      @include font($font-bold, $font-44);
       text-transform: uppercase;
+
+      @include font($font-bold, $font-44);
       .thin {
         font-weight: $font-light;
       }
@@ -32,7 +40,8 @@
         color: $green;
       }
     }
-    &--fail, &--confirm {
+    &--fail,
+    &--confirm {
       box-shadow: 0 0 0 2px $red;
       .alert__title {
         color: $red;
@@ -43,16 +52,19 @@
     @include font-color($font-light, $font-18, $dark-grey-text);;
   }
   &__text {
-    @include font-color($font-light, $font-14, $dark-grey-text);
     text-align: justify;
+
+    @include font-color($font-light, $font-14, $dark-grey-text);
     &--additional {
       margin: 20px 0 20px;
+
+      font-size: 18px;
       text-align: center;
       text-transform: uppercase;
-      font-size: 18px;
     }
     &--error {
       margin-top: 20px;
+
       color: $red;
       a {
         font-weight: $font-bold;
@@ -70,21 +82,27 @@
     position: absolute;
     top: 5px;
     right: 5px;
+
     font-size: 16px;
     line-height: 1;
+
     @include hover-active-text($red);
   }
   &-info {
     margin: 0 -25px;
     margin-bottom: 20px;
     padding: 10px 25px;
+
     background: $cyan;
     &-block {
-      @include display-flex;
       text-align: left;
+
+      @include display-flex;
     }
-    &__label, &__value {
+    &__label,
+    &__value {
       width: 50%;
+
       line-height: 2;
     }
     &__label {
@@ -99,9 +117,11 @@
       }
     }
     &__additional {
-      @include font-color($font-light, $font-12, $dark-grey-text);
-      line-height: 1.5;
       display: block;
+
+      line-height: 1.5;
+
+      @include font-color($font-light, $font-12, $dark-grey-text);
     }
   }
   .btn {
@@ -122,8 +142,8 @@
         background: darken($red, 10%);
       }
       &:active {
-    		background: darken($cyan, 10%);
-    	}
+        background: darken($cyan, 10%);
+      }
     }
   }
 }

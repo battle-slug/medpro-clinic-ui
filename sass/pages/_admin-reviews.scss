@@ -1,8 +1,9 @@
 @charset "UTF-8";
 
 .review {
-  background: $cyan;
   padding-left: 10px;
+
+  background: $cyan;
   &-block {
     padding: 10px 0;
     &:first-of-type {
@@ -10,44 +11,51 @@
     }
   }
   &__title {
-    @include font-color($font-medium, $font-16, $darkgreen);
     line-height: 1.5; //Experiment
+
+    @include font-color($font-medium, $font-16, $darkgreen);
   }
   &__describe {
     @include font-color($font-light, $font-14, $dark-grey-text);
   }
   .rating {
+    cursor: default;
+
     @include display-flex;
     // Not good
     @include hover-active-text($light-grey);
-    cursor: default;
     &-block {
       display: block;
       margin-right: 50px;
       &--total {
-        margin-left: auto;
         // Not good!
         margin-right: 0; //Reset .rating styles
+        margin-left: auto;
       }
     }
     &__item {
       margin-right: 10px;
-      @include font-color($font-medium, $font-16, $darkgreen);
+
       font-style: normal;
+
+      @include font-color($font-medium, $font-16, $darkgreen);
     }
     &__value {
       @include font-color($font-medium, $font-24, $light-grey);
     }
   }
   &-controls {
-    @include display-flex;
-    @include align-items(center);
     padding: 0; //Reset .form styles
+
     box-shadow: none; //Reset .form styles
 
+    @include display-flex;
+    @include align-items(center);
+
     &-options {
-      @include display-flex;
       width: 200px; //Experiment
+
+      @include display-flex;
       // HELL!
       .review-controls__item {
         flex-grow: 1;
@@ -60,6 +68,7 @@
       margin-bottom: 0; //Reset .form styles
       span {
         margin-right: 30px;
+
         @include font-color($font-medium, $font-16, $dark-grey-text);
       }
       &:first-of-type {

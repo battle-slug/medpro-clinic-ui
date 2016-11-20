@@ -1,146 +1,159 @@
 // Header navigation
 
 .header-nav {
-	@include display-flex;
-	@include align-items(flex-end);
-	padding-right: 10px;
-	// For red underline on the PromosPage
-	&--promo-active {
-		position: relative;
-		&:after {
-			@extend .mixin-pseudo;
-			width: 100%;
-			height: 8px;
-			left: 0;
-			bottom: -8px;
-			background: $red;
-		}
-	}
-	// The ul element
-	&__list {
-		@include display-flex;
-		@include flex-grow(1);
-	}
-	// The li element
-	&__item {
-		max-width: 130px;
-		&:first-of-type {
-			padding-left: 12px; //Experiment
-			background: $white;
-			box-shadow: inset 1px 0 0 0 $green;
-			max-width: 220px; //Based on the maket
-			&:hover {
-				color: $white;
-				background: $darkgreen;
-				cursor: pointer;
-				box-shadow:
-					inset 1px 0 0 0 $green,
-					1px 1px 0 0 $darkgreen;
-				.header-nav__link {
-					color: inherit;
-					background: inherit;
-					box-shadow:
-						inset -1px 0 0 0 $green,
-						inset 0 1px 0 0 $green,
-						0 1px 0 0 $darkgreen;
-				}
-			}
-			&:active {
-				color: $green;
-				background: $cyan;
-				cursor: pointer;
-				box-shadow:
-					inset 1px 0 0 0 $green,
-					1px 1px 0 0 $green;
-				.header-nav__link {
-					color: inherit;
-					background: inherit;
-					box-shadow:
-						inset -1px 0 0 0 $green,
-						inset 0 1px 0 0 $green,
-						0 1px 0 0 $green;
-				}
-			}
-		}
-		// Active tab
-		&--active {
-			.header-nav__link {
-				background: $cyan;
-				box-shadow:
-					inset -1px 0 0 0 $green,
-					inset 0 1px 0 0 $green,
-					0 1px 0 0 $cyan;
-				&:hover {
-					background: $darkgreen;
-					box-shadow:
-						inset -1px 0 0 0 $green,
-						inset 0 1px 0 0 $green,
-						0 1px 0 0 $darkgreen;
-				}
-				&:active {
-					background: $cyan;
-					box-shadow:
-						inset -1px 0 0 0 $green,
-						inset 0 1px 0 0 $green,
-						0 1px 0 0 $green;
-				}
-			}
-			&:first-of-type {
-				background: $cyan;
-				box-shadow:
-					inset 1px 0 0 0 $green,
-					1px 1px 0 0 $cyan;
-			}
-		}
-	}
-	// The a element
-	&__link {
-		display: block;
-		width: 100%;
-		padding: 0 15px;
-		line-height: 40px;
-		background: $white;
-		box-shadow:
-			inset -1px 0 0 0 $green,
-			inset 0 1px 0 0 $green;
-		@include font-color($font-bold, $font-20, $green);
-		text-decoration: none;
-		transform: skewX(30deg);
-		&-text {
-			display: block;
-			transform: skewX(-30deg);
-			@include overflow(100%);
-			text-overflow: clip;
-		}
-		&:hover {
-			color: $white;
-			background: $darkgreen;
-		}
-		&:active {
-			color: $green;
-			background: $cyan;
-		}
-	}
-	&__promo {
-		padding: 0 10px;
-		background: $red;
-		@include font-color($font-bold, $font-20, $white);
-		text-align: center;
-		text-transform: uppercase;
-		text-decoration: none;
-		@include smooth-hover(background);
-		&:hover {
-			background: $green;
-		}
-		&:active {
-			background: $cyan;
-		}
-	}
-	&__sign-out {
-		margin-left: 20px;
-		font-size: $font-26;
-		line-height: 1;
-		color: $green;
-		cursor: pointer;
-	}
+  padding-right: 10px;
+
+  @include display-flex;
+  @include align-items(flex-end);
+  // For red underline on the PromosPage
+  &--promo-active {
+    position: relative;
+    &:after {
+      bottom: -8px;
+      left: 0;
+
+      width: 100%;
+      height: 8px;
+
+      background: $red;
+
+      @extend .mixin-pseudo;
+    }
+  }
+  // The ul element
+  &__list {
+    @include display-flex;
+    @include flex-grow(1);
+  }
+  // The li element
+  &__item {
+    max-width: 130px;
+    &:first-of-type {
+      max-width: 220px; //Based on the maket
+      padding-left: 12px; //Experiment
+
+      background: $white;
+      box-shadow: inset 1px 0 0 0 $green;
+      &:hover {
+        color: $white;
+
+        background: $darkgreen;
+        box-shadow: inset 1px 0 0 0 $green,
+        1px 1px 0 0 $darkgreen;
+        cursor: pointer;
+        .header-nav__link {
+          color: inherit;
+
+          background: inherit;
+          box-shadow: inset -1px 0 0 0 $green,
+          inset 0 1px 0 0 $green,
+          0 1px 0 0 $darkgreen;
+        }
+      }
+      &:active {
+        color: $green;
+
+        background: $cyan;
+        box-shadow: inset 1px 0 0 0 $green,
+        1px 1px 0 0 $green;
+        cursor: pointer;
+        .header-nav__link {
+          color: inherit;
+
+          background: inherit;
+          box-shadow: inset -1px 0 0 0 $green,
+          inset 0 1px 0 0 $green,
+          0 1px 0 0 $green;
+        }
+      }
+    }
+    // Active tab
+    &--active {
+      .header-nav__link {
+        background: $cyan;
+        box-shadow: inset -1px 0 0 0 $green,
+        inset 0 1px 0 0 $green,
+        0 1px 0 0 $cyan;
+        &:hover {
+          background: $darkgreen;
+          box-shadow: inset -1px 0 0 0 $green,
+          inset 0 1px 0 0 $green,
+          0 1px 0 0 $darkgreen;
+        }
+        &:active {
+          background: $cyan;
+          box-shadow: inset -1px 0 0 0 $green,
+          inset 0 1px 0 0 $green,
+          0 1px 0 0 $green;
+        }
+      }
+      &:first-of-type {
+        background: $cyan;
+        box-shadow: inset 1px 0 0 0 $green,
+        1px 1px 0 0 $cyan;
+      }
+    }
+  }
+  // The a element
+  &__link {
+    display: block;
+    width: 100%;
+    padding: 0 15px;
+
+    line-height: 40px;
+    text-decoration: none;
+
+    background: $white;
+    box-shadow: inset -1px 0 0 0 $green,
+    inset 0 1px 0 0 $green;
+    transform: skewX(30deg);
+
+    @include font-color($font-bold, $font-20, $green);
+    &-text {
+      display: block;
+
+      text-overflow: clip;
+
+      transform: skewX(-30deg);
+
+      @include overflow(100%);
+    }
+    &:hover {
+      color: $white;
+
+      background: $darkgreen;
+    }
+    &:active {
+      color: $green;
+
+      background: $cyan;
+    }
+  }
+  &__promo {
+    padding: 0 10px;
+
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    background: $red;
+
+    @include font-color($font-bold, $font-20, $white);
+    @include smooth-hover(background);
+    &:hover {
+      background: $green;
+    }
+    &:active {
+      background: $cyan;
+    }
+  }
+  &__sign-out {
+    margin-left: 20px;
+
+    font-size: $font-26;
+    line-height: 1;
+    color: $green;
+
+    cursor: pointer;
+  }
 }

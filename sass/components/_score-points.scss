@@ -2,24 +2,26 @@
 
 // Style for score points
 .score-points {
-	@include display-flex;
-	@include justify-content(space-between);
-	width: 30%; //Experiment
-	& > input[type="radio"] + label {
-		display: block;
-		min-width: 0; //Reset styles
-		width: 38px;
-		height: 38px;
-		background: $green;
-		border-radius: 50%;
-		cursor: pointer;
-		box-shadow: none;
-	}
+  width: 30%; //Experiment
+
+  @include display-flex;
+  @include justify-content(space-between);
+  & > input[type="radio"] + label {
+    display: block;
+    width: 38px;
+    min-width: 0; //Reset styles
+    height: 38px;
+
+    background: $green;
+    border-radius: 50%;
+    box-shadow: none;
+    cursor: pointer;
+  }
   & > input[type="radio"]:checked ~ label {
-		background: $white;
-		border: 1px solid $green;
-	}
-	& > input[type="radio"]:checked + label {
-		background: $green;
-	}
+    background: $white;
+    border: 1px solid $green;
+  }
+  & > input[type="radio"]:checked + label {
+    background: $green;
+  }
 }

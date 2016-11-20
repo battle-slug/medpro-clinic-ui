@@ -1,124 +1,138 @@
 @charset "UTF-8";
 
 #div_classificacao {
-	background: white;
-	width: 850px;
-	padding: 20px;
-	margin: auto;
-	@include align-self(center);
-	@include display-flex;
-	@include flex-direction(column);
-	@include justify-content(flex-start);
+  width: 850px;
+  margin: auto;
+  padding: 20px;
 
-	.header {
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
-		border: none;
-		padding: 0;
+  background: white;
 
-		.comment {
-			color: $darkgreen;
-			font: 400 italic 9px $font-norm;
-		}
+  @include align-self(center);
+  @include display-flex;
+  @include flex-direction(column);
+  @include justify-content(flex-start);
 
-		.title {
-			color: $green;
-			font: 900 20px $font-norm;
-		}
+  .header {
+    padding: 0;
 
-		.logo-container {
-			@include display-flex;
-			@include flex-direction(row);
-			@include justify-content(flex-end);
-		}
-	}
+    border: none;
 
-	>div {
-		border-bottom: 1px solid $cyan;
-		padding: 20px 0;
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
 
-		h2 {
-			color: $grey;
-			font: 500 18px $font-norm;
-			width: 100%;
-			margin-bottom: 20px;
+    .comment {
+      font: 400 italic 9px $font-norm;
+      color: $darkgreen;
+    }
 
-			b {
-				font: 900 18px $font-norm;
-				text-transform: uppercase;
-			}
-		}
-		&:last-child { border: none; }
-	}
+    .title {
+      font: 900 20px $font-norm;
+      color: $green;
+    }
 
-	.identificacao {
-		>div {
-			@include display-flex;
-			@include flex-direction(row);
-			@include justify-content(space-between);
-			@include align-items(center);
-			@include flex-wrap(wrap);
+    .logo-container {
+      @include display-flex;
+      @include flex-direction(row);
+      @include justify-content(flex-end);
+    }
+  }
 
-			label {
-				color: $green;
-				font: 400 12px $font-norm;
-			}
+  > div {
+    padding: 20px 0;
 
-			input[name="name"] {
-				width: 310px;
-			}
+    border-bottom: 1px solid $cyan;
 
-			input[name="email"] {
-				width: 205px;
-			}
-		}
-	}
+    h2 {
+      width: 100%;
+      margin-bottom: 20px;
 
-	.rating-stars {
-		margin: 0 auto;
-	}
+      font: 500 18px $font-norm;
+      color: $grey;
 
-	.comment {
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(space-between);
-		@include align-items(flex-start);
-		margin-top: 20px;
+      b {
+        font: 900 18px $font-norm;
+        text-transform: uppercase;
+      }
+    }
+    &:last-child {
+      border: none;
+    }
+  }
 
-		label {
-			margin-top: 10px;
-			color: $green;
-			font: 400 12px $font-norm;
-			margin-right: 20px;
-		}
+  .identificacao {
+    > div {
+      @include display-flex;
+      @include flex-direction(row);
+      @include justify-content(space-between);
+      @include align-items(center);
+      @include flex-wrap(wrap);
 
-		textarea {
-			@include flex(1);
-			height: 95px;
-			padding: 10px;
-		}
-	}
+      label {
+        font: 400 12px $font-norm;
+        color: $green;
+      }
 
-	.agree {
-		@include display-flex;
-		@include flex-direction(column);
-		@include justify-content(flex-start);
-		@include align-items(center);
+      input[name="name"] {
+        width: 310px;
+      }
 
-		button {
-			border: none;
-			background: url(../images/button-agree.svg) no-repeat center center;
-			width: 294px;
-			height: 43px;
-			color: white;
-			font: 700 19px $font-norm;
-		}
+      input[name="email"] {
+        width: 205px;
+      }
+    }
+  }
 
-		h1 {
-			margin-top: 10px;
-			color: $green;
-			font: 700 29px $font-norm;
-		}
-	}
+  .rating-stars {
+    margin: 0 auto;
+  }
+
+  .comment {
+    margin-top: 20px;
+
+    @include display-flex;
+    @include flex-direction(row);
+    @include justify-content(space-between);
+    @include align-items(flex-start);
+
+    label {
+      margin-top: 10px;
+      margin-right: 20px;
+
+      font: 400 12px $font-norm;
+      color: $green;
+    }
+
+    textarea {
+      height: 95px;
+      padding: 10px;
+
+      @include flex(1);
+    }
+  }
+
+  .agree {
+    @include display-flex;
+    @include flex-direction(column);
+    @include justify-content(flex-start);
+    @include align-items(center);
+
+    button {
+      width: 294px;
+      height: 43px;
+
+      font: 700 19px $font-norm;
+      color: white;
+
+      background: url(../images/button-agree.svg) no-repeat center center;
+      border: none;
+    }
+
+    h1 {
+      margin-top: 10px;
+
+      font: 700 29px $font-norm;
+      color: $green;
+    }
+  }
 }

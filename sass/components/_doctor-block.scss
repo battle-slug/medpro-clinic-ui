@@ -1,157 +1,179 @@
 // Doctor's block
 .doctor {
-	@include display-flex;
-	@include align-items(center);
-	position: relative;
-	padding: 10px;
-	line-height: 1;
+  position: relative;
+
+  padding: 10px;
+
+  line-height: 1;
+
   background: $white; //Experiment
-	@extend .brd-top;
-	&__image {
-		img {
-			max-width: 90px;
-			margin-right: 20px;
-			border-radius: 50%;
-		}
-	}
-	&-block {
-		position: relative;
-		@include flex-grow(1);
-		.edit {
-			position: absolute;
-			bottom: 0;
-			right: 0;
-		}
-	}
-	&-title {
-		@include display-flex;
-		@include justify-content(space-between);
-	}
-	&__name {
-		@include display-flex;
-		@include justify-content(space-between);
-		@include align-items(center);
-		@include font-color($font-medium, $font-16, $darkgreen);
-		// cursor: pointer;
-		// @include hover-active-text($green);
-	}
-	&__experience,
-	&__specs {
-		font-size: $font-12; //Not maket style, experiment
-	}
-	&__specs {
-		width: 50%;
-		line-height: 1.5; //Experiment
-		color: $green;
-	}
-	&__describe,
-	&__price {
-		@include font($font-light, $font-14); //Not maket style, experiment
-	}
-	&__describe {
-		margin: 10px 0;
-		color: $dark-grey-text;
-		line-height: 1.5;
-	}
-	&__experience,
-	&__price {
-		display: inline;
-	}
-	&__experience {
-		margin-right: 100px;
-		color: $darkgreen;
-	}
-	&__price {
-		color: $light-grey;
-		span {
-			font-size: 14px;
-			margin-left: 5px;
-		}
-	}
+
+  @extend .brd-top;
+  @include display-flex;
+  @include align-items(center);
+  &__image {
+    img {
+      max-width: 90px;
+      margin-right: 20px;
+
+      border-radius: 50%;
+    }
+  }
+  &-block {
+    position: relative;
+
+    @include flex-grow(1);
+    .edit {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+  }
+  &-title {
+    @include display-flex;
+    @include justify-content(space-between);
+  }
+  &__name {
+    @include display-flex;
+    @include justify-content(space-between);
+    @include align-items(center);
+    @include font-color($font-medium, $font-16, $darkgreen);
+    // cursor: pointer;
+    // @include hover-active-text($green);
+  }
+  &__experience,
+  &__specs {
+    font-size: $font-12; //Not maket style, experiment
+  }
+  &__specs {
+    width: 50%;
+
+    line-height: 1.5; //Experiment
+    color: $green;
+  }
+  &__describe,
+  &__price {
+    @include font($font-light, $font-14); //Not maket style, experiment
+  }
+  &__describe {
+    margin: 10px 0;
+
+    line-height: 1.5;
+    color: $dark-grey-text;
+  }
+  &__experience,
+  &__price {
+    display: inline;
+  }
+  &__experience {
+    margin-right: 100px;
+
+    color: $darkgreen;
+  }
+  &__price {
+    color: $light-grey;
+    span {
+      margin-left: 5px;
+
+      font-size: 14px;
+    }
+  }
 
   &--user-rating {
-    @include justify-content(space-between);
     margin-bottom: 10px;
+
     box-shadow: inset 0 1px 0 0 $green,
-                inset 0 -1px 0 0 $green;
-		.doctor {
-			&__image {
-				img {
-	        max-width: 115px; //Rewrite former style
-	        border: 1px solid $green;
-	      }
-				&--clinic-image {
-					img {
-						border-radius: 0; //Just for clinic's images
-					}
-				}
-			}
-			&__block {
-				@include display-flex;
-				@include justify-content(space-between);
-				@include flex-wrap(wrap);
-				@include flex-grow(1);
-			}
-			&__data {
-				width: 25%; //Experiment
-				margin-right: 10px;
-			}
-			&__name {
-				margin-bottom: 10px;
-				font-weight: $font-bold;
-				font-size: $font-20;
-			}
-			&__specs {
-				width: 100%; //Rewrite former style
-	      font-size: $font-14;
-			}
-			&__contacts {
-				@include flex-grow(1);
-				// min-width: 60%;
-			}
-			&__fields {
-				@include font($font-norm, $font-14);
-	      line-height: 2;
-	      & > * {
-	        @extend .mixin-inline-block;
-	      }
-	      &-title {
-	        width: 20%;
-	        margin-right: 10px; //Experiment
-	        text-align: right;
-	        color: $green;
-	      }
-	      &-data {
-	        color: $dark-grey-text;
-	      }
-			}
-		}
+    inset 0 -1px 0 0 $green;
+
+    @include justify-content(space-between);
+    .doctor {
+      &__image {
+        img {
+          max-width: 115px; //Rewrite former style
+
+          border: 1px solid $green;
+        }
+        &--clinic-image {
+          img {
+            border-radius: 0; //Just for clinic's images
+          }
+        }
+      }
+      &__block {
+        @include display-flex;
+        @include justify-content(space-between);
+        @include flex-wrap(wrap);
+        @include flex-grow(1);
+      }
+      &__data {
+        width: 25%; //Experiment
+        margin-right: 10px;
+      }
+      &__name {
+        margin-bottom: 10px;
+
+        font-weight: $font-bold;
+        font-size: $font-20;
+      }
+      &__specs {
+        width: 100%; //Rewrite former style
+
+        font-size: $font-14;
+      }
+      &__contacts {
+        @include flex-grow(1);
+        // min-width: 60%;
+      }
+      &__fields {
+        line-height: 2;
+
+        @include font($font-norm, $font-14);
+        & > * {
+          @extend .mixin-inline-block;
+        }
+        &-title {
+          width: 20%;
+          margin-right: 10px; //Experiment
+
+          text-align: right;
+          color: $green;
+        }
+        &-data {
+          color: $dark-grey-text;
+        }
+      }
+    }
   }
 }
 // Doctor's rating
 .rating {
-	font-style: italic;
-	color: $light-grey;
-	cursor: pointer;
-	&-block {
-		display: inline-block;
-		&:last-child {
-			margin-left: 20px;
-		}
-	}
-	&__value {
-		font-size: 26px;
-	}
-	&__name, &__overall {
-		position: relative;
-	}
-	&__name {
-		top: -12px; //Experiment
-		font-size: 8px;
-	}
-	&__overall {
-		top: -8px; //Experiment
-		font-size: 15px;
-	}
-	@include hover-active-text($green);
+  color: $light-grey;
+  font-style: italic;
+
+  cursor: pointer;
+
+  @include hover-active-text($green);
+  &-block {
+    display: inline-block;
+    &:last-child {
+      margin-left: 20px;
+    }
+  }
+  &__value {
+    font-size: 26px;
+  }
+  &__name,
+  &__overall {
+    position: relative;
+  }
+  &__name {
+    top: -12px; //Experiment
+
+    font-size: 8px;
+  }
+  &__overall {
+    top: -8px; //Experiment
+
+    font-size: 15px;
+  }
 }

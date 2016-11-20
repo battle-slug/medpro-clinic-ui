@@ -9,38 +9,27 @@
 /*
     Display
  */
-/* line 13, ../sass/utils/_sass-flexbox.scss */
-#header, #header .wrapper, .main-header .select-search, .warning-text, .no-image, #search #search-container, #search #search-container .buttons, #footer-container, #footer-container > div {
-  display: -webkit-box;
-  display: -moz-box;
+#header, #header .wrapper, .container--user .page-header, .main-header .select-search, .no-image, .warning-text, #search #search-container, #search #search-container .buttons, .page-footer, .page-footer > div, #footer-container, #footer-container > div {
   display: -webkit-flexbox;
   display: -ms-flexbox;
-  display: -webkit-flex;
-  display: flex;
-}
+  display: flex; }
 
 /*
     Flex direction
  */
-/* line 35, ../sass/utils/_sass-flexbox.scss */
-#search #search-container .buttons, #footer-container > div {
-  -webkit-box-orient: horizontal;
-  -moz-box-orient: horizontal;
-  -webkit-flex-direction: row;
-  -moz-flex-direction: row;
+#search #search-container .buttons, .page-footer > div, #footer-container > div {
   -ms-flex-direction: row;
   flex-direction: row;
-}
+  -webkit-box-orient: horizontal;
+  -moz-box-orient: horizontal;
+  -moz-flex-direction: row; }
 
-/* line 53, ../sass/utils/_sass-flexbox.scss */
-#search #search-container, #footer-container {
-  -webkit-box-orient: vertical;
-  -moz-box-orient: vertical;
-  -webkit-flex-direction: column;
-  -moz-flex-direction: column;
+#search #search-container, .page-footer, #footer-container {
   -ms-flex-direction: column;
   flex-direction: column;
-}
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -moz-flex-direction: column; }
 
 /*
     Flex wrap
@@ -66,59 +55,44 @@
 /*
     Justify content
  */
-/* line 184, ../sass/utils/_sass-flexbox.scss */
-#search #search-container .buttons, #footer-container {
+#search #search-container .buttons, .page-footer, #footer-container {
+  justify-content: flex-start;
   -webkit-box-pack: start;
   -moz-box-pack: start;
   -webkit-flex-pack: start;
   -ms-flex-pack: start;
-  -moz-justify-content: flex-start;
-  -webkit-justify-content: flex-start;
-  justify-content: flex-start;
-}
+  -moz-justify-content: flex-start; }
 
-/* line 202, ../sass/utils/_sass-flexbox.scss */
-.no-image, #search #search-container, #footer-container > div {
+.no-image, #search #search-container, .page-footer > div, #footer-container > div {
+  justify-content: center;
   -webkit-box-pack: center;
   -moz-box-pack: center;
   -webkit-flex-pack: center;
   -ms-flex-pack: center;
-  -moz-justify-content: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-}
+  -moz-justify-content: center; }
 
-/* line 211, ../sass/utils/_sass-flexbox.scss */
 #header .wrapper, .main-header .select-search {
+  justify-content: space-between;
   -webkit-box-pack: justify;
   -moz-box-pack: justify;
   -webkit-flex-pack: justify;
   -ms-flex-pack: justify;
-  -moz-justify-content: space-between;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-}
+  -moz-justify-content: space-between; }
 
 /*
     Align items
  */
-/* line 258, ../sass/utils/_sass-flexbox.scss */
-#header, .no-image, #footer-container > div {
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  -webkit-align-items: center;
-  -moz-align-items: center;
+#header, .container--user .page-header, .no-image, .page-footer > div, #footer-container > div {
   align-items: center;
-}
+  -moz-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center; }
 
-/* line 265, ../sass/utils/_sass-flexbox.scss */
 .warning-text {
-  -webkit-box-align: baseline;
-  -ms-flex-align: baseline;
-  -webkit-align-items: baseline;
-  -moz-align-items: baseline;
   align-items: baseline;
-}
+  -moz-align-items: baseline;
+  -webkit-box-align: baseline;
+  -ms-flex-align: baseline; }
 
 /*
     Align self
@@ -132,30 +106,30 @@
  * 2. Prevent iOS text size adjust after orientation change, without disabling
  *    user zoom.
  */
-/* line 9, ../sass/utils/_reset.scss */
 html {
+  box-sizing: border-box;
   font-family: sans-serif;
   /* 1 */
-  -ms-text-size-adjust: 100%;
-  /* 2 */
   -webkit-text-size-adjust: 100%;
   /* 2 */
-  box-sizing: border-box;
-}
+  -ms-text-size-adjust: 100%;
+  /* 2 */ }
 
-/* line 16, ../sass/utils/_reset.scss */
-*, *:before, *:after {
-  box-sizing: border-box;
-}
+*,
+*:before,
+*:after {
+  box-sizing: border-box; }
+
+* {
+  margin: 0;
+  padding: 0; }
 
 /**
  * Remove default margin.
  */
-/* line 24, ../sass/utils/_reset.scss */
 body {
   margin: 0;
-  padding: 0;
-}
+  padding: 0; }
 
 /* HTML5 display definitions
    ========================================================================== */
@@ -165,7 +139,6 @@ body {
  * and Firefox.
  * Correct `block` display not defined for `main` in IE 11.
  */
-/* line 39, ../sass/utils/_reset.scss */
 article,
 aside,
 details,
@@ -179,14 +152,12 @@ menu,
 nav,
 section,
 summary {
-  display: block;
-}
+  display: block; }
 
 /**
  * 1. Correct `inline-block` display not defined in IE 8/9.
  * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.
  */
-/* line 60, ../sass/utils/_reset.scss */
 audio,
 canvas,
 progress,
@@ -194,153 +165,125 @@ video {
   display: inline-block;
   /* 1 */
   vertical-align: baseline;
-  /* 2 */
-}
+  /* 2 */ }
 
 /**
  * Prevent modern browsers from displaying `audio` without controls.
  * Remove excess height in iOS 5 devices.
  */
-/* line 73, ../sass/utils/_reset.scss */
 audio:not([controls]) {
   display: none;
-  height: 0;
-}
+  height: 0; }
 
 /**
  * Address `[hidden]` styling not present in IE 8/9/10.
  * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.
  */
-/* line 83, ../sass/utils/_reset.scss */
 [hidden],
 template {
-  display: none;
-}
+  display: none; }
 
 /* Links
    ========================================================================== */
 /**
  * Remove the gray background color from active links in IE 10.
  */
-/* line 95, ../sass/utils/_reset.scss */
 a {
   text-decoration: underline;
-  cursor: pointer;
   background-color: transparent;
-}
+  cursor: pointer; }
 
 /**
  * Improve readability when focused and also mouse hovered in all browsers.
  */
-/* line 105, ../sass/utils/_reset.scss */
 a:active,
 a:hover {
-  outline: 0;
-}
+  outline: 0; }
 
 /* Text-level semantics
    ========================================================================== */
 /**
  * Address styling not present in IE 8/9/10/11, Safari, and Chrome.
  */
-/* line 117, ../sass/utils/_reset.scss */
 abbr[title] {
-  border-bottom: 1px dotted;
-}
+  border-bottom: 1px dotted; }
 
 /**
  * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.
  */
-/* line 125, ../sass/utils/_reset.scss */
 b,
 strong {
-  font-weight: bold;
-}
+  font-weight: bold; }
 
 /**
  * Address styling not present in Safari and Chrome.
  */
-/* line 134, ../sass/utils/_reset.scss */
 dfn {
-  font-style: italic;
-}
+  font-style: italic; }
 
 /**
  * Address variable `h1` font-size and margin within `section` and `article`
  * contexts in Firefox 4+, Safari, and Chrome.
  */
-/* line 143, ../sass/utils/_reset.scss */
 h1 {
   /*font-size: 2em;
-  margin: 0.67em 0;*/
-}
+  margin: 0.67em 0;*/ }
 
-/* line 148, ../sass/utils/_reset.scss */
-h1, h2, h3, h4, p, ul {
-  padding: 0;
-  margin: 0;
-  font-weight: normal;
-}
-
-/* line 154, ../sass/utils/_reset.scss */
+h1,
+h2,
+h3,
+h4,
+p,
 ul {
-  list-style: none;
-}
+  margin: 0;
+  padding: 0;
+  font-weight: normal; }
+
+ul {
+  list-style: none; }
 
 /**
  * Address styling not present in IE 8/9.
  */
-/* line 162, ../sass/utils/_reset.scss */
 mark {
-  background: #ff0;
-  color: #000;
-}
+  color: #000000;
+  background: #ffff00; }
 
 /**
  * Address inconsistent and variable font size in all browsers.
  */
-/* line 171, ../sass/utils/_reset.scss */
 small {
-  font-size: 80%;
-}
+  font-size: 80%; }
 
 /**
  * Prevent `sub` and `sup` affecting `line-height` in all browsers.
  */
-/* line 179, ../sass/utils/_reset.scss */
 sub,
 sup {
+  position: relative;
   font-size: 75%;
   line-height: 0;
-  position: relative;
-  vertical-align: baseline;
-}
+  vertical-align: baseline; }
 
-/* line 191, ../sass/utils/_reset.scss */
 sub {
-  bottom: -0.25em;
-}
+  bottom: -0.25em; }
 
 /* Embedded content
    ========================================================================== */
 /**
  * Remove border when inside `a` element in IE 8/9/10.
  */
-/* line 202, ../sass/utils/_reset.scss */
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
   vertical-align: bottom;
-}
+  border: 0; }
 
 /**
  * Correct overflow not hidden in IE 9/10/11.
  */
-/* line 213, ../sass/utils/_reset.scss */
 svg:not(:root) {
-  overflow: hidden;
-}
+  overflow: hidden; }
 
 /* Grouping content
    ========================================================================== */
@@ -350,31 +293,25 @@ svg:not(:root) {
 /**
  * Address differences between Firefox and other browsers.
  */
-/* line 228, ../sass/utils/_reset.scss */
 hr {
   box-sizing: content-box;
-  height: 0;
-}
+  height: 0; }
 
 /**
  * Contain overflow in all browsers.
  */
-/* line 237, ../sass/utils/_reset.scss */
 pre {
-  overflow: auto;
-}
+  overflow: auto; }
 
 /**
  * Address odd `em`-unit font size rendering in all browsers.
  */
-/* line 245, ../sass/utils/_reset.scss */
 code,
 kbd,
 pre,
 samp {
-  font-family: monospace, monospace;
   font-size: 1em;
-}
+  font-family: monospace, monospace; }
 
 /* Forms
    ========================================================================== */
@@ -388,29 +325,25 @@ samp {
  * 2. Correct font properties not being inherited.
  * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.
  */
-/* line 268, ../sass/utils/_reset.scss */
 button,
 input,
 optgroup,
 select,
 textarea {
-  color: inherit;
-  /* 1 */
-  font: inherit;
-  /* 2 */
   margin: 0;
   /* 3 */
   padding: 0;
-  outline: none;
-}
+  font: inherit;
+  /* 2 */
+  color: inherit;
+  /* 1 */
+  outline: none; }
 
 /**
  * Address `overflow` set to `hidden` in IE 8/9/10/11.
  */
-/* line 284, ../sass/utils/_reset.scss */
 button {
-  overflow: visible;
-}
+  overflow: visible; }
 
 /**
  * Address inconsistent `text-transform` inheritance for `button` and `select`.
@@ -418,11 +351,9 @@ button {
  * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.
  * Correct `select` style inheritance in Firefox.
  */
-/* line 295, ../sass/utils/_reset.scss */
 button,
 select {
-  text-transform: none;
-}
+  text-transform: none; }
 
 /**
  * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`
@@ -431,45 +362,37 @@ select {
  * 3. Improve usability and consistency of cursor style between image-type
  *    `input` and others.
  */
-/* line 308, ../sass/utils/_reset.scss */
 button,
 html input[type="button"],
 input[type="reset"],
 input[type="submit"] {
-  -webkit-appearance: button;
-  /* 2 */
   cursor: pointer;
   /* 3 */
-}
+  -webkit-appearance: button;
+  /* 2 */ }
 
 /**
  * Re-set default cursor for disabled elements.
  */
-/* line 320, ../sass/utils/_reset.scss */
 button[disabled],
 html input[disabled] {
-  cursor: default;
-}
+  cursor: default; }
 
 /**
  * Remove inner padding and border in Firefox 4+.
  */
-/* line 329, ../sass/utils/_reset.scss */
 button::-moz-focus-inner,
 input::-moz-focus-inner {
-  border: 0;
   padding: 0;
-  outline: none;
-}
+  border: 0;
+  outline: none; }
 
 /**
  * Address Firefox 4+ setting `line-height` on `input` using `!important` in
  * the UA stylesheet.
  */
-/* line 341, ../sass/utils/_reset.scss */
 input {
-  line-height: normal;
-}
+  line-height: normal; }
 
 /**
  * It's recommended that you don't attempt to style these elements.
@@ -478,981 +401,728 @@ input {
  * 1. Address box sizing set to `content-box` in IE 8/9/10.
  * 2. Remove excess padding in IE 8/9/10.
  */
-/* line 354, ../sass/utils/_reset.scss */
 input[type="checkbox"],
 input[type="radio"] {
   box-sizing: border-box;
   /* 1 */
   padding: 0;
-  /* 2 */
-}
+  /* 2 */ }
 
 /**
  * Fix the cursor style for Chrome's increment/decrement buttons. For certain
  * `font-size` values of the `input`, it causes the cursor style of the
  * decrement button to change from `default` to `text`.
  */
-/* line 366, ../sass/utils/_reset.scss */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
-  height: auto;
-}
+  height: auto; }
 
 /**
  * 1. Address `appearance` set to `searchfield` in Safari and Chrome.
  * 2. Address `box-sizing` set to `border-box` in Safari and Chrome
  *    (include `-moz` to future-proof).
  */
-/* line 377, ../sass/utils/_reset.scss */
 input[type="search"] {
+  box-sizing: border-box;
   -webkit-appearance: textfield;
   /* 1 */
-  /* 2 */
-  box-sizing: border-box;
-}
+  /* 2 */ }
 
 /**
  * Remove inner padding and search cancel button in Safari and Chrome on OS X.
  * Safari (but not Chrome) clips the cancel button when the search input has
  * padding (and `textfield` appearance).
  */
-/* line 388, ../sass/utils/_reset.scss */
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration {
-  -webkit-appearance: none;
-}
+  -webkit-appearance: none; }
 
 /**
  * Define consistent border, margin, and padding.
  */
-/* line 397, ../sass/utils/_reset.scss */
 fieldset {
   margin: 0;
   padding: 0;
-  border: 0;
-}
+  border: 0; }
 
 /**
  * 1. Correct `color` not being inherited in IE 8/9/10/11.
  * 2. Remove padding so people aren't caught out if they zero out fieldsets.
  */
-/* line 409, ../sass/utils/_reset.scss */
 legend {
-  border: 0;
-  /* 1 */
   padding: 0;
   /* 2 */
-}
+  border: 0;
+  /* 1 */ }
 
 /**
  * Remove default vertical scrollbar in IE 8/9/10/11.
  */
-/* line 418, ../sass/utils/_reset.scss */
 textarea {
-  overflow: auto;
-}
+  overflow: auto; }
 
 /**
  * Don't inherit the `font-weight` (applied by a rule above).
  * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.
  */
-/* line 427, ../sass/utils/_reset.scss */
 optgroup {
-  font-weight: bold;
-}
+  font-weight: bold; }
 
 /* Tables
    ========================================================================== */
 /**
  * Remove most spacing between table cells.
  */
-/* line 438, ../sass/utils/_reset.scss */
 table {
   border-collapse: collapse;
-  border-spacing: 0;
-}
+  border-spacing: 0; }
 
-/* line 443, ../sass/utils/_reset.scss */
 td,
 th {
-  padding: 0;
-}
+  padding: 0; }
 
-/* line 48, ../sass/utils/_mixins.scss */
 .mixin-pseudo, #header .search:after {
   content: "";
-  display: block;
   position: absolute;
-}
+  display: block; }
 
-/* line 54, ../sass/utils/_mixins.scss */
 .mixin-inline-block, .cancel {
   display: inline-block;
-  vertical-align: baseline;
-}
+  vertical-align: baseline; }
 
-/* line 59, ../sass/utils/_mixins.scss */
 .mixin-image-forms, .no-image {
   width: 70px;
   height: 70px;
-  margin-right: 20px;
-}
+  margin-right: 20px; }
 
-/* line 3, ../sass/utils/_common.scss */
 html {
-  overflow-y: scroll;
-}
+  min-height: 100vh;
+  overflow-y: scroll; }
 
-/* line 7, ../sass/utils/_common.scss */
 body {
   position: relative;
-  background-color: #FFF;
-  background-image: url("../images/main_bg.png");
-}
+  background-color: #ffffff;
+  background-image: url("../images/main_bg.png"); }
 
-/* line 12, ../sass/utils/_common.scss */
 * {
-  font-family: "Korolev", Tahoma, Arial, sans-serif;
-}
+  font-family: "Korolev", Tahoma, Arial, sans-serif; }
 
-/* line 17, ../sass/utils/_common.scss */
 #header {
   min-height: 100px;
-  background: #FFF;
-}
-/* line 23, ../sass/utils/_common.scss */
-#header .wrapper {
-  width: 900px;
-  margin: 0 auto;
-}
-/* line 30, ../sass/utils/_common.scss */
-#header .search {
-  position: relative;
-  font-weight: 500;
-  font-size: 14px;
-  color: #2BB673;
-  line-height: 28px;
-  text-decoration: none;
-}
-/* line 35, ../sass/utils/_common.scss */
-#header .search:after {
-  background: url(../images/search-icon.svg) no-repeat right center;
-  width: 28px;
-  height: 28px;
-  top: 0;
-  right: -35px;
-}
-/* line 44, ../sass/utils/_common.scss */
-#header .lang {
-  font-weight: 300;
-  font-size: 14px;
-  color: #D1ECEE;
-}
-/* line 47, ../sass/utils/_common.scss */
-#header .lang a {
-  color: #2BB673;
-  text-decoration: none;
-}
+  background: #ffffff; }
+  #header .wrapper {
+    width: 900px;
+    margin: 0 auto; }
+  #header .search {
+    position: relative;
+    line-height: 28px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    color: #2bb673; }
+    #header .search:after {
+      top: 0;
+      right: -35px;
+      width: 28px;
+      height: 28px;
+      background: url(../images/search-icon.svg) no-repeat right center; }
+  #header .lang {
+    font-weight: 300;
+    font-size: 14px;
+    color: #d1ecee; }
+    #header .lang a {
+      color: #2bb673;
+      text-decoration: none; }
 
-/* line 55, ../sass/utils/_common.scss */
 .container {
-  margin: 30px auto;
   width: 900px;
-  -webkit-flex-grow: 1;
+  margin: 30px auto;
+  flex-grow: 1;
   -webkit-box-flex: 1;
   -moz-flex-grow: 1;
-  -ms-flex-positive: 1;
-  flex-grow: 1;
-}
-/* line 60, ../sass/utils/_common.scss */
-.container--error {
-  margin: 0 auto;
-  background: #FFF;
-}
-/* line 63, ../sass/utils/_common.scss */
-.container--error .main, .container--error .form {
-  background: #FFF;
-}
-/* line 66, ../sass/utils/_common.scss */
-.container--error .main {
-  box-shadow: none;
-}
-/* line 70, ../sass/utils/_common.scss */
-.container--user {
-  margin: 0 auto;
-}
-/* line 74, ../sass/utils/_common.scss */
-.container--user #header {
-  background: #D1ECEE;
-  padding: 20px 25px;
-}
-/* line 77, ../sass/utils/_common.scss */
-.container--user #header .logo-admin {
-  margin-left: 0;
-  margin-right: auto;
-  margin-bottom: 0;
-}
-/* line 83, ../sass/utils/_common.scss */
-.container--user .main, .container--user .form {
-  background: #FFF;
-}
-/* line 86, ../sass/utils/_common.scss */
-.container--user .main {
-  box-shadow: none;
-}
+  -ms-flex-positive: 1; }
+  .container--error {
+    margin: 0 auto;
+    background: #ffffff; }
+    .container--error .main,
+    .container--error .form {
+      background: #ffffff; }
+    .container--error .main {
+      box-shadow: none; }
+  .container--user {
+    margin: 0 auto; }
+    .container--user .page-header {
+      min-height: 100px;
+      padding: 20px 25px;
+      background: #d1ecee; }
+      .container--user .page-header .logo-admin {
+        margin-right: auto;
+        margin-bottom: 0;
+        margin-left: 0; }
+    .container--user .main,
+    .container--user .form {
+      background: #ffffff; }
+    .container--user .main {
+      box-shadow: none; }
 
-/* line 91, ../sass/utils/_common.scss */
 .main {
   padding: 20px 25px;
-  background: #D1ECEE;
-}
-/* line 95, ../sass/utils/_common.scss */
-.main-header {
-  margin-bottom: 10px;
-}
-/* line 98, ../sass/utils/_common.scss */
-.main-header .select-search {
-  background: #FFF;
-  box-shadow: 0 0 0 1px #2BB673;
-  padding: 15px 10px;
-}
-/* line 104, ../sass/utils/_common.scss */
-.main-header .select-search .Select {
-  min-width: 10%;
-  line-height: 1.5;
-  margin-right: 5px;
-}
-/* line 108, ../sass/utils/_common.scss */
-.main-header .select-search .Select:first-child, .main-header .select-search .Select:nth-child(2) {
-  -webkit-flex-basis: 50%;
-  -moz-flex-basis: 50%;
-  -ms-flex-preferred-size: 50%;
-  flex-basis: 50%;
-}
-/* line 113, ../sass/utils/_common.scss */
-.main-header .select-search .Select:last-child {
-  margin-right: 0;
-}
-/* line 115, ../sass/utils/_common.scss */
-.main-header .select-search .Select:last-child .Select-menu-outer {
-  width: 200%;
-  right: 0;
-}
-/* line 122, ../sass/utils/_common.scss */
-.main-header .select-search .Select-control {
-  box-shadow: 0 1px 0 0 #D1ECEE;
-}
-/* line 124, ../sass/utils/_common.scss */
-.main-header .select-search .Select-control:hover {
-  box-shadow: 0 1px 0 0 #2BB673;
-}
-/* line 128, ../sass/utils/_common.scss */
-.main-header .select-search .Select-placeholder, .main-header .select-search .Select-value {
-  max-width: 90%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* line 132, ../sass/utils/_common.scss */
-.main-header .select-search .Select-arrow-zone {
-  padding-top: 2px;
-}
-/* line 136, ../sass/utils/_common.scss */
-.main-header .select-search .Select-clear-zone:before {
-  top: 0;
-}
-/* line 140, ../sass/utils/_common.scss */
-.main-header .select-search .Select-menu-outer {
-  width: 150%;
-}
+  background: #d1ecee; }
+  .main-header {
+    margin-bottom: 10px; }
+    .main-header .select-search {
+      padding: 15px 10px;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px #2bb673; }
+      .main-header .select-search .Select {
+        min-width: 10%;
+        margin-right: 5px;
+        line-height: 1.5; }
+        .main-header .select-search .Select:first-child, .main-header .select-search .Select:nth-child(2) {
+          flex-basis: 50%;
+          -moz-flex-basis: 50%;
+          -ms-flex-preferred-size: 50%; }
+        .main-header .select-search .Select:last-child {
+          margin-right: 0; }
+          .main-header .select-search .Select:last-child .Select-menu-outer {
+            right: 0;
+            width: 200%; }
+        .main-header .select-search .Select-control {
+          box-shadow: 0 1px 0 0 #d1ecee; }
+          .main-header .select-search .Select-control:hover {
+            box-shadow: 0 1px 0 0 #2bb673; }
+        .main-header .select-search .Select-placeholder, .main-header .select-search .Select-value {
+          max-width: 90%;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis; }
+        .main-header .select-search .Select-arrow-zone {
+          padding-top: 2px; }
+        .main-header .select-search .Select-clear-zone:before {
+          top: 0; }
+        .main-header .select-search .Select-menu-outer {
+          width: 150%; }
 
-/* line 149, ../sass/utils/_common.scss */
-.brd, .main, .map, .tip__text, .no-image, input[type="password"],
+.brd, .main, .tip__text, .no-image, .captcha, input[type="password"],
 input[type="text"],
 textarea {
-  box-shadow: inset 0 0 0 1px #2BB673;
-}
-/* line 151, ../sass/utils/_common.scss */
-.brd-top {
-  box-shadow: inset 0 1px 0 0 #2BB673;
-}
-/* line 154, ../sass/utils/_common.scss */
-.brd-bottom {
-  box-shadow: inset 0 -1px 0 0 #2BB673;
-}
-/* line 157, ../sass/utils/_common.scss */
-.brd-left {
-  box-shadow: inset 1px 0 0 0 #2BB673;
-}
-/* line 160, ../sass/utils/_common.scss */
-.brd-right {
-  box-shadow: inset -1px 0 0 0 #2BB673;
-}
+  box-shadow: inset 0 0 0 1px #2bb673; }
+  .brd-top {
+    box-shadow: inset 0 1px 0 0 #2bb673; }
+  .brd-bottom {
+    box-shadow: inset 0 -1px 0 0 #2bb673; }
+  .brd-left {
+    box-shadow: inset 1px 0 0 0 #2bb673; }
+  .brd-right {
+    box-shadow: inset -1px 0 0 0 #2bb673; }
 
-/* line 165, ../sass/utils/_common.scss */
 .brd-cyan {
-  box-shadow: inset 0 0 0 1px #D1ECEE;
-}
-/* line 167, ../sass/utils/_common.scss */
-.brd-cyan-top {
-  box-shadow: inset 0 1px 0 0 #D1ECEE;
-}
-/* line 170, ../sass/utils/_common.scss */
-.brd-cyan-bottom {
-  box-shadow: inset 0 -1px 0 0 #D1ECEE;
-}
-/* line 173, ../sass/utils/_common.scss */
-.brd-cyan-left {
-  box-shadow: inset 1px 0 0 0 #D1ECEE;
-}
-/* line 176, ../sass/utils/_common.scss */
-.brd-cyan-right {
-  box-shadow: inset -1px 0 0 0 #D1ECEE;
-}
+  box-shadow: inset 0 0 0 1px #d1ecee; }
+  .brd-cyan-top {
+    box-shadow: inset 0 1px 0 0 #d1ecee; }
+  .brd-cyan-bottom {
+    box-shadow: inset 0 -1px 0 0 #d1ecee; }
+  .brd-cyan-left {
+    box-shadow: inset 1px 0 0 0 #d1ecee; }
+  .brd-cyan-right {
+    box-shadow: inset -1px 0 0 0 #d1ecee; }
 
-/* line 181, ../sass/utils/_common.scss */
 .text-darkgreen {
-  color: #006737;
-}
+  color: #006737; }
 
-/* line 184, ../sass/utils/_common.scss */
 .text-green {
-  color: #2BB673;
-}
+  color: #2bb673; }
 
-/* line 187, ../sass/utils/_common.scss */
 .bg-lightgreen {
-  background-color: #C6E5CF;
-}
+  background-color: #c6e5cf; }
 
-/* line 191, ../sass/utils/_common.scss */
 .add-edit {
   display: block;
-  font-weight: 500;
-  font-size: 24px;
-  color: #FFF;
   margin-bottom: 10px;
-  background: #2BB673;
   line-height: 40px;
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background 0.5s ease;
-}
-/* line 201, ../sass/utils/_common.scss */
-.add-edit:hover {
-  background: #006737;
-}
-/* line 204, ../sass/utils/_common.scss */
-.add-edit:active {
-  background: #acdde0;
-}
-/* line 207, ../sass/utils/_common.scss */
-.add-edit i {
-  margin-right: 5px;
-}
+  background: #2bb673;
+  font-weight: 500;
+  font-size: 24px;
+  color: #ffffff;
+  transition: background 0.5s ease; }
+  .add-edit:hover {
+    background: #006737; }
+  .add-edit:active {
+    background: #acdde0; }
+  .add-edit i {
+    margin-right: 5px; }
 
-/* line 212, ../sass/utils/_common.scss */
 .add-new-line {
+  text-align: center;
   font-weight: 300;
   font-size: 14px;
-  color: #2BB673;
-  text-align: center;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.add-new-line:hover {
-  color: #006737;
-}
-/* line 42, ../sass/utils/_mixins.scss */
-.add-new-line:active {
-  color: #acdde0;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.add-new-line i:hover {
-  color: #EE1D24;
-}
-/* line 42, ../sass/utils/_mixins.scss */
-.add-new-line i:active {
-  color: #acdde0;
-}
+  color: #2bb673; }
+  .add-new-line:hover {
+    color: #006737; }
+  .add-new-line:active {
+    color: #acdde0; }
+  .add-new-line i:hover {
+    color: #ee1d24; }
+  .add-new-line i:active {
+    color: #acdde0; }
 
-/* line 221, ../sass/utils/_common.scss */
 .cancel {
   margin-bottom: 10px;
   padding: 0 10px;
   line-height: 33px;
+  text-decoration: none;
+  background: #ee1d24;
   border-radius: 3px;
-  background: #EE1D24;
   font-weight: 500;
   font-size: 16px;
-  color: #FFF;
-  text-decoration: none;
-  transition: background 0.5s ease;
-}
-/* line 231, ../sass/utils/_common.scss */
-.cancel i {
-  margin-right: 3px;
-}
-/* line 234, ../sass/utils/_common.scss */
-.cancel:hover, .cancel:active {
-  background: #c90f15;
-}
+  color: #ffffff;
+  transition: background 0.5s ease; }
+  .cancel i {
+    margin-right: 3px; }
+  .cancel:hover, .cancel:active {
+    background: #c90f15; }
 
-/* line 239, ../sass/utils/_common.scss */
 .break {
-  height: 0;
   clear: both;
-}
+  height: 0; }
 
-/* line 244, ../sass/utils/_common.scss */
 .invisible, input[type="checkbox"],
 input[type="radio"] {
-  display: none;
-}
+  display: none; }
 
-/* line 248, ../sass/utils/_common.scss */
 .disabled {
-  opacity: 0.5;
-}
-/* line 251, ../sass/utils/_common.scss */
-.disabled * {
-  cursor: default;
-}
-/* line 254, ../sass/utils/_common.scss */
-.disabled a {
-  visibility: hidden;
-}
+  opacity: 0.5; }
+  .disabled * {
+    cursor: default; }
+  .disabled a {
+    visibility: hidden; }
 
-/* line 259, ../sass/utils/_common.scss */
 .edit, .upload-image input[type="file"] + label {
+  cursor: pointer;
   font-weight: 300;
   font-size: 14px;
-  color: #2BB673;
-  transition: all 0.5s ease;
-  cursor: pointer;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.edit:hover, .upload-image input[type="file"] + label:hover {
-  color: #006737;
-}
-/* line 42, ../sass/utils/_mixins.scss */
-.edit:active, .upload-image input[type="file"] + label:active {
-  color: #acdde0;
-}
-/* line 265, ../sass/utils/_common.scss */
-.edit i, .upload-image input[type="file"] + label i {
-  margin-right: 2px;
-}
-/* line 268, ../sass/utils/_common.scss */
-.edit--cancel {
-  color: #EE1D24;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.edit--cancel:hover {
-  color: #c90f15;
-}
-/* line 42, ../sass/utils/_mixins.scss */
-.edit--cancel:active {
-  color: #acdde0;
-}
+  color: #2bb673;
+  transition: all 0.5s ease; }
+  .edit:hover, .upload-image input[type="file"] + label:hover {
+    color: #006737; }
+  .edit:active, .upload-image input[type="file"] + label:active {
+    color: #acdde0; }
+  .edit i, .upload-image input[type="file"] + label i {
+    margin-right: 2px; }
+  .edit--cancel {
+    color: #ee1d24; }
+    .edit--cancel:hover {
+      color: #c90f15; }
+    .edit--cancel:active {
+      color: #acdde0; }
 
-/* line 274, ../sass/utils/_common.scss */
-.logo, .logo-admin {
+.logo,
+.logo-admin,
+.logo-user {
   display: block;
   width: 95px;
-  height: 21px;
-}
+  height: 21px; }
 
-/* line 279, ../sass/utils/_common.scss */
-.logo-admin, .logo-superuser {
-  margin-left: auto;
+.logo-admin,
+.logo-superuser {
   margin-bottom: 10px;
-}
+  margin-left: auto; }
 
-/* line 284, ../sass/utils/_common.scss */
 .logo {
-  background: url("../images/logo.svg") no-repeat center center;
-}
+  background: url("../images/logo.svg") no-repeat center center; }
 
-/* line 288, ../sass/utils/_common.scss */
 .logo-admin {
-  background: url("../images/logo2.svg") no-repeat center center;
-}
+  background: url("../images/logo-admin.svg") no-repeat center center; }
 
-/* line 294, ../sass/utils/_common.scss */
-.invalid-input input[type="text"], .invalid-input input[type="password"], .invalid-input .Select {
-  color: #EE1D24;
-  box-shadow: inset 0 0 0 1px #EE1D24;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.invalid-input input[type="text"]:hover, .invalid-input input[type="password"]:hover, .invalid-input .Select:hover {
-  color: #EE1D24;
-}
-/* line 42, ../sass/utils/_mixins.scss */
-.invalid-input input[type="text"]:active, .invalid-input input[type="password"]:active, .invalid-input .Select:active {
-  color: #acdde0;
-}
-/* line 298, ../sass/utils/_common.scss */
-.invalid-input input[type="text"]:hover, .invalid-input input[type="password"]:hover, .invalid-input .Select:hover {
-  box-shadow: inset 0 0 0 2px #EE1D24;
-}
-/* line 301, ../sass/utils/_common.scss */
-.invalid-input input[type="text"]:focus, .invalid-input input[type="password"]:focus, .invalid-input .Select:focus {
-  color: #EE1D24;
-  box-shadow: inset 0 0 0 2px #EE1D24;
-}
-/* line 307, ../sass/utils/_common.scss */
+.logo-user {
+  background: url("../images/logo-user.svg") no-repeat center center; }
+
+.invalid-input input[type="text"],
+.invalid-input input[type="password"],
+.invalid-input .Select {
+  color: #ee1d24;
+  box-shadow: inset 0 0 0 1px #ee1d24; }
+  .invalid-input input[type="text"]:hover,
+  .invalid-input input[type="password"]:hover,
+  .invalid-input .Select:hover {
+    color: #ee1d24; }
+  .invalid-input input[type="text"]:active,
+  .invalid-input input[type="password"]:active,
+  .invalid-input .Select:active {
+    color: #acdde0; }
+  .invalid-input input[type="text"]:hover,
+  .invalid-input input[type="password"]:hover,
+  .invalid-input .Select:hover {
+    box-shadow: inset 0 0 0 2px #ee1d24; }
+  .invalid-input input[type="text"]:focus,
+  .invalid-input input[type="password"]:focus,
+  .invalid-input .Select:focus {
+    color: #ee1d24;
+    box-shadow: inset 0 0 0 2px #ee1d24; }
 .invalid-input .Select input {
-  box-shadow: inset 0 1px 0 0 #EE1D24, inset 0 -1px 0 0 #EE1D24;
-}
-/* line 312, ../sass/utils/_common.scss */
+  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }
 .invalid-input .Select:hover .Select-input > input {
-  box-shadow: inset 0 2px 0 0 #EE1D24, inset 0 -2px 0 0 #EE1D24;
-}
-/* line 318, ../sass/utils/_common.scss */
+  box-shadow: inset 0 2px 0 0 #ee1d24, inset 0 -2px 0 0 #ee1d24; }
 .invalid-input.calendar {
-  box-shadow: inset 0 0 0 1px #EE1D24;
-}
+  box-shadow: inset 0 0 0 1px #ee1d24; }
 
-/* line 325, ../sass/utils/_common.scss */
-.map > * {
-  width: 100%;
-  height: 265px;
-  border: 0;
-}
-
-/* line 334, ../sass/utils/_common.scss */
 .upload-image i {
-  margin-right: 2px;
-}
-/* line 337, ../sass/utils/_common.scss */
+  margin-right: 2px; }
 .upload-image input[type="file"] {
-  display: none;
-}
-/* line 343, ../sass/utils/_common.scss */
+  display: none; }
 .upload-image label {
-  text-decoration: underline;
   margin-right: 65px;
-}
-/* line 347, ../sass/utils/_common.scss */
+  text-decoration: underline; }
 .upload-image__file-name {
-  font-weight: 300;
-  font-size: 14px;
-  color: #2BB673;
   white-space: nowrap;
   cursor: default;
-}
+  font-weight: 300;
+  font-size: 14px;
+  color: #2bb673; }
 
-/* line 354, ../sass/utils/_common.scss */
 .tip {
-  position: relative;
-}
-/* line 356, ../sass/utils/_common.scss */
-.tip i {
-  position: relative;
-  z-index: 110;
-  color: #acdde0;
-  cursor: pointer;
-  margin-left: 5px;
-}
-/* line 362, ../sass/utils/_common.scss */
-.tip i:hover {
-  color: #2BB673;
-}
-/* line 366, ../sass/utils/_common.scss */
-.tip__text {
-  display: none;
-  position: absolute;
-  z-index: 100;
-  width: 250px;
-  padding: 20px 12px 15px;
-  top: 0;
-  left: 0;
-  background: #FFF;
-  border-radius: 5px;
-  line-height: 1.5;
-  font-weight: 300;
-  font-size: 14px;
-  color: #6D6E71;
-}
-/* line 381, ../sass/utils/_common.scss */
-.tip:focus {
-  outline: none;
-}
-/* line 383, ../sass/utils/_common.scss */
-.tip:focus i {
-  color: #2BB673;
-}
-/* line 386, ../sass/utils/_common.scss */
-.tip:focus .tip__text {
-  display: block;
-}
+  position: relative; }
+  .tip i {
+    position: relative;
+    z-index: 110;
+    margin-left: 5px;
+    color: #acdde0;
+    cursor: pointer; }
+    .tip i:hover {
+      color: #2bb673; }
+  .tip__text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: none;
+    width: 250px;
+    padding: 20px 12px 15px;
+    line-height: 1.5;
+    background: #ffffff;
+    border-radius: 5px;
+    font-weight: 300;
+    font-size: 13px;
+    color: #6d6e71; }
+  .tip:focus {
+    outline: none; }
+    .tip:focus i {
+      color: #2bb673; }
+    .tip:focus .tip__text {
+      display: block; }
 
-/* line 393, ../sass/utils/_common.scss */
-.warning-text {
-  border: 1px solid #EE1D24;
-  padding: 5px;
-  font-weight: 300;
-  font-size: 14px;
-  color: #6D6E71;
-  line-height: 1.5;
-}
-/* line 400, ../sass/utils/_common.scss */
-.warning-text i {
-  color: #EE1D24;
-  margin-right: 5px;
-}
-
-/* line 407, ../sass/utils/_common.scss */
-.header-form {
-  font-weight: 500;
-  font-size: 20px;
-  color: #A6A9AB;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-/* line 411, ../sass/utils/_common.scss */
-.header-form--lower {
-  text-transform: lowercase;
-}
-
-/* line 421, ../sass/utils/_common.scss */
 .no-image > * {
   font-weight: 500;
   font-size: 30px;
-  color: #2BB673;
-}
+  color: #2bb673; }
 
-/* line 426, ../sass/utils/_common.scss */
+.captcha {
+  width: 185px;
+  height: 75px;
+  margin: 0 auto;
+  line-height: 75px;
+  text-align: center; }
+
+.warning-text {
+  padding: 10px;
+  line-height: 1.5;
+  border: 1px solid #ee1d24;
+  font-weight: 300;
+  font-size: 14px;
+  color: #6d6e71; }
+  .warning-text i {
+    margin-right: 5px;
+    color: #ee1d24; }
+
+.full-width input,
+.full-width textarea {
+  width: 100%;
+  flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1; }
+
+.header-form {
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 20px;
+  color: #a6a9ab; }
+  .header-form--lower {
+    text-transform: lowercase; }
+
 .terms {
   position: absolute;
   bottom: 0;
+  font-style: italic;
   font-weight: 300;
   font-size: 12px;
-  color: #006737;
-  font-style: italic;
-}
-/* line 38, ../sass/utils/_mixins.scss */
-.terms:hover {
-  color: #2BB673;
-}
-/* line 42, ../sass/utils/_mixins.scss */
-.terms:active {
-  color: #acdde0;
-}
+  color: #006737; }
+  .terms:hover {
+    color: #2bb673; }
+  .terms:active {
+    color: #acdde0; }
 
-/* line 435, ../sass/utils/_common.scss */
 .icon-paid {
-  color: #FFCC66;
-}
-/* line 438, ../sass/utils/_common.scss */
+  color: #ffcc66; }
 .icon-in-search, .icon-edit {
-  color: #2BB673;
-}
-/* line 441, ../sass/utils/_common.scss */
+  color: #2bb673; }
 .icon-not-in-search {
-  color: #EE1D24;
-}
+  color: #ee1d24; }
 
-/* line 448, ../sass/utils/_common.scss */
 .status--paid:before {
-  font-family: "FontAwesome";
+  color: #ffcc66;
   content: "";
-  display: block;
   position: absolute;
-  color: #FFCC66;
-}
-/* line 454, ../sass/utils/_common.scss */
+  display: block;
+  font-family: "FontAwesome"; }
 .status--in-search:before {
-  font-family: "FontAwesome";
+  color: #2bb673;
   content: "";
-  display: block;
   position: absolute;
-  color: #2BB673;
-}
-/* line 460, ../sass/utils/_common.scss */
+  display: block;
+  font-family: "FontAwesome"; }
 .status--not-in-search:before {
-  font-family: "FontAwesome";
+  color: #ee1d24;
   content: "";
-  display: block;
   position: absolute;
-  color: #EE1D24;
-}
-/* line 466, ../sass/utils/_common.scss */
+  display: block;
+  font-family: "FontAwesome"; }
 .status--paid:before, .status--in-search:before, .status--not-in-search:before {
-  position: static;
-}
-/* line 471, ../sass/utils/_common.scss */
+  position: static; }
 .status-clinic > * {
   width: 16px;
   height: 16px;
-  margin: 0 auto;
-}
-/* line 477, ../sass/utils/_common.scss */
+  margin: 0 auto; }
 .status-clinic--inactive > * {
-  background: url("../images/icon-status-inactive.svg");
-}
-/* line 482, ../sass/utils/_common.scss */
+  background: url("../images/icon-status-inactive.svg"); }
 .status-clinic--completed > * {
-  background: url("../images/icon-status-completed.svg");
-}
-/* line 487, ../sass/utils/_common.scss */
+  background: url("../images/icon-status-completed.svg"); }
 .status-clinic--registered > * {
-  background: url("../images/icon-status-registered.svg");
-}
-/* line 492, ../sass/utils/_common.scss */
+  background: url("../images/icon-status-registered.svg"); }
 .status-clinic--visited > * {
-  background: url("../images/icon-status-visited.svg");
-}
+  background: url("../images/icon-status-visited.svg"); }
 
-/* line 500, ../sass/utils/_common.scss */
 #search {
   width: 100%;
   height: 230px;
-  background-image: url("../images/main_bg.png");
-}
-/* line 504, ../sass/utils/_common.scss */
-#search #search-container {
-  width: 850px;
-  height: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  padding-top: 1px;
-}
-/* line 514, ../sass/utils/_common.scss */
-#search #search-container .promocoes {
-  width: 120px;
-  height: 25px;
-  line-height: 25px;
-  text-align: center;
-  font: 700 20px "Korolev", Tahoma, Arial, sans-serif;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: white;
-  background-color: #EE1D24;
-  display: block;
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-/* line 533, ../sass/utils/_common.scss */
-#search #search-container .buttons a {
-  display: block;
-  height: 30px;
-  font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-  text-decoration: none;
-  line-height: 30px;
-  text-align: center;
-  cursor: default;
-}
-/* line 542, ../sass/utils/_common.scss */
-#search #search-container .buttons a.first {
-  width: 94px;
-  background: url("../images/search-button-first.svg");
-  color: #2BB673;
-}
-/* line 546, ../sass/utils/_common.scss */
-#search #search-container .buttons a.first.current {
-  background: url("../images/search-button-first-current.svg");
-  color: white;
-  cursor: pointer;
-}
-/* line 552, ../sass/utils/_common.scss */
-#search #search-container .buttons a.other {
-  width: 111px;
-  background: url("../images/search-button-other.svg");
-  color: #2BB673;
-  margin-left: -21px;
-}
-/* line 557, ../sass/utils/_common.scss */
-#search #search-container .buttons a.other.current {
-  background: url("../images/search-button-other-current.svg");
-  color: white;
-  cursor: pointer;
-}
-/* line 563, ../sass/utils/_common.scss */
-#search #search-container .buttons span {
-  font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
-  color: #006737;
-  line-height: 30px;
-  margin: 0 20px;
-}
-/* line 569, ../sass/utils/_common.scss */
-#search #search-container .buttons img {
-  margin-right: 3px;
-  margin-top: 12px;
-  width: 7px;
-  height: 8px;
-}
-/* line 576, ../sass/utils/_common.scss */
-#search #search-container #search-bar {
-  height: 50px;
-  border: 1px solid #2BB673;
-  background-color: white;
-}
-/* line 580, ../sass/utils/_common.scss */
-#search #search-container #search-bar .specs {
-  width: 345px;
-  margin-top: 18px;
-  margin-left: 10px;
-}
-/* line 585, ../sass/utils/_common.scss */
-#search #search-container #search-bar .location {
-  width: 345px;
-  margin-top: 18px;
-  margin-left: 10px;
-}
-/* line 590, ../sass/utils/_common.scss */
-#search #search-container #search-bar .pesquisar {
-  font-weight: 500;
-  font-size: 14px;
-  color: #2BB673;
-  height: 28px;
-  padding-right: 35px;
-  line-height: 28px;
-  text-transform: uppercase;
-  border: 0;
-  /*background: none;*/
-  background: url("../images/pesquisar-icon.svg") no-repeat right center;
-  margin-top: 11px;
-}
+  background-image: url("../images/main_bg.png"); }
+  #search #search-container {
+    position: relative;
+    width: 850px;
+    height: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 1px; }
+    #search #search-container .promocoes {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: block;
+      width: 120px;
+      height: 25px;
+      font: 700 20px "Korolev", Tahoma, Arial, sans-serif;
+      line-height: 25px;
+      text-align: center;
+      color: white;
+      text-transform: uppercase;
+      text-decoration: none;
+      background-color: #ee1d24; }
+    #search #search-container .buttons a {
+      display: block;
+      height: 30px;
+      font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
+      line-height: 30px;
+      text-align: center;
+      text-decoration: none;
+      cursor: default; }
+    #search #search-container .buttons a.first {
+      width: 94px;
+      color: #2bb673;
+      background: url("../images/search-button-first.svg"); }
+      #search #search-container .buttons a.first.current {
+        color: white;
+        background: url("../images/search-button-first-current.svg");
+        cursor: pointer; }
+    #search #search-container .buttons a.other {
+      width: 111px;
+      margin-left: -21px;
+      color: #2bb673;
+      background: url("../images/search-button-other.svg"); }
+      #search #search-container .buttons a.other.current {
+        color: white;
+        background: url("../images/search-button-other-current.svg");
+        cursor: pointer; }
+    #search #search-container .buttons span {
+      margin: 0 20px;
+      font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
+      line-height: 30px;
+      color: #006737; }
+    #search #search-container .buttons img {
+      width: 7px;
+      height: 8px;
+      margin-top: 12px;
+      margin-right: 3px; }
+    #search #search-container #search-bar {
+      height: 50px;
+      background-color: white;
+      border: 1px solid #2bb673; }
+      #search #search-container #search-bar .specs {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .location {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .pesquisar {
+        height: 28px;
+        margin-top: 11px;
+        padding-right: 35px;
+        line-height: 28px;
+        text-transform: uppercase;
+        /*background: none;*/
+        background: url("../images/pesquisar-icon.svg") no-repeat right center;
+        border: 0;
+        font-weight: 500;
+        font-size: 14px;
+        color: #2bb673; }
 
-/* line 610, ../sass/utils/_common.scss */
 button {
-  cursor: pointer;
-}
+  cursor: pointer; }
 
-/* line 614, ../sass/utils/_common.scss */
 input,
 textarea {
-  display: block;
-}
+  display: block; }
 
-/* line 618, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"],
 textarea {
-  background: #FFF;
+  background: #ffffff;
   border: 0;
   transition: box-shadow 0.5s ease;
   font-weight: 300;
-  font-size: 14px;
-  color: #6D6E71;
-}
-/* line 626, ../sass/utils/_common.scss */
-input[type="password"]:hover,
-input[type="text"]:hover,
-textarea:hover {
-  box-shadow: inset 0 0 0 2px #2BB673;
-}
-/* line 629, ../sass/utils/_common.scss */
-input[type="password"]:focus,
-input[type="text"]:focus,
-textarea:focus {
-  box-shadow: inset 0 0 0 2px #2BB673;
-}
+  font-size: 13px;
+  color: #6d6e71; }
+  input[type="password"]:hover,
+  input[type="text"]:hover,
+  textarea:hover {
+    box-shadow: inset 0 0 0 2px #2bb673; }
+  input[type="password"]:focus,
+  input[type="text"]:focus,
+  textarea:focus {
+    box-shadow: inset 0 0 0 2px #2bb673; }
 
-/* line 633, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"] {
   height: 33px;
   line-height: 33px;
-  text-align: center;
-}
+  text-align: center; }
 
-/* line 639, ../sass/utils/_common.scss */
 textarea {
-  resize: vertical;
   margin: 0;
   padding: 10px;
   line-height: 1.5;
-}
+  resize: vertical; }
 
-/* line 645, ../sass/utils/_common.scss */
 img.photo_circular {
   width: 130px;
   height: 130px;
-  border-radius: 50%;
   border: 1px solid #006737;
-}
+  border-radius: 50%; }
 
-/* line 651, ../sass/utils/_common.scss */
 img.photo_small {
   width: 70px;
-  height: 70px;
-}
+  height: 70px; }
 
-/* line 3, ../sass/components/_footer.scss */
+.page-footer {
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 30px;
+  color: white;
+  background: #d1ecee; }
+  .page-footer .logo {
+    display: block;
+    width: 95px;
+    height: 21px;
+    margin: 20px auto; }
+  .page-footer > div {
+    height: 30px;
+    line-height: 30px; }
+    .page-footer > div.links {
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 300;
+      font-size: 12px;
+      color: #2bb673; }
+      .page-footer > div.links a {
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: 300;
+        font-size: 12px;
+        color: #2bb673; }
+    .page-footer > div.socials {
+      margin-bottom: 10px;
+      text-align: center; }
+      .page-footer > div.socials a {
+        margin: 0 10px; }
+    .page-footer > div.copyright {
+      text-align: center;
+      font-weight: 300;
+      font-size: 12px;
+      color: #ffffff; }
+
 #footer-container {
   width: 100%;
   padding-top: 20px;
   padding-bottom: 30px;
   color: white;
-  background: #D1ECEE;
-}
-/* line 12, ../sass/components/_footer.scss */
-#footer-container .logo {
-  display: block;
-  width: 95px;
-  height: 21px;
-  margin: 20px auto;
-}
-/* line 18, ../sass/components/_footer.scss */
-#footer-container > div {
-  height: 30px;
-  line-height: 30px;
-}
-/* line 26, ../sass/components/_footer.scss */
-#footer-container > div.links {
-  font-weight: 300;
-  font-size: 12px;
-  color: #2BB673;
-  margin-bottom: 20px;
-  text-align: center;
-}
-/* line 30, ../sass/components/_footer.scss */
-#footer-container > div.links a {
-  font-weight: 300;
-  font-size: 12px;
-  color: #2BB673;
-  text-decoration: none;
-  margin: 0 10px;
-}
-/* line 36, ../sass/components/_footer.scss */
-#footer-container > div.socials {
-  margin-bottom: 10px;
-  text-align: center;
-}
-/* line 39, ../sass/components/_footer.scss */
-#footer-container > div.socials a {
-  margin: 0 10px;
-}
-/* line 43, ../sass/components/_footer.scss */
-#footer-container > div.copyright {
-  font-weight: 300;
-  font-size: 12px;
-  color: #FFF;
-  text-align: center;
-}
+  background: #d1ecee; }
+  #footer-container .logo {
+    display: block;
+    width: 95px;
+    height: 21px;
+    margin: 20px auto; }
+  #footer-container > div {
+    height: 30px;
+    line-height: 30px; }
+    #footer-container > div.links {
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 300;
+      font-size: 12px;
+      color: #2bb673; }
+      #footer-container > div.links a {
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: 300;
+        font-size: 12px;
+        color: #2bb673; }
+    #footer-container > div.socials {
+      margin-bottom: 10px;
+      text-align: center; }
+      #footer-container > div.socials a {
+        margin: 0 10px; }
+    #footer-container > div.copyright {
+      text-align: center;
+      font-weight: 300;
+      font-size: 12px;
+      color: #ffffff; }
 
-/* line 3, ../sass/pages/_user_errors-404-500.scss */
 .error {
   padding-top: 250px;
   padding-bottom: 200px;
-  background: #FFF;
   text-align: center;
-}
-/* line 9, ../sass/pages/_user_errors-404-500.scss */
-.error__title {
-  font-weight: 500;
-  font-size: 40px;
-  color: #2BB673;
-  text-transform: uppercase;
-}
-/* line 13, ../sass/pages/_user_errors-404-500.scss */
-.error__text {
-  font-weight: 300;
-  font-size: 16px;
-  color: #6D6E71;
-}
+  background: #ffffff; }
+  .error__title {
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 40px;
+    color: #2bb673; }
+  .error__text {
+    font-weight: 300;
+    font-size: 16px;
+    color: #6d6e71; }

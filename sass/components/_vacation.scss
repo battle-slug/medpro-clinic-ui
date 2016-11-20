@@ -23,16 +23,16 @@
     }
     &-time {
       &__line {
-				div {
-					@extend .brd-bottom;
-				}
-				// Delete the green line in the last time line
-				&:last-of-type {
-					div {
-						box-shadow: none;
-					}
-				}
-			}
+        div {
+          @extend .brd-bottom;
+        }
+        // Delete the green line in the last time line
+        &:last-of-type {
+          div {
+            box-shadow: none;
+          }
+        }
+      }
     }
   }
   .rdtPicker {
