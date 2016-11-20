@@ -2,6 +2,8 @@
 .doctor {
   position: relative;
 
+  display: flex;
+  align-items: center;
   padding: 10px;
 
   line-height: 1;
@@ -9,8 +11,6 @@
   background: $white; //Experiment
 
   @extend .brd-top;
-  @include display-flex;
-  @include align-items(center);
   &__image {
     img {
       max-width: 90px;
@@ -22,7 +22,7 @@
   &-block {
     position: relative;
 
-    @include flex-grow(1);
+    flex-grow: 1;
     .edit {
       position: absolute;
       right: 0;
@@ -30,13 +30,14 @@
     }
   }
   &-title {
-    @include display-flex;
-    @include justify-content(space-between);
+    display: flex;
+    justify-content: space-between;
   }
   &__name {
-    @include display-flex;
-    @include justify-content(space-between);
-    @include align-items(center);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
     @include font-color($font-medium, $font-16, $darkgreen);
     // cursor: pointer;
     // @include hover-active-text($green);
@@ -80,12 +81,11 @@
   }
 
   &--user-rating {
+    justify-content: space-between;
     margin-bottom: 10px;
 
     box-shadow: inset 0 1px 0 0 $green,
     inset 0 -1px 0 0 $green;
-
-    @include justify-content(space-between);
     .doctor {
       &__image {
         img {
@@ -100,10 +100,10 @@
         }
       }
       &__block {
-        @include display-flex;
-        @include justify-content(space-between);
-        @include flex-wrap(wrap);
-        @include flex-grow(1);
+        display: flex;
+        flex-grow: 1;
+        flex-wrap: wrap;
+        justify-content: space-between;
       }
       &__data {
         width: 25%; //Experiment
@@ -121,7 +121,7 @@
         font-size: $font-14;
       }
       &__contacts {
-        @include flex-grow(1);
+        flex-grow: 1;
         // min-width: 60%;
       }
       &__fields {

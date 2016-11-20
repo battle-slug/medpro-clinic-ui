@@ -2,10 +2,9 @@
 
 // Style for score points
 .score-points {
+  display: flex;
+  justify-content: space-between;
   width: 30%; //Experiment
-
-  @include display-flex;
-  @include justify-content(space-between);
   & > input[type="radio"] + label {
     display: block;
     width: 38px;

@@ -4,15 +4,14 @@
   background-color: white;
 
   #header {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
     width: 850px;
     height: 100px;
     margin: 0 auto;
-
-    @include flex(0, 0, auto);
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(space-between);
-    @include align-items(center);
 
     .search {
       display: block;
@@ -42,12 +41,11 @@
   }
 
   #main {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     width: 850px;
     margin: 0 auto;
-
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(space-between);
 
     .specs {
       width: 185px;
@@ -73,12 +71,11 @@
     }
 
     .info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
       padding-right: 10px;
-
-      @include flex(1);
-      @include display-flex;
-      @include flex-direction(column);
-      @include justify-content(space-between);
 
       .breadcrumbs {
         margin: 10px 0;
@@ -103,16 +100,15 @@
       }
 
       .head {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
         height: 37px;
         margin: 5px 0;
 
         border-top: 1px solid $cyan;
         border-bottom: 1px solid $cyan;
-
-        @include display-flex;
-        @include flex-direction(row);
-        @include justify-content(space-between);
-        @include align-items(center);
 
         .medicos {
           h1 {
@@ -162,14 +158,13 @@
       }
 
       .promo {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
         margin: 10px 0;
         padding-bottom: 10px;
 
         border-bottom: 1px solid $cyan;
-
-        @include display-flex;
-        @include flex-direction(column);
-        @include justify-content(flex-start);
 
         .title {
           h1 {
@@ -184,19 +179,18 @@
         }
 
         .info {
-          @include display-flex;
-          @include flex-direction(row);
-          @include justify-content(space-between);
-          @include align-items(center);
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
           .short {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             margin-right: 10px;
 
             color: $darkgreen;
-
-            @include display-flex;
-            @include flex-direction(column);
-            @include justify-content(center);
-            @include align-items(center);
             h1 {
               font: 500 30px $font-norm;
             }
@@ -225,20 +219,20 @@
       }
 
       .main-footer {
-        @include flex(1);
-        @include display-flex;
-        @include flex-direction(column);
-        @include justify-content(flex-end);
-        @include align-items(center);
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
 
         .pagination {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+
           font: 700 14px $font-norm;
           color: $green;
-
-          @include display-flex;
-          @include flex-direction(row);
-          @include justify-content(center);
-          @include align-items(center);
 
           .first,
           .prev,

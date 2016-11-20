@@ -1,10 +1,9 @@
 // Header navigation
 
 .header-nav {
-  padding-right: 10px;
-
-  @include display-flex;
-  @include align-items(flex-end);
+  display: flex;
+  align-items: flex-end;
+  padding-right: 25px;
   // For red underline on the PromosPage
   &--promo-active {
     position: relative;
@@ -22,14 +21,14 @@
   }
   // The ul element
   &__list {
-    @include display-flex;
-    @include flex-grow(1);
+    display: flex;
+    flex-grow: 1;
   }
   // The li element
   &__item {
     max-width: 130px;
     &:first-of-type {
-      max-width: 220px; //Based on the maket
+      max-width: 230px; //Based on the maket
       padding-left: 12px; //Experiment
 
       background: $white;
@@ -138,8 +137,8 @@
 
     background: $red;
 
-    @include font-color($font-bold, $font-20, $white);
     @include smooth-hover(background);
+    @include font-color($font-bold, $font-20, $white);
     &:hover {
       background: $green;
     }
@@ -148,7 +147,7 @@
     }
   }
   &__sign-out {
-    margin-left: 20px;
+    margin-left: 15px;
 
     font-size: $font-26;
     line-height: 1;

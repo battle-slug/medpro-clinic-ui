@@ -19,10 +19,11 @@
     @include font-color($font-light, $font-14, $dark-grey-text);
   }
   .rating {
-    cursor: default;
+    display: flex;
 
-    @include display-flex;
+    cursor: default;
     // Not good
+
     @include hover-active-text($light-grey);
     &-block {
       display: block;
@@ -45,17 +46,15 @@
     }
   }
   &-controls {
+    display: flex;
+    align-items: center;
     padding: 0; //Reset .form styles
 
     box-shadow: none; //Reset .form styles
 
-    @include display-flex;
-    @include align-items(center);
-
     &-options {
+      display: flex;
       width: 200px; //Experiment
-
-      @include display-flex;
       // HELL!
       .review-controls__item {
         flex-grow: 1;

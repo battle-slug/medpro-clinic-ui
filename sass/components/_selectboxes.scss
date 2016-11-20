@@ -11,7 +11,7 @@
   @include font-color($font-bold, $font-13, $green);
   // &:first-child,
   // &:nth-child(2) {
-  // 	@include flex-grow(1);
+  // 	flex-grow: 1;
   // }
   // &:last-child {
   // 	margin-right: 0;
@@ -34,7 +34,7 @@
   &-control {
     position: relative;
 
-    @include display-flex;
+    display: flex;
     // box-shadow: 0 1px 0 0 $cyan;
     &:hover {
       // box-shadow: 0 1px 0 0 $green;
@@ -101,9 +101,9 @@
       line-height: 1;
       color: $light-grey;
 
-      @include pseudo-icon("\f00d");
-      @include font($font-light, $font-12);
       @include smooth-hover(all);
+      @include font($font-light, $font-12);
+      @include pseudo-icon("\f00d");
     }
   }
   &-clear {
@@ -148,14 +148,13 @@
   // options
   &-noresults,
   &-option {
+    display: flex;
+    align-items: center;
     min-height: $common-form-input-height;
     padding: 5px 7px; //Experiment
 
     line-height: 1.5;
     color: $dark-grey-text;
-
-    @include display-flex;
-    @include align-items(center);
   }
   &-option {
     cursor: pointer;

@@ -1,14 +1,13 @@
 @charset "UTF-8";
 
 #div_index {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  justify-content: space-between;
   height: 100vh;
 
   background-color: white;
-
-  @include flex-grow(1);
-  @include display-flex;
-  @include flex_direction(column);
-  @include justify-content(space-between);
 
   #counters {
     width: 800px;

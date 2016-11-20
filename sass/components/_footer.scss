@@ -2,6 +2,9 @@
 
 // Footer
 .page-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   width: 100%;
   padding-top: 20px;
   padding-bottom: 30px;
@@ -9,10 +12,6 @@
   color: white;
 
   background: $cyan;
-
-  @include display-flex;
-  @include flex-direction(column);
-  @include justify-content(flex-start);
   .logo {
     display: block;
     width: 95px;
@@ -20,15 +19,14 @@
     margin: 20px auto;
   }
   > div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     // background-color: $cyan;
     height: 30px;
 
     line-height: 30px;
-
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(center);
-    @include align-items(center);
     &.links {
       margin-bottom: 20px;
 
@@ -62,6 +60,9 @@
 // Not mine!
 
 #footer-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   width: 100%;
   padding-top: 20px;
   padding-bottom: 30px;
@@ -69,10 +70,6 @@
   color: white;
 
   background: $cyan;
-
-  @include display-flex;
-  @include flex-direction(column);
-  @include justify-content(flex-start);
   .logo {
     display: block;
     width: 95px;
@@ -80,15 +77,14 @@
     margin: 20px auto;
   }
   > div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     // background-color: $cyan;
     height: 30px;
 
     line-height: 30px;
-
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(center);
-    @include align-items(center);
     &.links {
       margin-bottom: 20px;
 

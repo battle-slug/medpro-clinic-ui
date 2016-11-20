@@ -1,8 +1,5 @@
 @charset "UTF-8";
 // Utilites
-// For flexbox
-// @import "utils/flexbox";
-@import "utils/sass-flexbox";
 // Reset browsers settings
 @import "utils/reset";
 // Variables
@@ -50,7 +47,7 @@
 //Doctor block
 @import "components/doctor-block";
 // Footer on the user pages
-@import "components/footer";
+@import "components/footer"; 
 // Pages
 // Admin
 @import "pages/admin-statistics";
@@ -60,7 +57,6 @@
 // User
 @import "pages/user_errors-404-500";
 @import "pages/marcar_consulta";
-@import "pages/login";
 @import "pages/especialistas";
 @import "pages/classificacao";
 @import "pages/index";

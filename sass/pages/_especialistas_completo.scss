@@ -4,15 +4,14 @@
   background-color: white;
 
   #header {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
     width: 850px;
     height: 100px;
     margin: 0 auto;
-
-    @include flex(0, 0, auto);
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(space-between);
-    @include align-items(center);
 
     .search {
       display: block;
@@ -42,20 +41,18 @@
   }
 
   #main {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     width: 850px;
     margin: 0 auto;
 
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(space-between);
-
     .info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
       padding-right: 10px;
-
-      @include flex(1);
-      @include display-flex;
-      @include flex-direction(column);
-      @include justify-content(space-between);
 
       .breadcrumbs {
         margin: 10px 0;
@@ -88,16 +85,16 @@
       }
 
       .person {
-        @include display-flex;
-        @include flex-direction(row);
-        @include justify-content(flex-start);
-        @include align-items(flex-start);
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: flex-start;
 
         .photo_container {
-          @include display-flex;
-          @include flex-direction(column);
-          @include justify-content(flex-start);
-          @include align-items(center);
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: center;
 
 
           > div {
@@ -107,28 +104,26 @@
         }
 
         .info_container {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          justify-content: flex-start;
           margin-left: 20px;
-
-          @include flex(1);
-          @include display-flex;
-          @include flex-direction(column);
-          @include justify-content(flex-start);
 
           > div {
             margin-bottom: 10px;
           }
 
           .ratings {
-            @include display-flex;
-            @include flex-direction(row);
-            @include justify-content(flex-end);
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
             .rating {
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-end;
+              align-items: flex-start;
               width: 100px;
-
-              @include display-flex;
-              @include flex-direction(row);
-              @include justify-content(flex-end);
-              @include align-items(flex-start);
               .title {
                 margin-top: 10px;
                 margin-right: 5px;
@@ -154,12 +149,11 @@
 
 
             .aval {
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-end;
+              align-items: flex-start;
               margin-left: 10px;
-
-              @include display-flex;
-              @include flex-direction(row);
-              @include justify-content(flex-end);
-              @include align-items(flex-start);
               .title {
                 margin-top: 10px;
                 margin-right: 5px;
@@ -183,10 +177,10 @@
           }
 
           .buttons {
-            @include display-flex;
-            @include flex-direction(row);
-            @include justify-content(flex-start);
-            @include align-items(center);
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
             .button {
               display: inline-block;
               width: 149px;
@@ -202,12 +196,11 @@
               background: url(../images/button-bg.svg) no-repeat center center;
             }
             .price {
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-start;
+              align-items: flex-start;
               margin-left: 30px;
-
-              @include display-flex;
-              @include flex-direction(row);
-              @include justify-content(flex-start);
-              @include align-items(flex-start);
               .title {
                 margin-top: 3px;
                 margin-right: 5px;
@@ -224,6 +217,10 @@
 
           .list {
             .row {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              align-items: flex-start;
               padding: 5px 0;
 
               font: 300 12px $font-norm;
@@ -231,11 +228,6 @@
               white-space: nowrap;
 
               border-bottom: 1px solid $cyan;
-
-              @include display-flex;
-              @include flex-direction(column);
-              @include justify-content(space-between);
-              @include align-items(flex-start);
 
               a {
                 font: 300 12px $font-norm;
@@ -273,26 +265,24 @@
       }
 
       .especialidades {
-        @include display-flex;
-        @include flex-direction(column);
-        @include justify-content(flex-start);
-        @include align-items(flex-start);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
 
         > div {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: flex-start;
           margin-bottom: 10px;
-
-          @include display-flex;
-          @include flex-direction(row);
-          @include justify-content(flex-start);
-          @include align-items(flex-start);
           > div {
             &:first-child {
+              flex: 0 0 auto;
               width: 150px;
 
               font: 600 16px $font-norm;
               color: $darkgreen;
-
-              @include flex(0, 0, auto);
             }
             &:last-child {
               width: 480px;
@@ -309,68 +299,65 @@
       }
 
       .avaliacoes {
-        @include display-flex;
-        @include flex-direction(column);
-        @include justify-content(flex-start);
-        @include align-items(flex-start);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
 
         h1 {
           text-transform: uppercase;
         }
 
         > div {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: flex-start;
           padding: 10px;
-
-          @include display-flex;
-          @include flex-direction(column);
-          @include justify-content(flex-start);
-          @include align-items(flex-start);
 
           &:nth-child(even) {
             background-color: $cyan;
           }
 
           > div:first-child {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
             width: 100%;
-
-            @include display-flex;
-            @include flex-direction(row);
-            @include justify-content(space-between);
 
             > div {
               width: 100px;
             }
 
             > div:first-child {
+              flex: 1;
+
               font: 600 12px $font-norm;
               color: $darkgreen;
-
-              @include flex(1);
             }
 
             > div:nth-child(n+2) {
-              color: $green;
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-start;
+              align-items: center;
 
-              @include display-flex;
-              @include flex-direction(row);
-              @include justify-content(flex-start);
-              @include align-items(center);
+              color: $green;
 
               > div:first-child {
                 font: 500 italic 26px $font-norm;
               }
 
               > div:nth-child(n+2) {
+                display: flex;
+                flex: 0 0 auto;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
                 padding-left: 5px;
 
                 font: 400 9px $font-norm;
                 text-align: center;
-
-                @include flex(0, 0, auto);
-                @include display-flex;
-                @include flex-direction(column);
-                @include justify-content(center);
-                @include align-items(center);
               }
 
               .rating-static {
@@ -417,10 +404,10 @@
       }
 
       .similars {
-        @include display-flex;
-        @include flex-direction(row);
-        @include justify-content(flex-start);
-        @include align-items(flex-start);
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: flex-start;
 
         > div:first-child {
           padding-top: 55px;
@@ -435,18 +422,17 @@
         }
 
         > div {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: flex-start;
           margin-left: 10px;
 
-          @include display-flex;
-          @include flex-direction(column);
-          @include justify-content(space-between);
-          @include align-items(flex-start);
-
           > div:first-child {
-            @include display-flex;
-            @include flex-direction(row);
-            @include justify-content(center);
-            @include align-items(center);
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
 
             > div:last-child {
               padding-left: 10px;
@@ -462,18 +448,17 @@
           }
 
           > div:last-child {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
             width: 100%;
 
-            @include display-flex;
-            @include flex-direction(row);
-            @include justify-content(center);
-            @include align-items(flex-start);
-
             .rating {
-              @include display-flex;
-              @include flex-direction(row);
-              @include justify-content(flex-end);
-              @include align-items(flex-start);
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-end;
+              align-items: flex-start;
               .title {
                 margin-top: 10px;
                 margin-right: 5px;
@@ -499,12 +484,11 @@
 
 
             .aval {
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-end;
+              align-items: flex-start;
               margin-left: 10px;
-
-              @include display-flex;
-              @include flex-direction(row);
-              @include justify-content(flex-end);
-              @include align-items(flex-start);
               .title {
                 margin-top: 10px;
                 margin-right: 5px;
@@ -522,11 +506,11 @@
       }
 
       .main-footer {
-        @include flex(10);
-        @include display-flex;
-        @include flex-direction(column);
-        @include justify-content(flex-end);
-        @include align-items(center);
+        display: flex;
+        flex: 10;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
 
         .bottom-text {
           margin-top: 20px;

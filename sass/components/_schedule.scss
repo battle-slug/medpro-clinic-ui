@@ -4,12 +4,11 @@
 .schedule {
   position: relative;
 
+  display: flex;
+  flex-flow: row wrap;
   margin: 0 -15px 10px;
 
   background: #ffffff;
-
-  @include display-flex;
-  @include flex-flow(row, wrap);
   & > div:not(.calendar) {
     padding-right: 10px;
     padding-left: 15px;
@@ -26,15 +25,15 @@
     @extend .mixin-pseudo;
   }
   &-info {
+    display: flex;
+    flex: 1 0 100%;
+    justify-content: space-between;
+
     font-size: 16px;
     line-height: 32px;
     color: $white;
 
     background: $green;
-
-    @include display-flex;
-    @include justify-content(space-between);
-    @include flex(1, 0, 100%);
     &__text {
       font-size: 12px;
     }
@@ -79,13 +78,13 @@
     &-day,
     &-labels,
     &-time__line {
-      @include display-flex;
-      @include align-items(center);
+      display: flex;
+      align-items: center;
     }
     &-labels {
-      font-size: 8px;
+      align-items: flex-start;
 
-      @include align-items(flex-start);
+      font-size: 8px;
     }
     &-day {
       height: 40px;

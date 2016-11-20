@@ -1,27 +1,27 @@
 @charset "UTF-8";
 
 .legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 10px;
   padding: 0 10px;
 
   background: $white;
 
-  @include display-flex;
-  @include justify-content(space-between);
-  @include align-items(center);
   @include font-color($font-light, $font-16, $dark-grey-text);
 
   &-list {
-    @include display-flex;
-    @include justify-content(space-between);
-    @include flex-wrap(wrap);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
     @include font($font-light, $font-12);
     &__item {
+      flex-grow: 1;
       width: 25%;
 
       line-height: 3;
-
-      @include flex-grow(1);
 
       &:last-of-type {
         line-height: $common-form-input-height;

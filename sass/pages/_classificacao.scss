@@ -1,25 +1,23 @@
 @charset "UTF-8";
 
 #div_classificacao {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: center;
   width: 850px;
   margin: auto;
   padding: 20px;
 
   background: white;
 
-  @include align-self(center);
-  @include display-flex;
-  @include flex-direction(column);
-  @include justify-content(flex-start);
-
   .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     padding: 0;
 
     border: none;
-
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(space-between);
 
     .comment {
       font: 400 italic 9px $font-norm;
@@ -32,9 +30,9 @@
     }
 
     .logo-container {
-      @include display-flex;
-      @include flex-direction(row);
-      @include justify-content(flex-end);
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
     }
   }
 
@@ -62,11 +60,11 @@
 
   .identificacao {
     > div {
-      @include display-flex;
-      @include flex-direction(row);
-      @include justify-content(space-between);
-      @include align-items(center);
-      @include flex-wrap(wrap);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
 
       label {
         font: 400 12px $font-norm;
@@ -88,12 +86,11 @@
   }
 
   .comment {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
     margin-top: 20px;
-
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(space-between);
-    @include align-items(flex-start);
 
     label {
       margin-top: 10px;
@@ -104,18 +101,17 @@
     }
 
     textarea {
+      flex: 1;
       height: 95px;
       padding: 10px;
-
-      @include flex(1);
     }
   }
 
   .agree {
-    @include display-flex;
-    @include flex-direction(column);
-    @include justify-content(flex-start);
-    @include align-items(center);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
 
     button {
       width: 294px;

@@ -2,18 +2,17 @@
 
 .promotion {
   &__item {
+    display: flex;
+    flex-wrap: wrap;
     padding: 10px 0; //Based on the maket
 
     @extend .brd-top;
-    @include display-flex;
-    @include flex-wrap(wrap);
   }
   &__block {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     min-width: 20%;
-
-    @include display-flex;
-    @include flex-direction(column);
-    @include justify-content(space-between);
   }
   &__title {
     text-transform: uppercase;

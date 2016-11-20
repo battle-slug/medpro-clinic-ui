@@ -1,23 +1,22 @@
 @charset "UTF-8";
 
 #div_registration_clinica {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   width: 850px;
   margin: 30px auto;
 
   background: white;
-
-  @include display-flex;
-  @include flex-direction(column);
-  @include justify-content(flex-start);
 
   > div {
     margin: 10px;
   }
 
   .header {
-    @include display-flex;
-    @include flex-direction(row);
-    @include justify-content(space-between);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
 
     div {
       width: 150px;
@@ -34,15 +33,15 @@
     }
 
     .logo-container {
-      @include display-flex;
-      @include flex-direction(row);
-      @include justify-content(flex-end);
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
     }
   }
 
   .main {
     .fill {
-      @include flex(1);
+      flex: 1;
     }
 
     button {
@@ -61,12 +60,11 @@
     }
 
     > div {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: flex-start;
       padding: 10px 0;
-
-      @include display-flex;
-      @include flex-direction(row);
-      @include justify-content(flex-start);
-      @include align-items(flex-start);
 
       > h1 {
         font: 600 18px $font-norm;
@@ -136,17 +134,16 @@
       }
 
       .col {
-        @include display-flex;
-        @include flex-direction(column);
-        @include justify-content(flex-start);
-        @include align-items(flex-start);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
         > div {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: flex-start;
           margin-top: 10px;
-
-          @include display-flex;
-          @include flex-direction(row);
-          @include justify-content(flex-start);
-          @include align-items(flex-start);
           &:first-child {
             margin-top: 0;
           }
@@ -167,10 +164,10 @@
   }
 
   .agree {
-    @include display-flex;
-    @include flex-direction(column);
-    @include justify-content(flex-start);
-    @include align-items(center);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
 
     div {
       margin-bottom: 15px;

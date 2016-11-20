@@ -4,12 +4,13 @@
 .admin-list {
   margin-bottom: 10px;
   &-line {
+    display: flex;
+    flex-wrap: wrap; //We need to use this property because of the admin-reviews page
     // padding-left: 10px;
+
     background: $white;
     border-bottom: 1px solid $cyan;
 
-    @include flex-wrap(wrap); //We need to use this property because of the admin-reviews page
-    @include display-flex;
     // Deleted appointment
     &.disabled {
       position: relative;
@@ -52,22 +53,21 @@
     }
   }
   &-block {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: center;
     width: 20%;
 
     text-align: center;
 
     border-left: 1px solid $cyan;
-
-    @include flex-grow(1);
-    @include justify-content(center);
-    @include flex-direction(column);
-    @include display-flex;
     // background: $white;
     &:first-of-type,
     &:nth-of-type(2) {
-      text-align: left;
+      align-self: flex-start;
 
-      @include align-self(flex-start);
+      text-align: left;
       .admin-list__item {
         margin-top: 10px; //Experiment
         margin-bottom: 5px; //Experiment
@@ -110,8 +110,8 @@
       &:nth-of-type(3) {
         min-width: 15%;
         & > * {
-          @include justify-content(space-around);
-          @include display-flex;
+          display: flex;
+          justify-content: space-around;
           span {
             &:last-of-type {
               color: $dark-grey-edit;
@@ -127,7 +127,7 @@
   &--registered-clinics {
     .admin-list {
       &-line {
-        @include flex-wrap(nowrap);
+        flex-wrap: nowrap;
         &--labels {
           border-bottom: 0;
         }
@@ -188,10 +188,10 @@
 }
 
 .rating-line {
-  color: $green;
+  display: flex;
+  justify-content: space-between;
 
-  @include justify-content(space-between);
-  @include display-flex;
+  color: $green;
   &__title {
     @include font($font-light, $font-10);
   }

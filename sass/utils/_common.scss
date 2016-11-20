@@ -8,6 +8,7 @@ body {
   position: relative;
 
   background-color: $white;
+  background: red;
   background-image: url("../images/main_bg.png");
 }
 * {
@@ -16,19 +17,17 @@ body {
 
 // Temporarу solution
 #header {
+  display: flex;
+  align-items: center;
   min-height: 100px;
 
   background: $white;
 
-  @include display-flex;
-  @include align-items(center);
-
   .wrapper {
+    display: flex;
+    justify-content: space-between;
     width: $content-width;
     margin: 0 auto;
-
-    @include display-flex;
-    @include justify-content(space-between);
   }
 
   .search {
@@ -62,10 +61,9 @@ body {
 
 // Common container for all admin pages
 .container {
+  flex-grow: 1;
   width: $content-width;
   margin: 30px auto;
-
-  @include flex-grow(1);
 
   &--error {
     margin: 0 auto;
@@ -82,13 +80,12 @@ body {
   &--user {
     margin: 0 auto;
     .page-header {
+      display: flex;
+      align-items: center;
       min-height: 100px;
       padding: 20px 25px; //Experiment
 
       background: $cyan;
-
-      @include display-flex;
-      @include align-items(center);
       .logo-admin {
         margin-right: auto;
         margin-bottom: 0;
@@ -114,13 +111,12 @@ body {
     margin-bottom: 10px;
     // Selects in the search field
     .select-search {
+      display: flex;
+      justify-content: space-between;
       padding: 15px 10px;
 
       background: $white;
       box-shadow: 0 0 0 1px $green;
-
-      @include display-flex;
-      @include justify-content(space-between);
       .Select {
         min-width: 10%; //Experiment
         margin-right: 5px; //Experiment
@@ -128,8 +124,8 @@ body {
         line-height: 1.5;
         &:first-child,
         &:nth-child(2) {
-          // @include flex-grow(1);
-          @include flex-basis(50%);
+          // flex-grow: 1;
+          flex-basis: 50%;
         }
         &:last-child {
           margin-right: 0;
@@ -220,8 +216,8 @@ body {
 
   background: $green;
 
-  @include font-color($font-medium, $font-24, $white);
   @include smooth-hover(background);
+  @include font-color($font-medium, $font-24, $white);
   &:hover {
     background: $darkgreen;
   }
@@ -236,8 +232,8 @@ body {
 .add-new-line {
   text-align: center;
 
-  @include font-color($font-light, $font-14, $green);
   @include hover-active-text($darkgreen);
+  @include font-color($font-light, $font-14, $green);
   i {
     @include hover-active-text($red);
   }
@@ -254,8 +250,8 @@ body {
   border-radius: 3px; //Experiment
 
   @extend .mixin-inline-block;
-  @include font-color($font-medium, $font-16, $white);
   @include smooth-hover(background);
+  @include font-color($font-medium, $font-16, $white);
   i {
     margin-right: 3px;
   }
@@ -288,9 +284,9 @@ body {
 .edit {
   cursor: pointer;
 
-  @include font-color($font-light, $font-14, $green); //Not maket style, experiment
-  @include hover-active-text($darkgreen);
   @include smooth-hover(all);
+  @include hover-active-text($darkgreen);
+  @include font-color($font-light, $font-14, $green); //Not maket style, experiment
   i {
     margin-right: 2px; //На глаз
   }
@@ -431,11 +427,12 @@ body {
   }
 }
 .no-image {
-  @extend .mixin-image-forms;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   @extend .brd;
-  @include display-flex;
-  @include justify-content(center);
-  @include align-items(center);
+  @extend .mixin-image-forms;
 
   & > * {
     @include font-color($font-medium, $font-30, $green);
@@ -455,14 +452,14 @@ body {
 
 // Warning text in the forms
 .warning-text {
+  display: flex;
+  align-items: baseline;
   padding: 10px;
 
   line-height: 1.5; //Experiment
 
   border: 1px solid $red;
 
-  @include display-flex;
-  @include align-items(baseline);
   @include font-color($font-light, $font-14, $dark-grey-text);
   i {
     margin-right: 5px;
@@ -474,10 +471,9 @@ body {
 .full-width {
   input,
   textarea {
+    flex-grow: 1;
     // To be 100% sure
     width: 100%;
-
-    @include flex-grow(1);
   }
 }
 // For headers in blocks and forms
@@ -499,8 +495,8 @@ body {
 
   font-style: italic;
 
-  @include font-color($font-light, $font-12, $darkgreen);
   @include hover-active-text($green);
+  @include font-color($font-light, $font-12, $darkgreen);
 }
 
 .icon {
@@ -583,15 +579,14 @@ body {
   #search-container {
     position: relative;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     width: 850px;
     height: 100%;
     margin-right: auto;
     margin-left: auto;
     padding-top: 1px;
-
-    @include display-flex;
-    @include flex-direction(column);
-    @include justify-content(center);
     .promocoes {
       position: absolute;
       top: 0;
@@ -611,9 +606,9 @@ body {
       background-color: $red;
     }
     .buttons {
-      @include display-flex;
-      @include flex-direction(row);
-      @include justify-content(flex-start);
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
       a {
         display: block;
         height: 30px;
@@ -719,8 +714,8 @@ textarea {
   border: 0;
 
   @extend .brd;
-  @include smooth-hover(box-shadow);
   @include font-color($font-light, $font-13, $dark-grey-text);
+  @include smooth-hover(box-shadow);
   &:hover {
     box-shadow: inset 0 0 0 2px $green;
   }

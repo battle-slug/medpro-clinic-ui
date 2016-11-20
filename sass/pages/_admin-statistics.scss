@@ -2,14 +2,14 @@
 // Statistics in admin area
 .stats {
   &__item {
+    display: flex;
+    justify-content: space-between;
     padding: 20px 0;
     padding-right: 20px;
 
     line-height: 1; //Otherwise browser makes huge line-height
 
     @extend .brd-bottom;
-    @include display-flex;
-    @include justify-content(space-between);
     &:last-of-type {
       box-shadow: none;
     }
@@ -21,9 +21,8 @@
           margin-bottom: 10px;
         }
         &-rating {
+          display: flex;
           align-items: baseline;
-
-          @include display-flex;
         }
         &__current-month {
           flex-grow: 1;

@@ -1,11 +1,12 @@
 // Выбранные из селектбоксов специальности или подсистемы
 // Выбранные из селектбокса значения
 .chosen-specs {
-  @include display-flex;
+  display: flex;
+  flex-grow: 1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
   @include font-color($font-light, $font-12, $green);
-  @include flex-wrap(wrap);
-  @include justify-content(flex-end);
-  @include flex-grow(1);
   &__item {
     margin-bottom: 10px;
     margin-left: 10px;

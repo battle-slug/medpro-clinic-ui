@@ -39,7 +39,7 @@
     &--vacation {
       &:checked {
         & ~ .vacation {
-          @include display-flex;
+          display: flex;
         }
         & ~ .show-label--vacation {
           &:after {
@@ -51,7 +51,7 @@
     &--schedule {
       &:checked {
         & ~ .schedule {
-          @include display-flex;
+          display: flex;
         }
         & ~ .show-label--schedule {
           &:after {

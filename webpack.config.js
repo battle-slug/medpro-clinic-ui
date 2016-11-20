@@ -1,6 +1,7 @@
 var path = require('path');
 
 var webpack = require('webpack');
+var autoprefixer = require('autoprefixer');
 
 var config = {
     entry: path.resolve(__dirname, 'js/src/clinic-admin.js'),
@@ -20,7 +21,7 @@ var config = {
         },
             {
                 test: /\.scss$/,
-                loader: 'style!css!sass'
+                loader: 'style!css!postcss!sass'
             },
             {
                 test: /\.svg$/,
@@ -36,7 +37,7 @@ var config = {
             })
         ]
     },
-
+    postcss: [ autoprefixer({ browsers: ['last 2 versions'] }) ]
 };
 
 module.exports = config;

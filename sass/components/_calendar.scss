@@ -1,14 +1,14 @@
 // Стили для календаря
 .calendar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   width: $calendar-width;
   padding: 10px;
 
   box-shadow: 0 0 0 1px darken($cyan, 10%);
-
-  @include display-flex;
-  @include flex-direction(column);
-  @include justify-content(space-between);
   // background: $white;
+
   @include font($font-bold, $font-14);
   // Оформление сегодняшнего дня
   .today {
@@ -88,9 +88,9 @@
     }
   }
   &-week {
-    @include display-flex;
-    @include justify-content(space-between);
-    @include flex-wrap(wrap);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     &__day {
       width: $calendar-item-width;
       height: 40px;
@@ -110,9 +110,9 @@
     text-align: center;
   }
   &-times {
-    @include display-flex;
-    @include flex-wrap(wrap);
-    @include justify-content(center);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     &__time {
       margin-right: ($calendar-width - 10*2 - $calendar-item-width*7)/6;
       margin-bottom: 5px;
@@ -138,12 +138,11 @@
     }
   }
   &-legend {
+    display: flex;
+    justify-content: flex-end;
     margin-top: 10px;
 
     text-align: right;
-
-    @include display-flex;
-    @include justify-content(flex-end);
     span {
       position: relative;
 

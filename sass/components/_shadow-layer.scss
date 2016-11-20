@@ -4,18 +4,21 @@
   top: 0;
   z-index: 99999;
 
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   height: 100%;
 
   background: rgba(255, 255, 255, 0.8);
 
-  @include display-flex;
-  @include justify-content(center);
-  @include align-items(center);
   i {
     margin: 30% 50%;
 
     font-size: 100px;
     color: $green;
+  }
+  &.invisible {
+    @extend .invisible;
   }
 }
