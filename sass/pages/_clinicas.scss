@@ -23,7 +23,7 @@
       color: $green;
       text-decoration: none;
 
-      background: url(../images/search-icon.svg) no-repeat right center;
+      // background: url(../images/search-icon.svg) no-repeat right center;
     }
 
     .lang {
@@ -267,7 +267,7 @@
               color: white;
               text-decoration: none;
 
-              background: url(../images/button-bg.svg) no-repeat center center;
+              // background: url(../images/button-bg.svg) no-repeat center center;
             }
             .worktime {
               margin-top: 3px;
@@ -353,15 +353,15 @@
             color: white;
             text-decoration: none;
             &.green {
-              background: url(../images/button-green-bg.svg) no-repeat center center;
+              // background: url(../images/button-green-bg.svg) no-repeat center center;
             }
             &.cyan {
               color: $green;
 
-              background: url(../images/button-cyan-bg.svg) no-repeat center center;
+              // background: url(../images/button-cyan-bg.svg) no-repeat center center;
             }
             &.red {
-              background: url(../images/button-red-bg.svg) no-repeat center center;
+              // background: url(../images/button-red-bg.svg) no-repeat center center;
             }
             &:nth-child(n+2) {
               margin-left: -20px;
@@ -497,7 +497,7 @@
                 color: white;
                 text-decoration: none;
 
-                background: url(../images/button-bg.svg) no-repeat center center;
+                // background: url(../images/button-bg.svg) no-repeat center center;
               }
               .price {
                 display: flex;

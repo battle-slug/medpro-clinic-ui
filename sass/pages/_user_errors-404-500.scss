@@ -1,12 +1,25 @@
 // Error 404 page
 
 .error {
-  padding-top: 250px;
-  padding-bottom: 200px;
+  // padding-top: 250px;
+  // padding-bottom: 200px;
+  padding: 150px 0;
 
   text-align: center;
-
-  background: $white;
+  &__image {
+    display: block;
+    margin: 0 auto;
+    width: 480px;
+    height: 210px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    &--404 {
+      background-image:  url("../images/img-error-404.svg");
+    }
+    &--500 {
+      background-image:  url("../images/img-error-500.svg");
+    }
+  }
 
   &__title {
     text-transform: uppercase;

@@ -47,18 +47,18 @@
 //Doctor block
 @import "components/doctor-block";
 // Footer on the user pages
-@import "components/footer"; 
+@import "components/footer";
 // Pages
 // Admin
 @import "pages/admin-statistics";
-@import "pages/admin-reviews";
+@import "pages/admin-reviews"; 
 // Superuser
 @import "pages/superuser_registered-clinics";
 // User
 @import "pages/user_errors-404-500";
 @import "pages/marcar_consulta";
 @import "pages/especialistas";
-@import "pages/classificacao";
+// @import "pages/classificacao";
 @import "pages/index";
 @import "pages/especialistas_completo";
 @import "pages/clinicas";

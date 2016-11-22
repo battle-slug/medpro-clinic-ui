@@ -22,7 +22,7 @@ var MyDoctorsContainer = React.createClass({
 
                 <section className="main">
                     <section className="main-header">
-                        <a href="#" className="logo-admin"></a>
+                        <a href="#" className="logo"></a>
                         <SearchDoctorLine {...this.props}/>
                     </section>
 

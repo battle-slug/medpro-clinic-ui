@@ -619,7 +619,7 @@ console.log("markAppointmentOccured");
                     </a>
                     <fieldset>
                         <legend className="form__header">
-                            <span>Identificação&nbsp;<span className="header-form--lower">pessoal e contactos</span></span>
+                            <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
                         </legend>
                         <div className="form__container">
                             <div className="form__block form__block--left">
@@ -683,7 +683,7 @@ console.log("markAppointmentOccured");
                     <fieldset>
                         <legend className="form__header">
                             <span>Pedido de marcação&nbsp;<span
-                            className="header-form--lower">(consulta, exame)</span></span>
+                            className="form__header--lower">(consulta, exame)</span></span>
                         </legend>
                         <div className="form__container">
                             <div className="form__block form__block--left">

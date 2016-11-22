@@ -87,7 +87,7 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
         console.log('patientFoundName', this.state.patientFoundName);
         return (
             <section className="main-header">
-                <a href="#" className="logo-admin"></a>
+                <a href="#" className="logo"></a>
 
                 <div className="select-search">
 

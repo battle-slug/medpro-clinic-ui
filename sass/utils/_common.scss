@@ -14,83 +14,72 @@ body {
 * {
   font-family: $font-norm;
 }
-
-// Temporarу solution
-#header {
-  display: flex;
-  align-items: center;
-  min-height: 100px;
-
-  background: $white;
-
-  .wrapper {
-    display: flex;
-    justify-content: space-between;
-    width: $content-width;
-    margin: 0 auto;
-  }
-
-  .search {
-    position: relative;
-
-    line-height: 28px;
-    text-decoration: none;
-
-    @include font-color($font-medium, $font-14, $green);
-    &:after {
-      top: 0;
-      right: -35px;
-
-      width: 28px;
-      height: 28px;
-
-      background: url(../images/search-icon.svg) no-repeat right center;
-
-      @extend .mixin-pseudo;
-    }
-  }
-  .lang {
-    @include font-color($font-light, $font-14, $cyan);
-
-    a {
-      color: $green;
-      text-decoration: none;
-    }
-  }
+// Hiding default inputs
+input[type="checkbox"],
+input[type="radio"] {
+  @extend .invisible;
 }
 
+button {
+  cursor: pointer;
+}
+// Basic style for textarea and text inputs
+input,
+textarea {
+  display: block;
+}
+input[type="password"],
+input[type="text"],
+textarea {
+  background: $white;
+  border: 0;
+
+  @extend .brd;
+  @include font-color($font-light, $font-13, $dark-grey-text);
+  @include smooth-hover(box-shadow);
+  &:hover {
+    box-shadow: inset 0 0 0 2px $green;
+  }
+  &:focus {
+    box-shadow: inset 0 0 0 2px $green;
+  }
+}
+input[type="password"],
+input[type="text"] {
+  height: $common-form-input-height; //For IE
+
+  line-height: $common-form-input-height;
+  text-align: center;
+}
+textarea {
+  margin: 0;
+  padding: 10px; //Based on maket
+
+  line-height: 1.5; //Experiment
+
+  resize: vertical;
+}
 // Common container for all admin pages
 .container {
   flex-grow: 1;
   width: $content-width;
   margin: 30px auto;
 
-  &--error {
-    margin: 0 auto;
-
-    background: $white;
-    .main,
-    .form {
-      background: $white;
-    }
-    .main {
-      box-shadow: none;
-    }
+  .main {
+    padding: 20px 25px;
   }
+
   &--user {
     margin: 0 auto;
+    .page-header, .page-footer {
+      padding: 20px 25px;
+    }
     .page-header {
       display: flex;
       align-items: center;
       min-height: 100px;
-      padding: 20px 25px; //Experiment
 
       background: $cyan;
-      .logo-admin {
-        margin-right: auto;
-        margin-bottom: 0;
-        margin-left: 0;
-      }
     }
     .main,
     .form {
@@ -102,13 +91,15 @@ body {
   }
 }
 .main {
-  padding: 20px 25px;
-
   background: $cyan;
 
   @extend .brd;
   &-header {
     margin-bottom: 10px;
+    .logo {
+      margin-bottom: 10px;
+      margin-left: auto;
+    }
     // Selects in the search field
     .select-search {
       display: flex;
@@ -135,8 +126,6 @@ body {
             width: 200%;
           }
         }
-
-
         &-control {
           box-shadow: 0 1px 0 0 $cyan;
           &:hover {
@@ -260,11 +249,6 @@ body {
     background: $dark-red;
   }
 }
-// Looks like something similar to clearfix method
-.break {
-  clear: both;
-  height: 0;
-}
 // Hiding elements
 .invisible {
   display: none;
@@ -297,28 +281,11 @@ body {
   }
 }
 // Logos
-.logo,
-.logo-admin,
-.logo-user {
+.logo {
   display: block;
   width: 95px;
-  height: 21px;
-}
-.logo-admin,
-.logo-superuser {
-  margin-bottom: 10px;
-  margin-left: auto;
-}
-// Logo in the client part
-.logo {
+  height: 20px;
   background: url("../images/logo.svg") no-repeat center center;
-}
-// Logo in the admin part
-.logo-admin {
-  background: url("../images/logo-admin.svg") no-repeat center center;
-}
-.logo-user {
-  background: url("../images/logo-user.svg") no-repeat center center;
 }
 
 // Style for invalid inputs
@@ -467,27 +434,6 @@ body {
     color: $red;
   }
 }
-// 100% width for some fields
-.full-width {
-  input,
-  textarea {
-    flex-grow: 1;
-    // To be 100% sure
-    width: 100%;
-  }
-}
-// For headers in blocks and forms
-// We need to delete this style in the future
-.header-form {
-  margin-bottom: 10px;
-
-  text-transform: uppercase;
-
-  @include font-color($font-medium, $font-20, $grey);
-  &--lower {
-    text-transform: lowercase;
-  }
-}
 // Terms link
 .terms {
   position: absolute;
@@ -625,11 +571,11 @@ body {
 
         color: $green;
 
-        background: url("../images/search-button-first.svg");
+        // background: url("../images/search-button-first.svg");
         &.current {
           color: white;
 
-          background: url("../images/search-button-first-current.svg");
+          // background: url("../images/search-button-first-current.svg");
           cursor: pointer;
         }
       }
@@ -639,11 +585,11 @@ body {
 
         color: $green;
 
-        background: url("../images/search-button-other.svg");
+        // background: url("../images/search-button-other.svg");
         &.current {
           color: white;
 
-          background: url("../images/search-button-other-current.svg");
+          // background: url("../images/search-button-other-current.svg");
           cursor: pointer;
         }
       }
@@ -685,67 +631,11 @@ body {
         text-transform: uppercase;
         /*background: none;*/
 
-        background: url("../images/pesquisar-icon.svg") no-repeat right center;
+        // background: url("../images/pesquisar-icon.svg") no-repeat right center;
         border: 0;
 
         @include font-color($font-medium, $font-14, $green);
       }
     }
   }
-}
-// Hiding default inputs
-input[type="checkbox"],
-input[type="radio"] {
-  @extend .invisible;
-}
-
-button {
-  cursor: pointer;
-}
-// Basic style for textarea and text inputs
-input,
-textarea {
-  display: block;
-}
-input[type="password"],
-input[type="text"],
-textarea {
-  background: $white;
-  border: 0;
-
-  @extend .brd;
-  @include font-color($font-light, $font-13, $dark-grey-text);
-  @include smooth-hover(box-shadow);
-  &:hover {
-    box-shadow: inset 0 0 0 2px $green;
-  }
-  &:focus {
-    box-shadow: inset 0 0 0 2px $green;
-  }
-}
-input[type="password"],
-input[type="text"] {
-  height: $common-form-input-height; //For IE
-
-  line-height: $common-form-input-height;
-  text-align: center;
-}
-textarea {
-  margin: 0;
-  padding: 10px; //Based on maket
-
-  line-height: 1.5; //Experiment
-
-  resize: vertical;
-}
-img.photo_circular {
-  width: 130px;
-  height: 130px;
-
-  border: 1px solid $darkgreen;
-  border-radius: 50%;
-}
-img.photo_small {
-  width: 70px;
-  height: 70px;
 }

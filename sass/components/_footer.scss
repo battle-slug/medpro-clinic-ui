@@ -2,115 +2,62 @@
 
 // Footer
 .page-footer {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  width: 100%;
-  padding-top: 20px;
-  padding-bottom: 30px;
-
-  color: white;
-
+  font-size: 0;
   background: $cyan;
   .logo {
-    display: block;
-    width: 95px;
-    height: 21px;
-    margin: 20px auto;
+    margin: 0 auto;
+    margin-bottom: 50px; //Based on the maket
   }
-  > div {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    // background-color: $cyan;
-    height: 30px;
-
-    line-height: 30px;
-    &.links {
+  &__block {
+    text-align: center;
+    & > * {
+      @include font($font-light, $font-16);
+    }
+    &:not(:last-child) {
       margin-bottom: 20px;
-
-      text-align: center;
-
-      @include font-color($font-light, $font-12, $green);
-      a {
-        margin: 0 10px;
-
-        text-decoration: none;
-
-        @include font-color($font-light, $font-12, $green);
-      }
-    }
-    &.socials {
-      margin-bottom: 10px;
-
-      text-align: center;
-      a {
-        margin: 0 10px;
-      }
-    }
-    &.copyright {
-      text-align: center;
-
-      @include font-color($font-light, $font-12, $white);
     }
   }
-}
-
-// Not mine!
-
-#footer-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  width: 100%;
-  padding-top: 20px;
-  padding-bottom: 30px;
-
-  color: white;
-
-  background: $cyan;
-  .logo {
-    display: block;
-    width: 95px;
-    height: 21px;
-    margin: 20px auto;
+  &__item {
+    display: inline-block;
+    &:not(:last-of-type) {
+      .page-footer__link {
+        border-right: 1px solid $green;
+      }
+    }
   }
-  > div {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    // background-color: $cyan;
+  &__link {
+    padding: 0 10px;
+    color: $green;
+    text-decoration: none;
+
+    @include smooth-hover(all);
+    //Experiment
+    &:hover {
+      background: $green;
+      color: $white;
+    }
+  }
+  &__social {
+    display: inline-block;
+    width: 30px;
     height: 30px;
-
-    line-height: 30px;
-    &.links {
-      margin-bottom: 20px;
-
-      text-align: center;
-
-      @include font-color($font-light, $font-12, $green);
-      a {
-        margin: 0 10px;
-
-        text-decoration: none;
-
-        @include font-color($font-light, $font-12, $green);
-      }
+    margin: 0 10px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    &--facebook {
+      background-image: url("../images/icon-facebook.svg");
     }
-    &.socials {
-      margin-bottom: 10px;
-
-      text-align: center;
-      a {
-        margin: 0 10px;
-      }
+    &--twitter {
+      background-image: url("../images/icon-twitter.svg");
     }
-    &.copyright {
-      text-align: center;
-
-      @include font-color($font-light, $font-12, $white);
+    &--linkedin {
+      background-image: url("../images/icon-linkedin.svg");
     }
+    &--google {
+      background-image: url("../images/icon-google.svg");
+    }
+  }
+  &__copyright {
+    color: $white;
   }
 }
