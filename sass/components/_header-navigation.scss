@@ -32,64 +32,43 @@
       padding-left: 12px; //Experiment
 
       background: $white;
-      box-shadow: inset 1px 0 0 0 $green;
+      border-left: 1px solid $green;
       &:hover {
         color: $white;
 
         background: $darkgreen;
-        box-shadow: inset 1px 0 0 0 $green,
-        1px 1px 0 0 $darkgreen;
         cursor: pointer;
-        .header-nav__link {
-          color: inherit;
-
-          background: inherit;
-          box-shadow: inset -1px 0 0 0 $green,
-          inset 0 1px 0 0 $green,
-          0 1px 0 0 $darkgreen;
-        }
       }
       &:active {
         color: $green;
 
         background: $cyan;
-        box-shadow: inset 1px 0 0 0 $green,
-        1px 1px 0 0 $green;
         cursor: pointer;
-        .header-nav__link {
-          color: inherit;
-
-          background: inherit;
-          box-shadow: inset -1px 0 0 0 $green,
-          inset 0 1px 0 0 $green,
-          0 1px 0 0 $green;
-        }
       }
     }
     // Active tab
     &--active {
       .header-nav__link {
         background: $cyan;
-        box-shadow: inset -1px 0 0 0 $green,
-        inset 0 1px 0 0 $green,
-        0 1px 0 0 $cyan;
-        &:hover {
-          background: $darkgreen;
-          box-shadow: inset -1px 0 0 0 $green,
-          inset 0 1px 0 0 $green,
-          0 1px 0 0 $darkgreen;
-        }
-        &:active {
+        box-shadow: 0 1px 0 0 $cyan;
+        &:hover, &:active {
           background: $cyan;
-          box-shadow: inset -1px 0 0 0 $green,
-          inset 0 1px 0 0 $green,
-          0 1px 0 0 $green;
+          color: $green;
         }
       }
       &:first-of-type {
         background: $cyan;
-        box-shadow: inset 1px 0 0 0 $green,
-        1px 1px 0 0 $cyan;
+        box-shadow: 0 1px 0 0 $cyan;
+        &:hover {
+          background: $cyan;
+          color: $green;
+        }
+        .header-nav__link {
+          &:hover {
+            background: $cyan;
+            color: $green;
+          }
+        }
       }
     }
   }
@@ -103,8 +82,8 @@
     text-decoration: none;
 
     background: $white;
-    box-shadow: inset -1px 0 0 0 $green,
-    inset 0 1px 0 0 $green;
+    border-top: 1px solid $green;
+    border-right: 1px solid $green;
     transform: skewX(30deg);
 
     @include font-color($font-bold, $font-20, $green);

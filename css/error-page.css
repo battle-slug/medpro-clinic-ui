@@ -448,24 +448,32 @@ textarea {
       flex-grow: 1;
   width: 900px;
   margin: 30px auto; }
+  .container .main, .container .page-footer {
+    padding: 20px 25px;
+    border-right: 1px solid #2bb673;
+    border-left: 1px solid #2bb673; }
   .container .main {
-    padding: 20px 25px; }
+    border-top: 1px solid #2bb673; }
+  .container .page-footer {
+    background: #bee4e7;
+    border-bottom: 1px solid #2bb673; }
   .container--user {
     margin: 0 auto; }
-    .container--user .page-header, .container--user .page-footer {
-      padding: 20px 25px; }
     .container--user .page-header {
       display: -ms-flexbox;
       display: flex;
+      padding: 20px 25px;
       -ms-flex-align: center;
           align-items: center;
-      min-height: 100px;
+      min-height: 100px; }
+    .container--user .page-header, .container--user .page-footer {
       background: #d1ecee; }
     .container--user .main,
     .container--user .form {
       background: #ffffff; }
-    .container--user .main {
-      box-shadow: none; }
+    .container--user .main, .container--user .page-footer {
+      box-shadow: none;
+      border: 0; }
 
 .main {
   background: #d1ecee; }
@@ -512,7 +520,7 @@ textarea {
 
 .brd, input[type="password"],
 input[type="text"],
-textarea, .main, .tip__text, .no-image, .captcha {
+textarea, .tip__text, .no-image, .captcha {
   box-shadow: inset 0 0 0 1px #2bb673; }
   .brd-top {
     box-shadow: inset 0 1px 0 0 #2bb673; }
@@ -882,8 +890,7 @@ input[type="radio"] {
         color: #2bb673; }
 
 .page-footer {
-  font-size: 0;
-  background: #d1ecee; }
+  font-size: 0; }
   .page-footer .logo {
     margin: 0 auto;
     margin-bottom: 50px; }

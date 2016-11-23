@@ -5,10 +5,11 @@ var Route = require('react-router').Route;
 var Link = require('react-router').Link;
 var connect = require('react-redux').connect;
 import Tabs from './tabs.js';
-import HeaderWithSearchAppointmentsLine from './searchAppointmentsLine.js'
-import AddNewAppointment from './addNewAppointment.js'
-import AppointmentsList from './appointmentsList.js'
-import PageList from './PageList.js'
+import HeaderWithSearchAppointmentsLine from './searchAppointmentsLine.js';
+import AddNewAppointment from './addNewAppointment.js';
+import AppointmentsList from './appointmentsList.js';
+import PageList from './PageList.js';
+import Footer from './Footer.js';
 
 import {mapStateToProps} from './mapstatetoprops.js';
 
@@ -29,6 +30,7 @@ var MyAppointmentsContainer = React.createClass({
                                   pathname={'/clinic_administration/appointments'}/>
                     </section>
                 </section>
+                <Footer/>
             </div>
         );
     }

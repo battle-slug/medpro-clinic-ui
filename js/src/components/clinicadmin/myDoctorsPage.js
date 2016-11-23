@@ -8,9 +8,10 @@ import Tabs from './tabs.js';
 import SearchDoctorLine from './searchDoctorLine.js';
 import MyDoctor from './myDoctorContainer.js';
 import MyDoctorsList from './myDoctorsList.js';
-import MyDoctorAddContainer from './myDoctorAddNew.js'
-import PageList from './PageList.js'
+import MyDoctorAddContainer from './myDoctorAddNew.js';
+import PageList from './PageList.js';
 import {mapStateToProps} from './mapstatetoprops.js';
+import Footer from './Footer.js';
 
 var MyDoctorsContainer = React.createClass({
 
@@ -35,6 +36,7 @@ var MyDoctorsContainer = React.createClass({
                                   pathname={'/clinic_administration/doctors'}/>
                     </section>
                 </section>
+                <Footer/>
             </div>
         );
     }

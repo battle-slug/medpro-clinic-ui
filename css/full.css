@@ -449,24 +449,32 @@ textarea {
       flex-grow: 1;
   width: 900px;
   margin: 30px auto; }
+  .container .main, .container .page-footer {
+    padding: 20px 25px;
+    border-right: 1px solid #2bb673;
+    border-left: 1px solid #2bb673; }
   .container .main {
-    padding: 20px 25px; }
+    border-top: 1px solid #2bb673; }
+  .container .page-footer {
+    background: #bee4e7;
+    border-bottom: 1px solid #2bb673; }
   .container--user {
     margin: 0 auto; }
-    .container--user .page-header, .container--user .page-footer {
-      padding: 20px 25px; }
     .container--user .page-header {
       display: -ms-flexbox;
       display: flex;
+      padding: 20px 25px;
       -ms-flex-align: center;
           align-items: center;
-      min-height: 100px;
+      min-height: 100px; }
+    .container--user .page-header, .container--user .page-footer {
       background: #d1ecee; }
     .container--user .main,
     .container--user .form {
       background: #ffffff; }
-    .container--user .main {
-      box-shadow: none; }
+    .container--user .main, .container--user .page-footer {
+      box-shadow: none;
+      border: 0; }
 
 .main {
   background: #d1ecee; }
@@ -513,7 +521,7 @@ textarea {
 
 .brd, input[type="password"],
 input[type="text"],
-textarea, .main, .tip__text, .no-image, .captcha, .form__item input[type="radio"] + label, .form--info-page .map, form .Select, .chosen-specs__item, .page-nav__item > *, .stats__graph {
+textarea, .tip__text, .no-image, .captcha, .form__item input[type="radio"] + label, .form--info-page .map, form .Select, .chosen-specs__item, .page-nav__item > *, .stats__graph {
   box-shadow: inset 0 0 0 1px #2bb673; }
   .brd-top, .form, .promotion__item, .doctor {
     box-shadow: inset 0 1px 0 0 #2bb673; }
@@ -1401,37 +1409,30 @@ form .Select {
       max-width: 230px;
       padding-left: 12px;
       background: #ffffff;
-      box-shadow: inset 1px 0 0 0 #2bb673; }
+      border-left: 1px solid #2bb673; }
       .header-nav__item:first-of-type:hover {
         color: #ffffff;
         background: #006737;
-        box-shadow: inset 1px 0 0 0 #2bb673, 1px 1px 0 0 #006737;
         cursor: pointer; }
-        .header-nav__item:first-of-type:hover .header-nav__link {
-          color: inherit;
-          background: inherit;
-          box-shadow: inset -1px 0 0 0 #2bb673, inset 0 1px 0 0 #2bb673, 0 1px 0 0 #006737; }
       .header-nav__item:first-of-type:active {
         color: #2bb673;
         background: #d1ecee;
-        box-shadow: inset 1px 0 0 0 #2bb673, 1px 1px 0 0 #2bb673;
         cursor: pointer; }
-        .header-nav__item:first-of-type:active .header-nav__link {
-          color: inherit;
-          background: inherit;
-          box-shadow: inset -1px 0 0 0 #2bb673, inset 0 1px 0 0 #2bb673, 0 1px 0 0 #2bb673; }
     .header-nav__item--active .header-nav__link {
       background: #d1ecee;
-      box-shadow: inset -1px 0 0 0 #2bb673, inset 0 1px 0 0 #2bb673, 0 1px 0 0 #d1ecee; }
-      .header-nav__item--active .header-nav__link:hover {
-        background: #006737;
-        box-shadow: inset -1px 0 0 0 #2bb673, inset 0 1px 0 0 #2bb673, 0 1px 0 0 #006737; }
-      .header-nav__item--active .header-nav__link:active {
+      box-shadow: 0 1px 0 0 #d1ecee; }
+      .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {
         background: #d1ecee;
-        box-shadow: inset -1px 0 0 0 #2bb673, inset 0 1px 0 0 #2bb673, 0 1px 0 0 #2bb673; }
+        color: #2bb673; }
     .header-nav__item--active:first-of-type {
       background: #d1ecee;
-      box-shadow: inset 1px 0 0 0 #2bb673, 1px 1px 0 0 #d1ecee; }
+      box-shadow: 0 1px 0 0 #d1ecee; }
+      .header-nav__item--active:first-of-type:hover {
+        background: #d1ecee;
+        color: #2bb673; }
+      .header-nav__item--active:first-of-type .header-nav__link:hover {
+        background: #d1ecee;
+        color: #2bb673; }
   .header-nav__link {
     display: block;
     width: 100%;
@@ -1439,7 +1440,8 @@ form .Select {
     line-height: 40px;
     text-decoration: none;
     background: #ffffff;
-    box-shadow: inset -1px 0 0 0 #2bb673, inset 0 1px 0 0 #2bb673;
+    border-top: 1px solid #2bb673;
+    border-right: 1px solid #2bb673;
     transform: skewX(30deg);
     font-weight: 600;
     font-size: 20px;
@@ -2383,8 +2385,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
     font-size: 15px; }
 
 .page-footer {
-  font-size: 0;
-  background: #d1ecee; }
+  font-size: 0; }
   .page-footer .logo {
     margin: 0 auto;
     margin-bottom: 50px; }
