@@ -66,3 +66,36 @@
   height: 70px;
   margin-right: 20px;
 }
+
+// Borders
+.brd {
+  box-shadow: inset 0 0 0 1px $green;
+  &-top {
+    box-shadow: inset 0 1px 0 0 $green;
+  }
+  &-bottom {
+    box-shadow: inset 0 -1px 0 0 $green;
+  }
+  &-left {
+    box-shadow: inset 1px 0 0 0 $green;
+  }
+  &-right {
+    box-shadow: inset -1px 0 0 0 $green;
+  }
+}
+// Blue borders
+.brd-cyan {
+  box-shadow: inset 0 0 0 1px $cyan;
+  &-top {
+    box-shadow: inset 0 1px 0 0 $cyan;
+  }
+  &-bottom {
+    box-shadow: inset 0 -1px 0 0 $cyan;
+  }
+  &-left {
+    box-shadow: inset 1px 0 0 0 $cyan;
+  }
+  &-right {
+    box-shadow: inset -1px 0 0 0 $cyan;
+  }
+}

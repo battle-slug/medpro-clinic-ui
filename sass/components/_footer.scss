@@ -26,14 +26,17 @@
   }
   &__link {
     padding: 0 10px;
+
     color: $green;
     text-decoration: none;
 
     @include smooth-hover(all);
     //Experiment
     &:hover {
-      background: $green;
       color: $white;
+
+      background: $green;
+      border-radius: 3px;
     }
   }
   &__social {
@@ -41,6 +44,7 @@
     width: 30px;
     height: 30px;
     margin: 0 10px;
+
     background-repeat: no-repeat;
     background-size: contain;
     &--facebook {

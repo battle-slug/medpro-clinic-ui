@@ -11,6 +11,7 @@ $font-medium: 500;
 $font-bold: 600;
 
 // Font sizes
+$font-57: 57px;
 $font-44: 44px;
 $font-40: 40px;
 $font-30: 30px;
@@ -33,6 +34,7 @@ $white: #ffffff;
 $dirty-white: #f0f8f8;
 $black: #000000;
 $cyan: #d1ecee;
+$dark-cyan: darken($cyan, 15%);
 $red: #ee1d24;
 $dark-red: darken($red, 10%);
 $green: #2bb673;

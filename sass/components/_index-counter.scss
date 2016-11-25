@@ -1,0 +1,38 @@
+.counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 150px;
+  margin-top: 50px;
+
+  // background: $white;
+  &__item {
+    text-align: right;
+    color: $dark-cyan;
+  }
+  &__number {
+    font-family: $font-comp;
+
+    @include font($font-light, $font-57);
+  }
+  &__value {
+    display: inline-block;
+    padding: 0 5px;
+
+    line-height: 1.5;
+    font-family: $font-cond;
+
+    border-radius: 3px;
+
+    @include font($font-light, $font-16);
+    &:hover {
+      color: $white;
+      text-decoration: none;
+
+      background: $dark-cyan;
+    }
+    &:active {
+      background: $cyan;
+    }
+  }
+}

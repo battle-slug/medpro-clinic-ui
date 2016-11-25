@@ -6,9 +6,11 @@ html {
 }
 body {
   position: relative;
+  // For the 100% height
+
+  height: 100vh;
 
   background-color: $white;
-  // background: red;
   background-image: url("../images/main_bg.png");
 }
 * {
@@ -23,6 +25,7 @@ input[type="radio"] {
 button {
   cursor: pointer;
 }
+
 // Basic style for textarea and text inputs
 input,
 textarea {
@@ -32,11 +35,11 @@ input[type="password"],
 input[type="text"],
 textarea {
   background: $white;
-  border: 0;
+  border: 1px solid $green;
 
   @extend .brd;
-  @include font-color($font-light, $font-13, $dark-grey-text);
   @include smooth-hover(box-shadow);
+  @include font-color($font-light, $font-13, $dark-grey-text);
   &:hover {
     box-shadow: inset 0 0 0 2px $green;
   }
@@ -66,10 +69,12 @@ textarea {
   margin: 30px auto;
 
   // Trash with the borders
-  .main, .page-footer {
+  .main,
+  .page-footer {
     padding: 20px 25px;
+
     border-right: 1px solid $green;
-    border-left:  1px solid $green;
+    border-left: 1px solid $green;
   }
   .main {
     border-top: 1px solid $green;
@@ -80,120 +85,87 @@ textarea {
   }
 
   &--user {
+    // For making the sticky footer
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0 auto;
+
+    background: $white;
     .page-header {
       display: flex;
-      padding: 20px 25px;
       align-items: center;
       min-height: 100px;
+      padding: 20px 25px;
     }
-    .page-header, .page-footer {
+    .page-header,
+    .page-footer {
       background: $cyan;
     }
     .main,
     .form {
       background: $white;
     }
-    .main, .page-footer {
+    .main,
+    .page-footer {
+      border: 0;
       // Reset styles
       box-shadow: none;
-      border: 0;
+    }
+    .main {
+      flex-grow: 1;
     }
   }
 }
 .main {
+  position: relative;
+
   background: $cyan;
 
-  // @extend .brd;
   &-header {
     margin-bottom: 10px;
     .logo {
       margin-bottom: 10px;
       margin-left: auto;
     }
-    // Selects in the search field
-    .select-search {
-      display: flex;
-      justify-content: space-between;
-      padding: 15px 10px;
+  }
+  &__promo-btn {
+    position: absolute;
+    top: 0;
+    right: 25px;
 
-      background: $white;
-      box-shadow: 0 0 0 1px $green;
-      .Select {
-        min-width: 10%; //Experiment
-        margin-right: 5px; //Experiment
+    padding: 0 10px;
 
-        line-height: 1.5;
-        &:first-child,
-        &:nth-child(2) {
-          // flex-grow: 1;
-          flex-basis: 50%;
-        }
-        &:last-child {
-          margin-right: 0;
-          .Select-menu-outer {
-            right: 0;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
 
-            width: 200%;
-          }
-        }
-        &-control {
-          box-shadow: 0 1px 0 0 $cyan;
-          &:hover {
-            box-shadow: 0 1px 0 0 $green;
-          }
-        }
-        &-placeholder,
-        &-value {
-          @include overflow(90%);
-        }
-        &-arrow-zone {
-          padding-top: 2px; //Experiment
-        }
-        &-clear-zone {
-          &:before {
-            top: 0;
-          }
-        }
-        &-menu-outer {
-          width: 150%;
-        }
-      }
+    background: $red;
+
+    @include font-color($font-bold, $font-20, $white);
+    @include smooth-hover(background);
+    &:hover {
+      background: $green;
+    }
+    &:active {
+      background: $cyan;
     }
   }
 }
-// Borders
-.brd {
-  box-shadow: inset 0 0 0 1px $green;
-  &-top {
-    box-shadow: inset 0 1px 0 0 $green;
-  }
-  &-bottom {
-    box-shadow: inset 0 -1px 0 0 $green;
-  }
-  &-left {
-    box-shadow: inset 1px 0 0 0 $green;
-  }
-  &-right {
-    box-shadow: inset -1px 0 0 0 $green;
+.index-header {
+  margin-top: 20px;
+  margin-bottom: 50px;
+  &__item {
+    text-align: center;
+    text-transform: uppercase;
+
+    @include font-color($font-light, $font-40, $green);
+    &:last-of-type {
+      font-size: 30px;
+    }
   }
 }
-// Blue borders
-.brd-cyan {
-  box-shadow: inset 0 0 0 1px $cyan;
-  &-top {
-    box-shadow: inset 0 1px 0 0 $cyan;
-  }
-  &-bottom {
-    box-shadow: inset 0 -1px 0 0 $cyan;
-  }
-  &-left {
-    box-shadow: inset 1px 0 0 0 $cyan;
-  }
-  &-right {
-    box-shadow: inset -1px 0 0 0 $cyan;
-  }
-}
+
 // Colors
 .text-darkgreen {
   color: $darkgreen;
@@ -216,8 +188,8 @@ textarea {
 
   background: $green;
 
-  @include smooth-hover(background);
   @include font-color($font-medium, $font-24, $white);
+  @include smooth-hover(background);
   &:hover {
     background: $darkgreen;
   }
@@ -232,8 +204,8 @@ textarea {
 .add-new-line {
   text-align: center;
 
-  @include hover-active-text($darkgreen);
   @include font-color($font-light, $font-14, $green);
+  @include hover-active-text($darkgreen);
   i {
     @include hover-active-text($red);
   }
@@ -250,8 +222,8 @@ textarea {
   border-radius: 3px; //Experiment
 
   @extend .mixin-inline-block;
-  @include smooth-hover(background);
   @include font-color($font-medium, $font-16, $white);
+  @include smooth-hover(background);
   i {
     margin-right: 3px;
   }
@@ -279,9 +251,9 @@ textarea {
 .edit {
   cursor: pointer;
 
-  @include smooth-hover(all);
-  @include hover-active-text($darkgreen);
   @include font-color($font-light, $font-14, $green); //Not maket style, experiment
+  @include hover-active-text($darkgreen);
+  @include smooth-hover(all);
   i {
     margin-right: 2px; //На глаз
   }
@@ -294,9 +266,11 @@ textarea {
 // Logos
 .logo {
   display: block;
-  width: 95px;
-  height: 20px;
+  width: 100px;
+  height: 30px;
+
   background: url("../images/logo.svg") no-repeat center center;
+  background-size: contain;
 }
 
 // Style for invalid inputs
@@ -409,8 +383,8 @@ textarea {
   justify-content: center;
   align-items: center;
 
-  @extend .brd;
   @extend .mixin-image-forms;
+  @extend .brd;
 
   & > * {
     @include font-color($font-medium, $font-30, $green);
@@ -452,8 +426,8 @@ textarea {
 
   font-style: italic;
 
-  @include hover-active-text($green);
   @include font-color($font-light, $font-12, $darkgreen);
+  @include hover-active-text($green);
 }
 
 .icon {
@@ -585,8 +559,8 @@ textarea {
         // background: url("../images/search-button-first.svg");
         &.current {
           color: white;
-
           // background: url("../images/search-button-first-current.svg");
+
           cursor: pointer;
         }
       }
@@ -599,8 +573,8 @@ textarea {
         // background: url("../images/search-button-other.svg");
         &.current {
           color: white;
-
           // background: url("../images/search-button-other-current.svg");
+
           cursor: pointer;
         }
       }
@@ -641,8 +615,8 @@ textarea {
         line-height: 28px;
         text-transform: uppercase;
         /*background: none;*/
-
         // background: url("../images/pesquisar-icon.svg") no-repeat right center;
+
         border: 0;
 
         @include font-color($font-medium, $font-14, $green);
