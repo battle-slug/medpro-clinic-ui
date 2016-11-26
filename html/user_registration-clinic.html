@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Registration clinic | MEDPRO</title>
+
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/user_registration-clinic.min.css">
+
+</head>
+<body>
+
+	<div class="shadow-layer invisible">
+    <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+  </div>
+	<div class="container container--user">
+		<header class="page-header">
+			<a href="/" class="logo"></a>
+		</header>
+		<section class="main">
+			<section class="main-content">
+				<form class="form form--modal">
+						<h1 class="form__title">Registração do clínica</h1>
+		      	<!-- Cancel and close form -->
+		        <a class="cancel">
+		            <i class="fa fa-close" aria-hidden="true"></i>
+		            <span>Fechar forma e acabar mudanças</span>
+		        </a>
+		        <!-- Semantic block with legend -->
+		        <fieldset>
+		            <legend class="form__header">General information</legend>
+		            <div class="form__item form__item--full-width">
+		                <label for="1">Nome</label>
+		                <input type="text" id="1" placeholder="Escreve o nome">
+		            </div>
+		            <div class="form__item form__item--full-width">
+		                <label for="2">Endereço</label>
+		                <input type="text" id="2" placeholder="Escreve a morada">
+		            </div>
+		            <div class="form__item">
+		                <label for="4">NIF</label>
+		                <input type="text" id="4" placeholder="Escreve o NIF">
+		            </div>
+		            <!-- Contacts -->
+		            <div class="form__item">
+		                <label for="3">Telefone</label>
+		                <input type="text" id="3" placeholder="Escreve o telefone">
+		                <a class="add-new-line">Adicionar</a>
+		            </div>
+		            <!-- Telephone numbers and emails list -->
+		            <ul class="form__list">
+		                <!-- List item -->
+		                <li class="form__item">
+		                    <label></label>
+		                    <span>Telefone number</span>
+		                    <a class="add-new-line">
+		                      <i class="fa fa-trash" aria-hidden="true"></i>
+		                    </a>
+		                </li>
+		                <!-- List item -->
+		                <li class="form__item">
+		                    <label></label>
+		                    <span>Telefone number</span>
+		                    <a href="" class="add-new-line">
+		                      <i class="fa fa-trash" aria-hidden="true"></i>
+		                    </a>
+		                </li>
+		            </ul>
+		            <div class="form__item">
+		                <label for="5">Email</label>
+		                <input type="text" id="5" placeholder="Escreve o email principal">
+		                <a class="add-new-line">Adicionar</a>
+		            </div>
+		            <!-- Telephone numbers and emails list -->
+		            <ul class="form__list">
+		                <!-- List item -->
+		                <li class="form__item">
+		                    <label></label>
+		                    <span>Email</span>
+		                    <a href="" class="add-new-line">
+		                      <i class="fa fa-trash" aria-hidden="true"></i>
+		                    </a>
+		                </li>
+		                <!-- List item -->
+		                <li class="form__item">
+		                    <label></label>
+		                    <span>Email</span>
+		                    <a href="" class="add-new-line">
+		                      <i class="fa fa-trash" aria-hidden="true"></i>
+		                    </a>
+		                </li>
+		            </ul>
+		            <div class="form__item form__item--image form__item--image-logo">
+		                <label>Logotipo</label>
+		                <!-- If image was not uploaded -->
+		                <span class="no-image">
+		                  <i class="fa fa-camera" aria-hidden="true"></i>
+		                </span>
+		                <!-- <img src="../images/person/photo1.png" alt="Imagem" width="70" height="70"> -->
+		                <div class="upload-image">
+		                    <input type="file" id="6">
+		                    <label for="6">
+		                        <i class="fa fa-pencil" aria-hidden="true"></i>Escolher imagem</label>
+		                    <!-- <span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span> -->
+		                </div>
+		            </div>
+		            <div class="form__item">
+		                <label>Especialidades</label>
+		                <!-- Select -->
+		                <div class="Select Select--single is-focused is-open is-searchable">
+		                    <div class="Select-control">
+		                        <div class="Select-placeholder">Select...</div>
+		                        <div class="Select-input" style="display: inline-block;">
+		                            <input style="width: 5px; box-sizing: content-box;">
+		                            <div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+		                        </div>
+		                        <span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+		                    </div>
+		                </div>
+		                <!-- Chosen specialities -->
+		                <div class="chosen-specs">
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Especialidade</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="form__item">
+		                <label>Seguro</label>
+		                <!-- Select -->
+		                <div class="Select Select--single is-focused is-open is-searchable">
+		                    <div class="Select-control">
+		                        <div class="Select-placeholder">Select...</div>
+		                        <div class="Select-input" style="display: inline-block;">
+		                            <input style="width: 5px; box-sizing: content-box;">
+		                            <div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+		                        </div>
+		                        <span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+		                    </div>
+		                </div>
+		                <!-- Chosen specialities -->
+		                <div class="chosen-specs">
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                    <div class="chosen-specs__item">
+		                        <span>Subsistema</span><span class="Select-clear-zone"></span>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="form__item">
+		                <label for="7">Informação</label>
+		                <textarea id="7">Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase
+		                    urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.</textarea>
+		            </div>
+		            <div class="form__item form__item--full-width">
+		                <label for="8">Hórario</label>
+		                <input type="text" id="8" placeholder="Escreve o hórario da clinica">
+		            </div>
+		        </fieldset>
+		        <!-- Semantic block with legend -->
+		        <fieldset>
+		            <legend class="form__header">Аuthorization information</legend>
+		            <div class="form__item">
+		                <label for="9">Email</label>
+		                <input type="text" id="9" placeholder="Do something">
+		            </div>
+		            <div class="form__item">
+		                <label for="11">Confirme o email<sup>*</sup></label>
+		                <input type="text" id="11" placeholder="Do something">
+		            </div>
+		            <div class="form__item">
+		                <label for="12">Password</label>
+		                <input type="password" id="12" placeholder="Do something">
+		            </div>
+		            <div class="form__item">
+		                <label for="14">Confirme o password<sup>*</sup></label>
+		                <input type="password" id="14" placeholder="Do something">
+		            </div>
+		        </fieldset>
+						<div class="captcha">CAPTCHA will be here</div>
+						<div class="form__item form__item--terms-checkbox">
+							<input type="checkbox" id="terms" name="terms-agree">
+							<label for="terms">
+								<span>
+									Li e aceito os <a href="">termos e condições</a> do MedPRO
+								</span>
+							</label>
+						</div>
+		        <button class="btn form__btn">
+		            <span>Guardar</span>
+		        </button>
+		        <!-- <a class="terms">Termos e condições do MedPRO</a> -->
+		    </form>
+			</section>
+		</section>
+		<footer class="page-footer">
+			<a href="/" class="logo"></a>
+			<ul class="page-footer__block">
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Sobre nos</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">FAQ</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Termos e condições</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Programma dos parceiros</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Contatos</a>
+				</li>
+			</ul>
+			<ul class="page-footer__block">
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--facebook" href="#"></a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--twitter" href="#"></a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--linkedin" href="#"></a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--google" href="#"></a>
+				</li>
+			</ul>
+			<div class="page-footer__block">
+				<span class="page-footer__copyright">All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
+			</div>
+		</footer>
+	</div>
+
+</body>
+</html>

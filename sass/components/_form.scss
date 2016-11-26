@@ -95,14 +95,14 @@
       & + label {
         position: relative;
 
-        padding-right: 20px; //It gives margin 10px for label
+        padding-left: 20px; //It gives margin 10px for label
 
         cursor: pointer;
 
         @extend .mixin-inline-block;
         &:before {
           top: ($common-form-input-height - 15px)/2;
-          right: 0;
+          left: 0;
 
           width: $common-form-checkbox-width-height;
           height: $common-form-checkbox-width-height;
@@ -115,7 +115,7 @@
       &:checked + label:after {
         top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
         ($common-form-input-height - $common-form-checkbox-width-height)/2;
-        right: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
+        left: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
 
         width: $common-form-checkbox-pseudo-width-height;
         height: $common-form-checkbox-pseudo-width-height;
@@ -192,6 +192,26 @@
         flex-grow: 1;
         // To be 100% sure
         width: 100%;
+      }
+    }
+    &--terms-checkbox {
+      justify-content: center;
+      margin: 20px 0;
+
+      font-style: italic;
+
+      @include font($font-light, $font-16);
+      a {
+        color: inherit;
+        text-decoration: none;
+
+        border-bottom: 1px dashed $darkgreen;
+        &:hover,
+        &:active {
+          color: $green;
+
+          border-color: $green;
+        }
       }
     }
   }

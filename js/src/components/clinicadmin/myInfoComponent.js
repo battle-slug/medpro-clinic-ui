@@ -162,11 +162,11 @@ var MyInfoShow = React.createClass({
                     <h2 className="form__header">General information</h2>
 
                     <div className="form__item">
-                        <span className="form__label">Nome completo</span>
+                        <span className="form__label">Nome</span>
                         <span className="form__value">{this.props.ClinicInfo.commercial_name}</span>
                     </div>
                     <div className="form__item">
-                        <span className="form__label">Morada</span>
+                        <span className="form__label">Endereço</span>
                         <span className="form__value">{this.props.ClinicInfo.address}</span>
                     </div>
 
@@ -176,13 +176,13 @@ var MyInfoShow = React.createClass({
                     </div>
 
                     <div className="form__item">
-                        <span className="form__label">Email</span>
-                        <span className="form__value">{this.props.ClinicInfo.email}</span>
+                        <span className="form__label">Telefone</span>
+                        <span className="form__value">{this.props.ClinicInfo.phone}</span>
                     </div>
 
                     <div className="form__item">
-                        <span className="form__label">Contacto telefónico</span>
-                        <span className="form__value">{this.props.ClinicInfo.phone}</span>
+                        <span className="form__label">Email</span>
+                        <span className="form__value">{this.props.ClinicInfo.email}</span>
                     </div>
 
                     <div className="form__item form__item--image form__item--image-logo">
@@ -602,10 +602,9 @@ var MyInfoEditForm = React.createClass({
                     <legend className="form__header">General information</legend>
                     <div className="form__item form__item--full-width">
                         <label htmlFor="1"
-                               style={this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong?redText:{}}>Escreve
-                            o nome</label>
+                               style={this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong?redText:{}}>Nome</label>
                         <input style={this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong?redBorder:{}}
-                               type="text" id="1" placeholder="Nome" value={this.props.ClinicInfo.commercial_name}
+                               type="text" id="1" placeholder="Escreve o nome" value={this.props.ClinicInfo.commercial_name}
                                onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'ClinicInfo')}/>
                     </div>
                     <div className="form__item form__item--full-width">
@@ -650,8 +649,7 @@ var MyInfoEditForm = React.createClass({
                     </ul>
 
                     <div className="form__item">
-                        <label htmlFor="5" style={this.props.wrongFieldsInMyClinicInfo.emailWrong?redText:{}}>Contacto
-                            email</label>
+                        <label htmlFor="5" style={this.props.wrongFieldsInMyClinicInfo.emailWrong?redText:{}}>Email</label>
                         <input style={this.props.wrongFieldsInMyClinicInfo.emailWrong?redBorder:{}} type="text"
                                id="5" placeholder="Escreve o email principal"
                                value={this.props.ClinicInfo.email}

@@ -36,15 +36,15 @@ input[type="text"],
 textarea {
   background: $white;
   border: 1px solid $green;
+  // @extend .brd;
 
-  @extend .brd;
   @include smooth-hover(box-shadow);
   @include font-color($font-light, $font-13, $dark-grey-text);
   &:hover {
-    box-shadow: inset 0 0 0 2px $green;
+    box-shadow: inset 0 0 0 1px $green;
   }
   &:focus {
-    box-shadow: inset 0 0 0 2px $green;
+    box-shadow: inset 0 0 0 1px $green;
   }
 }
 input[type="password"],
@@ -67,6 +67,10 @@ textarea {
   flex-grow: 1;
   width: $content-width;
   margin: 30px auto;
+  // Only just for the right bottom styles in the navigation
+  .page-header {
+    border-bottom: 1px solid $green;
+  }
 
   // Trash with the borders
   .main,
@@ -75,9 +79,6 @@ textarea {
 
     border-right: 1px solid $green;
     border-left: 1px solid $green;
-  }
-  .main {
-    border-top: 1px solid $green;
   }
   .page-footer {
     background: darken($cyan, 5%);
@@ -97,6 +98,8 @@ textarea {
       align-items: center;
       min-height: 100px;
       padding: 20px 25px;
+
+      border: 0; //Reset styles
     }
     .page-header,
     .page-footer {
@@ -279,27 +282,30 @@ textarea {
   input[type="password"],
   .Select {
     color: $red;
+    // box-shadow: inset 0 0 0 1px $red;
 
-    box-shadow: inset 0 0 0 1px $red;
+    border: 1px solid $red;
 
     @include hover-active-text($red);
     &:hover {
-      box-shadow: inset 0 0 0 2px $red;
+      box-shadow: inset 0 0 0 1px $red;
     }
     &:focus {
       color: $red;
 
-      box-shadow: inset 0 0 0 2px $red;
+      box-shadow: inset 0 0 0 1px $red;
     }
   }
   .Select {
     input {
-      box-shadow: inset 0 1px 0 0 $red, inset 0 -1px 0 0 $red;
+      // box-shadow: inset 0 1px 0 0 $red, inset 0 -1px 0 0 $red;
+      border-top: 1px solid $red;
+      border-bottom: 1px solid $red;
     }
     &:hover {
       .Select-input {
         & > input {
-          box-shadow: inset 0 2px 0 0 $red, inset 0 -2px 0 0 $red;
+          box-shadow: inset 0 1px 0 0 $red, inset 0 -1px 0 0 $red;
         }
       }
     }
@@ -424,10 +430,16 @@ textarea {
   position: absolute;
   bottom: 0;
 
+  text-decoration: none;
   font-style: italic;
+
+  border-bottom: 1px dashed $darkgreen;
 
   @include font-color($font-light, $font-12, $darkgreen);
   @include hover-active-text($green);
+  &:hover {
+    border-color: $green;
+  }
 }
 
 .icon {

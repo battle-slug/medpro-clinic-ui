@@ -61,6 +61,7 @@
       .header-nav__link {
         background: $cyan;
         box-shadow: 0 1px 0 0 $cyan;
+        cursor: default;
         &:hover,
         &:active {
           color: $green;
@@ -71,10 +72,12 @@
       &:first-of-type {
         background: $cyan;
         box-shadow: 0 1px 0 0 $cyan;
+        cursor: default;
         &:hover {
           color: $green;
 
           background: $cyan;
+          cursor: default;
           .header-nav__link {
             color: $green;
 

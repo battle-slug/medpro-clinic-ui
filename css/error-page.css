@@ -394,9 +394,7 @@ th {
   height: 70px;
   margin-right: 20px; }
 
-.brd, input[type="password"],
-input[type="text"],
-textarea, .tip__text, .no-image, .captcha {
+.brd, .tip__text, .no-image, .captcha {
   box-shadow: inset 0 0 0 1px #2bb673; }
   .brd-top {
     box-shadow: inset 0 1px 0 0 #2bb673; }
@@ -450,11 +448,11 @@ textarea {
   input[type="password"]:hover,
   input[type="text"]:hover,
   textarea:hover {
-    box-shadow: inset 0 0 0 2px #2bb673; }
+    box-shadow: inset 0 0 0 1px #2bb673; }
   input[type="password"]:focus,
   input[type="text"]:focus,
   textarea:focus {
-    box-shadow: inset 0 0 0 2px #2bb673; }
+    box-shadow: inset 0 0 0 1px #2bb673; }
 
 input[type="password"],
 input[type="text"] {
@@ -473,13 +471,13 @@ textarea {
       flex-grow: 1;
   width: 900px;
   margin: 30px auto; }
+  .container .page-header {
+    border-bottom: 1px solid #2bb673; }
   .container .main,
   .container .page-footer {
     padding: 20px 25px;
     border-right: 1px solid #2bb673;
     border-left: 1px solid #2bb673; }
-  .container .main {
-    border-top: 1px solid #2bb673; }
   .container .page-footer {
     background: #bee4e7;
     border-bottom: 1px solid #2bb673; }
@@ -497,7 +495,8 @@ textarea {
       -ms-flex-align: center;
           align-items: center;
       min-height: 100px;
-      padding: 20px 25px; }
+      padding: 20px 25px;
+      border: 0; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
@@ -649,7 +648,7 @@ input[type="radio"] {
 .invalid-input input[type="password"],
 .invalid-input .Select {
   color: #ee1d24;
-  box-shadow: inset 0 0 0 1px #ee1d24; }
+  border: 1px solid #ee1d24; }
   .invalid-input input[type="text"]:hover,
   .invalid-input input[type="password"]:hover,
   .invalid-input .Select:hover {
@@ -661,16 +660,17 @@ input[type="radio"] {
   .invalid-input input[type="text"]:hover,
   .invalid-input input[type="password"]:hover,
   .invalid-input .Select:hover {
-    box-shadow: inset 0 0 0 2px #ee1d24; }
+    box-shadow: inset 0 0 0 1px #ee1d24; }
   .invalid-input input[type="text"]:focus,
   .invalid-input input[type="password"]:focus,
   .invalid-input .Select:focus {
     color: #ee1d24;
-    box-shadow: inset 0 0 0 2px #ee1d24; }
+    box-shadow: inset 0 0 0 1px #ee1d24; }
 .invalid-input .Select input {
-  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }
+  border-top: 1px solid #ee1d24;
+  border-bottom: 1px solid #ee1d24; }
 .invalid-input .Select:hover .Select-input > input {
-  box-shadow: inset 0 2px 0 0 #ee1d24, inset 0 -2px 0 0 #ee1d24; }
+  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }
 .invalid-input.calendar {
   box-shadow: inset 0 0 0 1px #ee1d24; }
 
@@ -756,7 +756,9 @@ input[type="radio"] {
 .terms {
   position: absolute;
   bottom: 0;
+  text-decoration: none;
   font-style: italic;
+  border-bottom: 1px dashed #006737;
   font-weight: 300;
   font-size: 12px;
   color: #006737; }
@@ -764,6 +766,8 @@ input[type="radio"] {
     color: #2bb673; }
   .terms:active {
     color: #acdde0; }
+  .terms:hover {
+    border-color: #2bb673; }
 
 .icon-paid {
   color: #ffcc66; }

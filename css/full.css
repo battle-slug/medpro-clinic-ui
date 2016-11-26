@@ -395,9 +395,7 @@ th {
   height: 70px;
   margin-right: 20px; }
 
-.brd, input[type="password"],
-input[type="text"],
-textarea, .tip__text, .no-image, .captcha, .form__item input[type="radio"] + label, .form--info-page .map, form .Select, .chosen-specs__item, .page-nav__item > *, .stats__graph {
+.brd, .tip__text, .no-image, .captcha, .form__item input[type="radio"] + label, .form--info-page .map, .chosen-specs__item, .page-nav__item > *, .stats__graph {
   box-shadow: inset 0 0 0 1px #2bb673; }
   .brd-top, .form, .promotion__item, .doctor {
     box-shadow: inset 0 1px 0 0 #2bb673; }
@@ -451,11 +449,11 @@ textarea {
   input[type="password"]:hover,
   input[type="text"]:hover,
   textarea:hover {
-    box-shadow: inset 0 0 0 2px #2bb673; }
+    box-shadow: inset 0 0 0 1px #2bb673; }
   input[type="password"]:focus,
   input[type="text"]:focus,
   textarea:focus {
-    box-shadow: inset 0 0 0 2px #2bb673; }
+    box-shadow: inset 0 0 0 1px #2bb673; }
 
 input[type="password"],
 input[type="text"] {
@@ -474,13 +472,13 @@ textarea {
       flex-grow: 1;
   width: 900px;
   margin: 30px auto; }
+  .container .page-header {
+    border-bottom: 1px solid #2bb673; }
   .container .main,
   .container .page-footer {
     padding: 20px 25px;
     border-right: 1px solid #2bb673;
     border-left: 1px solid #2bb673; }
-  .container .main {
-    border-top: 1px solid #2bb673; }
   .container .page-footer {
     background: #bee4e7;
     border-bottom: 1px solid #2bb673; }
@@ -498,7 +496,8 @@ textarea {
       -ms-flex-align: center;
           align-items: center;
       min-height: 100px;
-      padding: 20px 25px; }
+      padding: 20px 25px;
+      border: 0; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
@@ -650,7 +649,7 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
 .invalid-input input[type="password"],
 .invalid-input .Select {
   color: #ee1d24;
-  box-shadow: inset 0 0 0 1px #ee1d24; }
+  border: 1px solid #ee1d24; }
   .invalid-input input[type="text"]:hover,
   .invalid-input input[type="password"]:hover,
   .invalid-input .Select:hover {
@@ -662,16 +661,17 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   .invalid-input input[type="text"]:hover,
   .invalid-input input[type="password"]:hover,
   .invalid-input .Select:hover {
-    box-shadow: inset 0 0 0 2px #ee1d24; }
+    box-shadow: inset 0 0 0 1px #ee1d24; }
   .invalid-input input[type="text"]:focus,
   .invalid-input input[type="password"]:focus,
   .invalid-input .Select:focus {
     color: #ee1d24;
-    box-shadow: inset 0 0 0 2px #ee1d24; }
+    box-shadow: inset 0 0 0 1px #ee1d24; }
 .invalid-input .Select input {
-  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }
+  border-top: 1px solid #ee1d24;
+  border-bottom: 1px solid #ee1d24; }
 .invalid-input .Select:hover .Select-input > input {
-  box-shadow: inset 0 2px 0 0 #ee1d24, inset 0 -2px 0 0 #ee1d24; }
+  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }
 .invalid-input.calendar {
   box-shadow: inset 0 0 0 1px #ee1d24; }
 
@@ -757,7 +757,9 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
 .terms {
   position: absolute;
   bottom: 0;
+  text-decoration: none;
   font-style: italic;
+  border-bottom: 1px dashed #006737;
   font-weight: 300;
   font-size: 12px;
   color: #006737; }
@@ -765,6 +767,8 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
     color: #2bb673; }
   .terms:active {
     color: #acdde0; }
+  .terms:hover {
+    border-color: #2bb673; }
 
 .icon-paid {
   color: #ffcc66; }
@@ -967,17 +971,17 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
       color: #ee1d24; }
     .form__item input[type="checkbox"] + label {
       position: relative;
-      padding-right: 20px;
+      padding-left: 20px;
       cursor: pointer; }
       .form__item input[type="checkbox"] + label:before {
         top: 9px;
-        right: 0;
+        left: 0;
         width: 15px;
         height: 15px;
         box-shadow: inset 0 0 0 1px #2bb673; }
     .form__item input[type="checkbox"]:checked + label:after {
       top: 13px;
-      right: 4px;
+      left: 4px;
       width: 7px;
       height: 7px;
       background: #2bb673; }
@@ -1021,6 +1025,20 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
       -ms-flex-positive: 1;
           flex-grow: 1;
       width: 100%; }
+    .form__item--terms-checkbox {
+      -ms-flex-pack: center;
+          justify-content: center;
+      margin: 20px 0;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 16px; }
+      .form__item--terms-checkbox a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px dashed #006737; }
+        .form__item--terms-checkbox a:hover, .form__item--terms-checkbox a:active {
+          color: #2bb673;
+          border-color: #2bb673; }
   .form__value {
     font-weight: 300;
     font-size: 16px;
@@ -1239,15 +1257,19 @@ form .Select {
   margin-bottom: 10px;
   padding: 0 10px;
   line-height: 33px;
+  border: 1px solid #2bb673;
   transition: box-shadow 0.5s ease; }
   form .Select-placeholder {
     font-weight: 300;
     font-size: 13px;
     color: #6d6e71; }
   form .Select-input > input {
+    box-sizing: border-box !important;
     height: 33px;
+    margin-top: -1px;
     line-height: inherit;
-    box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673;
+    border-top: 1px solid #2bb673;
+    border-bottom: 1px solid #2bb673;
     transition: box-shadow 0.5s ease; }
   form .Select-arrow-zone {
     padding-top: 12.5px; }
@@ -1255,9 +1277,9 @@ form .Select {
     left: 0;
     margin-top: -2px; }
   form .Select:hover {
-    box-shadow: inset 0 0 0 2px #2bb673; }
+    box-shadow: inset 0 0 0 1px #2bb673; }
     form .Select:hover .Select-input > input {
-      box-shadow: inset 0 2px 0 0 #2bb673, inset 0 -2px 0 0 #2bb673; }
+      box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }
 
 .shadow-layer {
   position: fixed;
@@ -1435,16 +1457,19 @@ form .Select {
           background: #d1ecee; }
     .header-nav__item--active .header-nav__link {
       background: #d1ecee;
-      box-shadow: 0 1px 0 0 #d1ecee; }
+      box-shadow: 0 1px 0 0 #d1ecee;
+      cursor: default; }
       .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {
         color: #2bb673;
         background: #d1ecee; }
     .header-nav__item--active:first-of-type {
       background: #d1ecee;
-      box-shadow: 0 1px 0 0 #d1ecee; }
+      box-shadow: 0 1px 0 0 #d1ecee;
+      cursor: default; }
       .header-nav__item--active:first-of-type:hover {
         color: #2bb673;
-        background: #d1ecee; }
+        background: #d1ecee;
+        cursor: default; }
         .header-nav__item--active:first-of-type:hover .header-nav__link {
           color: #2bb673;
           background: #d1ecee; }
@@ -4638,156 +4663,3 @@ td.rdtMonth:hover, td.rdtYear:hover {
           font: 500 12px "Korolev", Tahoma, Arial, sans-serif;
           text-align: center;
           color: #2bb673; }
-
-#div_registration_clinica {
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-direction: column;
-      flex-direction: column;
-  -ms-flex-pack: start;
-      justify-content: flex-start;
-  width: 850px;
-  margin: 30px auto;
-  background: white; }
-  #div_registration_clinica > div {
-    margin: 10px; }
-  #div_registration_clinica .header {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: row;
-        flex-direction: row;
-    -ms-flex-pack: justify;
-        justify-content: space-between; }
-    #div_registration_clinica .header div {
-      width: 150px; }
-    #div_registration_clinica .header .comment {
-      font: 400 italic 9px "Korolev", Tahoma, Arial, sans-serif;
-      color: #006737; }
-    #div_registration_clinica .header .title {
-      font: 900 20px "Korolev", Tahoma, Arial, sans-serif;
-      color: #2bb673; }
-    #div_registration_clinica .header .logo-container {
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex-direction: row;
-          flex-direction: row;
-      -ms-flex-pack: end;
-          justify-content: flex-end; }
-  #div_registration_clinica .main .fill {
-    -ms-flex: 1;
-        flex: 1; }
-  #div_registration_clinica .main button {
-    display: inline-block;
-    width: 149px;
-    height: 30px;
-    font: 600 14px "Korolev", Tahoma, Arial, sans-serif;
-    line-height: 30px;
-    text-align: center;
-    color: white;
-    text-decoration: none;
-    border: none; }
-  #div_registration_clinica .main > div {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: row;
-        flex-direction: row;
-    -ms-flex-pack: start;
-        justify-content: flex-start;
-    -ms-flex-align: start;
-        align-items: flex-start;
-    padding: 10px 0; }
-    #div_registration_clinica .main > div > h1 {
-      font: 600 18px "Korolev", Tahoma, Arial, sans-serif;
-      color: #a6a9ab;
-      text-transform: uppercase; }
-      #div_registration_clinica .main > div > h1 > span {
-        font: 400 18px "Korolev", Tahoma, Arial, sans-serif;
-        text-transform: none; }
-    #div_registration_clinica .main > div > * {
-      margin-left: 10px; }
-      #div_registration_clinica .main > div > *:first-child {
-        margin-left: 0; }
-    #div_registration_clinica .main > div label {
-      display: block;
-      width: 120px;
-      font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-      line-height: 35px;
-      color: #2bb673; }
-    #div_registration_clinica .main > div input[type="text"],
-    #div_registration_clinica .main > div input[type="password"] {
-      width: 275px;
-      padding: 1px; }
-    #div_registration_clinica .main > div textarea {
-      width: 275px;
-      height: 80px;
-      padding: 1px; }
-    #div_registration_clinica .main > div .selectbox {
-      width: 275px;
-      height: 33px;
-      padding: 1px;
-      border: 1px solid #2bb673; }
-      #div_registration_clinica .main > div .selectbox .sb-current {
-        height: 33px;
-        line-height: 33px;
-        border-bottom: 0; }
-    #div_registration_clinica .main > div .width415 {
-      width: 415px; }
-    #div_registration_clinica .main > div .info {
-      width: 380px;
-      padding: 10px;
-      font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-      color: #2bb673;
-      background-color: #d1ecee; }
-    #div_registration_clinica .main > div .col {
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex-direction: column;
-          flex-direction: column;
-      -ms-flex-pack: start;
-          justify-content: flex-start;
-      -ms-flex-align: start;
-          align-items: flex-start; }
-      #div_registration_clinica .main > div .col > div {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: row;
-            flex-direction: row;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start;
-        margin-top: 10px; }
-        #div_registration_clinica .main > div .col > div:first-child {
-          margin-top: 0; }
-        #div_registration_clinica .main > div .col > div input {
-          margin-left: 10px; }
-    #div_registration_clinica .main > div .captcha {
-      width: 180px;
-      height: 70px;
-      margin-left: 10px;
-      border: 1px solid #2bb673; }
-  #div_registration_clinica .agree {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: column;
-        flex-direction: column;
-    -ms-flex-pack: start;
-        justify-content: flex-start;
-    -ms-flex-align: center;
-        align-items: center; }
-    #div_registration_clinica .agree div {
-      margin-bottom: 15px; }
-      #div_registration_clinica .agree div label {
-        font: 400 italic 9px "Korolev", Tahoma, Arial, sans-serif;
-        color: #006737; }
-        #div_registration_clinica .agree div label a {
-          color: #a6a9ab; }
-      #div_registration_clinica .agree div input[type="checkbox"] + label {
-        padding-left: 15px;
-        background-position: left center; }
-    #div_registration_clinica .agree button {
-      width: 294px;
-      height: 43px;
-      font: 700 19px "Korolev", Tahoma, Arial, sans-serif;
-      color: white;
-      border: none; }
