@@ -48,7 +48,7 @@
     }
   }
   &__name {
-    @include font-color($font-medium, $font-16, $darkgreen);
+    @include font-color($font-medium, $font-16, $dark-green);
   }
   &__spec {
     @include font-color($font-light, $font-12, $green);
@@ -66,7 +66,7 @@
     text-align: center;
 
     @extend .brd;
-    @include font-color($font-medium, 50px, $darkgreen);
+    @include font-color($font-medium, 50px, $dark-green);
   }
   &-rating {
     font-style: italic;
@@ -79,7 +79,7 @@
     &__value,
     &__overall,
     &__period {
-      color: $darkgreen;
+      color: $dark-green;
     }
     &__title {
       bottom: 20px;

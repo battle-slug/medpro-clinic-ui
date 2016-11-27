@@ -6,37 +6,54 @@
     flex-wrap: wrap;
     padding: 10px 0; //Based on the maket
 
-    @extend .brd-top;
+    border-top: 1px solid $green;
+    // border-bottom: 1px solid $green;
+    &:last-of-type {
+      border-bottom: 1px solid $green;
+    }
   }
   &__block {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 20%;
+    // justify-content: space-between;
+  }
+  &__banner {
+    flex-grow: 1;
+    img {
+      height: 150px;
+    }
+  }
+  &__header {
+    width: 100%;
+    margin-bottom: 10px;
   }
   &__title {
     text-transform: uppercase;
 
-    @include font-color($font-medium, $font-16, $darkgreen);
+    @include font-color($font-medium, $font-20, $dark-green);
   }
   &__specs {
     text-transform: lowercase;
 
-    @include font-color($font-light, $font-12, $green);
+    @include font-color($font-light, $font-14, $green);
   }
   &__valid {
-    @include font-color($font-medium, $font-14, $darkgreen);
+    align-self: center;
+    min-width: 20%;
+    margin-right: 10px;
+
+    @include font-color($font-medium, $font-16, $dark-green);
     &-text {
       display: block;
+
+      text-align: center;
+      &--date {
+        font-size: 30px;
+      }
     }
   }
   &__describe {
     margin-top: 10px;
 
-    @include font-color($font-light, $font-12, $dark-grey-text);
-  }
-  &:last-of-type {
-    box-shadow: inset 0 -1px 0 0 $green,
-    inset 0 1px 0 0 $green,;
+    @include font-color($font-light, $font-14, $dark-grey-text);
   }
 }

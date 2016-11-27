@@ -7,12 +7,12 @@
     min-width: 20%;
     margin-bottom: 10px;
 
-    @include font-color($font-medium, $font-16, $darkgreen);
+    @include font-color($font-medium, $font-16, $dark-green);
     // cursor: pointer;
     &--vacation,
     &--schedule {
       &:after {
-        border-bottom: 1px dashed $darkgreen;
+        border-bottom: 1px dashed $dark-green;
         cursor: pointer;
       }
     }

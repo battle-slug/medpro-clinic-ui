@@ -117,6 +117,34 @@ textarea {
     }
     .main {
       flex-grow: 1;
+      &__content {
+        display: flex;
+        &-header {
+          margin-bottom: 10px;
+
+          text-transform: uppercase;
+
+          @include font-color($font-medium, $font-30, $green);
+        }
+      }
+      &__side-block {
+        // background: red;
+        min-width: 20%;
+        margin-left: 10px;
+        padding-left: 10px;
+
+        border-left: 1px solid $green;
+      }
+      .select {
+        margin-top: 30px;
+        margin-bottom: 50px;
+      }
+      .promotion__item {
+        border-top: 1px solid $dark-cyan;
+        &:last-of-type {
+          border-bottom: 1px solid $dark-cyan;
+        }
+      }
     }
   }
 }
@@ -125,34 +153,35 @@ textarea {
 
   background: $cyan;
 
-  &-header {
+  &__header {
     margin-bottom: 10px;
     .logo {
       margin-bottom: 10px;
       margin-left: auto;
     }
   }
-  &__promo-btn {
+  .promo-btn {
     position: absolute;
     top: 0;
     right: 25px;
+  }
+}
+.promo-btn {
+  padding: 0 10px;
 
-    padding: 0 10px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
 
-    text-align: center;
-    text-transform: uppercase;
-    text-decoration: none;
+  background: $red;
 
-    background: $red;
-
-    @include font-color($font-bold, $font-20, $white);
-    @include smooth-hover(background);
-    &:hover {
-      background: $green;
-    }
-    &:active {
-      background: $cyan;
-    }
+  @include font-color($font-bold, $font-20, $white);
+  @include smooth-hover(background);
+  &:hover {
+    background: $green;
+  }
+  &:active {
+    background: $cyan;
   }
 }
 .index-header {
@@ -171,7 +200,7 @@ textarea {
 
 // Colors
 .text-darkgreen {
-  color: $darkgreen;
+  color: $dark-green;
 }
 .text-green {
   color: $green;
@@ -194,7 +223,7 @@ textarea {
   @include font-color($font-medium, $font-24, $white);
   @include smooth-hover(background);
   &:hover {
-    background: $darkgreen;
+    background: $dark-green;
   }
   &:active {
     background: darken($cyan, 10%);
@@ -208,7 +237,7 @@ textarea {
   text-align: center;
 
   @include font-color($font-light, $font-14, $green);
-  @include hover-active-text($darkgreen);
+  @include hover-active-text($dark-green);
   i {
     @include hover-active-text($red);
   }
@@ -255,7 +284,7 @@ textarea {
   cursor: pointer;
 
   @include font-color($font-light, $font-14, $green); //Not maket style, experiment
-  @include hover-active-text($darkgreen);
+  @include hover-active-text($dark-green);
   @include smooth-hover(all);
   i {
     margin-right: 2px; //На глаз
@@ -433,9 +462,9 @@ textarea {
   text-decoration: none;
   font-style: italic;
 
-  border-bottom: 1px dashed $darkgreen;
+  border-bottom: 1px dashed $dark-green;
 
-  @include font-color($font-light, $font-12, $darkgreen);
+  @include font-color($font-light, $font-12, $dark-green);
   @include hover-active-text($green);
   &:hover {
     border-color: $green;
@@ -595,7 +624,7 @@ textarea {
 
         font: 700 17px $font-norm;
         line-height: 30px;
-        color: $darkgreen;
+        color: $dark-green;
       }
       img {
         width: 7px;

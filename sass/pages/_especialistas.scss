@@ -73,7 +73,7 @@
 
         h1 {
           font: normal 16px $font-norm;
-          color: $darkgreen;
+          color: $dark-green;
         }
       }
 
@@ -104,7 +104,7 @@
             display: inline-block;
 
             font: normal 10px $font-norm;
-            color: $darkgreen;
+            color: $dark-green;
           }
         }
 
@@ -145,7 +145,7 @@
 
           > div {
             font: 600 10px $font-norm;
-            color: $darkgreen;
+            color: $dark-green;
           }
         }
 
@@ -169,7 +169,7 @@
               flex: 1;
               h1 {
                 font: 500 16px $font-norm;
-                color: $darkgreen;
+                color: $dark-green;
               }
 
               h2 {
@@ -392,7 +392,7 @@
         margin-bottom: 5px;
 
         font: normal 10px $font-norm;
-        color: $darkgreen;
+        color: $dark-green;
       }
 
       a {

@@ -21,7 +21,7 @@ var MyAppointmentsContainer = React.createClass({
                 <Tabs history={this.context.history} {...this.props}/>
                 <section className="main">
                     <HeaderWithSearchAppointmentsLine {...this.props}/>
-                    <section className="main-content">
+                    <section className="main__content">
                         <AddNewAppointment {...this.props}/>
                         <AppointmentsList {...this.props}/>
                         <PageList maxPage={this.props.appointments.maxPage}

@@ -10,6 +10,7 @@
     &:after {
       bottom: -8px;
       left: 0;
+      z-index: 10;
 
       width: 100%;
       height: 8px;
@@ -33,15 +34,15 @@
 
       background: $white;
       border-left: 1px solid $green;
-      &:hover {
-        color: $white;
 
-        background: $darkgreen;
+      @include smooth-hover(background);
+      &:hover {
+        background: $dark-green;
         cursor: pointer;
         .header-nav__link {
           color: $white;
 
-          background: $darkgreen;
+          background: $dark-green;
         }
       }
       &:active {
@@ -102,6 +103,7 @@
     transform: skewX(30deg);
 
     @include font-color($font-bold, $font-20, $green);
+    @include smooth-hover(all);
     &-text {
       display: block;
 
@@ -114,7 +116,7 @@
     &:hover {
       color: $white;
 
-      background: $darkgreen;
+      background: $dark-green;
     }
     &:active {
       color: $green;

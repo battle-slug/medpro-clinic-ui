@@ -105,7 +105,7 @@
       line-height: 2;
     }
     &__label {
-      @include font-color($font-medium, $font-16, $darkgreen);
+      @include font-color($font-medium, $font-16, $dark-green);
     }
     &__value {
       @include font-color($font-medium, $font-16, $dark-grey-text);

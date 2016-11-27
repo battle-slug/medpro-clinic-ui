@@ -1,0 +1,22 @@
+.side-filters {
+  @include font($font-medium, $font-14);
+  &__header {
+    margin-bottom: 10px;
+
+    font-size: 14px;
+    color: $dark-green;
+  }
+  &__list {
+    // color: $green;
+  }
+  &__item {
+    margin-bottom: 5px;
+  }
+  &__link {
+    line-height: 1.5;
+    color: $green;
+    text-decoration: none;
+
+    @include hover-active-text($dark-green);
+  }
+}

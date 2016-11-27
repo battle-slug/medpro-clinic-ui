@@ -55,7 +55,7 @@
     </header>
 
     <section class="main">
-      <section class="main-header">
+      <section class="main__header">
         <a href="#" class="logo"></a>
         <div class="select-search">
           <!-- Select-1 -->
@@ -265,7 +265,7 @@
 					</div>
 				</div>
       </section>
-      <section class="main-content">
+      <section class="main__content">
         <a class="add-edit">
 					<i class="fa fa-plus" aria-hidden="true"></i>
 					<span>Adicionar novo marcação</span>
@@ -432,16 +432,20 @@ disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológi
               </textarea>
             </div>
 
-            <div class="form__item form__item--image">
-							<label>Imagem</label>
-              <!-- Preview is a half of banner size -->
-							<img src="http://img1.liveinternet.ru/images/attach/b/2/20/786/20786721_Kopiya_1179929959_89616.jpg"
-              alt="Imagem" width="520" height="150">
+						<div class="form__upload-promo-image">
+							<div class="form__item form__item--image">
+								<label>Imagem</label>
+
+								<span class="no-image">
+									<i class="fa fa-camera" aria-hidden="true"></i>
+								</span>
+								<!-- <img src="http://www.susunweed.com/herbal_ezine/images/ezine_banner.jpg" alt="Imagem" width="100%" height="150"> -->
+							</div>
 							<div class="upload-image">
 								<input type="file" id="211">
 								<label for="211">
 									<i class="fa fa-pencil" aria-hidden="true"></i>Escolher imagem</label>
-								<span class="upload-image__file-name"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
+								<span class="upload-image__file-name invisible"><i class="fa fa-picture-o" aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
 							</div>
 						</div>
 
@@ -455,22 +459,22 @@ disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológi
 				<ul class="promotion">
 					<!-- Promotion-1 -->
 					<li class="promotion__item">
+						<div class="promotion__header">
+							<h2 class="promotion__title">Promoção 1</h2>
+							<div class="promotion__specs">
+								<span>Urologia</span>,
+								<span>Andrologia</span>
+							</div>
+						</div>
 	          <div class="promotion__block">
-	            <!-- This hack helps us to align text vertically -->
-	            <div class="align-wrapper">
-	              <h2 class="promotion__title">Promoção 1</h2>
-	              <div class="promotion__specs">
-	                <span>Urologia</span>,
-	                <span>Andrologia</span>
-	              </div>
-	            </div>
 	            <div class="promotion__valid">
 	              <span class="promotion__valid-text">valido até</span>
-	              <span class="promotion__valid-date">12 de desembro 2015</span>
+	              <span class="promotion__valid-text promotion__valid-text--date">12</span>
+								<span class="promotion__valid-text">de desembro 2015</span>
 	            </div>
-	          </div>
-	          <div class="promotion__banner">
-	            <img class="promotion__banner-img" src="http://img1.liveinternet.ru/images/attach/b/2/20/786/20786721_Kopiya_1179929959_89616.jpg" alt="Write your alternative text here" width="520" height="150">
+							<div class="promotion__banner">
+		            <img src="http://skladmetall.ru/files/ugolok-big.jpg" alt="Write your alternative text here" width="100%" height="150">
+		          </div>
 	          </div>
 	          <p class="promotion__describe">
 	            Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção
@@ -479,22 +483,22 @@ disfunção erétil, litíase urinária, e outros. Dr. Pereira cirurgia urológi
 					</li>
 					<!-- Promotion-2 -->
 					<li class="promotion__item">
-						<div class="promotion__block">
-	            <!-- This hack helps us to align text vertically -->
-	            <div class="align-wrapper">
-	              <h2 class="promotion__title">Promoção 1</h2>
-	              <div class="promotion__specs">
-	                <span>Urologia</span>,
-	                <span>Andrologia</span>
-	              </div>
-	            </div>
+						<div class="promotion__header">
+							<h2 class="promotion__title">Promoção 1</h2>
+							<div class="promotion__specs">
+								<span>Urologia</span>,
+								<span>Andrologia</span>
+							</div>
+						</div>
+	          <div class="promotion__block">
 	            <div class="promotion__valid">
 	              <span class="promotion__valid-text">valido até</span>
-	              <span class="promotion__valid-date">12 de desembro 2015</span>
+	              <span class="promotion__valid-text promotion__valid-text--date">12</span>
+								<span class="promotion__valid-text">de desembro 2015</span>
 	            </div>
-	          </div>
-	          <div class="promotion__banner">
-	            <img class="promotion__banner-img" src="http://img1.liveinternet.ru/images/attach/b/2/20/786/20786721_Kopiya_1179929959_89616.jpg" alt="Write your alternative text here" width="520" height="150">
+							<div class="promotion__banner">
+		            <img src="http://skladmetall.ru/files/ugolok-big.jpg" alt="Write your alternative text here" width="100%" height="150">
+		          </div>
 	          </div>
 	          <p class="promotion__describe">
 	            Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção

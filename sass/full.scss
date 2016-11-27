@@ -24,6 +24,12 @@
 @import "components/header-navigation";
 // Search selectboxes
 @import "components/search-line";
+// Breadcrumbs
+@import "components/breadcrumbs";
+// Filters on the user pages
+@import "components/filters";
+// Filters in the side-block
+@import "components/side-filters";
 // Common big green button
 @import "components/btn";
 // Schedule in the form
@@ -38,8 +44,6 @@
 @import "components/vacation";
 // Links that opens schedule and vacation blocks
 @import "components/links-show-hide-blocks";
-// Pagination
-@import "components/pagination";
 // Generic lists
 @import "components/admin-list";
 //Promotion block
@@ -48,6 +52,8 @@
 @import "components/doctor-block";
 // Calendar
 @import "components/index-counter";
+// Pagination
+@import "components/pagination";
 // Footer on the user pages
 @import "components/footer";
 // Pages
@@ -62,4 +68,3 @@
 @import "pages/especialistas";
 @import "pages/especialistas_completo";
 @import "pages/clinicas";
-@import "pages/promo_pagina";

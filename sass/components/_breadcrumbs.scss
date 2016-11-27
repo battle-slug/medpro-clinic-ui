@@ -1,0 +1,41 @@
+.breadcrumbs {
+  margin-bottom: 10px;
+
+  line-height: 2;
+
+  @include font($font-light, $font-12);
+  &__list {
+    display: flex;
+  }
+  &__item {
+    position: relative;
+
+    color: $green;
+    &:not(:last-of-type) {
+      margin-right: 10px;
+      .breadcrumbs__link {
+        padding-right: 10px;
+      }
+      &:after {
+        content: "/";
+        top: 0;
+        right: 0;
+
+        @extend .mixin-pseudo;
+      }
+    }
+    &:last-of-type {
+      .breadcrumbs__link {
+        color: $grey;
+
+        cursor: default;
+      }
+    }
+  }
+  &__link {
+    display: block;
+
+    color: $green;
+    text-decoration: none;
+  }
+}

@@ -13,7 +13,7 @@
   &__title {
     line-height: 1.5; //Experiment
 
-    @include font-color($font-medium, $font-16, $darkgreen);
+    @include font-color($font-medium, $font-16, $dark-green);
   }
   &__describe {
     @include font-color($font-light, $font-14, $dark-grey-text);
@@ -39,7 +39,7 @@
 
       font-style: normal;
 
-      @include font-color($font-medium, $font-16, $darkgreen);
+      @include font-color($font-medium, $font-16, $dark-green);
     }
     &__value {
       @include font-color($font-medium, $font-24, $light-grey);

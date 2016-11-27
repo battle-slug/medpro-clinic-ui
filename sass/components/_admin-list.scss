@@ -165,7 +165,7 @@
 
     background: $cyan;
 
-    @include font-color($font-medium, $font-16, $darkgreen);
+    @include font-color($font-medium, $font-16, $dark-green);
   }
   &__item {
     // We don't like overflow

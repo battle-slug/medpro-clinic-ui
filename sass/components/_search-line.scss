@@ -17,14 +17,16 @@
 
         background: $green;
         cursor: pointer;
+
+        @include smooth-hover(all);
         .select-tabs__link {
           border-right: 2px solid $white;
         }
         &:hover {
-          background: $darkgreen;
-          box-shadow: -1px 0 0 0 $darkgreen;
+          background: $dark-green;
+          box-shadow: -1px 0 0 0 $dark-green;
           .select-tabs__link {
-            background: $darkgreen;
+            background: $dark-green;
           }
         }
         &:active {
@@ -50,13 +52,14 @@
       transform: skewX(30deg);
 
       @include font-color($font-light, $font-16, $white);
+      @include smooth-hover(all);
       &-text {
         display: block;
 
         transform: skewX(-30deg);
       }
       &:hover {
-        background: $darkgreen;
+        background: $dark-green;
       }
       &:active {
         color: $green;
@@ -121,7 +124,7 @@
 
       line-height: $common-form-input-height;
 
-      @include font-color($font-medium, $font-16, $darkgreen);
+      @include font-color($font-medium, $font-16, $dark-green);
     }
     .rdt {
       input[type="text"] {

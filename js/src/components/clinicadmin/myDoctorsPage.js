@@ -22,12 +22,12 @@ var MyDoctorsContainer = React.createClass({
                 <Tabs history={this.context.history} {...this.props}/>
 
                 <section className="main">
-                    <section className="main-header">
+                    <section className="main__header">
                         <a href="#" className="logo"></a>
                         <SearchDoctorLine {...this.props}/>
                     </section>
 
-                    <section className="main-content">
+                    <section className="main__content">
                         <MyDoctorAddContainer {...this.props}/>
                         <MyDoctorsList {...this.props}/>
                         <PageList maxPage={this.props.myDoctors.maxPage}

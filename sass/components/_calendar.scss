@@ -24,9 +24,9 @@
   }
   // Фон для выбранного дня
   .chosen {
-    background-color: $darkgreen;
+    background-color: $dark-green;
     &.today {
-      box-shadow: inset 0 0 0 2px darken($darkgreen, 10%);
+      box-shadow: inset 0 0 0 2px darken($dark-green, 10%);
     }
   }
   // Дни предыдущего или следующего месяца
@@ -38,7 +38,7 @@
     text-align: center;
     text-transform: uppercase;
 
-    @include font-color($font-medium, $font-16, $darkgreen);
+    @include font-color($font-medium, $font-16, $dark-green);
     .tip {
       text-align: left;
       text-transform: none;
@@ -150,7 +150,7 @@
       padding-right: 15px;
     }
     &__chosen {
-      color: $darkgreen;
+      color: $dark-green;
     }
     &__busy {
       color: $red;
@@ -168,7 +168,7 @@
       @extend .mixin-pseudo;
     }
     &__chosen:after {
-      background-color: $darkgreen;
+      background-color: $dark-green;
     }
     &__busy:after {
       background-color: $red;

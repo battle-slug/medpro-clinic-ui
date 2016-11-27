@@ -1,0 +1,117 @@
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+
+  font-size: 0;
+  line-height: $common-form-input-height;
+
+  border-top: 1px solid $dark-cyan;
+  &__found-items,
+  &__sort {
+    font-size: 16px;
+  }
+  &__found-items {
+    & > * {
+      display: inline-block;
+    }
+  }
+  &__number {
+    margin-right: 5px;
+    padding: 0 5px;
+
+    font-size: 20px;
+    color: $white;
+
+    background: $green;
+    border-radius: 3px;
+  }
+  &__value {
+    color: $dark-green;
+  }
+  &__sort {
+    font-style: italic;
+    & > * {
+      margin-right: 10px;
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+    &-item {
+      position: relative;
+
+      color: $light-grey;
+      text-decoration: none;
+      &--active {
+        color: $green;
+        &:after {
+          right: 0;
+          bottom: -16px;
+
+          width: 100%;
+          height: 2px;
+
+          background: $green;
+
+          @extend .mixin-pseudo;
+        }
+      }
+      &:hover {
+        &:after {
+          right: 0;
+          bottom: -16px;
+
+          width: 100%;
+          height: 2px;
+
+          background: $green;
+
+          @extend .mixin-pseudo;
+        }
+      }
+    }
+  }
+  &__label {
+    color: $dark-grey-text;
+  }
+  &__search {
+    width: 30%;
+    .Select {
+      height: $common-form-input-height;
+      padding: 0 10px;
+
+      line-height: $common-form-input-height;
+
+      border: 1px solid $green;
+
+      @include smooth-hover(box-shadow);
+      &-placeholder {
+        @include font-color($font-light, $font-16, $dark-green);
+      }
+      &-input {
+        & > input {
+          height: $common-form-input-height;
+
+          line-height: inherit;
+
+          border-top: 1px solid $green;
+          border-bottom: 1px solid $green;
+
+          @include smooth-hover(box-shadow);
+        }
+      }
+      &-arrow-zone {
+        padding-top: ($common-form-input-height - 8px)/2;
+      }
+      &:hover {
+        box-shadow: inset 0 0 0 1px $green;
+        .Select-input {
+          & > input {
+            box-shadow: inset 0 1px 0 0 $green, inset 0 -1px 0 0 $green;
+          }
+        }
+      }
+    }
+  }
+}

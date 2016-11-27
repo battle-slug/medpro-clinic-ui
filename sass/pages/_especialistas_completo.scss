@@ -68,7 +68,7 @@
 
       h1 {
         font: 500 16px $font-norm;
-        color: $darkgreen;
+        color: $dark-green;
       }
 
       h2 {
@@ -99,7 +99,7 @@
 
           > div {
             font: 600 10px $font-norm;
-            color: $darkgreen;
+            color: $dark-green;
           }
         }
 
@@ -282,7 +282,7 @@
               width: 150px;
 
               font: 600 16px $font-norm;
-              color: $darkgreen;
+              color: $dark-green;
             }
             &:last-child {
               width: 480px;
@@ -333,7 +333,7 @@
               flex: 1;
 
               font: 600 12px $font-norm;
-              color: $darkgreen;
+              color: $dark-green;
             }
 
             > div:nth-child(n+2) {
@@ -413,11 +413,11 @@
           padding-top: 55px;
 
           font: 600 16px $font-norm;
-          color: $darkgreen;
+          color: $dark-green;
         }
         a {
           font: 600 12px $font-norm;
-          color: $darkgreen;
+          color: $dark-green;
           text-decoration: none;
         }
 
@@ -438,7 +438,7 @@
               padding-left: 10px;
               > div:first-child {
                 font: 600 12px $font-norm;
-                color: $darkgreen;
+                color: $dark-green;
               }
               > div:last-child {
                 font: 300 8px $font-norm;
@@ -533,7 +533,7 @@
         margin-bottom: 5px;
 
         font: normal 10px $font-norm;
-        color: $darkgreen;
+        color: $dark-green;
       }
 
       a {

@@ -18,12 +18,12 @@ var MyInfoContainer = React.createClass({
                 <Tabs history={this.context.history} {...this.props}/>
 
                 <section className="main">
-                    <section className="main-header">
+                    <section className="main__header">
                         <a href="#" className="logo"></a>
 
                     </section>
 
-                    <section className="main-content">
+                    <section className="main__content">
                         <MyInfoComponent {...this.props}/>
                     </section>
                 </section>

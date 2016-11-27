@@ -38,7 +38,7 @@
     justify-content: space-between;
     align-items: center;
 
-    @include font-color($font-medium, $font-16, $darkgreen);
+    @include font-color($font-medium, $font-16, $dark-green);
     // cursor: pointer;
     // @include hover-active-text($green);
   }
@@ -69,7 +69,7 @@
   &__experience {
     margin-right: 100px;
 
-    color: $darkgreen;
+    color: $dark-green;
   }
   &__price {
     color: $light-grey;
@@ -108,6 +108,9 @@
       &__data {
         width: 25%; //Experiment
         margin-right: 10px;
+        // For alignment
+
+        line-height: 28px;
       }
       &__name {
         margin-bottom: 10px;
@@ -127,7 +130,7 @@
       &__fields {
         line-height: 2;
 
-        @include font($font-norm, $font-14);
+        @include font($font-medium, $font-14);
         & > * {
           @extend .mixin-inline-block;
         }
