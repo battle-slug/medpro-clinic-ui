@@ -29,6 +29,10 @@
   &:active {
     background: darken($cyan, 10%);
   }
+  &--small {
+    line-height: $common-form-input-height;
+    @include font($font-light, $font-14);
+  }
   &--right {
     margin-right: 10px;
     margin-left: auto;
@@ -36,5 +40,8 @@
     line-height: $common-form-input-height;
 
     @include font($font-light, $font-14);
+  }
+  &--center {
+    margin: 0 auto;
   }
 }

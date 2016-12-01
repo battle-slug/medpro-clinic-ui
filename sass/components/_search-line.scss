@@ -39,6 +39,30 @@
           }
         }
       }
+      &--active {
+        .select-tabs__link {
+          background: $cyan;
+          color: $green;
+          &:hover, &:active {
+            color: $green;
+            background: $cyan;
+            cursor: default;
+          }
+        }
+        &:first-of-type {
+          background: $cyan;
+          box-shadow: -1px 0 0 0 $cyan;
+          cursor: default;
+          &:hover, &:active {
+            background: $cyan;
+            box-shadow: -1px 0 0 0 $cyan;
+            .select-tabs__link {
+              background: $cyan;
+              color: $green;
+            }
+          }
+        }
+      }
     }
     &__link {
       display: block;

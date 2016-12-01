@@ -50,6 +50,8 @@
 @import "components/promotion-block";
 //Doctor block
 @import "components/doctor-block";
+// Review block in the admin part
+@import "components/review-block";
 // Calendar
 @import "components/index-counter";
 // Pagination
@@ -59,7 +61,6 @@
 // Pages
 // Admin
 @import "pages/admin-statistics";
-@import "pages/admin-reviews";
 // Superuser
 @import "pages/superuser_registered-clinics";
 // User
@@ -67,4 +68,3 @@
 @import "pages/marcar_consulta";
 @import "pages/especialistas";
 @import "pages/especialistas_completo";
-@import "pages/clinicas";

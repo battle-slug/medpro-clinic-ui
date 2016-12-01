@@ -3,24 +3,34 @@
   position: relative;
 
   display: flex;
-  align-items: center;
+  // align-items: center;
   padding: 10px;
 
   line-height: 1;
 
   background: $white; //Experiment
 
-  @extend .brd-top;
+  border-top: 1px solid $green;
+  &:last-of-type {
+    border-bottom: 1px solid $green;
+  }
   &__image {
     img {
-      max-width: 90px;
+      max-width: 115px;
       margin-right: 20px;
 
       border-radius: 50%;
+      border: 1px solid $cyan;
+    }
+    &--clinic-image {
+      img {
+        border-radius: 0; //Just for clinic's images
+      }
     }
   }
-  &-block {
+  &__block {
     position: relative;
+    width: 100%; //For IE-11
 
     flex-grow: 1;
     .edit {
@@ -29,7 +39,7 @@
       bottom: 0;
     }
   }
-  &-title {
+  &__title {
     display: flex;
     justify-content: space-between;
   }
@@ -38,9 +48,36 @@
     justify-content: space-between;
     align-items: center;
 
-    @include font-color($font-medium, $font-16, $dark-green);
+    @include font-color($font-bold, $font-18, $dark-green);
     // cursor: pointer;
     // @include hover-active-text($green);
+  }
+  &__contacts {
+    @include font($font-medium, $font-14);
+    &-item {
+      display: flex;
+      flex-wrap: wrap;
+      & > * {
+        margin-bottom: 10px;
+      }
+      .show-label {
+        // For IE-11
+        width: 15%; //Reset style
+        text-align: right;
+        margin-left: auto;
+        font-size: $font-14;
+      }
+    }
+    &-title {
+      width: 10%;
+      margin-right: 10px; //Experiment
+
+      color: $green;
+    }
+    &-data {
+      max-width: 70%;
+      color: $dark-grey-text;
+    }
   }
   &__experience,
   &__specs {
@@ -79,26 +116,19 @@
       font-size: 14px;
     }
   }
+  .btn {
+    & > * {
+      padding: 0 20px;
+    }
+  }
 
   &--user-rating {
     justify-content: space-between;
     margin-bottom: 10px;
 
-    box-shadow: inset 0 1px 0 0 $green,
-    inset 0 -1px 0 0 $green;
+    border-top: 1px solid  $green;
+    border-bottom: 1px solid  $green;
     .doctor {
-      &__image {
-        img {
-          max-width: 115px; //Rewrite former style
-
-          border: 1px solid $green;
-        }
-        &--clinic-image {
-          img {
-            border-radius: 0; //Just for clinic's images
-          }
-        }
-      }
       &__block {
         display: flex;
         flex-grow: 1;
@@ -108,15 +138,9 @@
       &__data {
         width: 25%; //Experiment
         margin-right: 10px;
-        // For alignment
-
-        line-height: 28px;
       }
       &__name {
         margin-bottom: 10px;
-
-        font-weight: $font-bold;
-        font-size: $font-20;
       }
       &__specs {
         width: 100%; //Rewrite former style
@@ -125,24 +149,10 @@
       }
       &__contacts {
         flex-grow: 1;
-        // min-width: 60%;
-      }
-      &__fields {
-        line-height: 2;
-
-        @include font($font-medium, $font-14);
-        & > * {
-          @extend .mixin-inline-block;
-        }
         &-title {
           width: 20%;
-          margin-right: 10px; //Experiment
 
           text-align: right;
-          color: $green;
-        }
-        &-data {
-          color: $dark-grey-text;
         }
       }
     }
@@ -156,7 +166,7 @@
   cursor: pointer;
 
   @include hover-active-text($green);
-  &-block {
+  &__block {
     display: inline-block;
     &:last-child {
       margin-left: 20px;

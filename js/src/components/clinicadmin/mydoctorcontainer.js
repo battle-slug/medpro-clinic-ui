@@ -18,22 +18,22 @@ var MyDoctor = React.createClass({
                 <div className="doctor__image">
                     <img src={'/images/person/' + this.props.data.image + '.png'}
                          alt="Doctor's name"
-                         title="Doctor's name" width="90"
-                         height="90"/>
+                         title="Doctor's name" width="115"
+                         height="115"/>
                 </div>
-                <div className="doctor-block">
-                    <div className="doctor-title">
+                <div className="doctor__block">
+                    <div className="doctor__title">
                         <h2 className="doctor__name">
                             <span>{this.props.data.firstName} {this.props.data.lastName}</span>
                         </h2>
 
                         <div className="rating">
-                            <div className="rating-block">
+                            <div className="rating__block">
                                 <span className="rating__name">Rating</span>
                                 <span className="rating__value">{this.props.data.rating}</span>
                                 <span className="rating__overall">/10</span>
                             </div>
-                            <div className="rating-block">
+                            <div className="rating__block">
                                 <span className="rating__name">Avaliações</span>
                                 <span
                                     className="rating__value">{this.props.data.reviewsNumber}</span>
@@ -204,12 +204,12 @@ var MyDoctorContainer = React.createClass({
                             <span className="form__value">{this.props.data.firstName} {this.props.data.lastName}</span>
 
                             <div className="rating">
-                                <div className="rating-block">
+                                <div className="rating__block">
                                     <span className="rating__name">Rating</span>
                                     <span className="rating__value">{this.props.data.rating}</span>
                                     <span className="rating__overall">/10</span>
                                 </div>
-                                <div className="rating-block">
+                                <div className="rating__block">
                                     <span className="rating__name">Avaliações</span>
                                     <span
                                         className="rating__value">{this.props.data.reviewsNumber}</span>

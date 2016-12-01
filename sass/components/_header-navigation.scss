@@ -125,22 +125,7 @@
     }
   }
   &__promo {
-    padding: 0 10px;
-
-    text-align: center;
-    text-transform: uppercase;
-    text-decoration: none;
-
-    background: $red;
-
-    @include font-color($font-bold, $font-20, $white);
-    @include smooth-hover(background);
-    &:hover {
-      background: $green;
-    }
-    &:active {
-      background: $cyan;
-    }
+    @extend .promo-btn;
   }
   &__sign-out {
     margin-left: 15px;

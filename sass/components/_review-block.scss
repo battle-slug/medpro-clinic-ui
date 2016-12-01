@@ -4,7 +4,7 @@
   padding-left: 10px;
 
   background: $cyan;
-  &-block {
+  &__block {
     padding: 10px 0;
     &:first-of-type {
       box-shadow: 0 1px 0 0 lighten($light-grey, 10%);
@@ -25,7 +25,7 @@
     // Not good
 
     @include hover-active-text($light-grey);
-    &-block {
+    &__block {
       display: block;
       margin-right: 50px;
       &--total {

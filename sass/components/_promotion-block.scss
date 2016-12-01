@@ -2,8 +2,6 @@
 
 .promotion {
   &__item {
-    display: flex;
-    flex-wrap: wrap;
     padding: 10px 0; //Based on the maket
 
     border-top: 1px solid $green;
@@ -16,8 +14,23 @@
     display: flex;
     // justify-content: space-between;
   }
+  &__valid {
+    align-self: center;
+    min-width: 20%;
+    margin-right: 10px;
+
+    @include font-color($font-medium, $font-16, $dark-green);
+    &-text {
+      display: block;
+
+      text-align: center;
+      &--date {
+        font-size: 30px;
+      }
+    }
+  }
   &__banner {
-    flex-grow: 1;
+    // flex-grow: 1;
     img {
       height: 150px;
     }
@@ -36,21 +49,7 @@
 
     @include font-color($font-light, $font-14, $green);
   }
-  &__valid {
-    align-self: center;
-    min-width: 20%;
-    margin-right: 10px;
 
-    @include font-color($font-medium, $font-16, $dark-green);
-    &-text {
-      display: block;
-
-      text-align: center;
-      &--date {
-        font-size: 30px;
-      }
-    }
-  }
   &__describe {
     margin-top: 10px;
 

@@ -380,12 +380,12 @@ td,
 th {
   padding: 0; }
 
-.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .schedule:before, .schedule-block-left:before, .schedule-block-left:after, .calendar-legend span:after, .admin-list-line.disabled:before {
+.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after, .schedule:before, .schedule-block-left:before, .schedule-block-left:after, .calendar-legend span:after, .admin-list-line.disabled:before {
   content: "";
   position: absolute;
   display: block; }
 
-.mixin-inline-block, .cancel, .form__item input[type="checkbox"] + label, .doctor--user-rating .doctor__fields > * {
+.mixin-inline-block, .cancel, .form__item input[type="checkbox"] + label, .filters__type-item input[type="radio"] + label {
   display: inline-block;
   vertical-align: baseline; }
 
@@ -395,9 +395,9 @@ th {
   height: 70px;
   margin-right: 20px; }
 
-.brd, .tip__text, .no-image, .captcha, .form__item input[type="radio"] + label, .form--info-page .map, .chosen-specs__item, .page-nav__item > *, .stats__graph {
+.brd, .tip__text, .no-image, .captcha, .map, .form__item input[type="radio"] + label, .chosen-specs__item, .page-nav__item > *, .stats__graph {
   box-shadow: inset 0 0 0 1px #2bb673; }
-  .brd-top, .form, .doctor {
+  .brd-top, .form {
     box-shadow: inset 0 1px 0 0 #2bb673; }
   .brd-bottom, .form__list .form__item span, .form--info-page section:first-of-type, .form--modal fieldset:not(:last-of-type), .schedule-block-time__line div:not(:first-child), .vacation .schedule-block-time__line div, .stats__item {
     box-shadow: inset 0 -1px 0 0 #2bb673; }
@@ -520,17 +520,23 @@ textarea {
           font-weight: 500;
           font-size: 30px;
           color: #2bb673; }
+        .container--user .main__content-block {
+          -ms-flex-positive: 1;
+              flex-grow: 1;
+          -ms-flex-preferred-size: 75%;
+              flex-basis: 75%; }
       .container--user .main__side-block {
-        min-width: 20%;
+        -ms-flex-preferred-size: 20%;
+            flex-basis: 20%;
         margin-left: 10px;
         padding-left: 10px;
         border-left: 1px solid #2bb673; }
       .container--user .main .select {
         margin-top: 30px;
         margin-bottom: 50px; }
-      .container--user .main .promotion__item {
+      .container--user .main .promotion__item, .container--user .main .doctor {
         border-top: 1px solid #99d5d9; }
-        .container--user .main .promotion__item:last-of-type {
+        .container--user .main .promotion__item:last-of-type, .container--user .main .doctor:last-of-type {
           border-bottom: 1px solid #99d5d9; }
 
 .main {
@@ -541,12 +547,12 @@ textarea {
     .main__header .logo {
       margin-bottom: 10px;
       margin-left: auto; }
-  .main .promo-btn {
+  .main .promo-btn, .main .header-nav__promo {
     position: absolute;
     top: 0;
     right: 25px; }
 
-.promo-btn {
+.promo-btn, .header-nav__promo {
   padding: 0 10px;
   text-align: center;
   text-transform: uppercase;
@@ -556,9 +562,9 @@ textarea {
   font-size: 20px;
   color: #ffffff;
   transition: background 0.5s ease; }
-  .promo-btn:hover {
+  .promo-btn:hover, .header-nav__promo:hover {
     background: #2bb673; }
-  .promo-btn:active {
+  .promo-btn:active, .header-nav__promo:active {
     background: #d1ecee; }
 
 .index-header {
@@ -792,6 +798,16 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
     color: #acdde0; }
   .terms:hover {
     border-color: #2bb673; }
+
+.map {
+  width: 100%;
+  height: 260px;
+  line-height: 260px;
+  text-align: center; }
+  .map > * {
+    width: 100%;
+    height: 100%;
+    border: 0; }
 
 .icon-paid {
   color: #ffcc66; }
@@ -1124,15 +1140,6 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   .form--info-page section:first-of-type {
     margin-bottom: 10px;
     padding-bottom: 10px; }
-  .form--info-page .map {
-    width: 100%;
-    height: 260px;
-    line-height: 260px;
-    text-align: center; }
-    .form--info-page .map > * {
-      width: 100%;
-      height: 100%;
-      border: 0; }
   .form--modal {
     position: relative; }
     .form--modal .form__item .add-new-line, .form--modal .form__item .schedule-block__btn {
@@ -1536,20 +1543,6 @@ form .Select {
     .header-nav__link:active {
       color: #2bb673;
       background: #d1ecee; }
-  .header-nav__promo {
-    padding: 0 10px;
-    text-align: center;
-    text-transform: uppercase;
-    text-decoration: none;
-    background: #ee1d24;
-    font-weight: 600;
-    font-size: 20px;
-    color: #ffffff;
-    transition: background 0.5s ease; }
-    .header-nav__promo:hover {
-      background: #2bb673; }
-    .header-nav__promo:active {
-      background: #d1ecee; }
   .header-nav__sign-out {
     margin-left: 15px;
     font-size: 26px;
@@ -1582,6 +1575,23 @@ form .Select {
         .select-tabs__item:first-of-type:active .select-tabs__link {
           color: #2bb673;
           background: #d1ecee; }
+    .select-tabs__item--active .select-tabs__link {
+      background: #d1ecee;
+      color: #2bb673; }
+      .select-tabs__item--active .select-tabs__link:hover, .select-tabs__item--active .select-tabs__link:active {
+        color: #2bb673;
+        background: #d1ecee;
+        cursor: default; }
+    .select-tabs__item--active:first-of-type {
+      background: #d1ecee;
+      box-shadow: -1px 0 0 0 #d1ecee;
+      cursor: default; }
+      .select-tabs__item--active:first-of-type:hover, .select-tabs__item--active:first-of-type:active {
+        background: #d1ecee;
+        box-shadow: -1px 0 0 0 #d1ecee; }
+        .select-tabs__item--active:first-of-type:hover .select-tabs__link, .select-tabs__item--active:first-of-type:active .select-tabs__link {
+          background: #d1ecee;
+          color: #2bb673; }
     .select-tabs__link {
       display: block;
       width: 100%;
@@ -1695,11 +1705,9 @@ form .Select {
   -ms-flex-align: center;
       align-items: center;
   padding: 10px 0;
-  font-size: 0;
+  font-size: 14px;
   line-height: 33px;
   border-top: 1px solid #99d5d9; }
-  .filters__found-items, .filters__sort {
-    font-size: 16px; }
   .filters__found-items > * {
     display: inline-block; }
   .filters__number {
@@ -1711,30 +1719,25 @@ form .Select {
     border-radius: 3px; }
   .filters__value {
     color: #006737; }
-  .filters__sort {
+  .filters__sort, .filters__type {
     font-style: italic; }
-    .filters__sort > * {
+    .filters__sort > *, .filters__type > * {
       margin-right: 10px; }
-      .filters__sort > *:last-child {
+      .filters__sort > *:last-child, .filters__type > *:last-child {
         margin-right: 0; }
-    .filters__sort-item {
-      position: relative;
-      color: #939598;
-      text-decoration: none; }
-      .filters__sort-item--active {
-        color: #2bb673; }
-        .filters__sort-item--active:after {
-          right: 0;
-          bottom: -16px;
-          width: 100%;
-          height: 2px;
-          background: #2bb673; }
-      .filters__sort-item:hover:after {
-        right: 0;
-        bottom: -16px;
-        width: 100%;
-        height: 2px;
-        background: #2bb673; }
+    .filters__sort-item, .filters__type-item {
+      color: #939598; }
+  .filters__sort-item {
+    position: relative;
+    text-decoration: none; }
+    .filters__sort-item--active {
+      color: #2bb673; }
+    .filters__sort-item--active:after, .filters__sort-item:hover:after {
+      right: 0;
+      bottom: -20px;
+      width: 100%;
+      height: 3px;
+      background: #2bb673; }
   .filters__label {
     color: #6d6e71; }
   .filters__search {
@@ -1747,7 +1750,7 @@ form .Select {
       transition: box-shadow 0.5s ease; }
       .filters__search .Select-placeholder {
         font-weight: 300;
-        font-size: 16px;
+        font-size: 14px;
         color: #006737; }
       .filters__search .Select-input > input {
         height: 33px;
@@ -1761,6 +1764,27 @@ form .Select {
         box-shadow: inset 0 0 0 1px #2bb673; }
         .filters__search .Select:hover .Select-input > input {
           box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }
+  .filters__type {
+    display: -ms-flexbox;
+    display: flex; }
+    .filters__type-item input[type="radio"] + label {
+      position: relative;
+      padding-left: 20px;
+      cursor: pointer; }
+      .filters__type-item input[type="radio"] + label:before {
+        top: 9px;
+        left: 0;
+        width: 15px;
+        height: 15px;
+        box-shadow: inset 0 0 0 1px #2bb673;
+        border-radius: 50%; }
+    .filters__type-item input[type="radio"]:checked + label:after {
+      top: 13px;
+      left: 4px;
+      width: 7px;
+      height: 7px;
+      background: #2bb673;
+      border-radius: 50%; }
 
 .side-filters {
   font-weight: 500;
@@ -1804,12 +1828,18 @@ form .Select {
     background: #006737; }
   .btn:active {
     background: #acdde0; }
+  .btn--small {
+    line-height: 33px;
+    font-weight: 300;
+    font-size: 14px; }
   .btn--right {
     margin-right: 10px;
     margin-left: auto;
     line-height: 33px;
     font-weight: 300;
     font-size: 14px; }
+  .btn--center {
+    margin: 0 auto; }
 
 .schedule {
   position: relative;
@@ -2248,24 +2278,27 @@ td.rdtMonth:hover, td.rdtYear:hover {
 
 .show-label {
   display: block;
-  width: 0;
-  min-width: 20%;
+  width: 20%;
   margin-bottom: 10px;
+  cursor: pointer;
   font-weight: 500;
   font-size: 16px;
   color: #006737; }
-  .show-label--vacation:after, .show-label--schedule:after {
-    border-bottom: 1px dashed #006737;
-    cursor: pointer; }
+  .show-label:after {
+    border-bottom: 1px dashed #006737; }
+  .show-label:hover:after {
+    border-bottom: 1px dashed #2bb673; }
   .show-label--vacation:after {
     content: "Choose vacation"; }
   .show-label--schedule:after {
     content: "Mostrar hórario"; }
+  .show-label--map:after {
+    content: "Show map"; }
   .show-label:hover {
     color: #2bb673; }
 .show-input {
   display: none; }
-  .show-input:not(checked) ~ .schedule, .show-input:not(checked) ~ .vacation {
+  .show-input:not(checked) ~ .schedule, .show-input:not(checked) ~ .vacation, .show-input:not(checked) ~ .map {
     display: none; }
   .show-input--vacation:checked ~ .vacation {
     display: -ms-flexbox;
@@ -2277,6 +2310,10 @@ td.rdtMonth:hover, td.rdtYear:hover {
     display: flex; }
   .show-input--schedule:checked ~ .show-label--schedule:after {
     content: "Fechar hórario"; }
+  .show-input--map:checked ~ .map {
+    display: block; }
+  .show-input--map:checked ~ .show-label--map:after {
+    content: "Hide map"; }
 
 .admin-list {
   margin-bottom: 10px; }
@@ -2416,10 +2453,6 @@ td.rdtMonth:hover, td.rdtYear:hover {
     font-size: 24px; }
 
 .promotion__item {
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
   padding: 10px 0;
   border-top: 1px solid #2bb673; }
   .promotion__item:last-of-type {
@@ -2427,24 +2460,6 @@ td.rdtMonth:hover, td.rdtYear:hover {
 .promotion__block {
   display: -ms-flexbox;
   display: flex; }
-.promotion__banner {
-  -ms-flex-positive: 1;
-      flex-grow: 1; }
-  .promotion__banner img {
-    height: 150px; }
-.promotion__header {
-  width: 100%;
-  margin-bottom: 10px; }
-.promotion__title {
-  text-transform: uppercase;
-  font-weight: 500;
-  font-size: 20px;
-  color: #006737; }
-.promotion__specs {
-  text-transform: lowercase;
-  font-weight: 300;
-  font-size: 14px;
-  color: #2bb673; }
 .promotion__valid {
   -ms-flex-item-align: center;
       -ms-grid-row-align: center;
@@ -2459,6 +2474,21 @@ td.rdtMonth:hover, td.rdtYear:hover {
     text-align: center; }
     .promotion__valid-text--date {
       font-size: 30px; }
+.promotion__banner img {
+  height: 150px; }
+.promotion__header {
+  width: 100%;
+  margin-bottom: 10px; }
+.promotion__title {
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 20px;
+  color: #006737; }
+.promotion__specs {
+  text-transform: lowercase;
+  font-weight: 300;
+  font-size: 14px;
+  color: #2bb673; }
 .promotion__describe {
   margin-top: 10px;
   font-weight: 300;
@@ -2469,24 +2499,29 @@ td.rdtMonth:hover, td.rdtYear:hover {
   position: relative;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
   padding: 10px;
   line-height: 1;
-  background: #ffffff; }
+  background: #ffffff;
+  border-top: 1px solid #2bb673; }
+  .doctor:last-of-type {
+    border-bottom: 1px solid #2bb673; }
   .doctor__image img {
-    max-width: 90px;
+    max-width: 115px;
     margin-right: 20px;
-    border-radius: 50%; }
-  .doctor-block {
+    border-radius: 50%;
+    border: 1px solid #d1ecee; }
+  .doctor__image--clinic-image img {
+    border-radius: 0; }
+  .doctor__block {
     position: relative;
+    width: 100%;
     -ms-flex-positive: 1;
         flex-grow: 1; }
-    .doctor-block .edit, .doctor-block .upload-image input[type="file"] + label, .upload-image .doctor-block input[type="file"] + label {
+    .doctor__block .edit, .doctor__block .upload-image input[type="file"] + label, .upload-image .doctor__block input[type="file"] + label {
       position: absolute;
       right: 0;
       bottom: 0; }
-  .doctor-title {
+  .doctor__title {
     display: -ms-flexbox;
     display: flex;
     -ms-flex-pack: justify;
@@ -2498,9 +2533,31 @@ td.rdtMonth:hover, td.rdtYear:hover {
         justify-content: space-between;
     -ms-flex-align: center;
         align-items: center;
-    font-weight: 500;
-    font-size: 16px;
+    font-weight: 600;
+    font-size: 18px;
     color: #006737; }
+  .doctor__contacts {
+    font-weight: 500;
+    font-size: 14px; }
+    .doctor__contacts-item {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-wrap: wrap;
+          flex-wrap: wrap; }
+      .doctor__contacts-item > * {
+        margin-bottom: 10px; }
+      .doctor__contacts-item .show-label {
+        width: 15%;
+        text-align: right;
+        margin-left: auto;
+        font-size: 14px; }
+    .doctor__contacts-title {
+      width: 10%;
+      margin-right: 10px;
+      color: #2bb673; }
+    .doctor__contacts-data {
+      max-width: 70%;
+      color: #6d6e71; }
   .doctor__experience, .doctor__specs {
     font-size: 12px; }
   .doctor__specs {
@@ -2524,16 +2581,14 @@ td.rdtMonth:hover, td.rdtYear:hover {
     .doctor__price span {
       margin-left: 5px;
       font-size: 14px; }
+  .doctor .btn > * {
+    padding: 0 20px; }
   .doctor--user-rating {
     -ms-flex-pack: justify;
         justify-content: space-between;
     margin-bottom: 10px;
-    box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }
-    .doctor--user-rating .doctor__image img {
-      max-width: 115px;
-      border: 1px solid #2bb673; }
-    .doctor--user-rating .doctor__image--clinic-image img {
-      border-radius: 0; }
+    border-top: 1px solid #2bb673;
+    border-bottom: 1px solid #2bb673; }
     .doctor--user-rating .doctor__block {
       display: -ms-flexbox;
       display: flex;
@@ -2545,29 +2600,18 @@ td.rdtMonth:hover, td.rdtYear:hover {
           justify-content: space-between; }
     .doctor--user-rating .doctor__data {
       width: 25%;
-      margin-right: 10px;
-      line-height: 28px; }
+      margin-right: 10px; }
     .doctor--user-rating .doctor__name {
-      margin-bottom: 10px;
-      font-weight: 600;
-      font-size: 20px; }
+      margin-bottom: 10px; }
     .doctor--user-rating .doctor__specs {
       width: 100%;
       font-size: 14px; }
     .doctor--user-rating .doctor__contacts {
       -ms-flex-positive: 1;
           flex-grow: 1; }
-    .doctor--user-rating .doctor__fields {
-      line-height: 2;
-      font-weight: 500;
-      font-size: 14px; }
-      .doctor--user-rating .doctor__fields-title {
+      .doctor--user-rating .doctor__contacts-title {
         width: 20%;
-        margin-right: 10px;
-        text-align: right;
-        color: #2bb673; }
-      .doctor--user-rating .doctor__fields-data {
-        color: #6d6e71; }
+        text-align: right; }
 
 .rating {
   color: #939598;
@@ -2577,9 +2621,9 @@ td.rdtMonth:hover, td.rdtYear:hover {
     color: #2bb673; }
   .rating:active {
     color: #acdde0; }
-  .rating-block {
+  .rating__block {
     display: inline-block; }
-    .rating-block:last-child {
+    .rating__block:last-child {
       margin-left: 20px; }
   .rating__value {
     font-size: 26px; }
@@ -2591,6 +2635,72 @@ td.rdtMonth:hover, td.rdtYear:hover {
   .rating__overall {
     top: -8px;
     font-size: 15px; }
+
+.review {
+  padding-left: 10px;
+  background: #d1ecee; }
+  .review__block {
+    padding: 10px 0; }
+    .review__block:first-of-type {
+      box-shadow: 0 1px 0 0 #adafb1; }
+  .review__title {
+    line-height: 1.5;
+    font-weight: 500;
+    font-size: 16px;
+    color: #006737; }
+  .review__describe {
+    font-weight: 300;
+    font-size: 14px;
+    color: #6d6e71; }
+  .review .rating {
+    display: -ms-flexbox;
+    display: flex;
+    cursor: default; }
+    .review .rating:hover {
+      color: #939598; }
+    .review .rating:active {
+      color: #acdde0; }
+    .review .rating__block {
+      display: block;
+      margin-right: 50px; }
+      .review .rating__block--total {
+        margin-right: 0;
+        margin-left: auto; }
+    .review .rating__item {
+      margin-right: 10px;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      color: #006737; }
+    .review .rating__value {
+      font-weight: 500;
+      font-size: 24px;
+      color: #939598; }
+  .review-controls {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+        align-items: center;
+    padding: 0;
+    box-shadow: none; }
+    .review-controls-options {
+      display: -ms-flexbox;
+      display: flex;
+      width: 200px; }
+      .review-controls-options .review-controls__item {
+        -ms-flex-positive: 1;
+            flex-grow: 1; }
+        .review-controls-options .review-controls__item:first-of-type {
+          margin-right: 0; }
+    .review-controls__item {
+      margin-bottom: 0; }
+      .review-controls__item span {
+        margin-right: 30px;
+        font-weight: 500;
+        font-size: 16px;
+        color: #6d6e71; }
+      .review-controls__item:first-of-type {
+        margin-right: 50px; }
 
 .counter {
   display: -ms-flexbox;
@@ -2825,72 +2935,6 @@ td.rdtMonth:hover, td.rdtYear:hover {
     font-weight: 500;
     font-size: 26px;
     color: #939598; }
-
-.review {
-  padding-left: 10px;
-  background: #d1ecee; }
-  .review-block {
-    padding: 10px 0; }
-    .review-block:first-of-type {
-      box-shadow: 0 1px 0 0 #adafb1; }
-  .review__title {
-    line-height: 1.5;
-    font-weight: 500;
-    font-size: 16px;
-    color: #006737; }
-  .review__describe {
-    font-weight: 300;
-    font-size: 14px;
-    color: #6d6e71; }
-  .review .rating {
-    display: -ms-flexbox;
-    display: flex;
-    cursor: default; }
-    .review .rating:hover {
-      color: #939598; }
-    .review .rating:active {
-      color: #acdde0; }
-    .review .rating-block {
-      display: block;
-      margin-right: 50px; }
-      .review .rating-block--total {
-        margin-right: 0;
-        margin-left: auto; }
-    .review .rating__item {
-      margin-right: 10px;
-      font-style: normal;
-      font-weight: 500;
-      font-size: 16px;
-      color: #006737; }
-    .review .rating__value {
-      font-weight: 500;
-      font-size: 24px;
-      color: #939598; }
-  .review-controls {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-align: center;
-        align-items: center;
-    padding: 0;
-    box-shadow: none; }
-    .review-controls-options {
-      display: -ms-flexbox;
-      display: flex;
-      width: 200px; }
-      .review-controls-options .review-controls__item {
-        -ms-flex-positive: 1;
-            flex-grow: 1; }
-        .review-controls-options .review-controls__item:first-of-type {
-          margin-right: 0; }
-    .review-controls__item {
-      margin-bottom: 0; }
-      .review-controls__item span {
-        margin-right: 30px;
-        font-weight: 500;
-        font-size: 16px;
-        color: #6d6e71; }
-      .review-controls__item:first-of-type {
-        margin-right: 50px; }
 
 .legend {
   display: -ms-flexbox;
@@ -4040,580 +4084,6 @@ td.rdtMonth:hover, td.rdtYear:hover {
         font: normal 10px "Korolev", Tahoma, Arial, sans-serif;
         color: #006737; }
       #div_especialistas_completo #main .specs a {
-        display: block;
-        font: normal 10px "Korolev", Tahoma, Arial, sans-serif;
-        color: #2bb673;
-        text-decoration: none; }
-
-#div_clinicas {
-  background-color: white; }
-  #div_clinicas #header {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex: 0 0 auto;
-        flex: 0 0 auto;
-    -ms-flex-direction: row;
-        flex-direction: row;
-    -ms-flex-pack: justify;
-        justify-content: space-between;
-    -ms-flex-align: center;
-        align-items: center;
-    width: 850px;
-    height: 100px;
-    margin: 0 auto; }
-    #div_clinicas #header .search {
-      display: block;
-      width: 120px;
-      height: 28px;
-      font: normal 14px "Korolev", Tahoma, Arial, sans-serif;
-      line-height: 28px;
-      color: #2bb673;
-      text-decoration: none; }
-    #div_clinicas #header .lang {
-      width: 120px;
-      font: lighter 14px "Korolev", Tahoma, Arial, sans-serif;
-      text-align: right;
-      color: #d1ecee; }
-      #div_clinicas #header .lang a {
-        color: #2bb673;
-        text-decoration: none; }
-  #div_clinicas #main {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: row;
-        flex-direction: row;
-    -ms-flex-pack: justify;
-        justify-content: space-between;
-    width: 850px;
-    margin: 0 auto; }
-    #div_clinicas #main .info {
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex: 1;
-          flex: 1;
-      -ms-flex-direction: column;
-          flex-direction: column;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-      padding-right: 10px; }
-      #div_clinicas #main .info .breadcrumbs {
-        margin: 10px 0;
-        font: normal 9px "Korolev", Tahoma, Arial, sans-serif;
-        color: #a6a9ab; }
-        #div_clinicas #main .info .breadcrumbs a {
-          color: #2bb673;
-          text-decoration: none; }
-      #div_clinicas #main .info h1 {
-        font: 500 16px "Korolev", Tahoma, Arial, sans-serif;
-        color: #006737; }
-      #div_clinicas #main .info h2 {
-        padding-bottom: 10px;
-        font: 300 14px "Korolev", Tahoma, Arial, sans-serif;
-        color: #6d6e71; }
-      #div_clinicas #main .info .note {
-        font: normal 9px "Korolev", Tahoma, Arial, sans-serif;
-        color: #6d6e71; }
-        #div_clinicas #main .info .note h1 {
-          font: normal 16px "Korolev", Tahoma, Arial, sans-serif;
-          color: #006737; }
-      #div_clinicas #main .info .head {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: row;
-            flex-direction: row;
-        -ms-flex-pack: justify;
-            justify-content: space-between;
-        -ms-flex-align: center;
-            align-items: center;
-        height: 37px;
-        margin: 5px 0;
-        border-top: 1px solid #d1ecee;
-        border-bottom: 1px solid #d1ecee; }
-        #div_clinicas #main .info .head .medicos h1 {
-          display: inline-block;
-          padding: 2px 6px;
-          font: normal 16px "Korolev", Tahoma, Arial, sans-serif;
-          text-align: center;
-          color: white;
-          background-color: #2bb673; }
-        #div_clinicas #main .info .head .medicos h2 {
-          display: inline-block;
-          font: normal 10px "Korolev", Tahoma, Arial, sans-serif;
-          color: #006737; }
-        #div_clinicas #main .info .head .order {
-          font: 500 italic 9px "Korolev", Tahoma, Arial, sans-serif;
-          color: #6d6e71; }
-          #div_clinicas #main .info .head .order a {
-            margin-left: 10px;
-            color: #a6a9ab; }
-        #div_clinicas #main .info .head .checks {
-          font: 500 italic 9px "Korolev", Tahoma, Arial, sans-serif;
-          line-height: 9px;
-          color: #a6a9ab; }
-          #div_clinicas #main .info .head .checks label {
-            margin-left: 10px; }
-      #div_clinicas #main .info .clinica {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: row;
-            flex-direction: row;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start;
-        margin-top: 10px;
-        border-bottom: 1px solid #d1ecee; }
-        #div_clinicas #main .info .clinica .photo_container {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          -ms-flex-align: center;
-              align-items: center; }
-          #div_clinicas #main .info .clinica .photo_container > div {
-            font: 600 10px "Korolev", Tahoma, Arial, sans-serif;
-            color: #006737; }
-        #div_clinicas #main .info .clinica .info_container {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex: 1;
-              flex: 1;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          margin-left: 20px; }
-          #div_clinicas #main .info .clinica .info_container > div {
-            margin-bottom: 10px; }
-          #div_clinicas #main .info .clinica .info_container .ratings {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: justify;
-                justify-content: space-between;
-            -ms-flex-align: center;
-                align-items: center; }
-            #div_clinicas #main .info .clinica .info_container .ratings .name {
-              -ms-flex: 1;
-                  flex: 1; }
-              #div_clinicas #main .info .clinica .info_container .ratings .name h1 {
-                font: 500 16px "Korolev", Tahoma, Arial, sans-serif;
-                color: #006737; }
-              #div_clinicas #main .info .clinica .info_container .ratings .name h2 {
-                font: 300 10px "Korolev", Tahoma, Arial, sans-serif;
-                color: #2bb673; }
-            #div_clinicas #main .info .clinica .info_container .ratings .rating {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              width: 100px; }
-              #div_clinicas #main .info .clinica .info_container .ratings .rating .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_clinicas #main .info .clinica .info_container .ratings .rating .value {
-                right: 100px;
-                margin-right: 2px;
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_clinicas #main .info .clinica .info_container .ratings .rating .total {
-                margin-top: 3px;
-                font: 500 14px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-            #div_clinicas #main .info .clinica .info_container .ratings .aval {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              margin-left: 10px; }
-              #div_clinicas #main .info .clinica .info_container .ratings .aval .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_clinicas #main .info .clinica .info_container .ratings .aval .value {
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-          #div_clinicas #main .info .clinica .info_container .descr {
-            width: 480px;
-            font: 300 9px "Korolev", Tahoma, Arial, sans-serif;
-            text-align: justify;
-            color: #6d6e71; }
-          #div_clinicas #main .info .clinica .info_container .buttons {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: start;
-                justify-content: flex-start;
-            -ms-flex-align: center;
-                align-items: center; }
-            #div_clinicas #main .info .clinica .info_container .buttons .button {
-              display: inline-block;
-              width: 149px;
-              height: 30px;
-              margin: 10px 0;
-              font: 600 14px "Korolev", Tahoma, Arial, sans-serif;
-              line-height: 30px;
-              text-align: center;
-              color: white;
-              text-decoration: none; }
-            #div_clinicas #main .info .clinica .info_container .buttons .worktime {
-              margin-top: 3px;
-              margin-right: 5px;
-              margin-left: 30px;
-              font: 300 9px "Korolev", Tahoma, Arial, sans-serif;
-              color: #a6a9ab; }
-          #div_clinicas #main .info .clinica .info_container .list .row {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: column;
-                flex-direction: column;
-            -ms-flex-pack: justify;
-                justify-content: space-between;
-            -ms-flex-align: start;
-                align-items: flex-start;
-            padding: 5px 0;
-            font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-            color: #6d6e71;
-            white-space: nowrap;
-            border-bottom: 1px solid #d1ecee; }
-            #div_clinicas #main .info .clinica .info_container .list .row a {
-              font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-              color: #2bb673;
-              text-decoration: none; }
-            #div_clinicas #main .info .clinica .info_container .list .row .price {
-              color: #2bb673; }
-            #div_clinicas #main .info .clinica .info_container .list .row label {
-              font: 300 10px "Korolev", Tahoma, Arial, sans-serif;
-              color: #6d6e71;
-              white-space: nowrap;
-              background: none;
-              cursor: pointer; }
-            #div_clinicas #main .info .clinica .info_container .list .row input[type="checkbox"]:checked ~ div.map {
-              display: block; }
-            #div_clinicas #main .info .clinica .info_container .list .row .map {
-              display: none; }
-            #div_clinicas #main .info .clinica .info_container .list .row:last-child {
-              border-bottom: none; }
-      #div_clinicas #main .info .completa {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: column;
-            flex-direction: column;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start; }
-        #div_clinicas #main .info .completa .buttons {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: row;
-              flex-direction: row;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          margin: 10px 0; }
-          #div_clinicas #main .info .completa .buttons a {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: center;
-                justify-content: center;
-            -ms-flex-align: center;
-                align-items: center;
-            width: 110px;
-            height: 29px;
-            font: 400 12px "Korolev", Tahoma, Arial, sans-serif;
-            color: white;
-            text-decoration: none; }
-            #div_clinicas #main .info .completa .buttons a.cyan {
-              color: #2bb673; }
-            #div_clinicas #main .info .completa .buttons a:nth-child(n+2) {
-              margin-left: -20px; }
-      #div_clinicas #main .info .persons .person {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: row;
-            flex-direction: row;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start;
-        margin: 10px 0;
-        border-bottom: 1px solid #d1ecee; }
-        #div_clinicas #main .info .persons .person .photo_container {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          -ms-flex-align: center;
-              align-items: center; }
-          #div_clinicas #main .info .persons .person .photo_container > div {
-            font: 600 10px "Korolev", Tahoma, Arial, sans-serif;
-            color: #006737; }
-        #div_clinicas #main .info .persons .person .info_container {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex: 1;
-              flex: 1;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          margin-left: 20px; }
-          #div_clinicas #main .info .persons .person .info_container > div {
-            margin-bottom: 10px; }
-          #div_clinicas #main .info .persons .person .info_container .ratings {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: justify;
-                justify-content: space-between; }
-            #div_clinicas #main .info .persons .person .info_container .ratings .name {
-              -ms-flex: 1;
-                  flex: 1; }
-              #div_clinicas #main .info .persons .person .info_container .ratings .name h1 {
-                font: 500 16px "Korolev", Tahoma, Arial, sans-serif;
-                color: #006737; }
-              #div_clinicas #main .info .persons .person .info_container .ratings .name h2 {
-                font: 300 10px "Korolev", Tahoma, Arial, sans-serif;
-                color: #2bb673; }
-            #div_clinicas #main .info .persons .person .info_container .ratings .rating {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              width: 100px; }
-              #div_clinicas #main .info .persons .person .info_container .ratings .rating .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_clinicas #main .info .persons .person .info_container .ratings .rating .value {
-                right: 100px;
-                margin-right: 2px;
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_clinicas #main .info .persons .person .info_container .ratings .rating .total {
-                margin-top: 3px;
-                font: 500 14px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-            #div_clinicas #main .info .persons .person .info_container .ratings .aval {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              margin-left: 10px; }
-              #div_clinicas #main .info .persons .person .info_container .ratings .aval .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_clinicas #main .info .persons .person .info_container .ratings .aval .value {
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-          #div_clinicas #main .info .persons .person .info_container .descr {
-            width: 480px;
-            font: 300 9px "Korolev", Tahoma, Arial, sans-serif;
-            text-align: justify;
-            color: #6d6e71; }
-          #div_clinicas #main .info .persons .person .info_container .buttons {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: start;
-                justify-content: flex-start;
-            -ms-flex-align: center;
-                align-items: center; }
-            #div_clinicas #main .info .persons .person .info_container .buttons .button {
-              display: inline-block;
-              width: 149px;
-              height: 30px;
-              margin: 10px 0;
-              font: 600 14px "Korolev", Tahoma, Arial, sans-serif;
-              line-height: 30px;
-              text-align: center;
-              color: white;
-              text-decoration: none; }
-            #div_clinicas #main .info .persons .person .info_container .buttons .price {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: start;
-                  justify-content: flex-start;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              margin-left: 30px; }
-              #div_clinicas #main .info .persons .person .info_container .buttons .price .title {
-                margin-top: 3px;
-                margin-right: 5px;
-                font: 300 9px "Korolev", Tahoma, Arial, sans-serif;
-                color: #a6a9ab; }
-              #div_clinicas #main .info .persons .person .info_container .buttons .price .value {
-                font: 400 14px "Korolev", Tahoma, Arial, sans-serif;
-                color: #a6a9ab; }
-      #div_clinicas #main .info .similars {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: row;
-            flex-direction: row;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: center;
-            align-items: center;
-        color: #006737; }
-        #div_clinicas #main .info .similars a {
-          font: 600 12px "Korolev", Tahoma, Arial, sans-serif;
-          color: #006737;
-          text-decoration: none; }
-        #div_clinicas #main .info .similars > div:first-child {
-          font: 600 16px "Korolev", Tahoma, Arial, sans-serif; }
-        #div_clinicas #main .info .similars > div {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: row;
-              flex-direction: row;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          -ms-flex-align: center;
-              align-items: center;
-          margin-left: 10px; }
-          #div_clinicas #main .info .similars > div > div {
-            margin-left: 10px;
-            font: 500 10px "Korolev", Tahoma, Arial, sans-serif; }
-      #div_clinicas #main .info .promo {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: column;
-            flex-direction: column;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        margin: 10px 0;
-        padding-bottom: 10px;
-        border-bottom: 1px solid #d1ecee; }
-        #div_clinicas #main .info .promo .title h1 {
-          font: 500 16px "Korolev", Tahoma, Arial, sans-serif;
-          color: #006737; }
-        #div_clinicas #main .info .promo .title h2 {
-          font: 300 10px "Korolev", Tahoma, Arial, sans-serif;
-          color: #2bb673; }
-        #div_clinicas #main .info .promo .info {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: row;
-              flex-direction: row;
-          -ms-flex-pack: justify;
-              justify-content: space-between;
-          -ms-flex-align: center;
-              align-items: center; }
-          #div_clinicas #main .info .promo .info .short {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: column;
-                flex-direction: column;
-            -ms-flex-pack: center;
-                justify-content: center;
-            -ms-flex-align: center;
-                align-items: center;
-            margin-right: 10px;
-            color: #006737; }
-            #div_clinicas #main .info .promo .info .short h1 {
-              font: 500 30px "Korolev", Tahoma, Arial, sans-serif; }
-            #div_clinicas #main .info .promo .info .short h2 {
-              margin: 0;
-              padding: 0;
-              font: 500 13px "Korolev", Tahoma, Arial, sans-serif;
-              color: #006737; }
-        #div_clinicas #main .info .promo .description {
-          width: 630px;
-          padding-top: 10px;
-          font: 400 9px "Korolev", Tahoma, Arial, sans-serif;
-          text-align: justify;
-          color: #6d6e71; }
-      #div_clinicas #main .info .main-footer {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex: 10;
-            flex: 10;
-        -ms-flex-direction: column;
-            flex-direction: column;
-        -ms-flex-pack: end;
-            justify-content: flex-end;
-        -ms-flex-align: center;
-            align-items: center; }
-        #div_clinicas #main .info .main-footer .pagination {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: row;
-              flex-direction: row;
-          -ms-flex-pack: center;
-              justify-content: center;
-          -ms-flex-align: center;
-              align-items: center;
-          font: 700 14px "Korolev", Tahoma, Arial, sans-serif;
-          color: #2bb673; }
-          #div_clinicas #main .info .main-footer .pagination .first,
-          #div_clinicas #main .info .main-footer .pagination .prev,
-          #div_clinicas #main .info .main-footer .pagination .next,
-          #div_clinicas #main .info .main-footer .pagination .last {
-            margin-right: 10px;
-            margin-left: 10px;
-            font: 500 9px "Korolev", Tahoma, Arial, sans-serif; }
-          #div_clinicas #main .info .main-footer .pagination .page {
-            display: block;
-            width: 20px;
-            height: 20px;
-            margin: 0 3px;
-            font: 700 14px "Korolev", Tahoma, Arial, sans-serif;
-            line-height: 20px;
-            text-align: center;
-            border: 2px solid #2bb673;
-            cursor: pointer; }
-          #div_clinicas #main .info .main-footer .pagination .current {
-            color: white;
-            background-color: #2bb673; }
-        #div_clinicas #main .info .main-footer .bottom-text {
-          margin-top: 20px;
-          font: 500 12px "Korolev", Tahoma, Arial, sans-serif;
-          text-align: center;
-          color: #2bb673; }
-    #div_clinicas #main .specs {
-      width: 185px;
-      margin: 10px 0;
-      padding-left: 15px;
-      border-left: 2px solid #2bb673; }
-      #div_clinicas #main .specs h1 {
-        margin-bottom: 5px;
-        font: normal 10px "Korolev", Tahoma, Arial, sans-serif;
-        color: #006737; }
-      #div_clinicas #main .specs a {
         display: block;
         font: normal 10px "Korolev", Tahoma, Arial, sans-serif;
         color: #2bb673;

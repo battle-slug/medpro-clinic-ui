@@ -3,18 +3,17 @@
 .show {
   &-label {
     display: block;
-    width: 0; //Hack
-    min-width: 20%;
+    // width: 0; //Hack
+    width: 20%;
     margin-bottom: 10px;
+    cursor: pointer;
 
     @include font-color($font-medium, $font-16, $dark-green);
-    // cursor: pointer;
-    &--vacation,
-    &--schedule {
-      &:after {
-        border-bottom: 1px dashed $dark-green;
-        cursor: pointer;
-      }
+    &:after {
+      border-bottom: 1px dashed $dark-green;
+    }
+    &:hover:after {
+      border-bottom: 1px dashed $green;
     }
     &--vacation {
       &:after {
@@ -26,6 +25,11 @@
         content: "Mostrar hórario";
       }
     }
+    &--map {
+      &:after {
+        content: "Show map";
+      }
+    }
     &:hover {
       color: $green;
     }
@@ -33,7 +37,8 @@
   &-input {
     display: none;
     &:not(checked) ~ .schedule,
-    &:not(checked) ~ .vacation {
+    &:not(checked) ~ .vacation,
+    &:not(checked) ~ .map {
       display: none;
     }
     &--vacation {
@@ -56,6 +61,18 @@
         & ~ .show-label--schedule {
           &:after {
             content: "Fechar hórario";
+          }
+        }
+      }
+    }
+    &--map {
+      &:checked {
+        & ~ .map {
+          display: block;
+        }
+        & ~ .show-label--map {
+          &:after {
+            content: "Hide map";
           }
         }
       }
