@@ -136,8 +136,8 @@
         cursor: pointer;
 
         @extend .brd;
-        @include font-color($font-light, $font-14, $dark-grey-text);
         @include smooth-hover(box-shadow);
+        @include font-color($font-light, $font-14, $dark-grey-text);
       }
       &:checked + label {
         color: $white;
@@ -331,6 +331,10 @@
           width: $schedule-block-item-width; //Experiment
           margin-left: 10px; //Experiment
         }
+      }
+      &__login-help-block {
+        justify-content: flex-end;
+        margin-bottom: 10px;
       }
     }
   }

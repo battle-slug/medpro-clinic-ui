@@ -9,8 +9,9 @@
   line-height: 1;
 
   background: $white; //Experiment
-
   border-top: 1px solid $green;
+
+  @include font-color($font-light, $font-14, $dark-grey-text);
   &:last-of-type {
     border-bottom: 1px solid $green;
   }
@@ -19,8 +20,8 @@
       max-width: 115px;
       margin-right: 20px;
 
-      border-radius: 50%;
       border: 1px solid $cyan;
+      border-radius: 50%;
     }
     &--clinic-image {
       img {
@@ -30,9 +31,9 @@
   }
   &__block {
     position: relative;
-    width: 100%; //For IE-11
 
     flex-grow: 1;
+    width: 100%; //For IE-11
     .edit {
       position: absolute;
       right: 0;
@@ -53,7 +54,15 @@
     // @include hover-active-text($green);
   }
   &__contacts {
-    @include font($font-medium, $font-14);
+    font-weight: $font-medium;
+    // @include font($font-medium, $font-14);
+    &-clinic {
+      margin-bottom: 10px;
+
+      font-size: $font-16;
+
+      @extend .doctor__name;
+    }
     &-item {
       display: flex;
       flex-wrap: wrap;
@@ -63,9 +72,10 @@
       .show-label {
         // For IE-11
         width: 15%; //Reset style
-        text-align: right;
         margin-left: auto;
-        font-size: $font-14;
+
+        text-align: right;
+        // font-size: $font-14;
       }
     }
     &-title {
@@ -76,12 +86,8 @@
     }
     &-data {
       max-width: 70%;
-      color: $dark-grey-text;
+      // color: $dark-grey-text;
     }
-  }
-  &__experience,
-  &__specs {
-    font-size: $font-12; //Not maket style, experiment
   }
   &__specs {
     width: 50%;
@@ -89,32 +95,27 @@
     line-height: 1.5; //Experiment
     color: $green;
   }
-  &__describe,
-  &__price {
-    @include font($font-light, $font-14); //Not maket style, experiment
-  }
   &__describe {
     margin: 10px 0;
 
+    font-weight: $font-light;
     line-height: 1.5;
-    color: $dark-grey-text;
+    // color: $dark-grey-text;
   }
-  &__experience,
-  &__price {
-    display: inline;
-  }
-  &__experience {
-    margin-right: 100px;
-
-    color: $dark-green;
-  }
-  &__price {
-    color: $light-grey;
-    span {
+  &__additional {
+    display: inline-block;
+    &-value {
       margin-left: 5px;
 
-      font-size: 14px;
+      font-weight: $font-bold;
+      color: $green;
     }
+    &--experience {
+      margin-right: 20%;
+    }
+  }
+  &__clinics-list {
+    margin-top: 10px;
   }
   .btn {
     & > * {
@@ -136,7 +137,7 @@
         justify-content: space-between;
       }
       &__data {
-        width: 25%; //Experiment
+        flex-basis: 25%; //Experiment
         margin-right: 10px;
       }
       &__name {
@@ -145,10 +146,11 @@
       &__specs {
         width: 100%; //Rewrite former style
 
-        font-size: $font-14;
+        // font-size: $font-14;
       }
       &__contacts {
         flex-grow: 1;
+        flex-basis: 70%;
         &-title {
           width: 20%;
 
@@ -160,6 +162,7 @@
 }
 // Doctor's rating
 .rating {
+  font-weight: $font-medium;
   color: $light-grey;
   font-style: italic;
 

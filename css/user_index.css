@@ -441,10 +441,10 @@ input[type="text"],
 textarea {
   background: #ffffff;
   border: 1px solid #2bb673;
-  transition: box-shadow 0.5s ease;
   font-weight: 300;
   font-size: 13px;
-  color: #6d6e71; }
+  color: #6d6e71;
+  transition: box-shadow 0.5s ease; }
   input[type="password"]:hover,
   input[type="text"]:hover,
   textarea:hover {
@@ -533,9 +533,11 @@ textarea {
       .container--user .main .select {
         margin-top: 30px;
         margin-bottom: 50px; }
-      .container--user .main .promotion__item, .container--user .main .doctor {
+      .container--user .main .promotion__item,
+      .container--user .main .doctor {
         border-top: 1px solid #99d5d9; }
-        .container--user .main .promotion__item:last-of-type, .container--user .main .doctor:last-of-type {
+        .container--user .main .promotion__item:last-of-type,
+        .container--user .main .doctor:last-of-type {
           border-bottom: 1px solid #99d5d9; }
 
 .main {
@@ -557,10 +559,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #ee1d24;
+  transition: background 0.5s ease;
   font-weight: 600;
   font-size: 20px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .promo-btn:hover {
     background: #2bb673; }
   .promo-btn:active {
@@ -579,7 +581,7 @@ textarea {
       font-size: 30px; }
 
 .text-darkgreen {
-  color: #006737; }
+  color: #38673d; }
 
 .text-green {
   color: #2bb673; }
@@ -595,12 +597,12 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #2bb673;
+  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 24px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .add-edit:hover {
-    background: #006737; }
+    background: #38673d; }
   .add-edit:active {
     background: #acdde0; }
   .add-edit i {
@@ -612,7 +614,7 @@ textarea {
   font-size: 14px;
   color: #2bb673; }
   .add-new-line:hover {
-    color: #006737; }
+    color: #38673d; }
   .add-new-line:active {
     color: #acdde0; }
   .add-new-line i:hover {
@@ -627,10 +629,10 @@ textarea {
   text-decoration: none;
   background: #ee1d24;
   border-radius: 3px;
+  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 16px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .cancel i {
     margin-right: 3px; }
   .cancel:hover, .cancel:active {
@@ -649,12 +651,12 @@ input[type="radio"] {
 
 .edit, .upload-image input[type="file"] + label {
   cursor: pointer;
+  transition: all 0.5s ease;
   font-weight: 300;
   font-size: 14px;
-  color: #2bb673;
-  transition: all 0.5s ease; }
+  color: #2bb673; }
   .edit:hover, .upload-image input[type="file"] + label:hover {
-    color: #006737; }
+    color: #38673d; }
   .edit:active, .upload-image input[type="file"] + label:active {
     color: #acdde0; }
   .edit i, .upload-image input[type="file"] + label i {
@@ -787,10 +789,10 @@ input[type="radio"] {
   bottom: 0;
   text-decoration: none;
   font-style: italic;
-  border-bottom: 1px dashed #006737;
+  border-bottom: 1px dashed #38673d;
   font-weight: 300;
   font-size: 12px;
-  color: #006737; }
+  color: #38673d; }
   .terms:hover {
     color: #2bb673; }
   .terms:active {
@@ -911,7 +913,7 @@ input[type="radio"] {
         margin: 0 20px;
         font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
         line-height: 30px;
-        color: #006737; }
+        color: #38673d; }
       #search #search-container .buttons img {
         width: 7px;
         height: 8px;
@@ -980,13 +982,13 @@ input[type="radio"] {
       left: 0;
       line-height: 1;
       color: #939598;
+      transition: all 0.5s ease;
+      font-weight: 300;
+      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome";
-      font-weight: 300;
-      font-size: 12px;
-      transition: all 0.5s ease; }
+      font-family: "FontAwesome"; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1046,10 +1048,10 @@ input[type="radio"] {
       .select-tabs__item:first-of-type .select-tabs__link {
         border-right: 2px solid #ffffff; }
       .select-tabs__item:first-of-type:hover {
-        background: #006737;
-        box-shadow: -1px 0 0 0 #006737; }
+        background: #38673d;
+        box-shadow: -1px 0 0 0 #38673d; }
         .select-tabs__item:first-of-type:hover .select-tabs__link {
-          background: #006737; }
+          background: #38673d; }
       .select-tabs__item:first-of-type:active {
         background: #d1ecee;
         box-shadow: -1px 0 0 0 #d1ecee; }
@@ -1057,8 +1059,8 @@ input[type="radio"] {
           color: #2bb673;
           background: #d1ecee; }
     .select-tabs__item--active .select-tabs__link {
-      background: #d1ecee;
-      color: #2bb673; }
+      color: #2bb673;
+      background: #d1ecee; }
       .select-tabs__item--active .select-tabs__link:hover, .select-tabs__item--active .select-tabs__link:active {
         color: #2bb673;
         background: #d1ecee;
@@ -1071,8 +1073,8 @@ input[type="radio"] {
         background: #d1ecee;
         box-shadow: -1px 0 0 0 #d1ecee; }
         .select-tabs__item--active:first-of-type:hover .select-tabs__link, .select-tabs__item--active:first-of-type:active .select-tabs__link {
-          background: #d1ecee;
-          color: #2bb673; }
+          color: #2bb673;
+          background: #d1ecee; }
     .select-tabs__link {
       display: block;
       width: 100%;
@@ -1081,15 +1083,15 @@ input[type="radio"] {
       text-decoration: none;
       background: #2bb673;
       transform: skewX(30deg);
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff;
-      transition: all 0.5s ease; }
+      color: #ffffff; }
       .select-tabs__link-text {
         display: block;
         transform: skewX(-30deg); }
       .select-tabs__link:hover {
-        background: #006737; }
+        background: #38673d; }
       .select-tabs__link:active {
         color: #2bb673;
         background: #d1ecee; }
@@ -1137,7 +1139,7 @@ input[type="radio"] {
       line-height: 33px;
       font-weight: 500;
       font-size: 16px;
-      color: #006737; }
+      color: #38673d; }
     .select-period .rdt input[type="text"] {
       width: 145px;
       margin-left: 15px; }

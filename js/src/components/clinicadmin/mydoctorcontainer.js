@@ -42,11 +42,14 @@ var MyDoctor = React.createClass({
                     </div>
                     <div className="doctor__specs">{this.props.data.specialitiesInString}</div>
                     <div className="doctor__describe"> {this.props.data.description}</div>
-                    <div className="doctor__experience">
-                        esperiência {new Date().getFullYear() - this.props.data.startedWorking} anos
-                    </div>
-                    <div className="doctor__price">
-                        Preço:<span>{this.props.data.price.toFixed(2)} &euro;</span></div>
+                    <div className="doctor__additional doctor__additional--experience">
+      								<span>Esperiência</span>
+      								<span className="doctor__additional-value">{new Date().getFullYear() - this.props.data.startedWorking} anos</span>
+    							  </div>
+      							<div className="doctor__additional">
+      								<span>Preço</span>
+      								<span className="doctor__additional-value">{this.props.data.price.toFixed(2)} &euro;</span>
+      							</div>
                     <a className="edit" onClick={this.props.handleEditClick}><i
                         className="fa fa-pencil"
                         aria-hidden="true"></i>Editar

@@ -4,11 +4,14 @@
   align-items: center;
   padding: 10px 0;
 
-  font-size: 14px;
   line-height: $common-form-input-height;
 
   border-top: 1px solid $dark-cyan;
+  // font-size: $font-13;
+
+  @include font($font-light, $font-13);
   &__found-items {
+    font-weight: $font-medium;
     & > * {
       display: inline-block;
     }
@@ -26,10 +29,11 @@
   &__value {
     color: $dark-green;
   }
-  &__sort, &__type {
+  &__sort,
+  &__type {
     font-style: italic;
     & > * {
-      margin-right: 10px;
+      margin-right: 5px;
       &:last-child {
         margin-right: 0;
       }
@@ -39,7 +43,6 @@
     }
   }
   &__sort {
-
     &-item {
       position: relative;
 
@@ -48,7 +51,8 @@
       &--active {
         color: $green;
       }
-      &--active:after, &:hover:after {
+      &--active:after,
+      &:hover:after {
         right: 0;
         bottom: -20px;
 
@@ -62,6 +66,7 @@
     }
   }
   &__label {
+    font-weight: $font-medium;
     color: $dark-grey-text;
   }
   &__search {
@@ -122,8 +127,8 @@
             width: $common-form-checkbox-width-height;
             height: $common-form-checkbox-width-height;
 
-            box-shadow: inset 0 0 0 1px $green;
             border-radius: 50%;
+            box-shadow: inset 0 0 0 1px $green;
 
             @extend .mixin-pseudo;
           }

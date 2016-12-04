@@ -41,10 +41,13 @@
       }
       &--active {
         .select-tabs__link {
-          background: $cyan;
           color: $green;
-          &:hover, &:active {
+
+          background: $cyan;
+          &:hover,
+          &:active {
             color: $green;
+
             background: $cyan;
             cursor: default;
           }
@@ -53,12 +56,14 @@
           background: $cyan;
           box-shadow: -1px 0 0 0 $cyan;
           cursor: default;
-          &:hover, &:active {
+          &:hover,
+          &:active {
             background: $cyan;
             box-shadow: -1px 0 0 0 $cyan;
             .select-tabs__link {
-              background: $cyan;
               color: $green;
+
+              background: $cyan;
             }
           }
         }
@@ -75,8 +80,8 @@
       background: $green;
       transform: skewX(30deg);
 
-      @include font-color($font-light, $font-16, $white);
       @include smooth-hover(all);
+      @include font-color($font-light, $font-16, $white);
       &-text {
         display: block;
 

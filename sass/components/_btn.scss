@@ -10,8 +10,8 @@
   border: 0;
   transform: skewX(30deg);
 
-  @include font($font-bold, $font-19);
   @include smooth-hover(background);
+  @include font($font-bold, $font-19);
   & > * {
     display: block;
     padding: 0 30px;
@@ -31,6 +31,7 @@
   }
   &--small {
     line-height: $common-form-input-height;
+
     @include font($font-light, $font-14);
   }
   &--right {
