@@ -47,7 +47,7 @@ var MyDoctorAddNew = React.createClass({
     onChangeNewDoctorId (value) {
         var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
         if (value == undefined || value === '') {
-            tempNewDoctor.doctor_id = -1
+            tempNewDoctor.doctor_id = -1;
             tempNewDoctor.name = "";
             tempNewDoctor.image = null;
         } else {
@@ -99,31 +99,19 @@ var MyDoctorAddNew = React.createClass({
             if (value == undefined || value.length === 0) {
                 console.log(fieldName, true);
                 tempFieldsState[fieldName + 'Wrong'] = true;
-                //this.setState({
-                //    [fieldName + 'Wrong']: true
-                //})
             }
             else {
                 console.log(fieldName, false);
                 tempFieldsState[fieldName + 'Wrong'] = false;
-                //this.setState({
-                //    [fieldName + 'Wrong']: false
-                //})
             }
         }
         else if (fieldName === 'price') {
             var pattern = /^\d+(.\d{1,2})?$/;
             if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
                 tempFieldsState[fieldName + 'Wrong'] = true;
-                //this.setState({
-                //    [fieldName + 'Wrong']: true
-                //})
             }
             else {
                 tempFieldsState[fieldName + 'Wrong'] = false;
-                //this.setState({
-                //    [fieldName + 'Wrong']: false
-                //})
             }
         }
         if (this.props.newDoctor.doctorprofile_id == undefined) {
@@ -203,11 +191,6 @@ var MyDoctorAddNew = React.createClass({
             color: 'red'
         };
 
-        var redBorder = {
-            color: 'red',
-            border: '1px solid red'
-
-        };
         var isEditModule = false;
         return (
             this.props.addDoctor ?
