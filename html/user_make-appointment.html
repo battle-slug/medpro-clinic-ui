@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Marcar consulta | MEDPRO</title>
+
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/user_make-appointment.min.css">
+
+</head>
+
+<body>
+	<div class="shadow-layer invisible" id="spinner">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+	<div class="container container--user">
+		<!-- Header -->
+		<header class="page-header">
+			<a href="/" class="logo"></a>
+		</header>
+		<!-- Main -->
+		<section class="main">
+			<!-- Form to adding new appointment -->
+			<form class="form form--make-appointment">
+				<h1 class="form__title">Marcar consulta</h1>
+				<!-- Cancel and close form -->
+				<a class="cancel">
+					<i class="fa fa-close" aria-hidden="true"></i>
+					<span>Fechar forma e acabar mudanças</span>
+				</a>
+				<fieldset>
+					<legend class="form__header">
+						<!-- &nbsp; is for making the space after the span -->
+						<span>Identificação&nbsp;<span class="form__header--lower">pessoal e contactos</span></span>
+					</legend>
+
+					<div class="form__item">
+						<label for="1">Nome completo<sup>*</sup></label>
+						<input type="text" id="1" placeholder="Write your name and surname">
+					</div>
+
+					<div class="form__item">
+						<label for="6">Email<sup>*</sup></label>
+						<input type="text" id="6" placeholder="name@example.com">
+					</div>
+
+					<div class="form__item">
+						<label for="5">Contacto telefónico<sup>*</sup></label>
+						<input type="text" id="5" placeholder="+351 0 000 0000">
+					</div>
+
+					<div class="form__item">
+						<label for="34">NIF<sup>*</sup></label>
+						<input type="text" id="34" placeholder="123456789">
+					</div>
+
+					<div class="form__item invalid-input">
+						<label for="8">Seguro / Subsistema</label>
+						<input type="text" id="8">
+					</div>
+
+					<div class="form__item">
+						<label for="9">Numero de cartão</label>
+						<input type="text" id="9" placeholder="Write your card number">
+					</div>
+
+					<div class="form__item">
+						<label for="3">Numero utente
+							<br>de saúde<sup>*</sup>
+						</label>
+						<input type="text" id="3" placeholder="Write your I don't know how to translate">
+					</div>
+				</fieldset>
+
+				<fieldset>
+					<legend class="form__header">
+						<!-- &nbsp; is for making the space after the span -->
+						<span>Pedido de marcação&nbsp;<span class="form__header--lower">(consulta, exame)</span></span>
+					</legend>
+					<!-- Radiobuttons in appointments -->
+					<div class="form__item">
+						<span class="form__label"></span>
+						<div class="form__options form__options--radio">
+							<div class="form__item">
+								<input type="radio" id="radio4" name="appointment-form-radio" checked>
+								<label for="radio4">1º consulta</label>
+							</div>
+							<div class="form__item">
+								<input type="radio" id="radio5" name="appointment-form-radio">
+								<label for="radio5">Subsequente</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="form__item">
+						<span class="form__label">Nome do médico</span>
+						<span class="form__value">Tiago Pereira</span>
+					</div>
+
+					<div class="form__item">
+						<span class="form__label">Especialidade</span>
+						<span class="form__value">Urologia</span>
+					</div>
+
+					<div class="form__item">
+						<label>Clinica</label>
+						<div class="Select Select--single is-searchable">
+							<div class="Select-control">
+								<div class="Select-placeholder">Select...</div>
+								<div class="Select-input" style="display: inline-block;">
+									<input style="width: 5px; box-sizing: content-box;">
+									<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+								</div>
+								<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+								</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="form__item">
+						<span class="form__label">Preço por consulta</span>
+						<span class="form__value">35€</span>
+					</div>
+
+					<div class="form__item">
+						<label for="7">Obcervações</label>
+						<textarea id="7" placeholder="Write your comment here"></textarea>
+					</div>
+					<!-- Calendar -->
+					<article class="calendar invalid-input">
+						<div class="calendar__title">
+							<span>o seu calendário terá este aspeto</span>
+							<a class="tip" tabindex="0">
+								<i class="fa fa-question-circle" aria-hidden="true"></i>
+								<span class="tip__text">Write your tip here</span>
+							</a>
+						</div>
+						<div class="calendar-month">
+							<span class="calendar-month__arrow-left"></span>
+							<span class="calendar-month__value">Outobro</span>
+							<span class="calendar-month__arrow-right"></span>
+						</div>
+
+						<div class="calendar-week">
+							<div class="calendar-week__day">Seg</div>
+							<div class="calendar-week__day">Ter</div>
+							<div class="calendar-week__day">Qua</div>
+							<div class="calendar-week__day">Qui</div>
+							<div class="calendar-week__day">Sex</div>
+							<div class="calendar-week__day">Sáb</div>
+							<div class="calendar-week__day">Dom</div>
+						</div>
+						<div class="calendar-week">
+							<div class="calendar-week__day today">1</div>
+							<div class="calendar-week__day">2</div>
+							<div class="calendar-week__day busy">3</div>
+							<div class="calendar-week__day busy">4</div>
+							<div class="calendar-week__day busy">5</div>
+							<div class="calendar-week__day busy">6</div>
+							<div class="calendar-week__day busy">7</div>
+						</div>
+						<div class="calendar-week">
+							<div class="calendar-week__day busy">8</div>
+							<div class="calendar-week__day busy">9</div>
+							<div class="calendar-week__day busy">10</div>
+							<div class="calendar-week__day busy">11</div>
+							<div class="calendar-week__day busy">12</div>
+							<div class="calendar-week__day chosen today">13</div>
+							<div class="calendar-week__day busy">14</div>
+						</div>
+						<div class="calendar-week">
+							<div class="calendar-week__day">15</div>
+							<div class="calendar-week__day busy">16</div>
+							<div class="calendar-week__day busy">17</div>
+							<div class="calendar-week__day busy">18</div>
+							<div class="calendar-week__day busy">19</div>
+							<div class="calendar-week__day busy">20</div>
+							<div class="calendar-week__day">21</div>
+						</div>
+						<div class="calendar-week">
+							<div class="calendar-week__day">22</div>
+							<div class="calendar-week__day">23</div>
+							<div class="calendar-week__day busy">24</div>
+							<div class="calendar-week__day busy">25</div>
+							<div class="calendar-week__day busy">26</div>
+							<div class="calendar-week__day busy">27</div>
+							<div class="calendar-week__day">28</div>
+						</div>
+						<div class="calendar-week">
+							<div class="calendar-week__day">29</div>
+							<div class="calendar-week__day busy today">30</div>
+							<div class="calendar-week__day busy">31</div>
+							<div class="calendar-week__day busy another-month">1</div>
+							<div class="calendar-week__day busy another-month">2</div>
+							<div class="calendar-week__day busy another-month">3</div>
+							<div class="calendar-week__day busy another-month">4</div>
+						</div>
+
+						<div class="calendar__caption">Horário</div>
+						<div class="calendar-times">
+							<div class="calendar-times__time">
+								<div class="status"></div>
+								<div class="period">8.00-9.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status chosen"></div>
+								<div class="period">9.00-10.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status busy"></div>
+								<div class="period">10.00-11.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status"></div>
+								<div class="period">11.00-12.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status"></div>
+								<div class="period">12.00-13.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status busy"></div>
+								<div class="period">14.00-15.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status"></div>
+								<div class="period">15.00-16.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status busy"></div>
+								<div class="period">16.00-17.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status"></div>
+								<div class="period">17.00-18.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status busy"></div>
+								<div class="period">18.00-19.00</div>
+							</div>
+							<div class="calendar-times__time">
+								<div class="status"></div>
+								<div class="period">19.00-20.00</div>
+							</div>
+						</div>
+
+						<div class="calendar-legend">
+							<span class="calendar-legend__chosen">A sua marcação</span>
+							<span class="calendar-legend__busy">Ocupado</span>
+							<span class="calendar-legend__empty">Vasio</span>
+						</div>
+					</article>
+					<div class="suggestion">
+						<div class="suggestion__title">MEDPro oferece consulta vasia em outras clínicas</div>
+						<ul class="suggestion__block">
+							<li class="suggestion__item">
+								<input id="radio11" type="radio" name="offer-clinics" checked>
+								<label for="radio11">
+									<a href="#" class="suggestion__clinic" target="_blank">Clínica 1 Clínica 1Clínica 1Clínica 1Clínica 1Clínica 1Clínica 1 Clínica 1</a>
+									<a href="#" class="suggestion__doctor" target="_blank">Médico Médico Médico Médico Médico Médico Médico Médico Médico</a>
+								</label>
+								<div class="suggestion__info">
+									<span class="suggestion__date">22/01/2017</span>
+									<span class="suggestion__time">12:10</span>
+								</div>
+							</li>
+							<li class="suggestion__item">
+								<input id="radio12" type="radio" name="offer-clinics" checked>
+								<label for="radio12">
+									<a href="#"class="suggestion__clinic" target="_blank">Clínica 1 Clínica 1Clínica 1Clínica</a>
+									<a href="#"class="suggestion__doctor" target="_blank">Médico Médico</a>
+								</label>
+								<div class="suggestion__info">
+									<span class="suggestion__date">22/01/2017</span>
+									<span href="#"class="suggestion__time">12:10</span>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</fieldset>
+
+				<fieldset>
+					<legend class="form__header">
+						<span>Confirmação</span>
+						<span class="form__header--lower">e outros informações</span>
+					</legend>
+					<section class="doctor doctor--user-rating">
+						<!-- Image -->
+						<div class="doctor__image">
+							<img src="../images/person/photo1.png" alt="Doctor's name" width="115" height="115">
+						</div>
+						<div class="doctor__block">
+							<!-- Title and additional info -->
+							<div class="doctor__data">
+								<h2 class="doctor__name">
+									<span>Tiago Pereira</span>
+								</h2>
+								<div class="doctor__specs">
+									<span>urologia</span>
+								</div>
+							</div>
+							<!-- Contacts -->
+							<div class="doctor__contacts">
+								<div class="doctor__contacts-item">
+									<span class="doctor__contacts-title">Clinica</span>
+									<span class="doctor__contacts-data">Central Clinica oftalmologica de Santa Braga</span>
+								</div>
+								<div class="doctor__contacts-item">
+									<span class="doctor__contacts-title">Data escolhida</span>
+									<span class="doctor__contacts-data">22/01/2017</span>
+								</div>
+								<div class="doctor__contacts-item">
+									<span class="doctor__contacts-title">Hora escolhida</span>
+									<span class="doctor__contacts-data">12:30</span>
+								</div>
+								<div class="doctor__contacts-item">
+									<span class="doctor__contacts-title">Preço por consulta</span>
+									<span class="doctor__contacts-data">35€</span>
+								</div>
+							</div>
+						</div>
+					</section>
+				</fieldset>
+
+				<button class="btn form__btn">
+					<span>Marcar</span>
+				</button>
+			</form>
+		</section>
+		<!-- Footer -->
+		<footer class="page-footer">
+			<a href="/" class="logo"></a>
+			<ul class="page-footer__block">
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="user_login.html">Login</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Sobre nos</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">FAQ</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Termos e condições</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Programma dos parceiros</a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__link" href="#">Contatos</a>
+				</li>
+			</ul>
+			<ul class="page-footer__block">
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--facebook" href="#"></a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--twitter" href="#"></a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--linkedin" href="#"></a>
+				</li>
+				<li class="page-footer__item">
+					<a class="page-footer__social page-footer__social--google" href="#"></a>
+				</li>
+			</ul>
+			<div class="page-footer__block">
+				<span class="page-footer__copyright">All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
+			</div>
+		</footer>
+	</div>
+
+</body>
+
+</html>

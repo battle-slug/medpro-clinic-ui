@@ -6,8 +6,6 @@
   padding: 10px 0;
 
   background: $cyan; //Just in case
-
-  @extend .brd-top;
   fieldset {
     margin-bottom: 10px;
   }
@@ -26,9 +24,9 @@
   &__title {
     display: flex;
     justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    // line-height: 2;
 
-    line-height: 2;
     text-transform: uppercase;
 
     @include font-color($font-medium, $font-20, $green);
@@ -136,8 +134,8 @@
         cursor: pointer;
 
         @extend .brd;
-        @include smooth-hover(box-shadow);
         @include font-color($font-light, $font-14, $dark-grey-text);
+        @include smooth-hover(box-shadow);
       }
       &:checked + label {
         color: $white;
@@ -278,7 +276,8 @@
     width: 50%; //Experiment
     margin: 0 auto;
 
-    box-shadow: none; //Reset style
+    border-top: 0; //Reset style
+
     .form {
       &__item {
         display: block;
@@ -287,6 +286,7 @@
   }
   // For the doctors-page
   &--doctors-page {
+    border-top: 1px solid $green;
     .form {
       &__item {
         label {
@@ -319,6 +319,8 @@
   }
   &--modal {
     position: relative;
+
+    border-top: 0;
     fieldset {
       &:not(:last-of-type) {
         @extend .brd-bottom;
@@ -355,61 +357,107 @@
 
           border-radius: 0;
         }
-        // img {
-        //   width: 100%; //Based on the maket
-        //   height: 150px; //Based on the maket
-        //   margin-right: 0; //Reset styles
-        //
-        //   border-radius: 0;
-        // }
         .upload-image {
           margin-left: 20%;
         }
       }
     }
   }
-  // For the user-rating page
-  &--user-rating {
-    box-shadow: none; //Reset styles
-  }
   // For the appointments-page
   &--appointments-page {
-    .form {
-      &__container {
-        display: flex;
-        justify-content: space-between;
+    border-top: 1px solid $green;
+    .calendar {
+      margin: 0 auto;
+      // Clickable time
+      &-times__time .status {
+        cursor: pointer;
       }
-      &__block {
-        &--left {
-          // flex-grow: 1;
-          // margin-right: 4%; //Experiment
-          width: 55%; //IE hack
-        }
-        &--right {
-          width: $calendar-width;
-          input[type="text"] {
-            max-width: 205px;
-          }
-        }
-        // Align the calendar on the right side
-        .calendar {
-          margin-left: auto;
-          // Clickable time
-          &-times__time .status {
-            cursor: pointer;
-          }
-        }
+    }
+  }
+  &--make-appointment {
+    .calendar {
+      margin: 0 auto;
+      margin-bottom: 10px;
+    }
+    .suggestion {
+      padding: 10px;
+
+      border: 1px dotted $green;
+
+      @include font($font-medium, $font-16);
+      &__title {
+        // @include font-color($font-medium, $font-16, $dark-green);
+        margin-bottom: 10px;
+
+        color: $dark-green;
       }
       &__item {
-        justify-content: space-between;
-        textarea {
-          max-width: $common-form-input-width;
-          min-height: 125px;
+        display: flex;
+        margin-bottom: 10px;
+
+        line-height: 1.5;
+        color: $dark-grey-text;
+        // line-height: $common-form-input-height;
+        // @include font-color($font-medium, $font-16, $dark-grey-text);
+        label {
+          max-width: 85%;
+          & > * {
+            display: inline-block;
+
+            color: $dark-grey-text;
+
+            @include hover-active-text($green);
+          }
+        }
+        input[type="radio"] {
+          & + label {
+            position: relative;
+
+            padding-left: 20px; //It gives margin 10px for label
+
+            cursor: pointer;
+
+            @extend .mixin-inline-block;
+            &:before {
+              top: ($font-16*1.5 - $common-form-checkbox-width-height)/2;
+              left: 0;
+
+              width: $common-form-checkbox-width-height;
+              height: $common-form-checkbox-width-height;
+
+              border-radius: 50%;
+              box-shadow: inset 0 0 0 1px $green;
+
+              @extend .mixin-pseudo;
+            }
+          }
+          &:checked + label:after {
+            top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
+            ($font-16*1.5 - $common-form-checkbox-width-height)/2;
+            left: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
+
+            width: $common-form-checkbox-pseudo-width-height;
+            height: $common-form-checkbox-pseudo-width-height;
+
+            background: $green;
+            border-radius: 50%;
+
+            @extend .mixin-pseudo;
+          }
         }
       }
-      &__options {
-        margin-bottom: 10px;
-        margin-left: auto;
+      &__clinic {
+        margin-right: 10px;
+      }
+      &__info {
+        display: flex;
+        flex-grow: 1;
+        justify-content: flex-end;
+
+        text-align: right;
+      }
+      &__time {
+        margin-left: 10px;
       }
     }
   }

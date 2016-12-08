@@ -380,12 +380,12 @@ td,
 th {
   padding: 0; }
 
-.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after {
+.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .form--make-appointment .suggestion__item input[type="radio"] + label:before, .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
   content: "";
   position: absolute;
   display: block; }
 
-.mixin-inline-block, .cancel, .form__item input[type="checkbox"] + label {
+.mixin-inline-block, .cancel, .form__item input[type="checkbox"] + label, .form--make-appointment .suggestion__item input[type="radio"] + label {
   display: inline-block;
   vertical-align: baseline; }
 
@@ -397,7 +397,7 @@ th {
 
 .brd, .tip__text, .no-image, .captcha, .map, .form__item input[type="radio"] + label {
   box-shadow: inset 0 0 0 1px #2bb673; }
-  .brd-top, .form {
+  .brd-top {
     box-shadow: inset 0 1px 0 0 #2bb673; }
   .brd-bottom, .form__list .form__item span, .form--info-page section:first-of-type, .form--modal fieldset:not(:last-of-type) {
     box-shadow: inset 0 -1px 0 0 #2bb673; }
@@ -430,6 +430,10 @@ body {
 * {
   font-family: "Korolev", Tahoma, Arial, sans-serif; }
 
+.invisible, input[type="checkbox"],
+input[type="radio"], .shadow-layer.invisible, .alert.invisible {
+  display: none; }
+
 button {
   cursor: pointer; }
 
@@ -442,10 +446,10 @@ input[type="text"],
 textarea {
   background: #ffffff;
   border: 1px solid #2bb673;
+  transition: box-shadow 0.5s ease;
   font-weight: 300;
-  font-size: 13px;
-  color: #6d6e71;
-  transition: box-shadow 0.5s ease; }
+  font-size: 14px;
+  color: #6d6e71; }
   input[type="password"]:hover,
   input[type="text"]:hover,
   textarea:hover {
@@ -560,10 +564,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #ee1d24;
-  transition: background 0.5s ease;
   font-weight: 600;
   font-size: 20px;
-  color: #ffffff; }
+  color: #ffffff;
+  transition: background 0.5s ease; }
   .promo-btn:hover {
     background: #2bb673; }
   .promo-btn:active {
@@ -598,10 +602,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #2bb673;
-  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 24px;
-  color: #ffffff; }
+  color: #ffffff;
+  transition: background 0.5s ease; }
   .add-edit:hover {
     background: #38673d; }
   .add-edit:active {
@@ -630,18 +634,14 @@ textarea {
   text-decoration: none;
   background: #ee1d24;
   border-radius: 3px;
-  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 16px;
-  color: #ffffff; }
+  color: #ffffff;
+  transition: background 0.5s ease; }
   .cancel i {
     margin-right: 3px; }
   .cancel:hover, .cancel:active {
     background: #c90f15; }
-
-.invisible, input[type="checkbox"],
-input[type="radio"], .shadow-layer.invisible, .alert.invisible {
-  display: none; }
 
 .disabled {
   opacity: 0.5; }
@@ -652,10 +652,10 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
 
 .edit, .upload-image input[type="file"] + label {
   cursor: pointer;
-  transition: all 0.5s ease;
   font-weight: 300;
   font-size: 14px;
-  color: #2bb673; }
+  color: #2bb673;
+  transition: all 0.5s ease; }
   .edit:hover, .upload-image input[type="file"] + label:hover {
     color: #38673d; }
   .edit:active, .upload-image input[type="file"] + label:active {
@@ -775,6 +775,7 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   display: flex;
   -ms-flex-align: baseline;
       align-items: baseline;
+  margin-bottom: 10px;
   padding: 10px;
   line-height: 1.5;
   border: 1px solid #ee1d24;
@@ -850,99 +851,6 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   background: url("../images/icon-status-registered.svg"); }
 .status-clinic--visited > * {
   background: url("../images/icon-status-visited.svg"); }
-
-#search {
-  width: 100%;
-  height: 230px;
-  background-image: url("../images/main_bg.png"); }
-  #search #search-container {
-    position: relative;
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: column;
-        flex-direction: column;
-    -ms-flex-pack: center;
-        justify-content: center;
-    width: 850px;
-    height: 100%;
-    margin-right: auto;
-    margin-left: auto;
-    padding-top: 1px; }
-    #search #search-container .promocoes {
-      position: absolute;
-      top: 0;
-      right: 0;
-      display: block;
-      width: 120px;
-      height: 25px;
-      font: 700 20px "Korolev", Tahoma, Arial, sans-serif;
-      line-height: 25px;
-      text-align: center;
-      color: white;
-      text-transform: uppercase;
-      text-decoration: none;
-      background-color: #ee1d24; }
-    #search #search-container .buttons {
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex-direction: row;
-          flex-direction: row;
-      -ms-flex-pack: start;
-          justify-content: flex-start; }
-      #search #search-container .buttons a {
-        display: block;
-        height: 30px;
-        font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-        line-height: 30px;
-        text-align: center;
-        text-decoration: none;
-        cursor: default; }
-      #search #search-container .buttons a.first {
-        width: 94px;
-        color: #2bb673; }
-        #search #search-container .buttons a.first.current {
-          color: white;
-          cursor: pointer; }
-      #search #search-container .buttons a.other {
-        width: 111px;
-        margin-left: -21px;
-        color: #2bb673; }
-        #search #search-container .buttons a.other.current {
-          color: white;
-          cursor: pointer; }
-      #search #search-container .buttons span {
-        margin: 0 20px;
-        font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
-        line-height: 30px;
-        color: #38673d; }
-      #search #search-container .buttons img {
-        width: 7px;
-        height: 8px;
-        margin-top: 12px;
-        margin-right: 3px; }
-    #search #search-container #search-bar {
-      height: 50px;
-      background-color: white;
-      border: 1px solid #2bb673; }
-      #search #search-container #search-bar .specs {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px; }
-      #search #search-container #search-bar .location {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px; }
-      #search #search-container #search-bar .pesquisar {
-        height: 28px;
-        margin-top: 11px;
-        padding-right: 35px;
-        line-height: 28px;
-        text-transform: uppercase;
-        /*background: none;*/
-        border: 0;
-        font-weight: 500;
-        font-size: 14px;
-        color: #2bb673; }
 
 .shadow-layer {
   position: fixed;
@@ -1099,8 +1007,7 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
     display: flex;
     -ms-flex-pack: center;
         justify-content: center;
-    margin-bottom: 20px;
-    line-height: 2;
+    margin-bottom: 10px;
     text-transform: uppercase;
     font-weight: 500;
     font-size: 20px;
@@ -1165,10 +1072,10 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
       text-align: center;
       background: #ffffff;
       cursor: pointer;
-      transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #6d6e71; }
+      color: #6d6e71;
+      transition: box-shadow 0.5s ease; }
     .form__item input[type="radio"]:checked + label {
       color: #ffffff;
       background: #2bb673; }
@@ -1260,24 +1167,27 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   .form--user-login {
     width: 50%;
     margin: 0 auto;
-    box-shadow: none; }
+    border-top: 0; }
     .form--user-login .form__item {
       display: block; }
-  .form--doctors-page .form__item label.or {
-    color: #2bb673;
-    text-transform: uppercase; }
-  .form--doctors-page .form__item--name .rating {
-    margin-left: auto; }
-  .form--doctors-page .form__options {
-    -ms-flex-pack: justify;
-        justify-content: space-between; }
-  .form--doctors-page .calendar {
-    margin: 50px auto 15px; }
+  .form--doctors-page {
+    border-top: 1px solid #2bb673; }
+    .form--doctors-page .form__item label.or {
+      color: #2bb673;
+      text-transform: uppercase; }
+    .form--doctors-page .form__item--name .rating {
+      margin-left: auto; }
+    .form--doctors-page .form__options {
+      -ms-flex-pack: justify;
+          justify-content: space-between; }
+    .form--doctors-page .calendar {
+      margin: 50px auto 15px; }
   .form--info-page section:first-of-type {
     margin-bottom: 10px;
     padding-bottom: 10px; }
   .form--modal {
-    position: relative; }
+    position: relative;
+    border-top: 0; }
     .form--modal .form__item .add-new-line {
       width: 60px;
       margin-left: 10px; }
@@ -1295,32 +1205,68 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
     border-radius: 0; }
   .form--promo-page .form__item--image .upload-image {
     margin-left: 20%; }
-  .form--user-rating {
-    box-shadow: none; }
-  .form--appointments-page .form__container {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-pack: justify;
-        justify-content: space-between; }
-  .form--appointments-page .form__block--left {
-    width: 55%; }
-  .form--appointments-page .form__block--right {
-    width: 360px; }
-    .form--appointments-page .form__block--right input[type="text"] {
-      max-width: 205px; }
-  .form--appointments-page .form__block .calendar {
-    margin-left: auto; }
-    .form--appointments-page .form__block .calendar-times__time .status {
-      cursor: pointer; }
-  .form--appointments-page .form__item {
-    -ms-flex-pack: justify;
-        justify-content: space-between; }
-    .form--appointments-page .form__item textarea {
-      max-width: 315px;
-      min-height: 125px; }
-  .form--appointments-page .form__options {
-    margin-bottom: 10px;
-    margin-left: auto; }
+  .form--appointments-page {
+    border-top: 1px solid #2bb673; }
+    .form--appointments-page .calendar {
+      margin: 0 auto; }
+      .form--appointments-page .calendar-times__time .status {
+        cursor: pointer; }
+  .form--make-appointment .calendar {
+    margin: 0 auto;
+    margin-bottom: 10px; }
+  .form--make-appointment .suggestion {
+    padding: 10px;
+    border: 1px dotted #2bb673;
+    font-weight: 500;
+    font-size: 16px; }
+    .form--make-appointment .suggestion__title {
+      margin-bottom: 10px;
+      color: #38673d; }
+    .form--make-appointment .suggestion__item {
+      display: -ms-flexbox;
+      display: flex;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      color: #6d6e71; }
+      .form--make-appointment .suggestion__item label {
+        max-width: 85%; }
+        .form--make-appointment .suggestion__item label > * {
+          display: inline-block;
+          color: #6d6e71; }
+          .form--make-appointment .suggestion__item label > *:hover {
+            color: #2bb673; }
+          .form--make-appointment .suggestion__item label > *:active {
+            color: #acdde0; }
+      .form--make-appointment .suggestion__item input[type="radio"] + label {
+        position: relative;
+        padding-left: 20px;
+        cursor: pointer; }
+        .form--make-appointment .suggestion__item input[type="radio"] + label:before {
+          top: 4.5px;
+          left: 0;
+          width: 15px;
+          height: 15px;
+          border-radius: 50%;
+          box-shadow: inset 0 0 0 1px #2bb673; }
+      .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
+        top: 8.5px;
+        left: 4px;
+        width: 7px;
+        height: 7px;
+        background: #2bb673;
+        border-radius: 50%; }
+    .form--make-appointment .suggestion__clinic {
+      margin-right: 10px; }
+    .form--make-appointment .suggestion__info {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+      text-align: right; }
+    .form--make-appointment .suggestion__time {
+      margin-left: 10px; }
 
 .score-points {
   display: -ms-flexbox;
@@ -1351,9 +1297,9 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
-  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px; }
+  font-size: 19px;
+  transition: background 0.5s ease; }
   .btn > * {
     display: block;
     padding: 0 30px;
@@ -1495,7 +1441,7 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
       -ms-flex-preferred-size: 70%;
           flex-basis: 70%; }
       .doctor--user-rating .doctor__contacts-title {
-        width: 20%;
+        width: 25%;
         text-align: right; }
 
 .rating {

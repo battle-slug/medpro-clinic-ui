@@ -10,8 +10,8 @@
   border: 0;
   transform: skewX(30deg);
 
-  @include smooth-hover(background);
   @include font($font-bold, $font-19);
+  @include smooth-hover(background);
   & > * {
     display: block;
     padding: 0 30px;

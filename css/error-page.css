@@ -429,6 +429,10 @@ body {
 * {
   font-family: "Korolev", Tahoma, Arial, sans-serif; }
 
+.invisible, input[type="checkbox"],
+input[type="radio"] {
+  display: none; }
+
 button {
   cursor: pointer; }
 
@@ -441,10 +445,10 @@ input[type="text"],
 textarea {
   background: #ffffff;
   border: 1px solid #2bb673;
+  transition: box-shadow 0.5s ease;
   font-weight: 300;
-  font-size: 13px;
-  color: #6d6e71;
-  transition: box-shadow 0.5s ease; }
+  font-size: 14px;
+  color: #6d6e71; }
   input[type="password"]:hover,
   input[type="text"]:hover,
   textarea:hover {
@@ -559,10 +563,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #ee1d24;
-  transition: background 0.5s ease;
   font-weight: 600;
   font-size: 20px;
-  color: #ffffff; }
+  color: #ffffff;
+  transition: background 0.5s ease; }
   .promo-btn:hover {
     background: #2bb673; }
   .promo-btn:active {
@@ -597,10 +601,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #2bb673;
-  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 24px;
-  color: #ffffff; }
+  color: #ffffff;
+  transition: background 0.5s ease; }
   .add-edit:hover {
     background: #38673d; }
   .add-edit:active {
@@ -629,18 +633,14 @@ textarea {
   text-decoration: none;
   background: #ee1d24;
   border-radius: 3px;
-  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 16px;
-  color: #ffffff; }
+  color: #ffffff;
+  transition: background 0.5s ease; }
   .cancel i {
     margin-right: 3px; }
   .cancel:hover, .cancel:active {
     background: #c90f15; }
-
-.invisible, input[type="checkbox"],
-input[type="radio"] {
-  display: none; }
 
 .disabled {
   opacity: 0.5; }
@@ -651,10 +651,10 @@ input[type="radio"] {
 
 .edit, .upload-image input[type="file"] + label {
   cursor: pointer;
-  transition: all 0.5s ease;
   font-weight: 300;
   font-size: 14px;
-  color: #2bb673; }
+  color: #2bb673;
+  transition: all 0.5s ease; }
   .edit:hover, .upload-image input[type="file"] + label:hover {
     color: #38673d; }
   .edit:active, .upload-image input[type="file"] + label:active {
@@ -774,6 +774,7 @@ input[type="radio"] {
   display: flex;
   -ms-flex-align: baseline;
       align-items: baseline;
+  margin-bottom: 10px;
   padding: 10px;
   line-height: 1.5;
   border: 1px solid #ee1d24;
@@ -849,99 +850,6 @@ input[type="radio"] {
   background: url("../images/icon-status-registered.svg"); }
 .status-clinic--visited > * {
   background: url("../images/icon-status-visited.svg"); }
-
-#search {
-  width: 100%;
-  height: 230px;
-  background-image: url("../images/main_bg.png"); }
-  #search #search-container {
-    position: relative;
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: column;
-        flex-direction: column;
-    -ms-flex-pack: center;
-        justify-content: center;
-    width: 850px;
-    height: 100%;
-    margin-right: auto;
-    margin-left: auto;
-    padding-top: 1px; }
-    #search #search-container .promocoes {
-      position: absolute;
-      top: 0;
-      right: 0;
-      display: block;
-      width: 120px;
-      height: 25px;
-      font: 700 20px "Korolev", Tahoma, Arial, sans-serif;
-      line-height: 25px;
-      text-align: center;
-      color: white;
-      text-transform: uppercase;
-      text-decoration: none;
-      background-color: #ee1d24; }
-    #search #search-container .buttons {
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex-direction: row;
-          flex-direction: row;
-      -ms-flex-pack: start;
-          justify-content: flex-start; }
-      #search #search-container .buttons a {
-        display: block;
-        height: 30px;
-        font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-        line-height: 30px;
-        text-align: center;
-        text-decoration: none;
-        cursor: default; }
-      #search #search-container .buttons a.first {
-        width: 94px;
-        color: #2bb673; }
-        #search #search-container .buttons a.first.current {
-          color: white;
-          cursor: pointer; }
-      #search #search-container .buttons a.other {
-        width: 111px;
-        margin-left: -21px;
-        color: #2bb673; }
-        #search #search-container .buttons a.other.current {
-          color: white;
-          cursor: pointer; }
-      #search #search-container .buttons span {
-        margin: 0 20px;
-        font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
-        line-height: 30px;
-        color: #38673d; }
-      #search #search-container .buttons img {
-        width: 7px;
-        height: 8px;
-        margin-top: 12px;
-        margin-right: 3px; }
-    #search #search-container #search-bar {
-      height: 50px;
-      background-color: white;
-      border: 1px solid #2bb673; }
-      #search #search-container #search-bar .specs {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px; }
-      #search #search-container #search-bar .location {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px; }
-      #search #search-container #search-bar .pesquisar {
-        height: 28px;
-        margin-top: 11px;
-        padding-right: 35px;
-        line-height: 28px;
-        text-transform: uppercase;
-        /*background: none;*/
-        border: 0;
-        font-weight: 500;
-        font-size: 14px;
-        color: #2bb673; }
 
 .page-footer {
   font-size: 0; }

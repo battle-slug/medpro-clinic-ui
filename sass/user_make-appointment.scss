@@ -1,0 +1,34 @@
+@charset "UTF-8";
+// Utilites
+// Reset browsers settings
+@import "utils/reset";
+// Variables
+@import "utils/variables";
+// Mixins and often used formulas
+@import "utils/mixins";
+// Common styles
+@import "utils/common";
+// Forms
+@import "components/form";
+// Selectboxes
+@import "components/selectboxes";
+// Selectboxes in forms
+@import "components/selectboxes-forms";
+// Downloading screen
+@import "components/shadow-layer";
+// Success or failure alert
+@import "components/alert";
+// Common big green button
+@import "components/btn";
+// // Schedule in the form
+// @import "components/schedule";
+// Calendar
+@import "components/calendar";
+// Chosen specialities
+@import "components/chosen-specs";
+// //Datepicker
+// @import "components/react-datetime";
+//Doctor block
+@import "components/doctor-block";
+// Footer on the user pages
+@import "components/footer";

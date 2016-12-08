@@ -16,12 +16,15 @@ body {
 * {
   font-family: $font-norm;
 }
+// Hiding elements
+.invisible {
+  display: none;
+}
 // Hiding default inputs
 input[type="checkbox"],
 input[type="radio"] {
   @extend .invisible;
 }
-
 button {
   cursor: pointer;
 }
@@ -36,10 +39,10 @@ input[type="text"],
 textarea {
   background: $white;
   border: 1px solid $green;
-
-  @include font-color($font-light, $font-13, $dark-grey-text);
   // @extend .brd;
+
   @include smooth-hover(box-shadow);
+  @include font-color($font-light, $font-14, $dark-grey-text);
   &:hover {
     box-shadow: inset 0 0 0 1px $green;
   }
@@ -183,8 +186,8 @@ textarea {
 
   background: $red;
 
-  @include smooth-hover(background);
   @include font-color($font-bold, $font-20, $white);
+  @include smooth-hover(background);
   &:hover {
     background: $green;
   }
@@ -228,8 +231,8 @@ textarea {
 
   background: $green;
 
-  @include smooth-hover(background);
   @include font-color($font-medium, $font-24, $white);
+  @include smooth-hover(background);
   &:hover {
     background: $dark-green;
   }
@@ -244,8 +247,8 @@ textarea {
 .add-new-line {
   text-align: center;
 
-  @include hover-active-text($dark-green);
   @include font-color($font-light, $font-14, $green);
+  @include hover-active-text($dark-green);
   i {
     @include hover-active-text($red);
   }
@@ -262,8 +265,8 @@ textarea {
   border-radius: 3px; //Experiment
 
   @extend .mixin-inline-block;
-  @include smooth-hover(background);
   @include font-color($font-medium, $font-16, $white);
+  @include smooth-hover(background);
   i {
     margin-right: 3px;
   }
@@ -272,10 +275,7 @@ textarea {
     background: $dark-red;
   }
 }
-// Hiding elements
-.invisible {
-  display: none;
-}
+
 // For styling disabled elements
 .disabled {
   opacity: 0.5;
@@ -291,9 +291,9 @@ textarea {
 .edit {
   cursor: pointer;
 
-  @include smooth-hover(all);
-  @include hover-active-text($dark-green);
   @include font-color($font-light, $font-14, $green); //Not maket style, experiment
+  @include hover-active-text($dark-green);
+  @include smooth-hover(all);
   i {
     margin-right: 2px; //На глаз
   }
@@ -426,8 +426,8 @@ textarea {
   justify-content: center;
   align-items: center;
 
-  @extend .brd;
   @extend .mixin-image-forms;
+  @extend .brd;
 
   & > * {
     @include font-color($font-medium, $font-30, $green);
@@ -449,6 +449,7 @@ textarea {
 .warning-text {
   display: flex;
   align-items: baseline;
+  margin-bottom: 10px;
   padding: 10px;
 
   line-height: 1.5; //Experiment
@@ -472,8 +473,8 @@ textarea {
 
   border-bottom: 1px dashed $dark-green;
 
-  @include hover-active-text($green);
   @include font-color($font-light, $font-12, $dark-green);
+  @include hover-active-text($green);
   &:hover {
     border-color: $green;
   }
@@ -559,130 +560,6 @@ textarea {
     &--visited {
       & > * {
         background: url("../images/icon-status-visited.svg");
-      }
-    }
-  }
-}
-
-//Not mine!
-#search {
-  width: 100%;
-  height: 230px;
-
-  background-image: url("../images/main_bg.png");
-  #search-container {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 850px;
-    height: 100%;
-    margin-right: auto;
-    margin-left: auto;
-    padding-top: 1px;
-    .promocoes {
-      position: absolute;
-      top: 0;
-      right: 0;
-
-      display: block;
-      width: 120px;
-      height: 25px;
-
-      font: 700 20px $font-norm;
-      line-height: 25px;
-      text-align: center;
-      color: white;
-      text-transform: uppercase;
-      text-decoration: none;
-
-      background-color: $red;
-    }
-    .buttons {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start;
-      a {
-        display: block;
-        height: 30px;
-
-        font: 300 12px $font-norm;
-        line-height: 30px;
-        text-align: center;
-        text-decoration: none;
-
-        cursor: default;
-      }
-      a.first {
-        width: 94px;
-
-        color: $green;
-
-        // background: url("../images/search-button-first.svg");
-        &.current {
-          color: white;
-          // background: url("../images/search-button-first-current.svg");
-
-          cursor: pointer;
-        }
-      }
-      a.other {
-        width: 111px;
-        margin-left: -21px;
-
-        color: $green;
-
-        // background: url("../images/search-button-other.svg");
-        &.current {
-          color: white;
-          // background: url("../images/search-button-other-current.svg");
-
-          cursor: pointer;
-        }
-      }
-      span {
-        margin: 0 20px;
-
-        font: 700 17px $font-norm;
-        line-height: 30px;
-        color: $dark-green;
-      }
-      img {
-        width: 7px;
-        height: 8px;
-        margin-top: 12px;
-        margin-right: 3px;
-      }
-    }
-    #search-bar {
-      height: 50px;
-
-      background-color: white;
-      border: 1px solid $green;
-      .specs {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px;
-      }
-      .location {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px;
-      }
-      .pesquisar {
-        height: 28px;
-        margin-top: 11px;
-        padding-right: 35px;
-
-        line-height: 28px;
-        text-transform: uppercase;
-        /*background: none;*/
-        // background: url("../images/pesquisar-icon.svg") no-repeat right center;
-
-        border: 0;
-
-        @include font-color($font-medium, $font-14, $green);
       }
     }
   }

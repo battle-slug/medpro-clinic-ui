@@ -620,63 +620,90 @@ console.log("markAppointmentOccured");
                     <fieldset>
                         <legend className="form__header">
                             <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
+                            <a className="edit edit--cancel"
+                               onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
+                                className="fa fa-trash"
+                                aria-hidden="true"></i>De-marcar
+                                consulta
+                            </a>
                         </legend>
-                        <div className="form__container">
-                            <div className="form__block form__block--left">
 
-                                <div
-                                    className={this.state.wrongFields['patient.name']?'form__item invalid-input':'form__item'}>
-                                    <label htmlFor="1">Nome completo<sup>*</sup></label>
-                                    <input type="text" id="1" value={this.props.data.patient.name}
-                                           onChange={this.addFieldToComponentState.bind(null, 'patient.name', 'notNull')}/>
-                                </div>
+                        <div
+                            className={this.state.wrongFields['patient.name']?'form__item invalid-input':'form__item'}>
+                            <label htmlFor="1">Nome completo<sup>*</sup></label>
+                            <input type="text" id="1" value={this.props.data.patient.name}
+                                   onChange={this.addFieldToComponentState.bind(null, 'patient.name', 'notNull')}
+                                   placeholder="Write your name and surname"/>
+                        </div>
 
-                                <div
-                                    className={this.state.wrongFields['patient.address']?'form__item invalid-input':'form__item'}>
-                                    <label htmlFor="2">Morada<sup>*</sup></label>
-                                    <input type="text" id="2"
-                                           value={this.props.data.patient.address}
-                                           onChange={this.addFieldToComponentState.bind(null, 'patient.address', 'notNull')}/>
-                                </div>
-                                <div
-                                    className={this.state.wrongFields['patient.nif']?'form__item invalid-input':'form__item'}>
-                                    <label htmlFor="31">NIF<sup>*</sup></label>
-                                    <input type="text" id="31" value={this.props.data.patient.nif}
-                                           onChange={this.addFieldToComponentState.bind(null, 'patient.nif', 'nif')}/>
-                                </div>
-                                <div
-                                    className={this.state.wrongFields['patient.insuranceNumber']?'form__item invalid-input':'form__item'}>
-                                    <label htmlFor="3">Numero utente
-                                        <br/>de saúde<sup>*</sup></label>
-                                    <input type="text" id="3"
-                                           value={this.props.data.patient.insuranceNumber}
-                                           onChange={this.addFieldToComponentState.bind(null, 'patient.insuranceNumber', 'insuranceNumber')}/>
-                                </div>
-                            </div>
+                        <div
+                            className={this.state.wrongFields['patient.address']?'form__item invalid-input':'form__item'}>
+                            <label htmlFor="2">Morada<sup>*</sup></label>
+                            <input type="text" id="2"
+                                   value={this.props.data.patient.address}
+                                   onChange={this.addFieldToComponentState.bind(null, 'patient.address', 'notNull')}
+                                   placeholder="Write your address"/>
+                        </div>
+                        <div
+                            className={this.state.wrongFields['patient.nif']?'form__item invalid-input':'form__item'}>
+                            <label htmlFor="31">NIF<sup>*</sup></label>
+                            <input type="text" id="31" value={this.props.data.patient.nif}
+                                   onChange={this.addFieldToComponentState.bind(null, 'patient.nif', 'nif')}
+                                   placeholder="123456789"/>
+                        </div>
 
-                            <div className="form__block form__block--right">
-                                <div
-                                    className={this.state.wrongFields['patient.birthDate']?'form__item invalid-input':'form__item'}>
-                                    <label htmlFor="4">Data nascimento<sup>*</sup></label>
 
-                                    <input type="text" id="4"
-                                           value={this.props.data.patient.birthDate}
-                                           onChange={this.addFieldToComponentState.bind(null, 'patient.birthDate', 'dateBefore')}/>
-                                </div>
+                        <div className="form__item">
+                            <label>Seguro subsistema<sup>*</sup></label>
 
-                                <div
-                                    className={this.state.wrongFields['patient.phone']?'form__item invalid-input':'form__item'}>
-                                    <label htmlFor="5">Contacto telefónico<sup>*</sup></label>
-                                    <input type="text" id="5" value={this.props.data.patient.phone}
-                                           onChange={this.addFieldToComponentState.bind(null, 'patient.phone', 'phone')}/>
-                                </div>
-                                <div
-                                    className={this.state.wrongFields['patient.email']?'form__item invalid-input':'form__item'}>
-                                    <label htmlFor="6">Email<sup>*</sup></label>
-                                    <input type="text" id="6" value={this.props.data.patient.email}
-                                           onChange={this.addFieldToComponentState.bind(null, 'patient.email', 'email')}/>
-                                </div>
-                            </div>
+                            <Select ref="stateSelect"
+                                    options={this.props.optionsIns}
+                                    optionRenderer={renderOption.bind(this)}
+                                    value={this.props.data.insuranceCompanyId}
+                                    onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
+                                    valueRenderer={renderValue.bind(this)}
+                                    searchable={this.state.searchable}
+                                    placeholder="Seguro subsistema"/>
+                        </div>
+
+                        <div className="form__item">
+                            <label htmlFor="9">Numero de cartão<sup>*</sup></label>
+                            <input type="text" id="9" placeholder="Write your card number"/>
+                        </div>
+
+                        <div
+                            className={this.state.wrongFields['patient.birthDate']?'form__item invalid-input':'form__item'}>
+                            <label htmlFor="4">Data nascimento<sup>*</sup></label>
+
+                            <input type="text" id="4"
+                                   value={this.props.data.patient.birthDate}
+                                   onChange={this.addFieldToComponentState.bind(null, 'patient.birthDate', 'dateBefore')}
+                                   placeholder="DD/MM/YY"/>
+                        </div>
+
+                        <div
+                            className={this.state.wrongFields['patient.phone']?'form__item invalid-input':'form__item'}>
+                            <label htmlFor="5">Contacto telefónico<sup>*</sup></label>
+                            <input type="text" id="5" value={this.props.data.patient.phone}
+                                   onChange={this.addFieldToComponentState.bind(null, 'patient.phone', 'phone')}
+                                   placeholder="+351 0 000 0000"/>
+                        </div>
+                        <div
+                            className={this.state.wrongFields['patient.email']?'form__item invalid-input':'form__item'}>
+                            <label htmlFor="6">Email<sup>*</sup></label>
+                            <input type="text" id="6" value={this.props.data.patient.email}
+                                   onChange={this.addFieldToComponentState.bind(null, 'patient.email', 'email')}
+                                   placeholder="name@example.com"/>
+                        </div>
+
+                        <div
+                            className={this.state.wrongFields['patient.insuranceNumber']?'form__item invalid-input':'form__item'}>
+                            <label htmlFor="3">Numero utente
+                                <br/>de saúde<sup>*</sup></label>
+                            <input type="text" id="3"
+                                   value={this.props.data.patient.insuranceNumber}
+                                   onChange={this.addFieldToComponentState.bind(null, 'patient.insuranceNumber', 'insuranceNumber')}
+                                   placeholder="Write your I don't know how to translate"/>
                         </div>
                     </fieldset>
 
@@ -685,126 +712,106 @@ console.log("markAppointmentOccured");
                             <span>Pedido de marcação&nbsp;<span
                             className="form__header--lower">(consulta, exame)</span></span>
                         </legend>
-                        <div className="form__container">
-                            <div className="form__block form__block--left">
-                                <div className="form__options form__options--radio">
-                                    <div className="form__item">
-                                        <input type="radio" id={'radio4'+this.props.data.id+'n1'}
-                                               name="appointment-form-radio"
-                                               checked={this.props.data.firstConsultation}
-                                               onChange={this.addFieldToComponentState.bind(null, 'firstConsultation', 'boolean')}/>
-                                        <label htmlFor={'radio4'+this.props.data.id+'n1'}>1º
-                                            consulta</label>
-                                    </div>
 
-                                    <div className="form__item">
-                                        <input type="radio" id={'radio5'+this.props.data.id+'n2'}
-                                               name="appointment-form-radio"
-                                               checked={!this.props.data.firstConsultation}
-                                               onChange={this.addFieldToComponentState.bind(null, 'notFirstConsultation', 'boolean')}/>
-                                        <label
-                                            htmlFor={'radio5'+this.props.data.id+'n2'}>Subsequente</label>
-                                    </div>
-                                </div>
-                                <div
-                                    className={this.state.wrongFields.doctorProfileId?'form__item invalid-input':'form__item'}>
-                                    <label>Nome do médico<sup>*</sup></label>
-
-                                    <Select ref="stateSelect"
-                                            options={this.props.optionsDoctors}
-                                            optionRenderer={renderOption.bind(this)}
-                                            value={this.props.data.doctorProfileId}
-                                            onChange={this.onChangeSelect.bind(this, "doctorProfileId")}
-                                            valueRenderer={renderValue.bind(this)}
-                                            searchable={this.state.searchable}
-                                            placeholder="Nome do médico"/>
+                        <div className="form__item">
+                            <span className="form__label"></span>
+                            <div className="form__options form__options--radio">
+                                <div className="form__item">
+                                    <input type="radio" id={'radio4'+this.props.data.id+'n1'}
+                                           name="appointment-form-radio"
+                                           checked={this.props.data.firstConsultation}
+                                           onChange={this.addFieldToComponentState.bind(null, 'firstConsultation', 'boolean')}/>
+                                    <label htmlFor={'radio4'+this.props.data.id+'n1'}>1º
+                                        consulta</label>
                                 </div>
 
                                 <div className="form__item">
-                                    <label htmlFor="7">Obcervações</label>
-                                <textarea id="7" value={this.props.data.comments}
-                                          onChange={this.addFieldToComponentState.bind(null, 'comments', 'notNull')}></textarea>
+                                    <input type="radio" id={'radio5'+this.props.data.id+'n2'}
+                                           name="appointment-form-radio"
+                                           checked={!this.props.data.firstConsultation}
+                                           onChange={this.addFieldToComponentState.bind(null, 'notFirstConsultation', 'boolean')}/>
+                                    <label
+                                        htmlFor={'radio5'+this.props.data.id+'n2'}>Subsequente</label>
                                 </div>
-
-                                <div className="form__item">
-                                    <label>Seguro subsistema<sup>*</sup></label>
-
-                                    <Select ref="stateSelect"
-                                            options={this.props.optionsIns}
-                                            optionRenderer={renderOption.bind(this)}
-                                            value={this.props.data.insuranceCompanyId}
-                                            onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
-                                            valueRenderer={renderValue.bind(this)}
-                                            searchable={this.state.searchable}
-                                            placeholder="Seguro subsistema"/>
-                                </div>
-
-                                <div className="form__item">
-                                    <label htmlFor="9">Numero de cartão<sup>*</sup></label>
-                                    <input type="text" id="9"/>
-                                </div>
-
-
-                                <div className="form__item">
-                                  <p className="warning-text">
-                                    <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                                    <span>
-                                      Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent.
-                                      There is no way to cancel this operation.
-                                    </span>
-                                  </p>
-                                </div>
-
-                                <div className="form__item">
-                                    <label>Cliente chegou</label>
-
-                                    <div className="form__options form__options--radio">
-                                        <div className="form__item">
-                                            <input type="radio"
-                                                   id={'radio41'+this.props.data.id+'n1'}
-                                                   name="appointment-form-checkbox"
-                                                   checked={this.props.data.occuredByClinic}
-                                                   onChange={this.addFieldToComponentState.bind(null, 'occuredByClinic', 'boolean')}/>
-                                            <label
-                                                htmlFor={'radio41'+this.props.data.id+'n1'}>Sim</label>
-                                        </div>
-                                        <div className="form__item">
-                                            <input type="radio"
-                                                   id={'radio41'+this.props.data.id+'n2'}
-                                                   name="appointment-form-checkbox"
-                                                   checked={!this.props.data.occuredByClinic}
-                                                   onChange={this.addFieldToComponentState.bind(null, 'notOccuredByClinic', 'boolean')}/>
-
-                                            <label htmlFor={'radio41'+this.props.data.id+'n2'}
-                                                   className="negative">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <a className="edit edit--cancel"
-                                   onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
-                                    className="fa fa-trash"
-                                    aria-hidden="true"></i>De-marcar
-                                    consulta</a>
-                            </div>
-
-                            <div className="form__block form__block--right">
-                                <Calendar selectDate={this.selectDate}
-                                          nextMonth={this.nextMonth}
-                                          previousMonth={this.previousMonth}
-                                          selectTime={this.selectTime}
-                                          selectedTime={this.state.selectedTime}
-                                    //will show selected date green if it's the past
-                                          alwaysShowSelectedDate={true}
-                                          schedule={this.state.schedule}
-                                          hours={this.state.hours}
-                                          month={this.state.month}
-                                          selectedDate={this.state.selectedDate}
-                                          invalidInput={this.state.wrongFields.startTime}
-                                          forEdit={true}
-                                          editAppointmentTempFields={this.props.editAppointmentTempFields}
-                                          editAppointmentTemp={this.props.editAppointment}/>
                             </div>
                         </div>
+
+                        <div
+                            className={this.state.wrongFields.doctorProfileId?'form__item invalid-input':'form__item'}>
+                            <label>Nome do médico<sup>*</sup></label>
+
+                            <Select ref="stateSelect"
+                                    options={this.props.optionsDoctors}
+                                    optionRenderer={renderOption.bind(this)}
+                                    value={this.props.data.doctorProfileId}
+                                    onChange={this.onChangeSelect.bind(this, "doctorProfileId")}
+                                    valueRenderer={renderValue.bind(this)}
+                                    searchable={this.state.searchable}
+                                    placeholder="Nome do médico"/>
+                        </div>
+
+                        <div className="form__item">
+                            <label htmlFor="7">Obcervações</label>
+                            <textarea id="7" value={this.props.data.comments}
+                                  onChange={this.addFieldToComponentState.bind(null, 'comments', 'notNull')}
+                                  placeholder="Write your comment here"></textarea>
+                        </div>
+
+                        <div className="form__item">
+                          <span className="form__label"></span>
+                          <p className="warning-text">
+                            <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                            <span>
+                              Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent.
+                              There is no way to cancel this operation.
+                            </span>
+                          </p>
+
+                        </div>
+
+
+                        <div className="form__item">
+                            <label>Cliente chegou</label>
+
+                            <div className="form__options form__options--radio">
+                                <div className="form__item">
+                                    <input type="radio"
+                                           id={'radio41'+this.props.data.id+'n1'}
+                                           name="appointment-form-checkbox"
+                                           checked={this.props.data.occuredByClinic}
+                                           onChange={this.addFieldToComponentState.bind(null, 'occuredByClinic', 'boolean')}/>
+                                    <label
+                                        htmlFor={'radio41'+this.props.data.id+'n1'}>Sim</label>
+                                </div>
+                                <div className="form__item">
+                                    <input type="radio"
+                                           id={'radio41'+this.props.data.id+'n2'}
+                                           name="appointment-form-checkbox"
+                                           checked={!this.props.data.occuredByClinic}
+                                           onChange={this.addFieldToComponentState.bind(null, 'notOccuredByClinic', 'boolean')}/>
+
+                                    <label htmlFor={'radio41'+this.props.data.id+'n2'}
+                                           className="negative">Não</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Calendar selectDate={this.selectDate}
+                                  nextMonth={this.nextMonth}
+                                  previousMonth={this.previousMonth}
+                                  selectTime={this.selectTime}
+                                  selectedTime={this.state.selectedTime}
+                            //will show selected date green if it's the past
+                                  alwaysShowSelectedDate={true}
+                                  schedule={this.state.schedule}
+                                  hours={this.state.hours}
+                                  month={this.state.month}
+                                  selectedDate={this.state.selectedDate}
+                                  invalidInput={this.state.wrongFields.startTime}
+                                  forEdit={true}
+                                  editAppointmentTempFields={this.props.editAppointmentTempFields}
+                                  editAppointmentTemp={this.props.editAppointment}/>
+
                     </fieldset>
 
                     <button className="btn form__btn"

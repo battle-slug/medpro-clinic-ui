@@ -14,7 +14,7 @@ form {
 
     @include smooth-hover(box-shadow);
     &-placeholder {
-      @include font-color($font-light, $font-13, $dark-grey-text);
+      @include font-color($font-light, $font-14, $dark-grey-text);
     }
     &-input {
       & > input {
