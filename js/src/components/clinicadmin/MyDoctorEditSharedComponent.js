@@ -3,10 +3,12 @@ var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
 
+import {PIC_PATH} from './env_variables.js'
+
 import Horario from './schedule.js'
 import VacationsComponent from './vacationsComponent.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
-import {removeBusyFromChosenDate, showMessage, hideMessage} from './utils.js'
+import {removeBusyFromChosenDate, showMessage, hideMessage, getBase64Image} from './utils.js'
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
@@ -127,21 +129,21 @@ var MyDoctorEditSharedComponent = React.createClass({
     },
 
     onFileChange: function (e) {
-        e.target.files[0].size > 200000 ? this.setState({
-            logoName: "Sorry, file size should not exceed 200 kb"
-        }) : this.setState({
-            logoName: e.target.files[0].name, logoFile: e.target.files[0]
-        })
+        if (e.target.files[0].size > 200000) {
+            this.setState({
+                logoName: "Sorry, file size should not exceed 200 kb"
+            })
+        }
+        else {
+            this.setState({
+                logoName: e.target.files[0].name
+            });
+            getBase64Image(e.target.files[0], this.setStateCallback);
+        }
     },
 
-    getBase64Image: function (imgElem) {
-        var canvas = document.createElement("canvas");
-        canvas.width = imgElem.clientWidth;
-        canvas.height = imgElem.clientHeight;
-        var ctx = canvas.getContext("2d");
-        ctx.drawImage(imgElem, 0, 0);
-        var dataURL = canvas.toDataURL("image/png");
-        return dataURL.replace(/^data:image\/(png|jpg);base64,/, "");
+    setStateCallback: function(object) {
+        this.setState({imageBase64: object});
     },
 
     addFieldToNewDoctor(fieldName, event) {
@@ -185,29 +187,17 @@ var MyDoctorEditSharedComponent = React.createClass({
             if (value == undefined || value.length === 0) {
 
                 tempFieldsState[fieldName + 'Wrong'] = true;
-                //this.setState({
-                //    [fieldName + 'Wrong']: true
-                //})
             }
             else {
                 tempFieldsState[fieldName + 'Wrong'] = false;
-                //this.setState({
-                //    [fieldName + 'Wrong']: false
-                //})
             }
         }
         else if (fieldName === 'price') {
             if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
                 tempFieldsState[fieldName + 'Wrong'] = true;
-                //this.setState({
-                //    [fieldName + 'Wrong']: true
-                //})
             }
             else {
                 tempFieldsState[fieldName + 'Wrong'] = false;
-                //this.setState({
-                //    [fieldName + 'Wrong']: false
-                //})
             }
         }
         if (this.props.data.doctorprofile_id == undefined) {
@@ -341,7 +331,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                         <span className="no-image">
                           <i className="fa fa-camera" aria-hidden="true"></i>
                         </span>
-                        <img className="invisible" src={'/resources/pics/' + this.props.data.image + '.png'} alt="Imagem"
+                        <img className="invisible" src={PIC_PATH+this.props.data.image} alt="Imagem"
                              width="70"
                              height="70"/>
 

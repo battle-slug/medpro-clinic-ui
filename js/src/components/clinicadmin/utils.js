@@ -114,3 +114,11 @@ export function fetch(store, location) {
         loadDataFromServer(url,  store.dispatch, setMyDocsCreator);
     }
 }
+
+export function getBase64Image(imgElem, callback) {
+    var reader = new FileReader();
+    reader.addEventListener("load", function () {
+        callback(reader.result);
+    }, false);
+    reader.readAsDataURL(imgElem);
+}
