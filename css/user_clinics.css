@@ -242,7 +242,8 @@ textarea {
  * Address `overflow` set to `hidden` in IE 8/9/10/11.
  */
 button {
-  overflow: visible; }
+  overflow: visible;
+  border: 0; }
 
 /**
  * Address inconsistent `text-transform` inheritance for `button` and `select`.
@@ -380,7 +381,7 @@ td,
 th {
   padding: 0; }
 
-.mixin-pseudo, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after {
+.mixin-pseudo, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after, .rating__overall:before {
   content: "";
   position: absolute;
   display: block; }
@@ -429,11 +430,15 @@ body {
 * {
   font-family: "Korolev", Tahoma, Arial, sans-serif; }
 
+p {
+  line-height: normal; }
+
 .invisible, input[type="checkbox"],
 input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   display: none; }
 
 button {
+  background: none;
   cursor: pointer; }
 
 input,
@@ -445,10 +450,10 @@ input[type="text"],
 textarea {
   background: #ffffff;
   border: 1px solid #2bb673;
-  transition: box-shadow 0.5s ease;
   font-weight: 300;
   font-size: 14px;
-  color: #6d6e71; }
+  color: #6d6e71;
+  transition: box-shadow 0.5s ease; }
   input[type="password"]:hover,
   input[type="text"]:hover,
   textarea:hover {
@@ -523,6 +528,10 @@ textarea {
           font-weight: 500;
           font-size: 30px;
           color: #2bb673; }
+          .container--user .main__content-header-specs {
+            font-weight: 300;
+            font-size: 16px;
+            color: #2bb673; }
         .container--user .main__content-block {
           -ms-flex-positive: 1;
               flex-grow: 1;
@@ -543,6 +552,12 @@ textarea {
         .container--user .main .promotion__item:last-of-type,
         .container--user .main .doctor:last-of-type {
           border-bottom: 1px solid #99d5d9; }
+        .container--user .main .promotion__item--recommend,
+        .container--user .main .doctor--recommend {
+          border-top: 1px dashed #e1e2e3; }
+          .container--user .main .promotion__item--recommend:last-of-type,
+          .container--user .main .doctor--recommend:last-of-type {
+            border-bottom: 0; }
 
 .main {
   position: relative;
@@ -552,24 +567,24 @@ textarea {
     .main__header .logo {
       margin-bottom: 10px;
       margin-left: auto; }
-  .main .promo-btn, .main .header-nav__promo {
+  .main .promo-btn {
     position: absolute;
     top: 0;
     right: 25px; }
 
-.promo-btn, .header-nav__promo {
+.promo-btn {
   padding: 0 10px;
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;
   background: #ee1d24;
+  transition: background 0.5s ease;
   font-weight: 600;
   font-size: 20px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
-  .promo-btn:hover, .header-nav__promo:hover {
+  color: #ffffff; }
+  .promo-btn:hover {
     background: #2bb673; }
-  .promo-btn:active, .header-nav__promo:active {
+  .promo-btn:active {
     background: #d1ecee; }
 
 .index-header {
@@ -601,10 +616,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #2bb673;
+  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 24px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .add-edit:hover {
     background: #38673d; }
   .add-edit:active {
@@ -633,10 +648,10 @@ textarea {
   text-decoration: none;
   background: #ee1d24;
   border-radius: 3px;
+  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 16px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .cancel i {
     margin-right: 3px; }
   .cancel:hover, .cancel:active {
@@ -651,10 +666,10 @@ textarea {
 
 .edit, .upload-image input[type="file"] + label {
   cursor: pointer;
+  transition: all 0.5s ease;
   font-weight: 300;
   font-size: 14px;
-  color: #2bb673;
-  transition: all 0.5s ease; }
+  color: #2bb673; }
   .edit:hover, .upload-image input[type="file"] + label:hover {
     color: #38673d; }
   .edit:active, .upload-image input[type="file"] + label:active {
@@ -890,13 +905,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
+      transition: all 0.5s ease;
+      font-weight: 300;
+      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome";
-      font-weight: 300;
-      font-size: 12px;
-      transition: all 0.5s ease; }
+      font-family: "FontAwesome"; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -918,7 +933,7 @@ textarea {
   .Select-menu {
     max-height: 300px;
     overflow-y: auto; }
-  .Select-noresults, .Select-option, form .Select-search-prompt {
+  .Select-noresults, .Select-option {
     display: -ms-flexbox;
     display: flex;
     -ms-flex-align: center;
@@ -927,11 +942,11 @@ textarea {
     padding: 5px 7px;
     line-height: 1.5;
     color: #6d6e71; }
-  .Select-option, form .Select-search-prompt {
+  .Select-option {
     cursor: pointer; }
-    .Select-option.is-selected, form .is-selected.Select-search-prompt {
+    .Select-option.is-selected {
       color: #2bb673; }
-    .Select-option.is-focused, form .is-focused.Select-search-prompt {
+    .Select-option.is-focused {
       color: #ffffff;
       background-color: #2bb673; }
   .Select-noresults {
@@ -940,35 +955,6 @@ textarea {
 
 .has-value.is-pseudo-focused .Select-input {
   opacity: 0; }
-
-form .Select {
-  width: 315px;
-  min-width: 315px;
-  height: 33px;
-  margin-bottom: 10px;
-  padding: 0 10px;
-  line-height: 33px;
-  border: 1px solid #2bb673;
-  transition: box-shadow 0.5s ease; }
-  form .Select-placeholder {
-    font-weight: 300;
-    font-size: 14px;
-    color: #6d6e71; }
-  form .Select-input > input {
-    height: 33px;
-    line-height: inherit;
-    border-top: 1px solid #2bb673;
-    border-bottom: 1px solid #2bb673;
-    transition: box-shadow 0.5s ease; }
-  form .Select-arrow-zone {
-    padding-top: 12.5px; }
-  form .Select-menu-outer {
-    left: 0;
-    margin-top: -2px; }
-  form .Select:hover {
-    box-shadow: inset 0 0 0 1px #2bb673; }
-    form .Select:hover .Select-input > input {
-      box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }
 
 .shadow-layer {
   position: fixed;
@@ -1104,100 +1090,6 @@ form .Select {
       .alert .btn--no:active {
         background: #acdde0; }
 
-.header-nav {
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-align: end;
-      align-items: flex-end;
-  padding-right: 25px; }
-  .header-nav--promo-active {
-    position: relative; }
-    .header-nav--promo-active:after {
-      bottom: -8px;
-      left: 0;
-      z-index: 10;
-      width: 100%;
-      height: 8px;
-      background: #ee1d24; }
-  .header-nav__list {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-positive: 1;
-        flex-grow: 1; }
-  .header-nav__item {
-    max-width: 130px; }
-    .header-nav__item:first-of-type {
-      max-width: 230px;
-      padding-left: 12px;
-      background: #ffffff;
-      border-left: 1px solid #2bb673;
-      transition: background 0.5s ease; }
-      .header-nav__item:first-of-type:hover {
-        background: #38673d;
-        cursor: pointer; }
-        .header-nav__item:first-of-type:hover .header-nav__link {
-          color: #ffffff;
-          background: #38673d; }
-      .header-nav__item:first-of-type:active {
-        color: #2bb673;
-        background: #d1ecee;
-        cursor: pointer; }
-        .header-nav__item:first-of-type:active .header-nav__link {
-          color: #2bb673;
-          background: #d1ecee; }
-    .header-nav__item--active .header-nav__link {
-      background: #d1ecee;
-      box-shadow: 0 1px 0 0 #d1ecee;
-      cursor: default; }
-      .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {
-        color: #2bb673;
-        background: #d1ecee; }
-    .header-nav__item--active:first-of-type {
-      background: #d1ecee;
-      box-shadow: 0 1px 0 0 #d1ecee;
-      cursor: default; }
-      .header-nav__item--active:first-of-type:hover {
-        color: #2bb673;
-        background: #d1ecee;
-        cursor: default; }
-        .header-nav__item--active:first-of-type:hover .header-nav__link {
-          color: #2bb673;
-          background: #d1ecee; }
-  .header-nav__link {
-    display: block;
-    width: 100%;
-    padding: 0 15px;
-    line-height: 40px;
-    text-decoration: none;
-    background: #ffffff;
-    border-top: 1px solid #2bb673;
-    border-right: 1px solid #2bb673;
-    transform: skewX(30deg);
-    font-weight: 600;
-    font-size: 20px;
-    color: #2bb673;
-    transition: all 0.5s ease; }
-    .header-nav__link-text {
-      display: block;
-      text-overflow: clip;
-      transform: skewX(-30deg);
-      max-width: 100%;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis; }
-    .header-nav__link:hover {
-      color: #ffffff;
-      background: #38673d; }
-    .header-nav__link:active {
-      color: #2bb673;
-      background: #d1ecee; }
-  .header-nav__sign-out {
-    margin-left: 15px;
-    font-size: 26px;
-    line-height: 1;
-    color: #2bb673;
-    cursor: pointer; }
-
 .select {
   position: relative; }
   .select-tabs {
@@ -1248,10 +1140,10 @@ form .Select {
       text-decoration: none;
       background: #2bb673;
       transform: skewX(30deg);
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff;
-      transition: all 0.5s ease; }
+      color: #ffffff; }
       .select-tabs__link-text {
         display: block;
         transform: skewX(-30deg); }
@@ -1464,9 +1356,9 @@ form .Select {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
+  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px;
-  transition: background 0.5s ease; }
+  font-size: 19px; }
   .btn > * {
     display: block;
     padding: 0 30px;
@@ -1536,6 +1428,8 @@ form .Select {
   position: relative;
   display: -ms-flexbox;
   display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
   padding: 10px;
   line-height: 1;
   background: #ffffff;
@@ -1545,22 +1439,36 @@ form .Select {
   color: #6d6e71; }
   .doctor:last-of-type {
     border-bottom: 1px solid #2bb673; }
-  .doctor__image img {
-    max-width: 115px;
-    margin-right: 20px;
-    border: 1px solid #d1ecee;
-    border-radius: 50%; }
-  .doctor__image--clinic-image img {
-    border-radius: 0; }
+  .doctor__section {
+    width: 100%; }
+    .doctor__section:first-of-type {
+      margin-top: 10px;
+      border-top: 1px solid #d1ecee; }
+    .doctor__section:not(:last-of-type) {
+      border-bottom: 1px solid #d1ecee; }
+  .doctor__image {
+    width: 20%; }
+    .doctor__image img {
+      max-width: 115px;
+      border: 1px solid #d1ecee;
+      border-radius: 50%; }
+    .doctor__image--clinic-image img {
+      border-radius: 0; }
   .doctor__block {
     position: relative;
     -ms-flex-positive: 1;
         flex-grow: 1;
-    width: 100%; }
+    width: 75%; }
     .doctor__block .edit, .doctor__block .upload-image input[type="file"] + label, .upload-image .doctor__block input[type="file"] + label {
       position: absolute;
       right: 0;
       bottom: 0; }
+  .doctor__header {
+    line-height: 2;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 18px;
+    color: #38673d; }
   .doctor__title {
     display: -ms-flexbox;
     display: flex;
@@ -1572,10 +1480,12 @@ form .Select {
     -ms-flex-pack: justify;
         justify-content: space-between;
     -ms-flex-align: center;
-        align-items: center;
-    font-weight: 600;
-    font-size: 18px;
-    color: #38673d; }
+        align-items: center; }
+    .doctor__name > *, .doctor__contacts-clinic > * {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      color: #38673d; }
   .doctor__contacts {
     font-weight: 500; }
     .doctor__contacts-clinic {
@@ -1618,6 +1528,51 @@ form .Select {
     margin-top: 10px; }
   .doctor .btn > * {
     padding: 0 20px; }
+  .doctor__extra-block {
+    -ms-flex-positive: 1;
+        flex-grow: 1;
+    width: 100%;
+    margin: 0 -10px;
+    padding: 10px;
+    line-height: 1.2; }
+    .doctor__extra-block-item {
+      display: -ms-flexbox;
+      display: flex; }
+      .doctor__extra-block-item:not(:last-of-type) {
+        margin-bottom: 10px; }
+      .doctor__extra-block-item-label {
+        min-width: 20%;
+        font-weight: 500;
+        font-size: 16px;
+        color: #38673d; }
+    .doctor__extra-block-list {
+      font-weight: 300;
+      font-size: 16px;
+      color: #6d6e71; }
+      .doctor__extra-block-list-item:not(:last-of-type) {
+        margin-bottom: 5px; }
+  .doctor .admin-list__block {
+    padding: 0;
+    border-left: 0; }
+    .doctor .admin-list__block:nth-of-type(2) {
+      -ms-flex-item-align: stretch;
+          -ms-grid-row-align: stretch;
+          align-self: stretch;
+      max-width: 20%;
+      text-align: center; }
+    .doctor .admin-list__block:last-of-type .admin-list__item {
+      text-align: right; }
+  .doctor .admin-list__line {
+    border-bottom: 0; }
+    .doctor .admin-list__line:not(:last-of-type) {
+      border-bottom: 1px dashed #e1e2e3; }
+  .doctor .admin-list__line--labels, .doctor .admin-list__title,
+  .doctor .admin-list .review {
+    background: #ffffff; }
+  .doctor .admin-list .review {
+    padding: 0; }
+    .doctor .admin-list .review__block {
+      border: 0; }
   .doctor--user-rating {
     -ms-flex-pack: justify;
         justify-content: space-between;
@@ -1649,6 +1604,16 @@ form .Select {
       .doctor--user-rating .doctor__contacts-title {
         width: 25%;
         text-align: right; }
+  .doctor--doctor-page {
+    margin-top: 10px; }
+  .doctor--recommend {
+    padding: 10px 0; }
+    .doctor--recommend .doctor__specs {
+      margin-bottom: 10px; }
+    .doctor--recommend .doctor__image img {
+      max-width: 90px; }
+    .doctor--recommend:last-of-type {
+      margin-bottom: -10px; }
 
 .rating {
   font-weight: 500;
@@ -1664,15 +1629,23 @@ form .Select {
     .rating__block:last-child {
       margin-left: 20px; }
   .rating__value {
+    margin-right: 2px;
     font-size: 26px; }
   .rating__name, .rating__overall {
     position: relative; }
   .rating__name {
-    top: -12px;
-    font-size: 8px; }
+    top: -10px;
+    margin-right: 2px;
+    font-size: 10px; }
   .rating__overall {
-    top: -8px;
-    font-size: 15px; }
+    top: -10px;
+    left: 4px;
+    font-size: 12px; }
+    .rating__overall:before {
+      content: "/";
+      top: 0;
+      left: -4px;
+      line-height: normal; }
 
 .page-nav {
   display: -ms-flexbox;
@@ -1693,10 +1666,10 @@ form .Select {
       text-align: center;
       text-decoration: none;
       background: #ffffff;
+      transition: all 0.5s ease;
       font-weight: 600;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
     .page-nav__item:hover > * {
       color: #ffffff;
       background: #38673d;
@@ -1727,10 +1700,10 @@ form .Select {
     .page-nav__switch-page > * {
       position: relative;
       text-decoration: none;
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
       .page-nav__switch-page > *:hover {
         color: #38673d; }
       .page-nav__switch-page > *:active {

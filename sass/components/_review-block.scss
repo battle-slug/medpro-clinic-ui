@@ -7,7 +7,7 @@
   &__block {
     padding: 10px 0;
     &:first-of-type {
-      box-shadow: 0 1px 0 0 lighten($light-grey, 10%);
+      border-bottom: 1px solid lighten($light-grey, 30%);
     }
   }
   &__title {

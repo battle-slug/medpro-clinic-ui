@@ -5,7 +5,7 @@ var webpack = require('webpack');
 var config = {
     entry: path.resolve(__dirname, 'js/src/clinic-admin.js'),
     output: {
-        path: '/Users/alex/git/medpro/med/src/main/webapp/WEB-INF/resources/js/',
+        path: 'C:\Users\Alena\Desktop\GitHub',
         filename: 'adminbundle.js'
     },
     module: {

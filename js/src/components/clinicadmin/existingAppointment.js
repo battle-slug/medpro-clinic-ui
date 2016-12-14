@@ -21,29 +21,30 @@ var ExistingAppointment = React.createClass({
 
     render: function () {
         return (
-            <li className={this.props.data.state==='ACTIVE'?"admin-list-line":"admin-list-line disabled"}>
-                <div className="admin-list-block">
+            <li className={this.props.data.state==='ACTIVE'?"admin-list__line":"admin-list__line disabled"}>
+                <div className="admin-list__block">
                     <div className="admin-list__item">{this.props.data.doctorName}</div>
                     <div className="admin-list__additional"></div>
                 </div>
 
-                <div className="admin-list-block">
+                <div className="admin-list__block">
                     <div className="admin-list__item">{this.props.data.patientName}</div>
                     <div className="admin-list__additional">{this.props.data.patientEmail}</div>
                     <div className="admin-list__additional">t: {this.props.data.patientPhone}</div>
                 </div>
 
-                <div className="admin-list-block">
+                <div className="admin-list__block">
                     <div className="admin-list__item">
                         <span>{moment.utc(this.props.data.startTime).format('DD/MM/YYYY')}</span>
                         <span>{moment.utc(this.props.data.startTime).format('HH:mm')}</span>
                     </div>
                 </div>
 
-                <div className="admin-list-block">
-                    <a className="edit" onClick={this.props.handleEditClick}><i className="fa fa-pencil"
-                                                                                aria-hidden="true"></i>Ver
-                        e alterar dados</a>
+                <div className="admin-list__block">
+                    <button type="button" className="edit" onClick={this.props.handleEditClick}>
+                      <i className="fa fa-pencil" aria-hidden="true"></i>
+                      Ver e alterar dados
+                    </button>
                 </div>
             </li>
         );
@@ -69,7 +70,7 @@ var ExistingAppointmentContainer = React.createClass({
 
     render: function () {
         return (
-            this.props.editAppointmentFlag === this.props.data.id ? <li className="admin-list-line"><AppointmentEditSharedComponent
+            this.props.editAppointmentFlag === this.props.data.id ? <li className="admin-list__line"><AppointmentEditSharedComponent
                 handleAddClick={this.handleEditClick}
                 {...this.props}
                 currentAppointmentId={this.props.data.id}

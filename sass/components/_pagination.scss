@@ -23,8 +23,8 @@
       background: $white;
 
       @extend .brd;
-      @include font-color($font-bold, $font-14, $green);
       @include smooth-hover(all);
+      @include font-color($font-bold, $font-14, $green);
     }
     &:hover > * {
       color: $white;
@@ -77,11 +77,11 @@
       position: relative;
 
       text-decoration: none;
-
-      @include font-color($font-light, $font-14, $green);
-      @include hover-active-text($dark-green);
       // @extend .smooth-hover;
+
       @include smooth-hover(all);
+      @include hover-active-text($dark-green);
+      @include font-color($font-light, $font-14, $green);
     }
     &--prev > *:before,
     &--next > *:after {

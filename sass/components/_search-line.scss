@@ -80,8 +80,8 @@
       background: $green;
       transform: skewX(30deg);
 
-      @include font-color($font-light, $font-16, $white);
       @include smooth-hover(all);
+      @include font-color($font-light, $font-16, $white);
       &-text {
         display: block;
 

@@ -3,6 +3,7 @@
   position: relative;
 
   display: flex;
+  flex-wrap: wrap;
   // align-items: center;
   padding: 10px;
 
@@ -15,10 +16,22 @@
   &:last-of-type {
     border-bottom: 1px solid $green;
   }
+  &__section {
+    width: 100%;
+    &:first-of-type {
+      margin-top: 10px;
+
+      border-top: 1px solid $cyan;
+    }
+    &:not(:last-of-type) {
+      border-bottom: 1px solid $cyan;
+    }
+  }
   &__image {
+    width: 20%;
     img {
       max-width: 115px;
-      margin-right: 20px;
+      // margin-right: 20px;
 
       border: 1px solid $cyan;
       border-radius: 50%;
@@ -33,12 +46,18 @@
     position: relative;
 
     flex-grow: 1;
-    width: 100%; //For IE-11
+    width: 75%; //For IE-11 and for layout
     .edit {
       position: absolute;
       right: 0;
       bottom: 0;
     }
+  }
+  &__header {
+    line-height: 2;
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-18, $dark-green);
   }
   &__title {
     display: flex;
@@ -48,10 +67,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    & > * {
+      text-decoration: none;
 
-    @include font-color($font-bold, $font-18, $dark-green);
-    // cursor: pointer;
-    // @include hover-active-text($green);
+      @include font-color($font-bold, $font-18, $dark-green);
+    }
   }
   &__contacts {
     font-weight: $font-medium;
@@ -122,6 +142,71 @@
       padding: 0 20px;
     }
   }
+  &__extra-block {
+    flex-grow: 1;
+    width: 100%; //For IE
+    margin: 0 -10px;
+    padding: 10px;
+
+    line-height: 1.2;
+    &-item {
+      display: flex;
+      &:not(:last-of-type) {
+        margin-bottom: 10px;
+      }
+      &-label {
+        min-width: 20%;
+
+        @include font-color($font-medium, $font-16, $dark-green);
+      }
+    }
+    &-list {
+      @include font-color($font-light, $font-16, $dark-grey-text);
+      &-item {
+        &:not(:last-of-type) {
+          margin-bottom: 5px;
+        }
+      }
+    }
+  }
+
+  .admin-list {
+    // margin-left: -10px;
+    // margin-right: -10px;
+    &__block {
+      padding: 0;
+
+      border-left: 0;
+      &:nth-of-type(2) {
+        align-self: stretch;
+        max-width: 20%;
+
+        text-align: center;
+      }
+      &:last-of-type {
+        .admin-list__item {
+          text-align: right;
+        }
+      }
+    }
+    &__line {
+      border-bottom: 0;
+      &:not(:last-of-type) {
+        border-bottom: 1px dashed lighten($light-grey, 30%);
+      }
+    }
+    &__line--labels,
+    &__title,
+    .review {
+      background: $white;
+    }
+    .review {
+      padding: 0;
+      &__block {
+        border: 0;
+      }
+    }
+  }
 
   &--user-rating {
     justify-content: space-between;
@@ -159,6 +244,23 @@
       }
     }
   }
+  &--doctor-page {
+    margin-top: 10px;
+  }
+  &--recommend {
+    padding: 10px 0;
+    .doctor__specs {
+      margin-bottom: 10px;
+    }
+    .doctor__image {
+      img {
+        max-width: 90px;
+      }
+    }
+    &:last-of-type {
+      margin-bottom: -10px;
+    }
+  }
 }
 // Doctor's rating
 .rating {
@@ -176,6 +278,8 @@
     }
   }
   &__value {
+    margin-right: 2px;
+
     font-size: 26px;
   }
   &__name,
@@ -183,13 +287,25 @@
     position: relative;
   }
   &__name {
-    top: -12px; //Experiment
+    top: -10px; //Experiment
 
-    font-size: 8px;
+    margin-right: 2px;
+
+    font-size: 10px;
   }
   &__overall {
-    top: -8px; //Experiment
+    top: -10px; //Experiment
+    left: 4px; //Experiment
 
-    font-size: 15px;
+    font-size: 12px;
+    &:before {
+      content: "/";
+      top: 0;
+      left: -4px;
+
+      line-height: normal;
+
+      @extend .mixin-pseudo;
+    }
   }
 }

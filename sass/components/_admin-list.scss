@@ -3,10 +3,9 @@
 // General style for the lists in the admin
 .admin-list {
   margin-bottom: 10px;
-  &-line {
+  &__line {
     display: flex;
     flex-wrap: wrap; //We need to use this property because of the admin-reviews page
-    // padding-left: 10px;
 
     background: $white;
     border-bottom: 1px solid $cyan;
@@ -52,12 +51,13 @@
       border-top: 1px solid $green;
     }
   }
-  &-block {
+  &__block {
     display: flex;
     flex-grow: 1;
     flex-direction: column;
     justify-content: center;
     width: 20%;
+    padding: 0 10px;
 
     text-align: center;
 
@@ -74,36 +74,50 @@
       }
     }
     &:first-of-type {
-      padding-left: 10px;
-
+      // padding-left: 10px;
       border-left: 0;
     }
 
     &:nth-of-type(2) {
-      & > * {
-        padding: 0 10px;
-      }
+      // & > * {
+      //   padding: 0 10px;
+      // }
     }
   }
   // All the sizes are experimental!
   &--reviews {
-    .admin-list-block {
+    .admin-list__block {
       &:nth-of-type(3) {
         max-width: 10%;
       }
       &:nth-of-type(4) {
-        min-width: 25%;
-        & > * {
-          padding: 0 10px;
-        }
+        max-width: 15%;
+        // & > * {
+        //   padding: 0 10px;
+        // }
       }
       &:last-of-type {
         min-width: 20%;
       }
+
+      .rating__block {
+        margin-left: 0; //Reset style
+
+        color: $green;
+        font-style: italic;
+      }
+      // .rating__overall {
+      //   &:before {
+      //     @extend .mixin-pseudo;
+      //     content: "/";
+      //     top: 0;
+      //     left: -5px;
+      //   }
+      // }
     }
   }
   &--appointments {
-    .admin-list-block {
+    .admin-list__block {
       &:nth-of-type(2) {
         min-width: 30%;
       }
@@ -126,13 +140,13 @@
   }
   &--registered-clinics {
     .admin-list {
-      &-line {
+      &__line {
         flex-wrap: nowrap;
         &--labels {
           border-bottom: 0;
         }
       }
-      &-block {
+      &__block {
         &:first-of-type {
           width: 30%;
 
@@ -187,18 +201,18 @@
   }
 }
 
-.rating-line {
-  display: flex;
-  justify-content: space-between;
-
-  color: $green;
-  &__title {
-    @include font($font-light, $font-10);
-  }
-  &__value {
-    text-align: center;
-    font-style: italic;
-
-    @include font($font-medium, $font-24);
-  }
-}
+// .rating-line {
+//   display: flex;
+//   justify-content: space-between;
+//
+//   color: $green;
+//   &__title {
+//     @include font($font-light, $font-10);
+//   }
+//   &__value {
+//     text-align: center;
+//     font-style: italic;
+//
+//     @include font($font-medium, $font-24);
+//   }
+// }

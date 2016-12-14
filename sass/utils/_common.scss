@@ -16,6 +16,9 @@ body {
 * {
   font-family: $font-norm;
 }
+p {
+  line-height: normal;
+}
 // Hiding elements
 .invisible {
   display: none;
@@ -26,6 +29,7 @@ input[type="radio"] {
   @extend .invisible;
 }
 button {
+  background: none;
   cursor: pointer;
 }
 
@@ -39,10 +43,10 @@ input[type="text"],
 textarea {
   background: $white;
   border: 1px solid $green;
-  // @extend .brd;
 
-  @include smooth-hover(box-shadow);
   @include font-color($font-light, $font-14, $dark-grey-text);
+  // @extend .brd;
+  @include smooth-hover(box-shadow);
   &:hover {
     box-shadow: inset 0 0 0 1px $green;
   }
@@ -128,6 +132,9 @@ textarea {
           text-transform: uppercase;
 
           @include font-color($font-medium, $font-30, $green);
+          &-specs {
+            @include font-color($font-light, $font-16, $green);
+          }
         }
         &-block {
           flex-grow: 1;
@@ -154,6 +161,13 @@ textarea {
         border-top: 1px solid $dark-cyan;
         &:last-of-type {
           border-bottom: 1px solid $dark-cyan;
+        }
+        &--recommend {
+          border-top: 1px dashed lighten($light-grey, 30%);
+          &:last-of-type {
+            // border-bottom: 1px dashed lighten($light-grey, 30%);
+            border-bottom: 0;
+          }
         }
       }
     }
@@ -186,8 +200,8 @@ textarea {
 
   background: $red;
 
-  @include font-color($font-bold, $font-20, $white);
   @include smooth-hover(background);
+  @include font-color($font-bold, $font-20, $white);
   &:hover {
     background: $green;
   }
@@ -231,8 +245,8 @@ textarea {
 
   background: $green;
 
-  @include font-color($font-medium, $font-24, $white);
   @include smooth-hover(background);
+  @include font-color($font-medium, $font-24, $white);
   &:hover {
     background: $dark-green;
   }
@@ -247,8 +261,8 @@ textarea {
 .add-new-line {
   text-align: center;
 
-  @include font-color($font-light, $font-14, $green);
   @include hover-active-text($dark-green);
+  @include font-color($font-light, $font-14, $green);
   i {
     @include hover-active-text($red);
   }
@@ -265,8 +279,8 @@ textarea {
   border-radius: 3px; //Experiment
 
   @extend .mixin-inline-block;
-  @include font-color($font-medium, $font-16, $white);
   @include smooth-hover(background);
+  @include font-color($font-medium, $font-16, $white);
   i {
     margin-right: 3px;
   }
@@ -279,7 +293,6 @@ textarea {
 // For styling disabled elements
 .disabled {
   opacity: 0.5;
-  // background: rgba(255, 255, 255, 0.5);
   * {
     cursor: default;
   }
@@ -291,9 +304,9 @@ textarea {
 .edit {
   cursor: pointer;
 
-  @include font-color($font-light, $font-14, $green); //Not maket style, experiment
-  @include hover-active-text($dark-green);
   @include smooth-hover(all);
+  @include hover-active-text($dark-green);
+  @include font-color($font-light, $font-14, $green); //Not maket style, experiment
   i {
     margin-right: 2px; //На глаз
   }
@@ -426,8 +439,8 @@ textarea {
   justify-content: center;
   align-items: center;
 
-  @extend .mixin-image-forms;
   @extend .brd;
+  @extend .mixin-image-forms;
 
   & > * {
     @include font-color($font-medium, $font-30, $green);
@@ -473,8 +486,8 @@ textarea {
 
   border-bottom: 1px dashed $dark-green;
 
-  @include font-color($font-light, $font-12, $dark-green);
   @include hover-active-text($green);
+  @include font-color($font-light, $font-12, $dark-green);
   &:hover {
     border-color: $green;
   }

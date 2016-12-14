@@ -31,7 +31,7 @@ var MyDoctor = React.createClass({
                             <div className="rating__block">
                                 <span className="rating__name">Rating</span>
                                 <span className="rating__value">{this.props.data.rating}</span>
-                                <span className="rating__overall">/10</span>
+                                <span className="rating__overall">5</span>
                             </div>
                             <div className="rating__block">
                                 <span className="rating__name">Avaliações</span>
@@ -50,10 +50,10 @@ var MyDoctor = React.createClass({
       								<span>Preço</span>
       								<span className="doctor__additional-value">{this.props.data.price.toFixed(2)} &euro;</span>
       							</div>
-                    <a className="edit" onClick={this.props.handleEditClick}><i
+                    <button type="button" className="edit" onClick={this.props.handleEditClick}><i
                         className="fa fa-pencil"
                         aria-hidden="true"></i>Editar
-                    </a>
+                    </button>
 
                 </div>
             </li>
@@ -210,7 +210,7 @@ var MyDoctorContainer = React.createClass({
                                 <div className="rating__block">
                                     <span className="rating__name">Rating</span>
                                     <span className="rating__value">{this.props.data.rating}</span>
-                                    <span className="rating__overall">/10</span>
+                                    <span className="rating__overall">5</span>
                                 </div>
                                 <div className="rating__block">
                                     <span className="rating__name">Avaliações</span>

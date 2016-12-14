@@ -242,7 +242,8 @@ textarea {
  * Address `overflow` set to `hidden` in IE 8/9/10/11.
  */
 button {
-  overflow: visible; }
+  overflow: visible;
+  border: 0; }
 
 /**
  * Address inconsistent `text-transform` inheritance for `button` and `select`.
@@ -380,7 +381,7 @@ td,
 th {
   padding: 0; }
 
-.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .form--make-appointment .suggestion__item input[type="radio"] + label:before, .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after, .schedule:before, .schedule-block-left:before, .schedule-block-left:after, .calendar-legend span:after, .admin-list-line.disabled:before {
+.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .form--make-appointment .suggestion__item input[type="radio"] + label:before, .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after, .schedule:before, .schedule-block-left:before, .schedule-block-left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before {
   content: "";
   position: absolute;
   display: block; }
@@ -430,11 +431,15 @@ body {
 * {
   font-family: "Korolev", Tahoma, Arial, sans-serif; }
 
+p {
+  line-height: normal; }
+
 .invisible, input[type="checkbox"],
 input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   display: none; }
 
 button {
+  background: none;
   cursor: pointer; }
 
 input,
@@ -446,10 +451,10 @@ input[type="text"],
 textarea {
   background: #ffffff;
   border: 1px solid #2bb673;
-  transition: box-shadow 0.5s ease;
   font-weight: 300;
   font-size: 14px;
-  color: #6d6e71; }
+  color: #6d6e71;
+  transition: box-shadow 0.5s ease; }
   input[type="password"]:hover,
   input[type="text"]:hover,
   textarea:hover {
@@ -524,6 +529,10 @@ textarea {
           font-weight: 500;
           font-size: 30px;
           color: #2bb673; }
+          .container--user .main__content-header-specs {
+            font-weight: 300;
+            font-size: 16px;
+            color: #2bb673; }
         .container--user .main__content-block {
           -ms-flex-positive: 1;
               flex-grow: 1;
@@ -544,6 +553,12 @@ textarea {
         .container--user .main .promotion__item:last-of-type,
         .container--user .main .doctor:last-of-type {
           border-bottom: 1px solid #99d5d9; }
+        .container--user .main .promotion__item--recommend,
+        .container--user .main .doctor--recommend {
+          border-top: 1px dashed #e1e2e3; }
+          .container--user .main .promotion__item--recommend:last-of-type,
+          .container--user .main .doctor--recommend:last-of-type {
+            border-bottom: 0; }
 
 .main {
   position: relative;
@@ -564,10 +579,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #ee1d24;
+  transition: background 0.5s ease;
   font-weight: 600;
   font-size: 20px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .promo-btn:hover, .header-nav__promo:hover {
     background: #2bb673; }
   .promo-btn:active, .header-nav__promo:active {
@@ -602,10 +617,10 @@ textarea {
   text-transform: uppercase;
   text-decoration: none;
   background: #2bb673;
+  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 24px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .add-edit:hover {
     background: #38673d; }
   .add-edit:active {
@@ -634,10 +649,10 @@ textarea {
   text-decoration: none;
   background: #ee1d24;
   border-radius: 3px;
+  transition: background 0.5s ease;
   font-weight: 500;
   font-size: 16px;
-  color: #ffffff;
-  transition: background 0.5s ease; }
+  color: #ffffff; }
   .cancel i {
     margin-right: 3px; }
   .cancel:hover, .cancel:active {
@@ -652,10 +667,10 @@ textarea {
 
 .edit, .upload-image input[type="file"] + label {
   cursor: pointer;
+  transition: all 0.5s ease;
   font-weight: 300;
   font-size: 14px;
-  color: #2bb673;
-  transition: all 0.5s ease; }
+  color: #2bb673; }
   .edit:hover, .upload-image input[type="file"] + label:hover {
     color: #38673d; }
   .edit:active, .upload-image input[type="file"] + label:active {
@@ -857,7 +872,9 @@ textarea {
   padding: 10px 0;
   background: #d1ecee; }
   .form fieldset {
-    margin-bottom: 10px; }
+    padding: 10px 0; }
+    .form fieldset > *:not(:last-child) {
+      margin-bottom: 10px; }
   .form__options {
     display: -ms-flexbox;
     display: flex; }
@@ -882,7 +899,6 @@ textarea {
     position: relative;
     display: block;
     width: 100%;
-    margin-bottom: 10px;
     text-transform: uppercase;
     font-weight: 500;
     font-size: 20px;
@@ -902,7 +918,6 @@ textarea {
   .form__item {
     display: -ms-flexbox;
     display: flex;
-    margin-bottom: 10px;
     line-height: 33px; }
     .form__item input[type="text"],
     .form__item input[type="password"] {
@@ -938,10 +953,10 @@ textarea {
       text-align: center;
       background: #ffffff;
       cursor: pointer;
+      transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #6d6e71;
-      transition: box-shadow 0.5s ease; }
+      color: #6d6e71; }
     .form__item input[type="radio"]:checked + label {
       color: #ffffff;
       background: #2bb673; }
@@ -1035,7 +1050,8 @@ textarea {
     margin: 0 auto;
     border-top: 0; }
     .form--user-login .form__item {
-      display: block; }
+      display: block;
+      margin-bottom: 10px; }
   .form--doctors-page {
     border-top: 1px solid #2bb673; }
     .form--doctors-page .form__item label.or {
@@ -1051,6 +1067,8 @@ textarea {
   .form--info-page section:first-of-type {
     margin-bottom: 10px;
     padding-bottom: 10px; }
+  .form--info-page .form__item {
+    margin-bottom: 10px; }
   .form--modal {
     position: relative;
     border-top: 0; }
@@ -1108,14 +1126,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 4.5px;
+          top: 76.5px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 8.5px;
+        top: 80.5px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1194,13 +1212,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
+      transition: all 0.5s ease;
+      font-weight: 300;
+      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome";
-      font-weight: 300;
-      font-size: 12px;
-      transition: all 0.5s ease; }
+      font-family: "FontAwesome"; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1477,10 +1495,10 @@ form .Select {
     border-top: 1px solid #2bb673;
     border-right: 1px solid #2bb673;
     transform: skewX(30deg);
+    transition: all 0.5s ease;
     font-weight: 600;
     font-size: 20px;
-    color: #2bb673;
-    transition: all 0.5s ease; }
+    color: #2bb673; }
     .header-nav__link-text {
       display: block;
       text-overflow: clip;
@@ -1552,10 +1570,10 @@ form .Select {
       text-decoration: none;
       background: #2bb673;
       transform: skewX(30deg);
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff;
-      transition: all 0.5s ease; }
+      color: #ffffff; }
       .select-tabs__link-text {
         display: block;
         transform: skewX(-30deg); }
@@ -1768,9 +1786,9 @@ form .Select {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
+  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px;
-  transition: background 0.5s ease; }
+  font-size: 19px; }
   .btn > * {
     display: block;
     padding: 0 30px;
@@ -2273,17 +2291,17 @@ td.rdtMonth:hover, td.rdtYear:hover {
 
 .admin-list {
   margin-bottom: 10px; }
-  .admin-list-line {
+  .admin-list__line {
     display: -ms-flexbox;
     display: flex;
     -ms-flex-wrap: wrap;
         flex-wrap: wrap;
     background: #ffffff;
     border-bottom: 1px solid #d1ecee; }
-    .admin-list-line.disabled {
+    .admin-list__line.disabled {
       position: relative;
       opacity: 1; }
-      .admin-list-line.disabled:before {
+      .admin-list__line.disabled:before {
         content: "Eliminado";
         top: 68px;
         left: -18px;
@@ -2294,20 +2312,20 @@ td.rdtMonth:hover, td.rdtYear:hover {
         font-weight: 500;
         font-size: 12px;
         color: #6d6e71; }
-      .admin-list-line.disabled > *:not(:last-of-type) {
+      .admin-list__line.disabled > *:not(:last-of-type) {
         opacity: 0.5; }
-      .admin-list-line.disabled > * a {
+      .admin-list__line.disabled > * a {
         visibility: visible;
         font-weight: 300;
         font-size: 14px;
         color: #2bb673; }
-      .admin-list-line.disabled--expired:before {
+      .admin-list__line.disabled--expired:before {
         content: "Pasado";
         top: 60px; }
-    .admin-list-line--labels {
+    .admin-list__line--labels {
       background: #d1ecee;
       border-top: 1px solid #2bb673; }
-  .admin-list-block {
+  .admin-list__block {
     display: -ms-flexbox;
     display: flex;
     -ms-flex-positive: 1;
@@ -2317,58 +2335,58 @@ td.rdtMonth:hover, td.rdtYear:hover {
     -ms-flex-pack: center;
         justify-content: center;
     width: 20%;
+    padding: 0 10px;
     text-align: center;
     border-left: 1px solid #d1ecee; }
-    .admin-list-block:first-of-type, .admin-list-block:nth-of-type(2) {
+    .admin-list__block:first-of-type, .admin-list__block:nth-of-type(2) {
       -ms-flex-item-align: start;
           align-self: flex-start;
       text-align: left; }
-      .admin-list-block:first-of-type .admin-list__item, .admin-list-block:nth-of-type(2) .admin-list__item {
+      .admin-list__block:first-of-type .admin-list__item, .admin-list__block:nth-of-type(2) .admin-list__item {
         margin-top: 10px;
         margin-bottom: 5px; }
-    .admin-list-block:first-of-type {
-      padding-left: 10px;
+    .admin-list__block:first-of-type {
       border-left: 0; }
-    .admin-list-block:nth-of-type(2) > * {
-      padding: 0 10px; }
-  .admin-list--reviews .admin-list-block:nth-of-type(3) {
+  .admin-list--reviews .admin-list__block:nth-of-type(3) {
     max-width: 10%; }
-  .admin-list--reviews .admin-list-block:nth-of-type(4) {
-    min-width: 25%; }
-    .admin-list--reviews .admin-list-block:nth-of-type(4) > * {
-      padding: 0 10px; }
-  .admin-list--reviews .admin-list-block:last-of-type {
+  .admin-list--reviews .admin-list__block:nth-of-type(4) {
+    max-width: 15%; }
+  .admin-list--reviews .admin-list__block:last-of-type {
     min-width: 20%; }
-  .admin-list--appointments .admin-list-block:nth-of-type(2) {
+  .admin-list--reviews .admin-list__block .rating__block {
+    margin-left: 0;
+    color: #2bb673;
+    font-style: italic; }
+  .admin-list--appointments .admin-list__block:nth-of-type(2) {
     min-width: 30%; }
-  .admin-list--appointments .admin-list-block:nth-of-type(3) {
+  .admin-list--appointments .admin-list__block:nth-of-type(3) {
     min-width: 15%; }
-    .admin-list--appointments .admin-list-block:nth-of-type(3) > * {
+    .admin-list--appointments .admin-list__block:nth-of-type(3) > * {
       display: -ms-flexbox;
       display: flex;
       -ms-flex-pack: distribute;
           justify-content: space-around; }
-      .admin-list--appointments .admin-list-block:nth-of-type(3) > * span:last-of-type {
+      .admin-list--appointments .admin-list__block:nth-of-type(3) > * span:last-of-type {
         color: #221e1f; }
-  .admin-list--appointments .admin-list-block:last-of-type {
+  .admin-list--appointments .admin-list__block:last-of-type {
     max-width: 20%; }
-  .admin-list--registered-clinics .admin-list-line {
+  .admin-list--registered-clinics .admin-list__line {
     -ms-flex-wrap: nowrap;
         flex-wrap: nowrap; }
-    .admin-list--registered-clinics .admin-list-line--labels {
+    .admin-list--registered-clinics .admin-list__line--labels {
       border-bottom: 0; }
-  .admin-list--registered-clinics .admin-list-block:first-of-type {
+  .admin-list--registered-clinics .admin-list__block:first-of-type {
     width: 30%;
     border-right: 1px solid #d1ecee; }
-  .admin-list--registered-clinics .admin-list-block:nth-of-type(2) {
+  .admin-list--registered-clinics .admin-list__block:nth-of-type(2) {
     width: 20%;
     border-left: 0; }
-  .admin-list--registered-clinics .admin-list-block:nth-of-type(3), .admin-list--registered-clinics .admin-list-block:nth-of-type(4), .admin-list--registered-clinics .admin-list-block:nth-of-type(5) {
+  .admin-list--registered-clinics .admin-list__block:nth-of-type(3), .admin-list--registered-clinics .admin-list__block:nth-of-type(4), .admin-list--registered-clinics .admin-list__block:nth-of-type(5) {
     width: 15%; }
-  .admin-list--registered-clinics .admin-list-block.status {
+  .admin-list--registered-clinics .admin-list__block.status {
     max-width: 5%;
     padding: 0 5px; }
-  .admin-list--registered-clinics .admin-list-block:last-of-type {
+  .admin-list--registered-clinics .admin-list__block:last-of-type {
     width: 5%; }
   .admin-list__title {
     height: 32px;
@@ -2392,21 +2410,6 @@ td.rdtMonth:hover, td.rdtYear:hover {
     color: #6d6e71; }
     .admin-list__additional:last-of-type {
       margin-bottom: 10px; }
-
-.rating-line {
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-pack: justify;
-      justify-content: space-between;
-  color: #2bb673; }
-  .rating-line__title {
-    font-weight: 300;
-    font-size: 10px; }
-  .rating-line__value {
-    text-align: center;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 24px; }
 
 .promotion__item {
   padding: 10px 0;
@@ -2455,6 +2458,8 @@ td.rdtMonth:hover, td.rdtYear:hover {
   position: relative;
   display: -ms-flexbox;
   display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
   padding: 10px;
   line-height: 1;
   background: #ffffff;
@@ -2464,22 +2469,36 @@ td.rdtMonth:hover, td.rdtYear:hover {
   color: #6d6e71; }
   .doctor:last-of-type {
     border-bottom: 1px solid #2bb673; }
-  .doctor__image img {
-    max-width: 115px;
-    margin-right: 20px;
-    border: 1px solid #d1ecee;
-    border-radius: 50%; }
-  .doctor__image--clinic-image img {
-    border-radius: 0; }
+  .doctor__section {
+    width: 100%; }
+    .doctor__section:first-of-type {
+      margin-top: 10px;
+      border-top: 1px solid #d1ecee; }
+    .doctor__section:not(:last-of-type) {
+      border-bottom: 1px solid #d1ecee; }
+  .doctor__image {
+    width: 20%; }
+    .doctor__image img {
+      max-width: 115px;
+      border: 1px solid #d1ecee;
+      border-radius: 50%; }
+    .doctor__image--clinic-image img {
+      border-radius: 0; }
   .doctor__block {
     position: relative;
     -ms-flex-positive: 1;
         flex-grow: 1;
-    width: 100%; }
+    width: 75%; }
     .doctor__block .edit, .doctor__block .upload-image input[type="file"] + label, .upload-image .doctor__block input[type="file"] + label {
       position: absolute;
       right: 0;
       bottom: 0; }
+  .doctor__header {
+    line-height: 2;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 18px;
+    color: #38673d; }
   .doctor__title {
     display: -ms-flexbox;
     display: flex;
@@ -2491,10 +2510,12 @@ td.rdtMonth:hover, td.rdtYear:hover {
     -ms-flex-pack: justify;
         justify-content: space-between;
     -ms-flex-align: center;
-        align-items: center;
-    font-weight: 600;
-    font-size: 18px;
-    color: #38673d; }
+        align-items: center; }
+    .doctor__name > *, .doctor__contacts-clinic > * {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      color: #38673d; }
   .doctor__contacts {
     font-weight: 500; }
     .doctor__contacts-clinic {
@@ -2537,6 +2558,51 @@ td.rdtMonth:hover, td.rdtYear:hover {
     margin-top: 10px; }
   .doctor .btn > * {
     padding: 0 20px; }
+  .doctor__extra-block {
+    -ms-flex-positive: 1;
+        flex-grow: 1;
+    width: 100%;
+    margin: 0 -10px;
+    padding: 10px;
+    line-height: 1.2; }
+    .doctor__extra-block-item {
+      display: -ms-flexbox;
+      display: flex; }
+      .doctor__extra-block-item:not(:last-of-type) {
+        margin-bottom: 10px; }
+      .doctor__extra-block-item-label {
+        min-width: 20%;
+        font-weight: 500;
+        font-size: 16px;
+        color: #38673d; }
+    .doctor__extra-block-list {
+      font-weight: 300;
+      font-size: 16px;
+      color: #6d6e71; }
+      .doctor__extra-block-list-item:not(:last-of-type) {
+        margin-bottom: 5px; }
+  .doctor .admin-list__block {
+    padding: 0;
+    border-left: 0; }
+    .doctor .admin-list__block:nth-of-type(2) {
+      -ms-flex-item-align: stretch;
+          -ms-grid-row-align: stretch;
+          align-self: stretch;
+      max-width: 20%;
+      text-align: center; }
+    .doctor .admin-list__block:last-of-type .admin-list__item {
+      text-align: right; }
+  .doctor .admin-list__line {
+    border-bottom: 0; }
+    .doctor .admin-list__line:not(:last-of-type) {
+      border-bottom: 1px dashed #e1e2e3; }
+  .doctor .admin-list__line--labels, .doctor .admin-list__title,
+  .doctor .admin-list .review {
+    background: #ffffff; }
+  .doctor .admin-list .review {
+    padding: 0; }
+    .doctor .admin-list .review__block {
+      border: 0; }
   .doctor--user-rating {
     -ms-flex-pack: justify;
         justify-content: space-between;
@@ -2568,6 +2634,16 @@ td.rdtMonth:hover, td.rdtYear:hover {
       .doctor--user-rating .doctor__contacts-title {
         width: 25%;
         text-align: right; }
+  .doctor--doctor-page {
+    margin-top: 10px; }
+  .doctor--recommend {
+    padding: 10px 0; }
+    .doctor--recommend .doctor__specs {
+      margin-bottom: 10px; }
+    .doctor--recommend .doctor__image img {
+      max-width: 90px; }
+    .doctor--recommend:last-of-type {
+      margin-bottom: -10px; }
 
 .rating {
   font-weight: 500;
@@ -2583,15 +2659,23 @@ td.rdtMonth:hover, td.rdtYear:hover {
     .rating__block:last-child {
       margin-left: 20px; }
   .rating__value {
+    margin-right: 2px;
     font-size: 26px; }
   .rating__name, .rating__overall {
     position: relative; }
   .rating__name {
-    top: -12px;
-    font-size: 8px; }
+    top: -10px;
+    margin-right: 2px;
+    font-size: 10px; }
   .rating__overall {
-    top: -8px;
-    font-size: 15px; }
+    top: -10px;
+    left: 4px;
+    font-size: 12px; }
+    .rating__overall:before {
+      content: "/";
+      top: 0;
+      left: -4px;
+      line-height: normal; }
 
 .review {
   padding-left: 10px;
@@ -2599,7 +2683,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   .review__block {
     padding: 10px 0; }
     .review__block:first-of-type {
-      box-shadow: 0 1px 0 0 #adafb1; }
+      border-bottom: 1px solid #e1e2e3; }
   .review__title {
     line-height: 1.5;
     font-weight: 500;
@@ -2709,10 +2793,10 @@ td.rdtMonth:hover, td.rdtYear:hover {
       text-align: center;
       text-decoration: none;
       background: #ffffff;
+      transition: all 0.5s ease;
       font-weight: 600;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
     .page-nav__item:hover > * {
       color: #ffffff;
       background: #38673d;
@@ -2743,10 +2827,10 @@ td.rdtMonth:hover, td.rdtYear:hover {
     .page-nav__switch-page > * {
       position: relative;
       text-decoration: none;
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
       .page-nav__switch-page > *:hover {
         color: #38673d; }
       .page-nav__switch-page > *:active {
@@ -2961,476 +3045,3 @@ td.rdtMonth:hover, td.rdtYear:hover {
     font-weight: 300;
     font-size: 16px;
     color: #6d6e71; }
-
-#div_especialistas_completo {
-  background-color: white; }
-  #div_especialistas_completo #header {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex: 0 0 auto;
-        flex: 0 0 auto;
-    -ms-flex-direction: row;
-        flex-direction: row;
-    -ms-flex-pack: justify;
-        justify-content: space-between;
-    -ms-flex-align: center;
-        align-items: center;
-    width: 850px;
-    height: 100px;
-    margin: 0 auto; }
-    #div_especialistas_completo #header .search {
-      display: block;
-      width: 120px;
-      height: 28px;
-      font: normal 14px "Korolev", Tahoma, Arial, sans-serif;
-      line-height: 28px;
-      color: #2bb673;
-      text-decoration: none; }
-    #div_especialistas_completo #header .lang {
-      width: 120px;
-      font: lighter 14px "Korolev", Tahoma, Arial, sans-serif;
-      text-align: right;
-      color: #d1ecee; }
-      #div_especialistas_completo #header .lang a {
-        color: #2bb673;
-        text-decoration: none; }
-  #div_especialistas_completo #main {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: row;
-        flex-direction: row;
-    -ms-flex-pack: justify;
-        justify-content: space-between;
-    width: 850px;
-    margin: 0 auto; }
-    #div_especialistas_completo #main .info {
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex: 1;
-          flex: 1;
-      -ms-flex-direction: column;
-          flex-direction: column;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-      padding-right: 10px; }
-      #div_especialistas_completo #main .info .breadcrumbs {
-        margin: 10px 0;
-        font: normal 9px "Korolev", Tahoma, Arial, sans-serif;
-        color: #a6a9ab; }
-        #div_especialistas_completo #main .info .breadcrumbs a {
-          color: #2bb673;
-          text-decoration: none; }
-      #div_especialistas_completo #main .info h1 {
-        font: 500 16px "Korolev", Tahoma, Arial, sans-serif;
-        color: #38673d; }
-      #div_especialistas_completo #main .info h2 {
-        font: 300 10px "Korolev", Tahoma, Arial, sans-serif;
-        color: #2bb673; }
-      #div_especialistas_completo #main .info .person,
-      #div_especialistas_completo #main .info .especialidades,
-      #div_especialistas_completo #main .info .avaliacoes,
-      #div_especialistas_completo #main .info .similars {
-        margin-top: 10px;
-        padding: 10px 0; }
-      #div_especialistas_completo #main .info .person {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: row;
-            flex-direction: row;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start; }
-        #div_especialistas_completo #main .info .person .photo_container {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          -ms-flex-align: center;
-              align-items: center; }
-          #div_especialistas_completo #main .info .person .photo_container > div {
-            font: 600 10px "Korolev", Tahoma, Arial, sans-serif;
-            color: #38673d; }
-        #div_especialistas_completo #main .info .person .info_container {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex: 1;
-              flex: 1;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          margin-left: 20px; }
-          #div_especialistas_completo #main .info .person .info_container > div {
-            margin-bottom: 10px; }
-          #div_especialistas_completo #main .info .person .info_container .ratings {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: end;
-                justify-content: flex-end; }
-            #div_especialistas_completo #main .info .person .info_container .ratings .rating {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              width: 100px; }
-              #div_especialistas_completo #main .info .person .info_container .ratings .rating .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_especialistas_completo #main .info .person .info_container .ratings .rating .value {
-                right: 100px;
-                margin-right: 2px;
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_especialistas_completo #main .info .person .info_container .ratings .rating .total {
-                margin-top: 3px;
-                font: 500 14px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-            #div_especialistas_completo #main .info .person .info_container .ratings .aval {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              margin-left: 10px; }
-              #div_especialistas_completo #main .info .person .info_container .ratings .aval .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_especialistas_completo #main .info .person .info_container .ratings .aval .value {
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-          #div_especialistas_completo #main .info .person .info_container .descr {
-            width: 480px;
-            font: 300 9px "Korolev", Tahoma, Arial, sans-serif;
-            text-align: justify;
-            color: #6d6e71; }
-          #div_especialistas_completo #main .info .person .info_container .buttons {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: start;
-                justify-content: flex-start;
-            -ms-flex-align: center;
-                align-items: center; }
-            #div_especialistas_completo #main .info .person .info_container .buttons .button {
-              display: inline-block;
-              width: 149px;
-              height: 30px;
-              margin: 10px 0;
-              font: 600 14px "Korolev", Tahoma, Arial, sans-serif;
-              line-height: 30px;
-              text-align: center;
-              color: white;
-              text-decoration: none; }
-            #div_especialistas_completo #main .info .person .info_container .buttons .price {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: start;
-                  justify-content: flex-start;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              margin-left: 30px; }
-              #div_especialistas_completo #main .info .person .info_container .buttons .price .title {
-                margin-top: 3px;
-                margin-right: 5px;
-                font: 300 9px "Korolev", Tahoma, Arial, sans-serif;
-                color: #a6a9ab; }
-              #div_especialistas_completo #main .info .person .info_container .buttons .price .value {
-                font: 400 14px "Korolev", Tahoma, Arial, sans-serif;
-                color: #a6a9ab; }
-          #div_especialistas_completo #main .info .person .info_container .list .row {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: column;
-                flex-direction: column;
-            -ms-flex-pack: justify;
-                justify-content: space-between;
-            -ms-flex-align: start;
-                align-items: flex-start;
-            padding: 5px 0;
-            font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-            color: #6d6e71;
-            white-space: nowrap;
-            border-bottom: 1px solid #d1ecee; }
-            #div_especialistas_completo #main .info .person .info_container .list .row a {
-              font: 300 12px "Korolev", Tahoma, Arial, sans-serif;
-              color: #2bb673;
-              text-decoration: none; }
-            #div_especialistas_completo #main .info .person .info_container .list .row .price {
-              color: #2bb673; }
-            #div_especialistas_completo #main .info .person .info_container .list .row label {
-              font: 300 10px "Korolev", Tahoma, Arial, sans-serif;
-              color: #6d6e71;
-              white-space: nowrap;
-              background: none;
-              cursor: pointer; }
-            #div_especialistas_completo #main .info .person .info_container .list .row input[type="checkbox"]:checked ~ div.map {
-              display: block; }
-            #div_especialistas_completo #main .info .person .info_container .list .row .map {
-              display: none; }
-            #div_especialistas_completo #main .info .person .info_container .list .row:last-child {
-              border-bottom: none; }
-      #div_especialistas_completo #main .info .especialidades {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: column;
-            flex-direction: column;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start; }
-        #div_especialistas_completo #main .info .especialidades > div {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: row;
-              flex-direction: row;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          -ms-flex-align: start;
-              align-items: flex-start;
-          margin-bottom: 10px; }
-          #div_especialistas_completo #main .info .especialidades > div > div:first-child {
-            -ms-flex: 0 0 auto;
-                flex: 0 0 auto;
-            width: 150px;
-            font: 600 16px "Korolev", Tahoma, Arial, sans-serif;
-            color: #38673d; }
-          #div_especialistas_completo #main .info .especialidades > div > div:last-child {
-            width: 480px;
-            font: 300 9px "Korolev", Tahoma, Arial, sans-serif;
-            text-align: justify;
-            color: #6d6e71; }
-          #div_especialistas_completo #main .info .especialidades > div:last-child {
-            margin: 0; }
-      #div_especialistas_completo #main .info .avaliacoes {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: column;
-            flex-direction: column;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start; }
-        #div_especialistas_completo #main .info .avaliacoes h1 {
-          text-transform: uppercase; }
-        #div_especialistas_completo #main .info .avaliacoes > div {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: start;
-              justify-content: flex-start;
-          -ms-flex-align: start;
-              align-items: flex-start;
-          padding: 10px; }
-          #div_especialistas_completo #main .info .avaliacoes > div:nth-child(even) {
-            background-color: #d1ecee; }
-          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: justify;
-                justify-content: space-between;
-            width: 100%; }
-            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div {
-              width: 100px; }
-            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:first-child {
-              -ms-flex: 1;
-                  flex: 1;
-              font: 600 12px "Korolev", Tahoma, Arial, sans-serif;
-              color: #38673d; }
-            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: start;
-                  justify-content: flex-start;
-              -ms-flex-align: center;
-                  align-items: center;
-              color: #2bb673; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:first-child {
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2) {
-                display: -ms-flexbox;
-                display: flex;
-                -ms-flex: 0 0 auto;
-                    flex: 0 0 auto;
-                -ms-flex-direction: column;
-                    flex-direction: column;
-                -ms-flex-pack: center;
-                    justify-content: center;
-                -ms-flex-align: center;
-                    align-items: center;
-                padding-left: 5px;
-                font: 400 9px "Korolev", Tahoma, Arial, sans-serif;
-                text-align: center; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating-static {
-                content: "";
-                width: 57px;
-                height: 10px;
-                background-repeat: no-repeat; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating10 > .rating-static,
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating9 > .rating-static {
-                background-position: -2px 0; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating8 > .rating-static,
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating7 > .rating-static {
-                background-position: -14px 0; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating6 > .rating-static,
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating5 > .rating-static {
-                background-position: -25px 0; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating4 > .rating-static,
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating3 > .rating-static {
-                background-position: -36px 0; }
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating2 > .rating-static,
-              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating1 > .rating-static {
-                background-position: -48px 0; }
-          #div_especialistas_completo #main .info .avaliacoes > div > div:last-child {
-            width: 610px;
-            font: 400 9px "Korolev", Tahoma, Arial, sans-serif;
-            text-align: justify;
-            color: #6d6e71; }
-      #div_especialistas_completo #main .info .similars {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: row;
-            flex-direction: row;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
-        -ms-flex-align: start;
-            align-items: flex-start; }
-        #div_especialistas_completo #main .info .similars > div:first-child {
-          padding-top: 55px;
-          font: 600 16px "Korolev", Tahoma, Arial, sans-serif;
-          color: #38673d; }
-        #div_especialistas_completo #main .info .similars a {
-          font: 600 12px "Korolev", Tahoma, Arial, sans-serif;
-          color: #38673d;
-          text-decoration: none; }
-        #div_especialistas_completo #main .info .similars > div {
-          display: -ms-flexbox;
-          display: flex;
-          -ms-flex-direction: column;
-              flex-direction: column;
-          -ms-flex-pack: justify;
-              justify-content: space-between;
-          -ms-flex-align: start;
-              align-items: flex-start;
-          margin-left: 10px; }
-          #div_especialistas_completo #main .info .similars > div > div:first-child {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: center;
-                justify-content: center;
-            -ms-flex-align: center;
-                align-items: center; }
-            #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child {
-              padding-left: 10px; }
-              #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:first-child {
-                font: 600 12px "Korolev", Tahoma, Arial, sans-serif;
-                color: #38673d; }
-              #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:last-child {
-                font: 300 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #2bb673; }
-          #div_especialistas_completo #main .info .similars > div > div:last-child {
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-direction: row;
-                flex-direction: row;
-            -ms-flex-pack: center;
-                justify-content: center;
-            -ms-flex-align: start;
-                align-items: flex-start;
-            width: 100%; }
-            #div_especialistas_completo #main .info .similars > div > div:last-child .rating {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start; }
-              #div_especialistas_completo #main .info .similars > div > div:last-child .rating .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_especialistas_completo #main .info .similars > div > div:last-child .rating .value {
-                right: 100px;
-                margin-right: 2px;
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_especialistas_completo #main .info .similars > div > div:last-child .rating .total {
-                margin-top: 3px;
-                font: 500 14px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-            #div_especialistas_completo #main .info .similars > div > div:last-child .aval {
-              display: -ms-flexbox;
-              display: flex;
-              -ms-flex-direction: row;
-                  flex-direction: row;
-              -ms-flex-pack: end;
-                  justify-content: flex-end;
-              -ms-flex-align: start;
-                  align-items: flex-start;
-              margin-left: 10px; }
-              #div_especialistas_completo #main .info .similars > div > div:last-child .aval .title {
-                margin-top: 10px;
-                margin-right: 5px;
-                font: 300 italic 8px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-              #div_especialistas_completo #main .info .similars > div > div:last-child .aval .value {
-                font: 500 italic 26px "Korolev", Tahoma, Arial, sans-serif;
-                color: #6d6e71; }
-      #div_especialistas_completo #main .info .main-footer {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex: 10;
-            flex: 10;
-        -ms-flex-direction: column;
-            flex-direction: column;
-        -ms-flex-pack: end;
-            justify-content: flex-end;
-        -ms-flex-align: center;
-            align-items: center; }
-        #div_especialistas_completo #main .info .main-footer .bottom-text {
-          margin-top: 20px;
-          font: 500 12px "Korolev", Tahoma, Arial, sans-serif;
-          text-align: center;
-          color: #2bb673; }
-    #div_especialistas_completo #main .specs {
-      width: 185px;
-      margin: 10px 0;
-      padding-left: 15px;
-      border-left: 2px solid #2bb673; }
-      #div_especialistas_completo #main .specs h1 {
-        margin-bottom: 5px;
-        font: normal 10px "Korolev", Tahoma, Arial, sans-serif;
-        color: #38673d; }
-      #div_especialistas_completo #main .specs a {
-        display: block;
-        font: normal 10px "Korolev", Tahoma, Arial, sans-serif;
-        color: #2bb673;
-        text-decoration: none; }

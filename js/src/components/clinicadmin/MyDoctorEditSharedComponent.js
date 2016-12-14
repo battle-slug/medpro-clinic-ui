@@ -309,19 +309,19 @@ var MyDoctorEditSharedComponent = React.createClass({
     render: function () {
         return (
             <form className="form form--doctors-page">
-                <a className="cancel">
+                <button type="reset" className="cancel">
                     <i className="fa fa-close" aria-hidden="true"></i>
                     <span onClick={this.props.handleShowClick}>{this.props.hideFormSign}</span>
-                </a>
+                </button>
                 <fieldset>
                     <legend className="form__header">
                       <span>Doctor information</span>
-                      <a className="edit edit--cancel"
+                      <button type="button" className="edit edit--cancel"
                          onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}><i
                           className="fa fa-trash"
                           aria-hidden="true"></i>Tirar
                           médico
-                      </a>
+                      </button>
                     </legend>
 
                     {this.props.children}

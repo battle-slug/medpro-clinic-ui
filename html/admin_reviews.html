@@ -326,65 +326,55 @@
 				<!-- List -->
 				<ul class="admin-list admin-list--reviews">
 					<!-- List of the block labels -->
-					<li class="admin-list-line admin-list-line--labels">
+					<li class="admin-list__line admin-list__line--labels">
 						<!-- Doctor -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__title">Nome do médico</div>
 						</div>
 						<!-- Client -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__title">Nome do cliente</div>
 						</div>
 						<!-- Data -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__title">Data</div>
 						</div>
 						<!-- Rating -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__title">Avaliação</div>
 						</div>
 						<!-- Empty column -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__title"></div>
 						</div>
 					</li>
 					<!-- New line -->
-					<li class="admin-list-line">
+					<li class="admin-list__line">
 						<!-- Doctor -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">Tiago Pereira</div>
 							<div class="admin-list__additional">Especialidade</div>
 						</div>
 						<!-- Client -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">Alex Demchine</div>
 							<div class="admin-list__additional">email</div>
 							<div class="admin-list__additional">telemóvel</div>
 						</div>
 						<!-- Data -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">18/06/16</div>
 						</div>
 						<!-- Rating -->
-						<div class="admin-list-block">
-							<div class="rating-line">
-								<div class="rating-line-block">
-									<div class="rating-line__title">Profisionalismo</div>
-									<div class="rating-line__value">10</div>
-								</div>
-								<div class="rating-line-block">
-									<div class="rating-line__title">Atenção</div>
-									<div class="rating-line__value">10 </div>
-								</div>
-								<div class="rating-line-block">
-									<div class="rating-line__title">Preço\Qualidade</div>
-									<div class="rating-line__value">9</div>
-								</div>
+						<div class="admin-list__block">
+							<div class="rating__block">
+								<span class="rating__value">4</span>
+								<span class="rating__overall">5</span>
 							</div>
 						</div>
 						<!-- Show the opened review -->
-						<div class="admin-list-block">
-							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</a>
+						<div class="admin-list__block">
+							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</button>
 						</div>
 						<!-- Opened review -->
 						<section class="review">
@@ -395,25 +385,6 @@
 						Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.
 						Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
 								</p>
-								<div class="rating">
-									<div class="rating__block">
-										<span class="rating__item">Profisionalismo</span>
-										<span class="rating__value">6</span>
-									</div>
-									<div class="rating__block">
-										<span class="rating__item">Atenção</span>
-										<span class="rating__value">8</span>
-									</div>
-									<div class="rating__block">
-										<span class="rating__item">Preço\Qualidade</span>
-										<span class="rating__value">8</span>
-									</div>
-									<div class="rating__block rating__block--total">
-										<span class="rating__item">Raiting total</span>
-										<span class="rating__value">10</span>
-										<span class="rating__overall">/10</span>
-									</div>
-								</div>
 							</div>
 							<div class="review__block">
 								<h2 class="review__title">Classificação do clinica</h2>
@@ -448,81 +419,61 @@
 						</section>
 					</li>
 					<!-- New line-2-->
-					<li class="admin-list-line">
+					<li class="admin-list__line">
 						<!-- Doctor -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">Tiago Pereira</div>
 							<div class="admin-list__additional">Especialidade</div>
 						</div>
 						<!-- Client -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">Alex Demchine</div>
 							<div class="admin-list__additional">email</div>
 							<div class="admin-list__additional">telemóvel</div>
 						</div>
 						<!-- Data -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">18/06/16</div>
 						</div>
 						<!-- Rating -->
-						<div class="admin-list-block">
-							<div class="rating-line">
-								<div class="rating-line-block">
-									<div class="rating-line__title">Profisionalismo</div>
-									<div class="rating-line__value">10</div>
-								</div>
-								<div class="rating-line-block">
-									<div class="rating-line__title">Atenção</div>
-									<div class="rating-line__value">10 </div>
-								</div>
-								<div class="rating-line-block">
-									<div class="rating-line__title">Preço\Qualidade</div>
-									<div class="rating-line__value">9</div>
-								</div>
+						<div class="admin-list__block">
+							<div class="rating__block">
+								<span class="rating__value">3</span>
+								<span class="rating__overall">5</span>
 							</div>
 						</div>
 						<!-- Show the opened review -->
-						<div class="admin-list-block">
-							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</a>
+						<div class="admin-list__block">
+							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</button>
 						</div>
 					</li>
 					<!-- New line-3-->
-					<li class="admin-list-line">
+					<li class="admin-list__line">
 						<!-- Doctor -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">Tiago Pereira</div>
 							<div class="admin-list__additional">Especialidade</div>
 						</div>
 						<!-- Client -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">Alex Demchine</div>
 							<div class="admin-list__additional">email</div>
 							<div class="admin-list__additional">telemóvel</div>
 						</div>
 						<!-- Data -->
-						<div class="admin-list-block">
+						<div class="admin-list__block">
 							<div class="admin-list__item">18/06/16</div>
 						</div>
 						<!-- Rating -->
-						<div class="admin-list-block">
-							<div class="rating-line">
-								<div class="rating-line-block">
-									<div class="rating-line__title">Profisionalismo</div>
-									<div class="rating-line__value">10</div>
-								</div>
-								<div class="rating-line-block">
-									<div class="rating-line__title">Atenção</div>
-									<div class="rating-line__value">10 </div>
-								</div>
-								<div class="rating-line-block">
-									<div class="rating-line__title">Preço\Qualidade</div>
-									<div class="rating-line__value">9</div>
-								</div>
+						<div class="admin-list__block">
+							<div class="rating__block">
+								<span class="rating__value">1</span>
+								<span class="rating__overall">5</span>
 							</div>
 						</div>
 						<!-- Show the opened review -->
-						<div class="admin-list-block">
-							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</a>
+						<div class="admin-list__block">
+							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</button>
 						</div>
 					</li>
 				</ul>

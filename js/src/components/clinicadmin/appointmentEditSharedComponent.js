@@ -612,20 +612,20 @@ console.log("markAppointmentOccured");
         //console.log('current state', this.state);
         return (
                 <form className="form form--appointments-page">
-                    <a className="cancel" onClick={this.props.handleAddClick}>
+                    <button type="reset" className="cancel" onClick={this.props.handleAddClick}>
                         <i className="fa fa-close" aria-hidden="true"></i>
                         <span>{this.props.data.id === this.props.editAppointmentFlag ?
                             'Discard changes and hide the form' : 'Hide novo marcação'}</span>
-                    </a>
+                    </button>
                     <fieldset>
                         <legend className="form__header">
                             <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
-                            <a className="edit edit--cancel"
+                            <button type="button" className="edit edit--cancel"
                                onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
                                 className="fa fa-trash"
                                 aria-hidden="true"></i>De-marcar
                                 consulta
-                            </a>
+                            </button>
                         </legend>
 
                         <div
