@@ -1,0 +1,36 @@
+@charset "UTF-8";
+// Utilites
+// Reset browsers settings
+@import "utils/reset";
+// Variables
+@import "utils/variables";
+// Mixins and often used formulas
+@import "utils/mixins";
+// Common styles
+@import "utils/common";
+// Selectboxes
+@import "components/selectboxes";
+// Downloading screen
+@import "components/shadow-layer";
+// Success or failure alert
+@import "components/alert";
+// Search selectboxes
+@import "components/search-line";
+// Breadcrumbs
+@import "components/breadcrumbs";
+// Filters in the side-block
+@import "components/side-filters";
+// Common big green button
+@import "components/btn";
+// Links that opens schedule and vacation blocks
+@import "components/links-show-hide-blocks";
+// Generic lists
+@import "components/admin-list";
+//Promotion block
+@import "components/promotion-block";
+// Review block in the admin part
+@import "components/review-block";
+//Doctor block
+@import "components/doctor-block";
+// Footer on the user pages
+@import "components/footer";

@@ -381,6 +381,10 @@ td,
 th {
   padding: 0; }
 
+.invisible, input[type="checkbox"],
+input[type="radio"], .shadow-layer.invisible, .alert.invisible {
+  display: none; }
+
 .mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .form--make-appointment .suggestion__item input[type="radio"] + label:before, .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
   content: "";
   position: absolute;
@@ -395,28 +399,6 @@ th {
   width: 70px;
   height: 70px;
   margin-right: 20px; }
-
-.brd, .tip__text, .no-image, .captcha, .map, .form__item input[type="radio"] + label, .chosen-specs__item {
-  box-shadow: inset 0 0 0 1px #2bb673; }
-  .brd-top {
-    box-shadow: inset 0 1px 0 0 #2bb673; }
-  .brd-bottom, .form__list .form__item span, .form--info-page section:first-of-type, .form--modal fieldset:not(:last-of-type) {
-    box-shadow: inset 0 -1px 0 0 #2bb673; }
-  .brd-left {
-    box-shadow: inset 1px 0 0 0 #2bb673; }
-  .brd-right {
-    box-shadow: inset -1px 0 0 0 #2bb673; }
-
-.brd-cyan {
-  box-shadow: inset 0 0 0 1px #d1ecee; }
-  .brd-cyan-top {
-    box-shadow: inset 0 1px 0 0 #d1ecee; }
-  .brd-cyan-bottom {
-    box-shadow: inset 0 -1px 0 0 #d1ecee; }
-  .brd-cyan-left {
-    box-shadow: inset 1px 0 0 0 #d1ecee; }
-  .brd-cyan-right {
-    box-shadow: inset -1px 0 0 0 #d1ecee; }
 
 html {
   min-height: 100vh;
@@ -433,10 +415,6 @@ body {
 
 p {
   line-height: normal; }
-
-.invisible, input[type="checkbox"],
-input[type="radio"], .shadow-layer.invisible, .alert.invisible {
-  display: none; }
 
 button {
   background: none;
@@ -477,20 +455,10 @@ textarea {
   resize: vertical; }
 
 .container {
-  -ms-flex-positive: 1;
-      flex-grow: 1;
-  width: 900px;
-  margin: 30px auto; }
-  .container .page-header {
-    border-bottom: 1px solid #2bb673; }
+  width: 900px; }
   .container .main,
   .container .page-footer {
-    padding: 20px 25px;
-    border-right: 1px solid #2bb673;
-    border-left: 1px solid #2bb673; }
-  .container .page-footer {
-    background: #bee4e7;
-    border-bottom: 1px solid #2bb673; }
+    padding: 20px 25px; }
   .container--user {
     display: -ms-flexbox;
     display: flex;
@@ -505,31 +473,32 @@ textarea {
       -ms-flex-align: center;
           align-items: center;
       min-height: 100px;
-      padding: 20px 25px;
-      border: 0; }
+      padding: 20px 25px; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
-    .container--user .main,
-    .container--user .form {
-      background: #ffffff; }
-    .container--user .main,
-    .container--user .page-footer {
-      border: 0;
-      box-shadow: none; }
     .container--user .main {
+      position: relative;
       -ms-flex-positive: 1;
           flex-grow: 1; }
       .container--user .main__content {
         display: -ms-flexbox;
         display: flex; }
         .container--user .main__content-header {
-          margin-bottom: 10px;
-          text-transform: uppercase;
-          font-weight: 500;
-          font-size: 30px;
-          color: #2bb673; }
-          .container--user .main__content-header-specs {
+          display: -ms-flexbox;
+          display: flex;
+          -ms-flex-pack: justify;
+              justify-content: space-between;
+          -ms-flex-align: center;
+              align-items: center;
+          margin-bottom: 10px; }
+          .container--user .main__content-header-item {
+            max-width: 75%;
+            text-transform: uppercase;
+            font-weight: 500;
+            font-size: 30px;
+            color: #2bb673; }
+          .container--user .main__content-header-additional > * {
             font-weight: 300;
             font-size: 16px;
             color: #2bb673; }
@@ -547,31 +516,21 @@ textarea {
       .container--user .main .select {
         margin-top: 30px;
         margin-bottom: 50px; }
-      .container--user .main .promotion__item,
-      .container--user .main .doctor {
-        border-top: 1px solid #99d5d9; }
-        .container--user .main .promotion__item:last-of-type,
-        .container--user .main .doctor:last-of-type {
-          border-bottom: 1px solid #99d5d9; }
-        .container--user .main .promotion__item--recommend,
-        .container--user .main .doctor--recommend {
-          border-top: 1px dashed #e1e2e3; }
-          .container--user .main .promotion__item--recommend:last-of-type,
-          .container--user .main .doctor--recommend:last-of-type {
-            border-bottom: 0; }
-
-.main {
-  position: relative;
-  background: #d1ecee; }
-  .main__header {
-    margin-bottom: 10px; }
-    .main__header .logo {
-      margin-bottom: 10px;
-      margin-left: auto; }
-  .main .promo-btn {
-    position: absolute;
-    top: 0;
-    right: 25px; }
+    .container--user .promo-btn {
+      position: absolute;
+      top: 0;
+      right: 25px; }
+  .container--admin {
+    margin: 30px auto; }
+    .container--admin .main {
+      background: #d1ecee; }
+      .container--admin .main__header {
+        margin-bottom: 10px; }
+        .container--admin .main__header .logo {
+          margin-bottom: 10px;
+          margin-left: auto; }
+    .container--admin .page-footer {
+      background: #bee4e7; }
 
 .promo-btn {
   padding: 0 10px;
@@ -599,15 +558,6 @@ textarea {
     color: #2bb673; }
     .index-header__item:last-of-type {
       font-size: 30px; }
-
-.text-darkgreen {
-  color: #38673d; }
-
-.text-green {
-  color: #2bb673; }
-
-.bg-lightgreen {
-  background-color: #c6e5cf; }
 
 .add-edit {
   display: block;
@@ -756,6 +706,7 @@ textarea {
     line-height: 1.5;
     background: #ffffff;
     border-radius: 5px;
+    box-shadow: inset 0 0 0 1px #2bb673;
     font-weight: 300;
     font-size: 13px;
     color: #6d6e71; }
@@ -772,7 +723,8 @@ textarea {
   -ms-flex-pack: center;
       justify-content: center;
   -ms-flex-align: center;
-      align-items: center; }
+      align-items: center;
+  box-shadow: inset 0 0 0 1px #2bb673; }
   .no-image > * {
     font-weight: 500;
     font-size: 30px;
@@ -783,7 +735,8 @@ textarea {
   height: 75px;
   margin: 0 auto;
   line-height: 75px;
-  text-align: center; }
+  text-align: center;
+  box-shadow: inset 0 0 0 1px #2bb673; }
 
 .warning-text {
   display: -ms-flexbox;
@@ -821,7 +774,8 @@ textarea {
   width: 100%;
   height: 260px;
   line-height: 260px;
-  text-align: center; }
+  text-align: center;
+  box-shadow: inset 0 0 0 1px #2bb673; }
   .map > * {
     width: 100%;
     height: 100%;
@@ -1003,8 +957,7 @@ textarea {
 
 .form {
   width: 100%;
-  padding: 10px 0;
-  background: #d1ecee; }
+  padding: 10px 0; }
   .form fieldset {
     padding: 10px 0; }
     .form fieldset > *:not(:last-child) {
@@ -1087,6 +1040,7 @@ textarea {
       text-align: center;
       background: #ffffff;
       cursor: pointer;
+      box-shadow: inset 0 0 0 1px #2bb673;
       transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
@@ -1161,6 +1115,7 @@ textarea {
       .form__list .form__item span {
         width: 315px;
         text-align: center;
+        border-bottom: 1px solid #2bb673;
         font-weight: 300;
         font-size: 14px;
         color: #6d6e71; }
@@ -1200,12 +1155,15 @@ textarea {
       margin: 50px auto 15px; }
   .form--info-page section:first-of-type {
     margin-bottom: 10px;
-    padding-bottom: 10px; }
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2bb673; }
   .form--info-page .form__item {
     margin-bottom: 10px; }
   .form--modal {
     position: relative;
     border-top: 0; }
+    .form--modal fieldset:not(:last-of-type) {
+      border-bottom: 1px solid #2bb673; }
     .form--modal .form__item .add-new-line {
       width: 60px;
       margin-left: 10px; }
@@ -1260,14 +1218,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 76.5px;
+          top: 4.5px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 80.5px;
+        top: 8.5px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1424,6 +1382,7 @@ form .Select {
     padding-left: 8px;
     line-height: 33px;
     cursor: pointer;
+    box-shadow: inset 0 0 0 1px #2bb673;
     transition: all 0.5s ease; }
     .chosen-specs__item:last-child {
       margin-right: 0; }

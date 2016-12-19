@@ -1,21 +1,16 @@
 // Doctor's block
 .doctor {
-  position: relative;
+  &__item {
+    position: relative;
 
-  display: flex;
-  flex-wrap: wrap;
-  // align-items: center;
-  padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
 
-  line-height: 1;
+    background: $white; //Experiment
 
-  background: $white; //Experiment
-  border-top: 1px solid $green;
-
-  @include font-color($font-light, $font-14, $dark-grey-text);
-  &:last-of-type {
-    border-bottom: 1px solid $green;
+    @include font-color($font-light, $font-14, $dark-grey-text);
   }
+
   &__section {
     width: 100%;
     &:first-of-type {
@@ -119,7 +114,7 @@
     margin: 10px 0;
 
     font-weight: $font-light;
-    line-height: 1.5;
+    // line-height: 1.5;
     // color: $dark-grey-text;
   }
   &__additional {
@@ -170,6 +165,55 @@
     }
   }
 
+  &__tabs {
+    display: flex;
+    margin-left: 10px;
+    &-item {
+      margin-right: 2px;
+      &--active {
+        .doctor__tabs-link {
+          color: $green;
+
+          background: $white;
+          &:hover,
+          &:active {
+            color: $green;
+
+            background: $white;
+            cursor: default;
+          }
+        }
+      }
+    }
+    &-link {
+      display: block;
+      width: 100%;
+      padding: 0 20px;
+
+      line-height: 30px;
+      text-decoration: none;
+
+      background: $green;
+      transform: skewX(30deg);
+
+      @include smooth-hover(all);
+      @include font-color($font-light, $font-16, $white);
+      &-text {
+        display: block;
+
+        transform: skewX(-30deg);
+      }
+      &:hover {
+        background: $dark-green;
+      }
+      &:active {
+        color: $green;
+
+        background: $cyan;
+      }
+    }
+  }
+
   .admin-list {
     // margin-left: -10px;
     // margin-right: -10px;
@@ -208,12 +252,27 @@
     }
   }
 
-  &--user-rating {
-    justify-content: space-between;
-    margin-bottom: 10px;
+  &--user {
+    .doctor__item {
+      padding: 10px 0;
+      border-top: 1px solid $dark-cyan;
+      &:last-of-type {
+        border-bottom: 1px solid $dark-cyan;
+      }
+    }
+  }
 
-    border-top: 1px solid  $green;
-    border-bottom: 1px solid  $green;
+  &--admin {
+    .doctor__item {
+      padding: 10px;
+      border-top: 1px solid $green;
+      &:last-of-type {
+        border-bottom: 1px solid $green;
+      }
+    }
+  }
+
+  &--user-rating {
     .doctor {
       &__block {
         display: flex;
@@ -230,8 +289,6 @@
       }
       &__specs {
         width: 100%; //Rewrite former style
-
-        // font-size: $font-14;
       }
       &__contacts {
         flex-grow: 1;
@@ -246,9 +303,34 @@
   }
   &--doctor-page {
     margin-top: 10px;
+    .rating {
+      text-align: right;
+    }
+    .doctor__describe {
+      margin: 0; //Reset styles
+      margin-bottom: 10px;
+    }
+
+    .promotion {
+      &__item {
+        border: 0;
+        border-bottom: 1px dashed lighten($light-grey, 30%);
+        &:last-of-type {
+          border: 0;
+        }
+      }
+    }
   }
   &--recommend {
-    padding: 10px 0;
+    .doctor__item {
+      border-top: 1px dashed lighten($light-grey, 30%);
+      &:last-of-type {
+        border-bottom: 0;
+      }
+      &:last-of-type {
+        margin-bottom: -10px;
+      }
+    }
     .doctor__specs {
       margin-bottom: 10px;
     }
@@ -257,8 +339,17 @@
         max-width: 90px;
       }
     }
-    &:last-of-type {
-      margin-bottom: -10px;
+  }
+  &--clinic-page {
+    .doctor__item {
+      border-bottom: 1px dashed lighten($light-grey, 30%);
+      &:last-of-type {
+        border: 0;
+        margin-bottom: -10px;
+      }
+    }
+    .btn {
+      margin-top: 10px;
     }
   }
 }
@@ -267,10 +358,6 @@
   font-weight: $font-medium;
   color: $light-grey;
   font-style: italic;
-
-  cursor: pointer;
-
-  @include hover-active-text($green);
   &__block {
     display: inline-block;
     &:last-child {

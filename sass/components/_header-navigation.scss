@@ -33,7 +33,7 @@
       padding-left: 12px; //Experiment
 
       background: $white;
-      border-left: 1px solid $green;
+      border-left: 1px solid $dark-cyan;
 
       @include smooth-hover(background);
       &:hover {
@@ -98,8 +98,8 @@
     text-decoration: none;
 
     background: $white;
-    border-top: 1px solid $green;
-    border-right: 1px solid $green;
+    border-top: 1px solid $dark-cyan;
+    border-right: 1px solid $dark-cyan;
     transform: skewX(30deg);
 
     @include smooth-hover(all);

@@ -11,42 +11,42 @@
 
   @include font-color($font-light, $font-16, $dark-grey-text);
 
-  &-list {
+  &__list {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
 
     @include font($font-light, $font-12);
-    &__item {
-      flex-grow: 1;
-      width: 25%;
+  }
+  &__item {
+    flex-grow: 1;
+    width: 25%;
 
-      line-height: 3;
+    line-height: 3;
 
-      &:last-of-type {
-        line-height: $common-form-input-height;
-      }
+    &:last-of-type {
+      line-height: $common-form-input-height;
+    }
 
-      img {
-        vertical-align: middle; //Delete default margin on the bottom side
-      }
+    img {
+      vertical-align: middle; //Delete default margin on the bottom side
+    }
 
-      i {
-        width: 16px;
+    i {
+      width: 16px;
 
-        text-align: center;
+      text-align: center;
 
-        @include font($font-light, $font-16);
-      }
-      span {
-        margin-left: 2px; //Experiment
-      }
-      .form__item {
-        margin-bottom: 0; //Reset styles
-        input[type="checkbox"] {
-          & + label {
-            @include font-color($font-light, $font-12, $dark-grey-text);
-          }
+      @include font($font-light, $font-16);
+    }
+    span {
+      margin-left: 2px; //Experiment
+    }
+    .form__item {
+      margin-bottom: 0; //Reset styles
+      input[type="checkbox"] {
+        & + label {
+          @include font-color($font-light, $font-12, $dark-grey-text);
         }
       }
     }

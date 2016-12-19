@@ -9,7 +9,7 @@
 
     line-height: 1; //Otherwise browser makes huge line-height
 
-    @extend .brd-bottom;
+    border-bottom: 1px solid $green;
     &:last-of-type {
       box-shadow: none;
     }
@@ -65,7 +65,7 @@
     line-height: 360px;
     text-align: center;
 
-    @extend .brd;
+    box-shadow: inset 0 0 0 1px $green;
     @include font-color($font-medium, 50px, $dark-green);
   }
   &-rating {

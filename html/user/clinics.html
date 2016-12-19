@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
 	<meta charset="utf-8">
-	<title>Médicos | MEDPRO</title>
+	<title>Clinics | MEDPRO</title>
 
-	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
-	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
-	<link rel="stylesheet" type="text/css" href="../css/user_doctors.min.css">
+	<link rel="stylesheet" type="text/css" href="../../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../../css/user_clinics.min.css">
 
 </head>
 <body>
@@ -23,12 +23,12 @@
 			<section class="main__header">
 				<div class="select">
 					<ul class="select-tabs">
-						<li class="select-tabs__item">
+						<li class="select-tabs__item select-tabs__item--active">
 							<a class="select-tabs__link" href="#">
 								<span class="select-tabs__link-text">Clínicas</span>
 							</a>
 						</li>
-						<li class="select-tabs__item select-tabs__item--active">
+						<li class="select-tabs__item">
 							<a class="select-tabs__link" href="#">
 								<span class="select-tabs__link-text">Médicos</span>
 							</a>
@@ -74,23 +74,24 @@
 								<a href="/" class="breadcrumbs__link">Home</a>
 							</li>
 							<li class="breadcrumbs__item breadcrumbs__item--active">
-								<a href="#" class="breadcrumbs__link">Médicos</a>
+								<a href="#" class="breadcrumbs__link">Сlínicas</a>
 							</li>
 						</ul>
 					</nav>
 					<!-- Header -->
-					<h1 class="main__content-header">Médicos</h1>
+					<h1 class="main__content-header">
+						<span>Сlínicas</span>
+					</h1>
 					<!-- Filters block -->
 					<div class="filters">
 						<div class="filters__found-items">
-							<span class="filters__number">1180</span>
-							<span class="filters__value">médicos</span>
+							<span class="filters__number">533</span>
+							<span class="filters__value">clínicas</span>
 						</div>
 						<div class="filters__sort">
 							<span class="filters__label">Ordenar por:</span>
 							<a href="#" class="filters__sort-item filters__sort-item--active">Rating</a>
 							<a href="#" class="filters__sort-item">Avaliações</a>
-              <a href="#" class="filters__sort-item">Preço</a>
 						</div>
 						<ul class="filters__type">
 							<li class="filters__type-item">
@@ -99,24 +100,24 @@
 							</li>
 							<li class="filters__type-item">
 								<input id="2" type="radio" name="type-clinics">
-								<label for="2">Atendimento ao domicílio</label>
+								<label for="2">Clínicas publicas</label>
 							</li>
 							<li class="filters__type-item">
 								<input id="3" type="radio" name="type-clinics">
-								<label for="3">Para crianças</label>
+								<label for="3">Clínicas de rede</label>
 							</li>
 						</ul>
 					</div>
-					<ul>
-						<!-- Doctor's block-1 -->
-						<li class="doctor">
-							<div class="doctor__image">
-								<img src="../images/clinic/clinic2.png" alt="Doctor's name" width="115" height="115">
+					<ul class="doctor doctor--user">
+						<!-- Clinic's block-1 -->
+						<li class="doctor__item">
+							<div class="doctor__image doctor__image--clinic-image">
+								<img src="../../images/clinic/clinic2.png" alt="Doctor's name" width="115" height="115">
 							</div>
 							<div class="doctor__block">
 								<div class="doctor__title">
 									<h2 class="doctor__name">
-										<a href="user_doctor-page.html">Francisco Avares</a>
+										<span>Apple Clinic</span>
 									</h2>
 									<!-- Rating -->
 									<div class="rating">
@@ -131,64 +132,38 @@
 										</div>
 									</div>
 								</div>
-                <div class="doctor__specs">
-                  <span>Urologia</span>, <span>Cirurgia</span>, <span>Andrologia</span>
-                </div>
 								<p class="doctor__describe">
-									Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.
-                  Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.
-                  Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+									Clínica moderna "Apple" fornece seus pacientes com serviços de qualidade nas seguintes áreas: Diagnóstico, mammalogy,
+									cosmetologia, ambulância, medicina regenerativa, dispanzerizatsiya, ginecologia, traumatologia e muito mais. Os médicos
+									do centro são bastante experiente e competente, e capaz de lidar com os procedimentos de qualquer complexidade.
 								</p>
-                <!-- Experience and price -->
-  							<div class="doctor__additional doctor__additional--experience">
-  								<span>Esperiência</span>
-  								<span class="doctor__additional-value">33 anos</span>
-  							</div>
-  							<div class="doctor__additional">
-  								<span>Preço</span>
-  								<span class="doctor__additional-value">49€</span>
-  							</div>
-								<!-- Clinics list -->
-                <ul class="doctor__clinics-list">
-                  <li class="doctor__clinics-list-item">
-                    <div class="doctor__contacts">
-                      <div class="doctor__contacts-clinic">Apple Clinic</div>
-    									<div class="doctor__contacts-item">
-    										<span class="doctor__contacts-title">Address</span>
-    										<span class="doctor__contacts-data">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
-    										<!-- Show/hide map	 -->
-    										<input type="checkbox" id="show-clinic-map-1" class="show-input show-input--map">
-    										<label for="show-clinic-map-1" class="show-label show-label--map"></label>
-    										<div class="map">
-    											<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622" width="100%" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
-    										</div>
-    									</div>
-    								</div>
-                  </li>
-                  <li class="doctor__clinics-list-item">
-                    <div class="doctor__contacts">
-                      <div class="doctor__contacts-clinic">Orange Clinic</div>
-    									<div class="doctor__contacts-item">
-    										<span class="doctor__contacts-title">Address</span>
-    										<span class="doctor__contacts-data">Via Futebol Clube do Porto, 4350-415 Porto</span>
-    										<!-- Show/hide map	 -->
-    										<input type="checkbox" id="show-clinic-map-2" class="show-input show-input--map">
-    										<label for="show-clinic-map-2" class="show-label show-label--map"></label>
-    										<div class="map">
-    											<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622" width="100%" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
-    										</div>
-    									</div>
-    								</div>
-                  </li>
-                </ul>
+								<!-- Address -->
+								<div class="doctor__contacts">
+									<div class="doctor__contacts-item">
+										<span class="doctor__contacts-title">Address</span>
+										<span class="doctor__contacts-data">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
+										<!-- Show/hide map	 -->
+										<input type="checkbox" id="show-clinic-map-1" class="show-input show-input--map">
+										<label for="show-clinic-map-1" class="show-label show-label--map"></label>
+										<div class="map">
+											<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622" width="540" height="450"  style="border:0" allowfullscreen></iframe>
+										</div>
+									</div>
+									<!-- For schedule -->
+									<div class="doctor__contacts-item">
+										<span class="doctor__contacts-title">Horario</span>
+										<span class="doctor__contacts-data">9.00 — 19.00</span>
+									</div>
+								</div>
 								<button type="button" class="btn btn--center btn--small">
 									<span>Marcar consulta</span>
 								</button>
 							</div>
 						</li>
-						<li class="doctor">
-							<div class="doctor__image">
-								<img src="../images/clinic/clinic3.png" alt="Doctor's name" width="115" height="115">
+						<!-- Clinic's block-2 -->
+						<li class="doctor__item">
+							<div class="doctor__image doctor__image--clinic-image">
+								<img src="../../images/clinic/clinic3.png" alt="Doctor's name" width="115" height="115">
 							</div>
 							<div class="doctor__block">
 								<div class="doctor__title">
@@ -287,7 +262,7 @@
 		<footer class="page-footer">
 			<a href="/" class="logo"></a>
 			<ul class="page-footer__block">
-        <li class="page-footer__item">
+				<li class="page-footer__item">
 					<a class="page-footer__link" href="user_login.html">Login</a>
 				</li>
 				<li class="page-footer__item">

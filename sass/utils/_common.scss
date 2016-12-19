@@ -19,10 +19,7 @@ body {
 p {
   line-height: normal;
 }
-// Hiding elements
-.invisible {
-  display: none;
-}
+
 // Hiding default inputs
 input[type="checkbox"],
 input[type="radio"] {
@@ -45,7 +42,6 @@ textarea {
   border: 1px solid $green;
 
   @include font-color($font-light, $font-14, $dark-grey-text);
-  // @extend .brd;
   @include smooth-hover(box-shadow);
   &:hover {
     box-shadow: inset 0 0 0 1px $green;
@@ -69,27 +65,14 @@ textarea {
 
   resize: vertical;
 }
-// Common container for all admin pages
+
 .container {
-  flex-grow: 1;
   width: $content-width;
-  margin: 30px auto;
-  // Only just for the right bottom styles in the navigation
-  .page-header {
-    border-bottom: 1px solid $green;
-  }
 
   // Trash with the borders
   .main,
   .page-footer {
     padding: 20px 25px;
-
-    border-right: 1px solid $green;
-    border-left: 1px solid $green;
-  }
-  .page-footer {
-    background: darken($cyan, 5%);
-    border-bottom: 1px solid $green;
   }
 
   &--user {
@@ -105,47 +88,40 @@ textarea {
       align-items: center;
       min-height: 100px;
       padding: 20px 25px;
-
-      border: 0; //Reset styles
     }
     .page-header,
     .page-footer {
       background: $cyan;
     }
-    .main,
-    .form {
-      background: $white;
-    }
-    .main,
-    .page-footer {
-      border: 0;
-      // Reset styles
-      box-shadow: none;
-    }
     .main {
+      position: relative;
       flex-grow: 1;
       &__content {
         display: flex;
         &-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
           margin-bottom: 10px;
 
-          text-transform: uppercase;
+          &-item {
+            max-width: 75%;
+            text-transform: uppercase;
+            @include font-color($font-medium, $font-30, $green);
+          }
 
-          @include font-color($font-medium, $font-30, $green);
-          &-specs {
-            @include font-color($font-light, $font-16, $green);
+          &-additional {
+            & > * {
+              @include font-color($font-light, $font-16, $green);
+            }
           }
         }
         &-block {
           flex-grow: 1;
-          // For IE-11
           flex-basis: 75%;
         }
       }
       &__side-block {
-        // background: red;
-        // width: 20%;
-        // min-width: 20%;
         flex-basis: 20%;
         margin-left: 10px;
         padding-left: 10px;
@@ -156,41 +132,32 @@ textarea {
         margin-top: 30px;
         margin-bottom: 50px;
       }
-      .promotion__item,
-      .doctor {
-        border-top: 1px solid $dark-cyan;
-        &:last-of-type {
-          border-bottom: 1px solid $dark-cyan;
-        }
-        &--recommend {
-          border-top: 1px dashed lighten($light-grey, 30%);
-          &:last-of-type {
-            // border-bottom: 1px dashed lighten($light-grey, 30%);
-            border-bottom: 0;
-          }
+    }
+    .promo-btn {
+      position: absolute;
+      top: 0;
+      right: 25px;
+    }
+  }
+  &--admin {
+    margin: 30px auto;
+
+    .main {
+      background: $cyan;
+      &__header {
+        margin-bottom: 10px;
+        .logo {
+          margin-bottom: 10px;
+          margin-left: auto;
         }
       }
     }
-  }
-}
-.main {
-  position: relative;
-
-  background: $cyan;
-
-  &__header {
-    margin-bottom: 10px;
-    .logo {
-      margin-bottom: 10px;
-      margin-left: auto;
+    .page-footer {
+      background: darken($cyan, 5%);
     }
   }
-  .promo-btn {
-    position: absolute;
-    top: 0;
-    right: 25px;
-  }
 }
+
 .promo-btn {
   padding: 0 10px;
 
@@ -209,6 +176,7 @@ textarea {
     background: $cyan;
   }
 }
+
 .index-header {
   margin-top: 20px;
   margin-bottom: 50px;
@@ -223,16 +191,6 @@ textarea {
   }
 }
 
-// Colors
-.text-darkgreen {
-  color: $dark-green;
-}
-.text-green {
-  color: $green;
-}
-.bg-lightgreen {
-  background-color: $lightgreen;
-}
 // Add-edit-close link
 .add-edit {
   display: block;
@@ -420,7 +378,7 @@ textarea {
     background: $white;
     border-radius: 5px;
 
-    @extend .brd;
+    box-shadow: inset 0 0 0 1px $green;
     @include font-color($font-light, $font-13, $dark-grey-text);
   }
   // Click shows tip
@@ -439,7 +397,7 @@ textarea {
   justify-content: center;
   align-items: center;
 
-  @extend .brd;
+  box-shadow: inset 0 0 0 1px $green;
   @extend .mixin-image-forms;
 
   & > * {
@@ -455,7 +413,7 @@ textarea {
   line-height: 75px;
   text-align: center;
 
-  @extend .brd;
+  box-shadow: inset 0 0 0 1px $green;
 }
 
 // Warning text in the forms
@@ -499,7 +457,7 @@ textarea {
   line-height: 260px;
   text-align: center;
 
-  @extend .brd;
+  box-shadow: inset 0 0 0 1px $green;
   & > * {
     width: 100%;
     height: 100%;

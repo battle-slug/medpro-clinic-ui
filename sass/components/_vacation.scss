@@ -23,13 +23,13 @@
     }
     &-time {
       &__line {
-        div {
-          @extend .brd-bottom;
+        * {
+          border-bottom: 1px solid $green;
         }
         // Delete the green line in the last time line
         &:last-of-type {
-          div {
-            box-shadow: none;
+          * {
+            border: 0;
           }
         }
       }

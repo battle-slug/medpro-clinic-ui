@@ -3,12 +3,6 @@
 .promotion {
   &__item {
     padding: 10px 0; //Based on the maket
-
-    border-top: 1px solid $green;
-    // border-bottom: 1px solid $green;
-    &:last-of-type {
-      border-bottom: 1px solid $green;
-    }
   }
   &__block {
     display: flex;
@@ -30,8 +24,10 @@
     }
   }
   &__banner {
-    // flex-grow: 1;
+    width: 100%;
+    text-align: right;
     img {
+      width: 100%;
       height: 150px;
     }
   }
@@ -54,5 +50,21 @@
     margin-top: 10px;
 
     @include font-color($font-light, $font-14, $dark-grey-text);
+  }
+  &--user {
+    .promotion__item {
+      border-top: 1px solid $dark-cyan;
+      &:last-of-type {
+        border-bottom: 1px solid $dark-cyan;
+      }
+    }
+  }
+  &--admin {
+    .promotion__item {
+      border-top: 1px solid $green;
+      &:last-of-type {
+        border-bottom: 1px solid $green;
+      }
+    }
   }
 }

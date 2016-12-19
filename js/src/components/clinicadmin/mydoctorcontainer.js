@@ -14,7 +14,7 @@ var MyDoctor = React.createClass({
 
     render: function () {
         return (
-            <li className="doctor">
+            <li className="doctor__item">
                 <div className="doctor__image">
                     <img src={'/images/person/' + this.props.data.image + '.png'}
                          alt="Doctor's name"

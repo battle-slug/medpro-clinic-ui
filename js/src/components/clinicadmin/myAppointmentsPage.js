@@ -17,7 +17,7 @@ var MyAppointmentsContainer = React.createClass({
 
     render: function () {
         return (
-            <div className="container">
+            <div className="container container--admin">
                 <Tabs history={this.context.history} {...this.props}/>
                 <section className="main">
                     <HeaderWithSearchAppointmentsLine {...this.props}/>

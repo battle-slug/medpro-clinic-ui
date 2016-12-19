@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 
 <head>
 	<meta charset="utf-8">
-	<title>Marcações | MEDPRO</title>
+	<title>Avaliaçoes | MEDPRO</title>
 
-	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
-	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
-	<link rel="stylesheet" type="text/css" href="../css/full.min.css">
+	<link rel="stylesheet" type="text/css" href="../../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../../css/full.min.css">
+
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/jquery-ui.min.js"></script>
 </head>
 
 <body>
+
 	<div class="shadow-layer invisible">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
-	<div class="container">
+	<div class="container container--admin">
 		<header class="page-header">
 			<!-- Header menu -->
 			<nav class="header-nav">
@@ -29,12 +33,12 @@
 							<span class="header-nav__link-text">Médicos</span>
 						</a>
 					</li>
-					<li class="header-nav__item header-nav__item--active">
+					<li class="header-nav__item">
 						<a class="header-nav__link" href="#">
 							<span class="header-nav__link-text">Marcações</span>
 						</a>
 					</li>
-					<li class="header-nav__item">
+					<li class="header-nav__item header-nav__item--active">
 						<a class="header-nav__link" href="#">
 							<span class="header-nav__link-text">Avaliaçoes</span>
 						</a>
@@ -86,7 +90,7 @@
 					<!-- Select-3 -->
 					<div class="Select Select--single is-searchable">
 						<div class="Select-control">
-							<div class="Select-placeholder">Patient name</div>
+							<div class="Select-placeholder">Para as crianças</div>
 							<div class="Select-input" style="display: inline-block;">
 								<input style="width: 5px; box-sizing: content-box;">
 								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
@@ -99,7 +103,7 @@
 					<!-- Select-4 -->
 					<div class="Select Select--single is-searchable">
 						<div class="Select-control">
-							<div class="Select-placeholder">Phone</div>
+							<div class="Select-placeholder">Para domicilio</div>
 							<div class="Select-input" style="display: inline-block;">
 								<input style="width: 5px; box-sizing: content-box;">
 								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
@@ -112,7 +116,7 @@
 					<!-- Select-5 -->
 					<div class="Select Select--single is-searchable">
 						<div class="Select-control">
-							<div class="Select-placeholder">Came</div>
+							<div class="Select-placeholder">Visivel na pesquisa</div>
 							<div class="Select-input" style="display: inline-block;">
 								<input style="width: 5px; box-sizing: content-box;">
 								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
@@ -125,7 +129,7 @@
 					<!-- Select-6 -->
 					<div class="Select Select--single is-searchable">
 						<div class="Select-control">
-							<div class="Select-placeholder">Sorting</div>
+							<div class="Select-placeholder">Ordenar por</div>
 							<div class="Select-input" style="display: inline-block;">
 								<input style="width: 5px; box-sizing: content-box;">
 								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
@@ -319,279 +323,8 @@
 			</section>
 
 			<section class="main__content">
-				<a class="add-edit">
-					<i class="fa fa-plus" aria-hidden="true"></i>
-					<span>Adicionar novo marcação</span>
-				</a>
-				<!-- Form to adding new appointment -->
-				<form class="form form--appointments-page">
-					<!-- Cancel and close form -->
-					<a class="cancel">
-						<i class="fa fa-close" aria-hidden="true"></i>
-						<span>Fechar forma e acabar mudanças</span>
-					</a>
-					<fieldset>
-						<legend class="form__header">
-							<!-- &nbsp; is for making the space after the span -->
-							<span>Identificação&nbsp;<span class="form__header--lower">pessoal e contactos</span></span>
-							<!-- Delete appointment -->
-							<button type="button" class="edit edit--cancel">
-								<i class="fa fa-trash" aria-hidden="true"></i>
-								<span>De-marcar consulta</span>
-							</button>
-						</legend>
-
-						<div class="form__item">
-							<label for="1">Nome completo<sup>*</sup></label>
-							<input type="text" id="1" placeholder="Write your name and surname">
-						</div>
-
-						<div class="form__item">
-							<label for="6">Email<sup>*</sup></label>
-							<input type="text" id="6" placeholder="name@example.com">
-						</div>
-
-						<div class="form__item">
-							<label for="5">Contacto telefónico<sup>*</sup></label>
-							<input type="text" id="5" placeholder="+351 0 000 0000">
-						</div>
-
-						<!-- <div class="form__item">
-							<label for="2">Morada</label>
-							<input type="text" id="2" placeholder="Write your address">
-						</div> -->
-
-						<div class="form__item">
-							<label for="34">NIF<sup>*</sup></label>
-							<input type="text" id="34" placeholder="123456789">
-						</div>
-
-						<div class="form__item invalid-input">
-							<label for="8">Seguro / Subsistema</label>
-							<input type="text" id="8">
-						</div>
-
-						<div class="form__item">
-							<label for="9">Numero de cartão</label>
-							<input type="text" id="9" placeholder="Write your card number">
-						</div>
-
-						<!-- <div class="form__item">
-							<label for="4">Data nascimento</label>
-							<input type="text" id="4" placeholder="DD/MM/YY">
-						</div> -->
-
-						<div class="form__item">
-							<label for="3">Numero utente
-								<br>de saúde<sup>*</sup>
-							</label>
-							<input type="text" id="3" placeholder="Write your I don't know how to translate">
-						</div>
-					</fieldset>
-
-					<fieldset>
-						<legend class="form__header">
-							<!-- &nbsp; is for making the space after the span -->
-							<span>Pedido de marcação&nbsp;<span class="form__header--lower">(consulta, exame)</span></span>
-						</legend>
-						<!-- Radiobuttons in appointments -->
-						<div class="form__item">
-							<span class="form__label"></span>
-							<div class="form__options form__options--radio">
-								<div class="form__item">
-									<input type="radio" id="radio4" name="appointment-form-radio" checked>
-									<label for="radio4">1º consulta</label>
-								</div>
-								<div class="form__item">
-									<input type="radio" id="radio5" name="appointment-form-radio">
-									<label for="radio5">Subsequente</label>
-								</div>
-							</div>
-						</div>
-						<div class="form__item invalid-input">
-							<label>Nome do médico<sup>*</sup></label>
-							<!-- Select -->
-							<div class="Select Select--single is-focused is-open is-searchable">
-								<div class="Select-control">
-									<div class="Select-placeholder">Select...</div>
-									<div class="Select-input" style="display: inline-block;">
-										<input style="width: 5px; box-sizing: content-box;">
-										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-									</div>
-									<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
-								</div>
-							</div>
-						</div>
-
-						<div class="form__item invalid-input">
-							<label>Especialidade<sup>*</sup></label>
-							<!-- Select -->
-							<div class="Select Select--single is-focused is-open is-searchable">
-								<div class="Select-control">
-									<div class="Select-placeholder">Select...</div>
-									<div class="Select-input" style="display: inline-block;">
-										<input style="width: 5px; box-sizing: content-box;">
-										<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
-									</div>
-									<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
-								</div>
-							</div>
-						</div>
-
-						<div class="form__item">
-							<label for="7">Obcervações</label>
-							<textarea id="7" placeholder="Write your comment here"></textarea>
-						</div>
-
-						<!-- Radiobuttons yes/no -->
-						<div class="form__item">
-							<label>Cliente chegou</label>
-							<!-- Radiobuttons in appointments -->
-							<div class="form__options form__options--radio">
-								<div class="form__item">
-									<input type="radio" id="radio41" name="appointment-form-radio-2" checked>
-									<label for="radio41">Sim</label>
-								</div>
-								<div class="form__item">
-									<input type="radio" id="radio51" name="appointment-form-radio-2">
-									<!-- Added class for making negative answer red -->
-									<label for="radio51">Não</label>
-								</div>
-							</div>
-						</div>
-
-						<!-- Calendar -->
-						<article class="calendar invalid-input">
-							<div class="calendar__title">
-								<span>o seu calendário terá este aspeto</span>
-								<a class="tip" tabindex="0">
-									<i class="fa fa-question-circle" aria-hidden="true"></i>
-									<span class="tip__text">Write your tip here</span>
-								</a>
-							</div>
-							<div class="calendar-month">
-								<span class="calendar-month__arrow-left"></span>
-								<span class="calendar-month__value">Outobro</span>
-								<span class="calendar-month__arrow-right"></span>
-							</div>
-
-							<div class="calendar-week">
-								<div class="calendar-week__day">Seg</div>
-								<div class="calendar-week__day">Ter</div>
-								<div class="calendar-week__day">Qua</div>
-								<div class="calendar-week__day">Qui</div>
-								<div class="calendar-week__day">Sex</div>
-								<div class="calendar-week__day">Sáb</div>
-								<div class="calendar-week__day">Dom</div>
-							</div>
-							<div class="calendar-week">
-								<div class="calendar-week__day today">1</div>
-								<div class="calendar-week__day">2</div>
-								<div class="calendar-week__day busy">3</div>
-								<div class="calendar-week__day busy">4</div>
-								<div class="calendar-week__day busy">5</div>
-								<div class="calendar-week__day busy">6</div>
-								<div class="calendar-week__day busy">7</div>
-							</div>
-							<div class="calendar-week">
-								<div class="calendar-week__day busy">8</div>
-								<div class="calendar-week__day busy">9</div>
-								<div class="calendar-week__day busy">10</div>
-								<div class="calendar-week__day busy">11</div>
-								<div class="calendar-week__day busy">12</div>
-								<div class="calendar-week__day chosen today">13</div>
-								<div class="calendar-week__day busy">14</div>
-							</div>
-							<div class="calendar-week">
-								<div class="calendar-week__day">15</div>
-								<div class="calendar-week__day busy">16</div>
-								<div class="calendar-week__day busy">17</div>
-								<div class="calendar-week__day busy">18</div>
-								<div class="calendar-week__day busy">19</div>
-								<div class="calendar-week__day busy">20</div>
-								<div class="calendar-week__day">21</div>
-							</div>
-							<div class="calendar-week">
-								<div class="calendar-week__day">22</div>
-								<div class="calendar-week__day">23</div>
-								<div class="calendar-week__day busy">24</div>
-								<div class="calendar-week__day busy">25</div>
-								<div class="calendar-week__day busy">26</div>
-								<div class="calendar-week__day busy">27</div>
-								<div class="calendar-week__day">28</div>
-							</div>
-							<div class="calendar-week">
-								<div class="calendar-week__day">29</div>
-								<div class="calendar-week__day busy today">30</div>
-								<div class="calendar-week__day busy">31</div>
-								<div class="calendar-week__day busy another-month">1</div>
-								<div class="calendar-week__day busy another-month">2</div>
-								<div class="calendar-week__day busy another-month">3</div>
-								<div class="calendar-week__day busy another-month">4</div>
-							</div>
-
-							<div class="calendar__caption">Horário</div>
-							<div class="calendar-times">
-								<div class="calendar-times__time">
-									<div class="status"></div>
-									<div class="period">8.00-9.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status chosen"></div>
-									<div class="period">9.00-10.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status busy"></div>
-									<div class="period">10.00-11.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status"></div>
-									<div class="period">11.00-12.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status"></div>
-									<div class="period">12.00-13.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status busy"></div>
-									<div class="period">14.00-15.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status"></div>
-									<div class="period">15.00-16.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status busy"></div>
-									<div class="period">16.00-17.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status"></div>
-									<div class="period">17.00-18.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status busy"></div>
-									<div class="period">18.00-19.00</div>
-								</div>
-								<div class="calendar-times__time">
-									<div class="status"></div>
-									<div class="period">19.00-20.00</div>
-								</div>
-							</div>
-
-							<div class="calendar-legend">
-								<span class="calendar-legend__chosen">A sua marcação</span>
-								<span class="calendar-legend__busy">Ocupado</span>
-								<span class="calendar-legend__empty">Vasio</span>
-							</div>
-						</article>
-					</fieldset>
-
-					<button class="btn form__btn">
-						<span>Marcar</span>
-					</button>
-				</form>
-
-				<ul class="admin-list admin-list--appointments">
+				<!-- List -->
+				<ul class="admin-list admin-list--reviews">
 					<!-- List of the block labels -->
 					<li class="admin-list__line admin-list__line--labels">
 						<!-- Doctor -->
@@ -604,14 +337,18 @@
 						</div>
 						<!-- Data -->
 						<div class="admin-list__block">
-							<div class="admin-list__title">Dia e hora do cinsulta</div>
+							<div class="admin-list__title">Data</div>
+						</div>
+						<!-- Rating -->
+						<div class="admin-list__block">
+							<div class="admin-list__title">Avaliação</div>
 						</div>
 						<!-- Empty column -->
 						<div class="admin-list__block">
 							<div class="admin-list__title"></div>
 						</div>
 					</li>
-					<!-- New line-1 -->
+					<!-- New line -->
 					<li class="admin-list__line">
 						<!-- Doctor -->
 						<div class="admin-list__block">
@@ -626,18 +363,63 @@
 						</div>
 						<!-- Data -->
 						<div class="admin-list__block">
-							<div class="admin-list__item">
-								<span>12/08/16</span>
-								<span>8H00</span>
+							<div class="admin-list__item">18/06/16</div>
+						</div>
+						<!-- Rating -->
+						<div class="admin-list__block">
+							<div class="rating__block">
+								<span class="rating__value">4</span>
+								<span class="rating__overall">5</span>
 							</div>
 						</div>
 						<!-- Show the opened review -->
 						<div class="admin-list__block">
-							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</button type="button">
+							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</button>
 						</div>
+						<!-- Opened review -->
+						<section class="review">
+							<div class="review__block">
+								<h2 class="review__title">Classificação do médico</h2>
+								<p class="review__describe">
+									Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.
+						Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.
+						Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+								</p>
+							</div>
+							<div class="review__block">
+								<h2 class="review__title">Classificação do clinica</h2>
+								<p class="review__describe">
+									Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.
+						Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.
+						Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+								</p>
+								<form class="review-controls form">
+									<div class="review-controls__item form__item">
+										<input type="checkbox" id="check1">
+										<label for="check1">Dar atenção ao moderator</label>
+									</div>
+									<div class="review-controls__item form__item">
+										<span>O comentario foi ùtil</span>
+										<div class="review-controls-options">
+											<div class="review-controls__item form__item">
+												<input type="radio" id="radio1" name="radio" checked>
+												<label for="radio1">Sim</label>
+											</div>
+											<div class="review-controls__item form__item">
+												<input type="radio" id="radio2" name="radio">
+												<label for="radio2">Não</label>
+											</div>
+										</div>
+									</div>
+									<button class="btn btn--right">
+										<span>Fechar</span>
+									</button>
+								</form>
+							</div>
+						</section>
 					</li>
-					<!-- New line-2 Expired appointment -->
-					<li class="admin-list__line disabled disabled--expired">
+					<!-- New line-2-->
+					<li class="admin-list__line">
 						<!-- Doctor -->
 						<div class="admin-list__block">
 							<div class="admin-list__item">Tiago Pereira</div>
@@ -651,18 +433,22 @@
 						</div>
 						<!-- Data -->
 						<div class="admin-list__block">
-							<div class="admin-list__item">
-								<span>12/08/16</span>
-								<span>8H00</span>
+							<div class="admin-list__item">18/06/16</div>
+						</div>
+						<!-- Rating -->
+						<div class="admin-list__block">
+							<div class="rating__block">
+								<span class="rating__value">3</span>
+								<span class="rating__overall">5</span>
 							</div>
 						</div>
 						<!-- Show the opened review -->
 						<div class="admin-list__block">
-							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</button>
+							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</button>
 						</div>
 					</li>
-					<!-- New line-3 Deleted appointment -->
-					<li class="admin-list__line disabled">
+					<!-- New line-3-->
+					<li class="admin-list__line">
 						<!-- Doctor -->
 						<div class="admin-list__block">
 							<div class="admin-list__item">Tiago Pereira</div>
@@ -676,14 +462,18 @@
 						</div>
 						<!-- Data -->
 						<div class="admin-list__block">
-							<div class="admin-list__item">
-								<span>12/08/16</span>
-								<span>8H00</span>
+							<div class="admin-list__item">18/06/16</div>
+						</div>
+						<!-- Rating -->
+						<div class="admin-list__block">
+							<div class="rating__block">
+								<span class="rating__value">1</span>
+								<span class="rating__overall">5</span>
 							</div>
 						</div>
 						<!-- Show the opened review -->
 						<div class="admin-list__block">
-							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver dados</button>
+							<button type="button" class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</button>
 						</div>
 					</li>
 				</ul>
@@ -691,38 +481,38 @@
 				<ul class="page-nav">
 					<!-- Previous page -->
 					<li class="page-nav__switch-page page-nav__switch-page--prev">
-						<a href="">Página anterior</a>
+						<a>Página anterior</a>
 					</li>
 					<li class="page-nav__item">
-						<a href="">1</a>
+						<a>1</a>
 					</li>
 					<li class="page-nav__item page-nav__item--skip">
-						<a>...</a>
+						<span>...</span>
 					</li>
 					<li class="page-nav__item">
-						<a href="">6</a>
+						<a>6</a>
 					</li>
 					<li class="page-nav__item page-nav__item--active">
-						<a href="">7</a>
+						<a>7</a>
 					</li>
 					<li class="page-nav__item">
-						<a href="">8</a>
+						<a>8</a>
 					</li>
 					<li class="page-nav__item">
-						<a href="">9</a>
+						<a>9</a>
 					</li>
 					<li class="page-nav__item">
-						<a href="">10</a>
+						<a>10</a>
 					</li>
 					<li class="page-nav__item page-nav__item--skip">
-						<a>...</a>
+						<span>...</span>
 					</li>
 					<li class="page-nav__item">
-						<a href="">12</a>
+						<a>12</a>
 					</li>
 					<!-- Next page -->
 					<li class="page-nav__switch-page page-nav__switch-page--next">
-						<a href="">Página seguinte</a>
+						<a>Página seguinte</a>
 					</li>
 				</ul>
 			</section>
@@ -764,88 +554,7 @@
 			<div class="page-footer__block">
 				<span class="page-footer__copyright">All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
 			</div>
-		</footer>
-	</div>
-	<!-- Alert_success -->
-	<div class="alert invisible">
-		<div class="alert-block alert-block--success">
-			<h2 class="alert__title">Sucesso</h2>
-			<p class="alert__text alert__text--additional">Accepted</p>
-			<p class="alert__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ornare quam non enim faucibus dictum. Curabitur sit amet aliquam nibh. Sed tincidunt rhoncus leo et convallis. Quisque sodales magna ac tellus sollicitudin, eu congue purus consequat. Etiam finibus, metus sit amet ultricies egestas, metus lectus congue metus, id suscipit magna erat sit amet eros. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Morbi nec vestibulum orci. Nam erat massa, porttitor sit amet faucibus et, tincidunt eget purus. Morbi sed odio id arcu vulputate vulputate. Proin vestibulum finibus ex, at faucibus nulla lacinia non. In sagittis ipsum diam, et pellentesque ante interdum nec.</p>
-			<button class="btn btn--center">
-				<span>Fechar</span>
-			</button>
-			<a class="alert__close">
-				<i class="fa fa-close" aria-hidden="true"></i>
-			</a>
-		</div>
-	</div>
-
-	<!-- Alert_fail -->
-	<div class="alert invisible">
-		<div class="alert-block alert-block--fail">
-			<h2 class="alert__title">
-				<span>Erro</span>
-				<span class="thin">Critico</span>
-			</h2>
-			<p class="alert__text alert__text--additional">Not Acceptable</p>
-			<p class="alert__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ornare quam non enim faucibus dictum. Curabitur sit amet aliquam nibh. Sed tincidunt rhoncus leo et convallis. Quisque sodales magna ac tellus sollicitudin, eu congue purus consequat. Etiam finibus, metus sit amet ultricies egestas, metus lectus congue metus, id suscipit magna erat sit amet eros. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Morbi nec vestibulum orci. Nam erat massa, porttitor sit amet faucibus et, tincidunt eget purus. Morbi sed odio id arcu vulputate vulputate. Proin vestibulum finibus ex, at faucibus nulla lacinia non. In sagittis ipsum diam, et pellentesque ante interdum nec.</p>
-			<p class="alert__text alert__text--error">
-				<span>Se o erro aparecer novamente, por favor escreva para o</span>
-				<a>Suporte ao Cliente</a>
-			</p>
-			<button class="btn btn--center">
-				<span>Fechar</span>
-			</button>
-			<a class="alert__close">
-				<i class="fa fa-close" aria-hidden="true"></i>
-			</a>
-		</div>
-	</div>
-
-	<!-- Alert_confirm -->
-	<div class="alert invisible">
-		<div class="alert-block alert-block--confirm">
-			<h2 class="alert__title">Eliminar marcação?</h2>
-			<p class="alert__text alert__text--additional">Você na verdade quer eliminar o seu marcação?</p>
-			<ul class="alert-info">
-				<li class="alert-info-block">
-					<div class="alert-info__label">Nome do médico</div>
-					<div class="alert-info__value">
-						<span class="alert-info__main">Tiago Pereira</span>
-						<div class="alert-info__additional">Especialidade</div>
-					</div>
-				</li>
-				<li class="alert-info-block">
-					<div class="alert-info__label">Nome do cliente</div>
-					<div class="alert-info__value">
-						<span class="alert-info__main">Alex Demchine</span>
-						<div class="alert-info__additional">email</div>
-						<div class="alert-info__additional">telemóvel</div>
-					</div>
-				</li>
-				<li class="alert-info-block">
-					<div class="alert-info__label">Data e hora do consulta</div>
-					<div class="alert-info__value">
-						<span class="alert-info__main">12/08/16</span>
-						<span class="alert-info__main">8H00</span>
-					</div>
-				</li>
-			</ul>
-			<p class="alert__text alert__text--warning">
-				<span class="attention">Atenção!</span>
-				<span>Você não pode cancelar a sua escolha</span>
-			</p>
-			<button class="btn btn--yes">
-				<span>Sim</span>
-			</button>
-			<button class="btn btn--no">
-				<span>Não</span>
-			</button>
-			<a class="alert__close">
-				<i class="fa fa-close" aria-hidden="true"></i>
-			</a>
-		</div>
+	  </footer>
 	</div>
 
 </body>
