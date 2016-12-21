@@ -3,7 +3,7 @@
 .select {
   position: relative;
   // Selects in the search field
-  &-tabs {
+  &__tabs {
     display: flex;
     // Because we need to see green border on the bottom
     margin-bottom: 1px;
@@ -11,7 +11,7 @@
 
     box-shadow: -1px 0 0 0 $green;
 
-    &__item {
+    &-item {
       &:first-of-type {
         padding-left: 8px;
 
@@ -19,20 +19,20 @@
         cursor: pointer;
 
         @include smooth-hover(all);
-        .select-tabs__link {
+        .select__tabs-link {
           border-right: 2px solid $white;
         }
         &:hover {
           background: $dark-green;
           box-shadow: -1px 0 0 0 $dark-green;
-          .select-tabs__link {
+          .select__tabs-link {
             background: $dark-green;
           }
         }
         &:active {
           background: $cyan;
           box-shadow: -1px 0 0 0 $cyan;
-          .select-tabs__link {
+          .select__tabs-link {
             color: $green;
 
             background: $cyan;
@@ -40,7 +40,7 @@
         }
       }
       &--active {
-        .select-tabs__link {
+        .select__tabs-link {
           color: $green;
 
           background: $cyan;
@@ -60,7 +60,7 @@
           &:active {
             background: $cyan;
             box-shadow: -1px 0 0 0 $cyan;
-            .select-tabs__link {
+            .select__tabs-link {
               color: $green;
 
               background: $cyan;
@@ -69,7 +69,7 @@
         }
       }
     }
-    &__link {
+    &-link {
       display: block;
       width: 100%;
       padding: 0 20px;
@@ -97,7 +97,7 @@
       }
     }
   }
-  &-search {
+  &__search {
     display: flex;
     justify-content: space-between;
     margin-bottom: 10px;
@@ -145,10 +145,35 @@
         width: 150%;
       }
     }
+    &-btn {
+      min-width: 15%;
+      background: $green;
+      @include font-color($font-light, $font-16, $white);
+      border-radius: 3px;
+      @include smooth-hover(background);
+      i {
+        margin-right: 2px;
+      }
+      &:hover {
+        background: $dark-green;
+      }
+      &:active {
+        background: $cyan;
+      }
+    }
+    &--index {
+      .select__form {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        line-height: 2;
+      }
+    }
   }
-  &-period {
+  &__period {
     display: flex;
-    &__label {
+    &-label {
       display: inline-block;
 
       line-height: $common-form-input-height;

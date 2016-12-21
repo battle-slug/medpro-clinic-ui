@@ -259,7 +259,7 @@
       }
       &:last-of-type {
         span {
-          box-shadow: none;
+          border: 0; 
         }
       }
     }

@@ -24,7 +24,7 @@
 
     @extend .mixin-pseudo;
   }
-  &-info {
+  &__info {
     display: flex;
     flex: 1 0 100%;
     justify-content: space-between;
@@ -34,15 +34,15 @@
     color: $white;
 
     background: $green;
-    &__text {
+    &-text {
       font-size: 12px;
     }
   }
-  &-block {
+  &__block {
     width: 50%;
 
     color: $dark-green;
-    &-left {
+    &--left {
       position: relative;
       &:before {
         right: 0;
@@ -68,74 +68,72 @@
         @extend .mixin-pseudo;
       }
     }
-    &-right {
+    &--right {
       padding-left: 10px !important;
     }
     &-title {
       font-size: 16px;
       line-height: 3;
     }
-    &-day,
-    &-labels,
-    &-time__line {
+  }
+  &__labels {
+    display: flex;
+    align-items: center;
+    align-items: flex-start;
+
+    font-size: 8px;
+  }
+  &__day {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    &-title {
+      width: 8%; //Experiment
+
+      text-transform: uppercase;
+    }
+  }
+  &__time {
+    &-line {
       display: flex;
       align-items: center;
-    }
-    &-labels {
-      align-items: flex-start;
+      height: 25px;
 
-      font-size: 8px;
-    }
-    &-day {
-      height: 40px;
-      &__title {
-        width: 8%; //Experiment
-
-        text-transform: uppercase;
+      font-size: 9px;
+      line-height: 25px;
+      text-align: center;
+      *:not(:first-child) {
+        border-bottom: 1px solid $green;
       }
-    }
-    &-time {
-      &__line {
-        height: 25px;
-
-        font-size: 9px;
-        line-height: 25px;
-        text-align: center;
-        *:not(:first-child) {
-          border-bottom: 1px solid $green;
-        }
-        // Delete the green line in the last time line
-        &:last-of-type {
-          div {
-            box-shadow: none;
-          }
+      // Delete the green line in the last time line
+      &:last-of-type {
+        * {
+          border: 0;
         }
       }
     }
-    &__btn,
-    &__item {
-      flex-grow: 1;
-      width: $schedule-block-item-width;
+  }
+  &__item {
+    flex-grow: 1;
+    width: $schedule-block-item-width;
+    div,
+    input[type="text"] {
+      width: inherit;
+      margin: auto;
     }
-    &__item {
-      div,
+    input[type="text"] {
+      line-height: 30px;
+    }
+    &--interval {
+      width: $schedule-block-interval-width;
       input[type="text"] {
         width: inherit;
-        margin: auto;
-      }
-      input[type="text"] {
-        line-height: 30px;
-      }
-      &-interval {
-        width: $schedule-block-interval-width;
-        input[type="text"] {
-          width: inherit;
-        }
       }
     }
-    &__btn {
-      // Button for adding the new lines
-      @extend .add-new-line;
-    }
+  }
+  &__btn {
+    flex-grow: 1;
+    width: $schedule-block-item-width;
+    @extend .add-new-line;
   }
 }

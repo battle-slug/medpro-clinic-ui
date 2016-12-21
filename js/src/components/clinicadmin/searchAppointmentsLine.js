@@ -89,7 +89,7 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
             <section className="main__header">
                 <a href="#" className="logo"></a>
 
-                <div className="select-search">
+                <div className="select__search">
 
                     <Select ref="stateSelect"
                             options={this.props.optionsSpec}
@@ -152,8 +152,8 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
                             searchable={this.state.searchable}
                             placeholder="ordenar por"/>
                 </div>
-                <div className="select-period">
-                    <span className="select-period__label">Choose period</span>
+                <div className="select__period">
+                    <span className="select__period-label">Choose period</span>
                     <Datetime onChange={setValueToState.bind(this, 'beginning')}
                               isValidDate={this.isVacationDateValid}
                               timeFormat={false} value={this.state.beginning}

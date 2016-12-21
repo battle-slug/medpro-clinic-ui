@@ -58,10 +58,9 @@
 @import "components/pagination";
 // Footer on the user pages
 @import "components/footer";
-// Pages
-// Admin
-@import "pages/admin-statistics";
-// Superuser
-@import "pages/superuser_registered-clinics";
 // User
-@import "pages/user_errors-404-500";
+@import "components/errors-404-500";
+// Stats blocks in the admin part
+@import "components/statistics-block";
+// Superuser
+@import "components/superuser-legend";

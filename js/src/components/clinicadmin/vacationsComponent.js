@@ -36,12 +36,12 @@ var AddedVacation = React.createClass({
     render: function () {
         return (
 
-            <div className="schedule-block-time__line">
+            <div className="schedule__time-line">
 
-                <div className="schedule-block__item">{moment(this.props.data.startingdate).format("DD/MM/YYYY")}</div>
-                <div className="schedule-block__item">{moment(this.props.data.endingdate).format("DD/MM/YYYY")}</div>
+                <div className="schedule__item">{moment(this.props.data.startingdate).format("DD/MM/YYYY")}</div>
+                <div className="schedule__item">{moment(this.props.data.endingdate).format("DD/MM/YYYY")}</div>
                 <a onClick={this.deleteVacation.bind(null, moment(this.props.data.startingdate).format("DD/MM/YYYY"))}
-                   className="schedule-block__btn"><i className="fa fa-trash"
+                   className="schedule__btn"><i className="fa fa-trash"
                                                       aria-hidden="true"></i></a>
             </div>
 
@@ -68,7 +68,7 @@ var VacationsList = React.createClass({
         });
 
         return (
-            <div id="schedule-block-time">{vacationNodes}</div>
+            <div id="schedule__time">{vacationNodes}</div>
         )
     }
 
@@ -234,13 +234,13 @@ console.log('updateDoctorWithVacations');
 
 
             <section className="vacation schedule">
-                <div className="schedule-info">
-                    <div className="schedule-info__title">Vacation</div>
+                <div className="schedule__info">
+                    <div className="schedule__info-title">Vacation</div>
 
                 </div>
 
-                <div className="schedule-block">
-                    <div className="schedule-block-title">
+                <div className="schedule__block">
+                    <div className="schedule__block-title">
                         <span>Choose your dates</span>
 
                         <a className="tip" tabIndex="0">
@@ -249,18 +249,18 @@ console.log('updateDoctorWithVacations');
                         </a>
                     </div>
 
-                    <div className="schedule-block-labels">
-                        <div className="schedule-block__item">
+                    <div className="schedule__labels">
+                        <div className="schedule__item">
                             <div>Inicio, eg 16/06/2016</div>
                         </div>
-                        <div className="schedule-block__item">
+                        <div className="schedule__item">
                             <div>Fim, eg 23/06/2016</div>
                         </div>
-                        <div className="schedule-block__btn"></div>
+                        <div className="schedule__btn"></div>
                     </div>
 
-                    <div className="schedule-block-day">
-                        <div className="schedule-block__item">
+                    <div className="schedule__day">
+                        <div className="schedule__item">
 
                             <Datetime onChange={this.handleVacationStartChange}
                                       isValidDate={this.isVacationDateValid}
@@ -271,7 +271,7 @@ console.log('updateDoctorWithVacations');
                         </div>
 
 
-                        <div className="schedule-block__item">
+                        <div className="schedule__item">
                             <Datetime onChange={this.handleVacationEndChange}
                                       isValidDate={this.isVacationDateValid}
                                       timeFormat={false} value={this.state.endingdate}
@@ -280,7 +280,7 @@ console.log('updateDoctorWithVacations');
                                       closeOnSelect={true}/>
                         </div>
 
-                        <a onClick={this.addVacation} className="schedule-block__btn">Adicionar</a>
+                        <a onClick={this.addVacation} className="schedule__btn">Adicionar</a>
                     </div>
 
                     <VacationsList {...this.props}/>

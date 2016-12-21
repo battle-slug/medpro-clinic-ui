@@ -77,12 +77,6 @@
       // padding-left: 10px;
       border-left: 0;
     }
-
-    &:nth-of-type(2) {
-      // & > * {
-      //   padding: 0 10px;
-      // }
-    }
   }
   // All the sizes are experimental!
   &--reviews {
@@ -92,9 +86,6 @@
       }
       &:nth-of-type(4) {
         max-width: 15%;
-        // & > * {
-        //   padding: 0 10px;
-        // }
       }
       &:last-of-type {
         min-width: 20%;
@@ -106,14 +97,6 @@
         color: $green;
         font-style: italic;
       }
-      // .rating__overall {
-      //   &:before {
-      //     @extend .mixin-pseudo;
-      //     content: "/";
-      //     top: 0;
-      //     left: -5px;
-      //   }
-      // }
     }
   }
   &--appointments {
@@ -200,19 +183,3 @@
     }
   }
 }
-
-// .rating-line {
-//   display: flex;
-//   justify-content: space-between;
-//
-//   color: $green;
-//   &__title {
-//     @include font($font-light, $font-10);
-//   }
-//   &__value {
-//     text-align: center;
-//     font-style: italic;
-//
-//     @include font($font-medium, $font-24);
-//   }
-// }

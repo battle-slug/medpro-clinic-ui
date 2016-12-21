@@ -98,22 +98,19 @@ textarea {
       flex-grow: 1;
       &__content {
         display: flex;
-        &-header {
+        &-wrapper {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 10px;
-
-          &-item {
-            max-width: 75%;
-            text-transform: uppercase;
-            @include font-color($font-medium, $font-30, $green);
-          }
-
-          &-additional {
-            & > * {
-              @include font-color($font-light, $font-16, $green);
-            }
+        }
+        &-header {
+          max-width: 75%;
+          text-transform: uppercase;
+          @include font-color($font-medium, $font-30, $green);
+        }
+        &-additional {
+          & > * {
+            @include font-color($font-light, $font-16, $green);
           }
         }
         &-block {
@@ -376,7 +373,7 @@ textarea {
     line-height: 1.5;
 
     background: $white;
-    border-radius: 5px;
+    border-radius: 3px;
 
     box-shadow: inset 0 0 0 1px $green;
     @include font-color($font-light, $font-13, $dark-grey-text);

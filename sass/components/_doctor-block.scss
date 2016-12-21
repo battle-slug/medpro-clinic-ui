@@ -260,6 +260,9 @@
         border-bottom: 1px solid $dark-cyan;
       }
     }
+    .doctor__name {
+      max-width: 70%;
+    }
   }
 
   &--admin {
@@ -274,30 +277,8 @@
 
   &--user-rating {
     .doctor {
-      &__block {
-        display: flex;
-        flex-grow: 1;
-        flex-wrap: wrap;
-        justify-content: space-between;
-      }
-      &__data {
-        flex-basis: 25%; //Experiment
-        margin-right: 10px;
-      }
-      &__name {
+      &__title, &__specs {
         margin-bottom: 10px;
-      }
-      &__specs {
-        width: 100%; //Rewrite former style
-      }
-      &__contacts {
-        flex-grow: 1;
-        flex-basis: 70%;
-        &-title {
-          width: 25%;
-
-          text-align: right;
-        }
       }
     }
   }

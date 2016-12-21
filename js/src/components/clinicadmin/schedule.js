@@ -15,20 +15,20 @@ var AddedDaySchedule = React.createClass({
     render: function () {
         return (
             <div
-                className={this.props.data.doctorprofile_id===this.props.doctorEdit.doctorprofile_id?"schedule-block-time__line":"schedule-block-time__line disabled"}>
-                <div className="schedule-block-day__title"></div>
-                <div className="schedule-block__item">{this.props.data.start}</div>
-                <div className="schedule-block__item">{this.props.data.end}</div>
-                <div className="schedule-block__item schedule-block__item-interval">
+                className={this.props.data.doctorprofile_id===this.props.doctorEdit.doctorprofile_id?"schedule__time-line":"schedule__time-line disabled"}>
+                <div className="schedule__day-title"></div>
+                <div className="schedule__item">{this.props.data.start}</div>
+                <div className="schedule__item">{this.props.data.end}</div>
+                <div className="schedule__item schedule__item--interval">
                     {this.props.data.length} min
                 </div>
-                <div className="schedule-block__item">{this.props.data.startBreak}</div>
-                <div className="schedule-block__item">{this.props.data.endBreak}</div>
+                <div className="schedule__item">{this.props.data.startBreak}</div>
+                <div className="schedule__item">{this.props.data.endBreak}</div>
                 {this.props.data.doctorprofile_id === this.props.doctorEdit.doctorprofile_id ?
                     <a onClick={this.props.deleteDay.bind(null, this.props.data.start+this.props.data.end)}
-                       className="schedule-block__btn"><i
+                       className="schedule__btn"><i
                         className="fa fa-trash"
-                        aria-hidden="true"></i></a> : <a className="schedule-block__btn"><i
+                        aria-hidden="true"></i></a> : <a className="schedule__btn"><i
                     className="fa fa-trash"
                     aria-hidden="true"></i></a>}
             </div>
@@ -52,7 +52,7 @@ var AddedDayScheduleList = React.createClass({
         });
 
         return (
-            <div className='schedule-block-time'>{dayScheduleNodes}</div>
+            <div className='schedule__time'>{dayScheduleNodes}</div>
         )
     }
 });
@@ -60,24 +60,24 @@ var AddedDayScheduleList = React.createClass({
 var IntervalLabels = React.createClass({
     render: function () {
         return (
-            <div className="schedule-block-labels">
-                <div className="schedule-block-day__title"></div>
-                <div className="schedule-block__item">
+            <div className="schedule__labels">
+                <div className="schedule__day-title"></div>
+                <div className="schedule__item">
                     <div>Inicio, e.g. 09:00</div>
                 </div>
-                <div className="schedule-block__item">
+                <div className="schedule__item">
                     <div>Fim, e.g. 20:00</div>
                 </div>
-                <div className="schedule-block__item schedule-block__item-interval">
+                <div className="schedule__item schedule__item--interval">
                     <div>Intervalo, minutes, e.g. 60</div>
                 </div>
-                <div className="schedule-block__item">
+                <div className="schedule__item">
                     <div>Inicio do intervalo, , e.g. 13:30</div>
                 </div>
-                <div className="schedule-block__item">
+                <div className="schedule__item">
                     <div>Fim do intervalo, e.g. 14:30</div>
                 </div>
-                <div className="schedule-block__btn"></div>
+                <div className="schedule__btn"></div>
             </div>
         )
     }
@@ -434,40 +434,40 @@ var Day = React.createClass({
         };
         return (
             <div>
-                <div className="schedule-block-day">
-                    <label className="schedule-block-day__title" htmlFor="seg-inicio-left">{this.props.dayName}</label>
+                <div className="schedule__day">
+                    <label className="schedule__day-title" htmlFor="seg-inicio-left">{this.props.dayName}</label>
 
-                    <div className="schedule-block__item">
+                    <div className="schedule__item">
                         <input type="text" name="inicio" id="seg-inicio-left"
                                style={this.state.inicioWrong? redBorder: {}}
                                onChange={this.checkTimeFormat.bind(this, 'inicio')} placeholder='00:00' ref="inicio"/>
                     </div>
 
-                    <div className="schedule-block__item">
+                    <div className="schedule__item">
                         <input type="text" name="fim" id="seg-fim-left" style={this.state.fimWrong? redBorder: {}}
                                onChange={this.checkTimeFormat.bind(this, 'fim')} placeholder='00:00' ref="fim"/>
                     </div>
 
-                    <div className="schedule-block__item schedule-block__item-interval">
+                    <div className="schedule__item schedule__item--interval">
                         <input type="text" name="interval" id="seg-interval-left"
                                style={this.state.intervalWrong? redBorder: {}}
                                onChange={this.checkTimeFormat.bind(this, 'interval')} placeholder='00' ref="interval"/>
                     </div>
 
-                    <div className="schedule-block__item">
+                    <div className="schedule__item">
                         <input type="text" name="inicio-interval" id="seg-inicio-interval-left"
                                style={this.state.iniciointervalWrong? redBorder: {}}
                                onChange={this.checkTimeFormat.bind(this, 'iniciointerval')} placeholder='00:00'
                                ref="iniciointerval"/>
                     </div>
 
-                    <div className="schedule-block__item">
+                    <div className="schedule__item">
                         <input type="text" name="fim-interval" id="seg-fim-interval-left"
                                style={this.state.fimintervalWrong? redBorder: {}}
                                onChange={this.checkTimeFormat.bind(this, 'fiminterval')} placeholder='00:00'
                                ref="fiminterval"/>
                     </div>
-                    <a onClick={this.addDay} className="schedule-block__btn">Adicionar</a>
+                    <a onClick={this.addDay} className="schedule__btn">Adicionar</a>
 
                 </div>
                 <AddedDayScheduleList data={this.state.addedIntervals} {...this.props} deleteDay={this.deleteDay}/>
@@ -597,16 +597,16 @@ var Horario = React.createClass({
 
             <section className="schedule">
 
-                <div className="schedule-info">
-                    <div className="schedule-info__title">Hórario</div>
-                    <div className="schedule-info__text">Hoje está {moment().format("dddd, Do MMMM YYYY")}. Esta
+                <div className="schedule__info">
+                    <div className="schedule__info-title">Hórario</div>
+                    <div className="schedule__info-text">Hoje está {moment().format("dddd, Do MMMM YYYY")}. Esta
                         semama é
                         SEMANA {moment().isoWeeksInYear() % 2 == 0 ? 'PAR' : 'IMPAR'}
                     </div>
                 </div>
 
-                <div className="schedule-block schedule-block-left">
-                    <div className="schedule-block-title"><span>Semana par</span><a className="tip"
+                <div className="schedule__block schedule__block--left">
+                    <div className="schedule__block-title"><span>Semana par</span><a className="tip"
                                                                                     tabIndex="0">
                         <i className="fa fa-question-circle" aria-hidden="true"></i>
                         <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
@@ -615,8 +615,8 @@ var Horario = React.createClass({
                     <DayList even={true} {...this.props}/>
                 </div>
 
-                <div className="schedule-block schedule-block-right">
-                    <div className="schedule-block-title"><span>Semana impar</span><a className="tip"
+                <div className="schedule__block schedule__block--right">
+                    <div className="schedule__block-title"><span>Semana impar</span><a className="tip"
                                                                                       tabIndex="0">
                         <i className="fa fa-question-circle" aria-hidden="true"></i>
                         <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>

@@ -58,7 +58,7 @@
 
 			<section class="main__header">
 				<a href="#" class="logo"></a>
-				<div class="select-search">
+				<div class="select__search">
 					<!-- Select-1 -->
 					<!-- Closed, no value -->
 					<div class="Select Select--single is-searchable">
@@ -384,11 +384,11 @@
 
 					<!-- Vacation -->
 					<section class="vacation schedule">
-						<div class="schedule-info">
-							<div class="schedule-info__title">Vacation</div>
+						<div class="schedule__info">
+							<div class="schedule__info-title">Vacation</div>
 						</div>
-						<div class="schedule-block">
-							<div class="schedule-block-title">
+						<div class="schedule__block">
+							<div class="schedule__block-title">
 								<span>Choose your dates</span>
 								<!-- Tabindex is necessary for working tip-->
 								<a class="tip" tabindex="0">
@@ -397,18 +397,18 @@
 								</a>
 							</div>
 							<!-- Line with labels for inputs -->
-							<div class="schedule-block-labels">
-								<div class="schedule-block__item">
+							<div class="schedule__labels">
+								<div class="schedule__item">
 									<div>Inicio, eg 16/06/2016</div>
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div>Fim, eg 23/06/2016</div>
 								</div>
-								<div class="schedule-block__btn"></div>
+								<div class="schedule__btn"></div>
 							</div>
 							<!-- First period -->
-							<div class="schedule-block-day">
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__item">
 									<!-- Place for rdt -->
 									<div class="rdt">
 										<!-- Temporarily removed rdtOpen -->
@@ -499,7 +499,7 @@
 									</div>
 									<!-- <input type="text" name="inicio" id="seg-inicio-left-1"> -->
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div class="rdt">
 										<!-- временно убрала rdtOpen -->
 										<input type="text" class="form-control" value="">
@@ -589,21 +589,21 @@
 									</div>
 									<!-- <input type="text" name="fim" id="seg-fim-left-1"> -->
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Wrapper for the time lines -->
-							<div class="schedule-block-time">
+							<div class="schedule__time">
 								<!-- Time_line-1 -->
-								<div class="schedule-block-time__line">
-									<div class="schedule-block__item">16/06/2016</div>
-									<div class="schedule-block__item">23/06/2016</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+								<div class="schedule__time-line">
+									<div class="schedule__item">16/06/2016</div>
+									<div class="schedule__item">23/06/2016</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 								<!-- Time_line-2 -->
-								<div class="schedule-block-time__line">
-									<div class="schedule-block__item">1/08/2016</div>
-									<div class="schedule-block__item">8/08/2016</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+								<div class="schedule__time-line">
+									<div class="schedule__item">1/08/2016</div>
+									<div class="schedule__item">8/08/2016</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 							</div>
 						</div>
@@ -616,13 +616,13 @@
 					<!-- Schedule -->
 					<section class="schedule">
 						<!-- Information block -->
-						<div class="schedule-info">
-							<div class="schedule-info__title">Hórario</div>
-							<div class="schedule-info__text">Hoje está quinta-feira 05 de maio 2016. Esta semama é SEMANA IMPAR</div>
+						<div class="schedule__info">
+							<div class="schedule__info-title">Hórario</div>
+							<div class="schedule__info-text">Hoje está quinta-feira 05 de maio 2016. Esta semama é SEMANA IMPAR</div>
 						</div>
 						<!-- Left block -->
-						<div class="schedule-block schedule-block-left">
-							<div class="schedule-block-title">
+						<div class="schedule__block schedule__block--left">
+							<div class="schedule__block-title">
 								<span>Semana par</span>
 								<!-- Tabindex is necessary for working tip-->
 								<a class="tip" tabindex="0">
@@ -632,183 +632,183 @@
 
 							</div>
 							<!-- Line with labels for inputs -->
-							<div class="schedule-block-labels">
-								<div class="schedule-block-day__title"></div>
-								<div class="schedule-block__item">
+							<div class="schedule__labels">
+								<div class="schedule__day-title"></div>
+								<div class="schedule__item">
 									<div>Inicio</div>
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div>Fim</div>
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<div>Intervalo</div>
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div>Inicio do intervalo</div>
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div>Fim do intervalo</div>
 								</div>
-								<div class="schedule-block__btn"></div>
+								<div class="schedule__btn"></div>
 							</div>
 							<!-- First day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Seg</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Seg</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio" id="seg-inicio-left-1">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim" id="seg-fim-left-1">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval" id="seg-interval-left-1">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval" id="seg-inicio-interval-left-1">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim" id="seg-fim-interval-left-1">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Wrapper for the time lines -->
-							<div class="schedule-block-time">
+							<div class="schedule__time">
 								<!-- Time_line-1 -->
-								<div class="schedule-block-time__line disabled">
+								<div class="schedule__time-line disabled">
 									<!-- Class for disabled line -->
-									<div class="schedule-block-day__title"></div>
-									<div class="schedule-block__item">8.00</div>
-									<div class="schedule-block__item">18.30</div>
-									<div class="schedule-block__item schedule-block__item-interval">30 min</div>
-									<div class="schedule-block__item">10.00</div>
-									<div class="schedule-block__item">10.30</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+									<div class="schedule__day-title"></div>
+									<div class="schedule__item">8.00</div>
+									<div class="schedule__item">18.30</div>
+									<div class="schedule__item schedule__item--interval">30 min</div>
+									<div class="schedule__item">10.00</div>
+									<div class="schedule__item">10.30</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 								<!-- Time_line-2 -->
-								<div class="schedule-block-time__line">
-									<div class="schedule-block-day__title"></div>
-									<div class="schedule-block__item">8.00</div>
-									<div class="schedule-block__item">18.30</div>
-									<div class="schedule-block__item schedule-block__item-interval">60 min</div>
-									<div class="schedule-block__item">13.00</div>
-									<div class="schedule-block__item">14.00</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+								<div class="schedule__time-line">
+									<div class="schedule__day-title"></div>
+									<div class="schedule__item">8.00</div>
+									<div class="schedule__item">18.30</div>
+									<div class="schedule__item schedule__item--interval">60 min</div>
+									<div class="schedule__item">13.00</div>
+									<div class="schedule__item">14.00</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 								<!-- Time_line-3 -->
-								<div class="schedule-block-time__line">
-									<div class="schedule-block-day__title"></div>
-									<div class="schedule-block__item">8.00</div>
-									<div class="schedule-block__item">18.30</div>
-									<div class="schedule-block__item schedule-block__item-interval">60 min</div>
-									<div class="schedule-block__item">13.00</div>
-									<div class="schedule-block__item">14.00</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+								<div class="schedule__time-line">
+									<div class="schedule__day-title"></div>
+									<div class="schedule__item">8.00</div>
+									<div class="schedule__item">18.30</div>
+									<div class="schedule__item schedule__item--interval">60 min</div>
+									<div class="schedule__item">13.00</div>
+									<div class="schedule__item">14.00</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 							</div>
 							<!-- Second day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Ter</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Ter</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Third day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Qua</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Qua</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Fourth day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Qui</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Qui</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Fifth day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Sex</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Sex</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Sixth day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Sab</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Sab</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 						</div>
 						<!-- Right block -->
-						<div class="schedule-block schedule-block-right">
-							<div class="schedule-block-title">
+						<div class="schedule__block schedule__block--right">
+							<div class="schedule__block-title">
 								<span>Semana impar</span>
 								<!-- Tabindex is necessary for working tip -->
 								<a class="tip" tabindex="0">
@@ -816,177 +816,177 @@
 									<span class="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
 								</a>
 							</div>
-							<div class="schedule-block-labels">
-								<div class="schedule-block-day__title"></div>
-								<div class="schedule-block__item">
+							<div class="schedule__labels">
+								<div class="schedule__day-title"></div>
+								<div class="schedule__item">
 									<div>Inicio</div>
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div>Fim</div>
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<div>Intervalo</div>
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div>Inicio do intervalo</div>
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<div>Fim do intervalo</div>
 								</div>
-								<div class="schedule-block__btn"></div>
+								<div class="schedule__btn"></div>
 							</div>
 							<!-- First day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Seg</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Seg</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__item schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__item schedule__btn">Adicionar</a>
 							</div>
 							<!-- Wrapper for the time lines -->
-							<div class="schedule-block-time">
+							<div class="schedule__time">
 								<!-- Time_line-1 -->
-								<div class="schedule-block-time__line">
-									<div class="schedule-block-day__title"></div>
-									<div class="schedule-block__item">8.00</div>
-									<div class="schedule-block__item">18.30</div>
-									<div class="schedule-block__item schedule-block__item-interval">30 min</div>
-									<div class="schedule-block__item">10.00</div>
-									<div class="schedule-block__item">10.30</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+								<div class="schedule__time-line">
+									<div class="schedule__day-title"></div>
+									<div class="schedule__item">8.00</div>
+									<div class="schedule__item">18.30</div>
+									<div class="schedule__item schedule__item--interval">30 min</div>
+									<div class="schedule__item">10.00</div>
+									<div class="schedule__item">10.30</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 								<!-- Time_line-2 -->
-								<div class="schedule-block-time__line">
-									<div class="schedule-block-day__title"></div>
-									<div class="schedule-block__item">8.00</div>
-									<div class="schedule-block__item">18.30</div>
-									<div class="schedule-block__item schedule-block__item-interval">60 min</div>
-									<div class="schedule-block__item">13.00</div>
-									<div class="schedule-block__item">14.00</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+								<div class="schedule__time-line">
+									<div class="schedule__day-title"></div>
+									<div class="schedule__item">8.00</div>
+									<div class="schedule__item">18.30</div>
+									<div class="schedule__item schedule__item--interval">60 min</div>
+									<div class="schedule__item">13.00</div>
+									<div class="schedule__item">14.00</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 								<!-- Time_line-3 -->
-								<div class="schedule-block-time__line">
-									<div class="schedule-block-day__title"></div>
-									<div class="schedule-block__item">8.00</div>
-									<div class="schedule-block__item">18.30</div>
-									<div class="schedule-block__item schedule-block__item-interval">30 min</div>
-									<div class="schedule-block__item">16.00</div>
-									<div class="schedule-block__item">16.30</div>
-									<a href="" class="schedule-block__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
+								<div class="schedule__time-line">
+									<div class="schedule__day-title"></div>
+									<div class="schedule__item">8.00</div>
+									<div class="schedule__item">18.30</div>
+									<div class="schedule__item schedule__item--interval">30 min</div>
+									<div class="schedule__item">16.00</div>
+									<div class="schedule__item">16.30</div>
+									<a href="" class="schedule__btn"><i class="fa fa-trash" aria-hidden="true"></i></a>
 								</div>
 							</div>
 							<!-- Second day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Ter</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Ter</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Third day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Qua</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Qua</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Fourth day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Qui</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Qui</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Fifth day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Sex</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Sex</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 							<!-- Sixth day -->
-							<div class="schedule-block-day">
-								<div class="schedule-block-day__title">Sab</div>
-								<div class="schedule-block__item">
+							<div class="schedule__day">
+								<div class="schedule__day-title">Sab</div>
+								<div class="schedule__item">
 									<input type="text" name="inicio">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<div class="schedule-block__item schedule-block__item-interval">
+								<div class="schedule__item schedule__item--interval">
 									<input type="text" name="interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="inicio-interval">
 								</div>
-								<div class="schedule-block__item">
+								<div class="schedule__item">
 									<input type="text" name="fim">
 								</div>
-								<a href="" class="schedule-block__btn">Adicionar</a>
+								<a href="" class="schedule__btn">Adicionar</a>
 							</div>
 						</div>
 						<!-- Calendar -->

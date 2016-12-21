@@ -125,7 +125,7 @@ var SearchDoctorLine = React.createClass({
         console.log('this.props.optionsDoctors', this.props.optionsDoctors);
         return (
 
-                <div className="select-search">
+                <div className="select__search">
 
                     <Select ref="stateSelect"
                             options={this.props.optionsSpec}
