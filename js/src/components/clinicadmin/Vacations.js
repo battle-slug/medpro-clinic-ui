@@ -5,7 +5,7 @@ var Select = require('react-select');
 var moment = require('moment');
 require('moment/locale/pt');
 var Datetime = require('react-datetime');
-import {setNewDoctor, setDoctorEdit} from './actions.js'
+import {setNewDoctor, setDoctorEdit} from './Actions.js'
 
 var AddedVacation = React.createClass({
 

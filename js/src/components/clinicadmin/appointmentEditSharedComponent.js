@@ -3,11 +3,11 @@ var ReactDOM = require('react-dom');
 var Select = require('react-select');
 var moment = require('moment');
 require('moment/locale/pt');
-import Calendar from './calendar.js'
-import{setValueToState, renderOption, renderValue} from './utils.js'
-import {EMPTY_SCHEDULE} from './constants.js'
-import {setEditAppointment, setEditAppointmentTempFields, setNewAppointment, setAppointments} from './actions.js'
-import {removeBusyFromChosenDate, showMessage, hideMessage} from './utils.js'
+import Calendar from './Calendar.js'
+import{setValueToState, renderOption, renderValue} from './Utils.js'
+import {EMPTY_SCHEDULE} from './Constants.js'
+import {setEditAppointment, setEditAppointmentTempFields, setNewAppointment, setAppointments} from './Actions.js'
+import {removeBusyFromChosenDate, showMessage, hideMessage} from './Utils.js'
 
 var AppointmentEditSharedComponent = React.createClass({
 

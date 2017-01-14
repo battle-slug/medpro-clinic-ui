@@ -3,12 +3,12 @@ var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
 
-import {PIC_PATH} from './env_variables.js'
+import {PIC_PATH} from './EnvVariables.js'
 
-import Horario from './schedule.js'
-import VacationsComponent from './vacationsComponent.js'
-import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
-import {removeBusyFromChosenDate, showMessage, hideMessage, getBase64Image} from './utils.js'
+import Horario from './Schedule.js'
+import VacationsComponent from './Vacations.js'
+import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
+import {removeBusyFromChosenDate, showMessage, hideMessage, getBase64Image} from './Utils.js'
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"

@@ -1,7 +1,7 @@
 var React = require('react');
 var ReactDOM = require('react-dom');
-import {setShowAddAppointmentFlag} from './actions.js'
-import AppointmentEditSharedComponent from './appointmentEditSharedComponent.js'
+import {setShowAddAppointmentFlag} from './Actions.js'
+import AppointmentEditSharedComponent from './AppointmentEditSharedComponent.js'
 
 var ShowOrHideAppointment = React.createClass({
 
@@ -16,7 +16,7 @@ var ShowOrHideAppointment = React.createClass({
 });
 
 
-import {mapStateToProps} from './mapstatetoprops.js';
+import {mapStateToProps} from './Mapstatetoprops.js';
 
 var AddNewAppointment = React.createClass({
 

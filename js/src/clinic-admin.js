@@ -9,16 +9,16 @@ var moment = require('moment');
 require('moment/locale/pt');
 require("../../sass/full.scss");
 
-import MyDoctors from './components/clinicadmin/myDoctorsPage.js';
-import MyInfo from './components/clinicadmin/myInfo.js';
-import MyAppointments from './components/clinicadmin/myAppointmentsPage.js'
+import Doctors from './components/clinicadmin/DoctorsPage.js';
+import Info from './components/clinicadmin/InfoPage.js';
+import Appointments from './components/clinicadmin/AppointmentsPage.js'
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/dispatchers.js'
-import {setTabReducer} from './components/clinicadmin/reducers.js'
-import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
-import {hideMessage, fetch} from './components/clinicadmin/utils.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/Dispatchers.js'
+import {setTabReducer} from './components/clinicadmin/Reducers.js'
+import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/Constants.js'
+import {hideMessage, fetch} from './components/clinicadmin/Utils.js'
 var createStore = require('redux').createStore;
-import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './components/clinicadmin/actions.js'
+import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './components/clinicadmin/Actions.js'
 
 window.onload = init;
 
@@ -324,10 +324,10 @@ history.listen(() => fetch(store, location));
 
 ReactDOM.render(<Provider store={store}>
       <Router history={history}>
-          <Route path="/" component={MyAppointments}/>
-          <Route path="/clinic_administration/" component={MyAppointments}/>
-          <Route path="/clinic_administration/doctors" component={MyDoctors}/>
-          <Route path="/clinic_administration/info" component={MyInfo}/>
-          <Route path="/clinic_administration/appointments" component={MyAppointments}/>
+          <Route path="/" component={Appointments}/>
+          <Route path="/clinic_administration/" component={Appointments}/>
+          <Route path="/clinic_administration/doctors" component={Doctors}/>
+          <Route path="/clinic_administration/info" component={Info}/>
+          <Route path="/clinic_administration/appointments" component={Appointments}/>
       </Router>
     </Provider>, document.getElementById("react_target"));

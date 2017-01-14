@@ -7,9 +7,9 @@ var Router = require('react-router').Router;
 var Select = require('react-select');
 var moment = require('moment');
 require('moment/locale/pt');
-import Calendar from './calendar.js'
-import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './actions.js'
-import {EMPTY_SCHEDULE} from './constants.js'
+import Calendar from './Calendar.js'
+import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './Actions.js'
+import {EMPTY_SCHEDULE} from './Constants.js'
 
 var AddedDaySchedule = React.createClass({
     render: function () {

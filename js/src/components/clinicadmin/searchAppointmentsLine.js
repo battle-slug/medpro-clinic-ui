@@ -1,13 +1,13 @@
 var React = require('react');
 var ReactDOM = require('react-dom');
 var Select = require('react-select');
-import {} from './actions.js'
+import {} from './Actions.js'
 var moment = require('moment');
 require('moment/locale/pt');
 var Datetime = require('react-datetime');
 import{formUrl, setValueToState, renderOption, renderValue, loadDataFromServer, updateFilterValue,
-    getAsyncSearchResults, findNameById} from './utils.js'
-import {setAppointmentsFilter, setAppointments} from './actions.js'
+    getAsyncSearchResults, findNameById} from './Utils.js'
+import {setAppointmentsFilter, setAppointments} from './Actions.js'
 
 var HeaderWithSearchAppointmentsLine = React.createClass({
 

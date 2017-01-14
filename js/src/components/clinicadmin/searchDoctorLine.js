@@ -1,8 +1,8 @@
 var React = require('react');
 var ReactDOM = require('react-dom');
 var Select = require('react-select');
-import {setStoreDoctorsState, setMyDocsCreator} from './actions.js'
-import{formUrl} from './utils.js'
+import {setStoreDoctorsState, setMyDocsCreator} from './Actions.js'
+import{formUrl} from './Utils.js'
 
 var SearchDoctorLine = React.createClass({
 

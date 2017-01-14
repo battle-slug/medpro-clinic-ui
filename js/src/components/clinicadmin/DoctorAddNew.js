@@ -5,8 +5,8 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
 var Select = require('react-select');
-import MyDoctorAddShared from './MyDoctorEditSharedComponent.js'
-import {setAddDoctor, setNewDoctor, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './actions.js'
+import MyDoctorAddShared from './DoctorEditSharedComponent.js'
+import {setAddDoctor, setNewDoctor, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './Actions.js'
 
 var MyDoctorAddNewHidden = React.createClass({
 

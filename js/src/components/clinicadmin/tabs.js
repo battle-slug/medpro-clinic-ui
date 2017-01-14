@@ -2,9 +2,9 @@ var React = require('react');
 var Select = require('react-select');
 var Link = require('react-router').Link;
 
-import {tabCreator} from './actions.js';
+import {tabCreator} from './Actions.js';
 
-import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS} from './constants.js'
+import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS} from './Constants.js'
 
 
 function handleTab(tab) {
