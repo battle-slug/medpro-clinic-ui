@@ -1,9 +1,4 @@
-/**
- * Created by fps on 20/04/16.
- */
 var React = require('react');
-var ReactDOM = require('react-dom');
-var Router = require('react-router').Router;
 var Select = require('react-select');
 import MyDoctorAddShared from './DoctorEditSharedComponent.js'
 

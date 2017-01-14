@@ -1,5 +1,4 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
 var Select = require('react-select');
 import {} from './Actions.js'
 var moment = require('moment');

@@ -1,5 +1,4 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
 var moment = require('moment');
 import {setShowAddAppointmentFlag, setEditAppointmentFlag, setEditAppointment} from './Actions.js'
 import AppointmentEditSharedComponent from './AppointmentEditSharedComponent.js'

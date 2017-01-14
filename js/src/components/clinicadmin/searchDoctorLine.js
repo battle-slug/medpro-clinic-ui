@@ -1,5 +1,4 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
 var Select = require('react-select');
 import {setStoreDoctorsState, setMyDocsCreator} from './Actions.js'
 import{formUrl} from './Utils.js'

@@ -1,5 +1,4 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
 import {setShowAddAppointmentFlag} from './Actions.js'
 import ExistingAppointmentContainer from './AppointmentExisting.js'
 

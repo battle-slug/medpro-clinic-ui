@@ -1,6 +1,4 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
-var Router = require('react-router').Router;
 var Select = require('react-select');
 
 import {PIC_PATH} from './EnvVariables.js'

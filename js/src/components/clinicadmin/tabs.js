@@ -1,6 +1,4 @@
 var React = require('react');
-var Select = require('react-select');
-var Link = require('react-router').Link;
 
 import {tabCreator} from './Actions.js';
 

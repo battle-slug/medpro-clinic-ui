@@ -1,7 +1,4 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
-var Router = require('react-router').Router;
-var Select = require('react-select');
 var moment = require('moment');
 require('moment/locale/pt');
 var Datetime = require('react-datetime');
