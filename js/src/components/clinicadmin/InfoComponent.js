@@ -2,6 +2,8 @@ var React = require('react');
 var Select = require('react-select');
 import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setWrongFieldsInMyUserInfo, setOptionsIns, setMyUserInfo, setOptionsRegions} from './Actions.js'
 
+import {Constraints} from './ValidationConstrains.js';
+
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
@@ -9,7 +11,6 @@ var ImageName = React.createClass({
     }
 
 });
-
 
 function intersperse(arr, sep) {
     if (arr.length === 0) {
