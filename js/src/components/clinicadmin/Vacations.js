@@ -14,7 +14,6 @@ var AddedVacation = React.createClass({
             var tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
         }
 
-
         for (var i = 0; i < tempDoctor.vacations.length; i++) {
             var day = tempDoctor.vacations[i];
             if (moment(day.startingdate).format("DD/MM/YYYY") === key) {
@@ -35,18 +34,19 @@ var AddedVacation = React.createClass({
 
             <div className="schedule__time-line">
 
-                <div className="schedule__item">{moment(this.props.data.startingdate).format("DD/MM/YYYY")}</div>
-                <div className="schedule__item">{moment(this.props.data.endingdate).format("DD/MM/YYYY")}</div>
+                <div
+                    className="schedule__item">{moment(this.props.data.startingdate).format("DD/MM/YYYY")}</div>
+                <div
+                    className="schedule__item">{moment(this.props.data.endingdate).format("DD/MM/YYYY")}</div>
                 <a onClick={this.deleteVacation.bind(null, moment(this.props.data.startingdate).format("DD/MM/YYYY"))}
                    className="schedule__btn"><i className="fa fa-trash"
-                                                      aria-hidden="true"></i></a>
+                                                aria-hidden="true"></i></a>
             </div>
 
         )
     }
 
 });
-
 
 var VacationsList = React.createClass({
 
@@ -57,9 +57,11 @@ var VacationsList = React.createClass({
         var newDoctor = this.props.newDoctor;
         var vacationNodes = this.props.data.vacations.map(function (vacation) {
             return (
-                <AddedVacation key={moment(vacation.startingdate).format("DD/MM/YYYY")} data={vacation}
+                <AddedVacation key={moment(vacation.startingdate).format("DD/MM/YYYY")}
+                               data={vacation}
                                dispatch={dispatch}
-                               doctorEdit={doctorEdit} newDoctor={newDoctor} isEditModule={isEditModule}>
+                               doctorEdit={doctorEdit} newDoctor={newDoctor}
+                               isEditModule={isEditModule}>
                 </AddedVacation>
             );
         });
@@ -69,23 +71,21 @@ var VacationsList = React.createClass({
         )
     }
 
-
 });
 
 var VacationsComponent = React.createClass({
 
-
     getInitialState: function () {
         return ({
-            //addedVacations: this.props.data.vacations == undefined || this.props.data.vacations == null ? [] : this.props.data.vacations
+            //addedVacations: this.props.data.vacations == undefined || this.props.data.vacations
+            // == null ? [] : this.props.data.vacations
         })
     },
 
     //componentWillReceiveProps: function (nextProps) {
-    //    if (nextProps.doctorEdit.vacations != undefined && this.state.addedVacations != undefined && this.state.addedVacations.length === 0) {
-    //        this.setState({addedVacations: nextProps.doctorEdit.vacations});
-    //    }
-    //},
+    //    if (nextProps.doctorEdit.vacations != undefined && this.state.addedVacations != undefined
+    // && this.state.addedVacations.length === 0) { this.setState({addedVacations:
+    // nextProps.doctorEdit.vacations}); } },
 
     handleVacationStartChange (date) {
         console.log('handleVacationStartChange', date);
@@ -106,14 +106,15 @@ var VacationsComponent = React.createClass({
         return current.isAfter(yesterday);
     },
 
-
     overlapping: function () {
         var start = this.state.startingdate;
         var end = this.state.endingdate;
         for (var i = 0; i < this.props.data.vacations.length; i++) {
             var startOther = moment(this.props.data.vacations[i].startingdate);
             var endOther = moment(this.props.data.vacations[i].endingdate);
-            if ((!start.isBefore(startOther) && start.isBefore(endOther)) || (end.isAfter(startOther) && !end.isAfter(endOther)) || (start.isBefore(startOther) && end.isAfter(endOther))) {
+            if ((!start.isBefore(startOther) && start.isBefore(endOther))
+                || (end.isAfter(startOther) && !end.isAfter(endOther))
+                || (start.isBefore(startOther) && end.isAfter(endOther))) {
                 console.log("overlapping!");
                 return true;
             }
@@ -139,7 +140,8 @@ var VacationsComponent = React.createClass({
                 endingdateWrong: true
             });
             smthWrong = true;
-        } else {
+        }
+        else {
             this.setState({
                 endingdateWrong: false
             });
@@ -153,21 +155,21 @@ var VacationsComponent = React.createClass({
         var endingdate = this.state.endingdate;
         if (startingdate.isAfter(endingdate)) {
             this.setState({
-                endingdateWrong: true,
-                startingdateWrong: true
+                endingdateWrong: true, startingdateWrong: true
             });
 
             return false;
-        } else {
+        }
+        else {
             this.setState({
-                endingdateWrong: false,
-                startingdateWrong: false
+                endingdateWrong: false, startingdateWrong: false
             });
         }
 
         if (smthWrong) {
             return false
-        } else {
+        }
+        else {
             return true;
         }
     },
@@ -187,8 +189,7 @@ var VacationsComponent = React.createClass({
                 var addedVacations = (JSON.parse(JSON.stringify(this.props.data.vacations)));
                 addedVacations.push(newVacation);
                 this.setState({
-                    startingdate: undefined,
-                    endingdate: undefined
+                    startingdate: undefined, endingdate: undefined
                 });
 
                 this.updateDoctorWithVacations(addedVacations);
@@ -196,16 +197,14 @@ var VacationsComponent = React.createClass({
             }
             else {
                 this.setState({
-                    endingdateWrong: true,
-                    startingdateWrong: true
+                    endingdateWrong: true, startingdateWrong: true
                 })
             }
         }
     },
 
-
     updateDoctorWithVacations(newVacations) {
-console.log('updateDoctorWithVacations');
+        console.log('updateDoctorWithVacations');
         var tempDoctor;
         if (this.props.isEditModule) {
             tempDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
@@ -290,6 +289,4 @@ console.log('updateDoctorWithVacations');
 
 });
 
-module.exports
-    =
-    VacationsComponent;
+module.exports = VacationsComponent;

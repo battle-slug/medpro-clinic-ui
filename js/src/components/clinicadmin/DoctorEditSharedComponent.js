@@ -1,12 +1,13 @@
 var React = require('react');
 var Select = require('react-select');
 
-import {USER_PIC_PATH} from './EnvVariables.js'
-
 import Horario from './Schedule.js'
 import VacationsComponent from './Vacations.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
-import {removeBusyFromChosenDate, showMessage, hideMessage, getBase64Image} from './Utils.js'
+import {Constraints} from './ValidationConstrains.js';
+import {USER_PIC_PATH} from './EnvVariables.js'
+import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './Utils.js';
+
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
@@ -255,21 +256,15 @@ var DoctorEditSharedComponent = React.createClass({
         console.log("handleSaveButtonClick", event);
         event.preventDefault();
         if (!this.checkBeforeSave()) {
-            var node = document.createElement("LI");
-            var textnode = document.createTextNode("Error, please check entered data");
-            node.appendChild(textnode);
-            document.getElementById("alert-fail-messages").appendChild(node);
+            showMessage('fail', 'Error', ['Please check entered data']);
 
-            var alertElement = document.getElementById("alert-fail");
-            alertElement.classList.remove("invisible");
             this.setState({
                 saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
             });
             return;
         }
 
-        var el = document.getElementById("spinner");
-        el.classList.remove("invisible");
+        showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
@@ -279,27 +274,22 @@ var DoctorEditSharedComponent = React.createClass({
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify(this.props.data), cache: false,
             success: function (data) {
-                el.classList.add("invisible");
+                hideSpinner();
                 console.log(data);
-                var node = document.createElement("LI");
-                var textnode = document.createTextNode("New doctor saved successfully");
-                node.appendChild(textnode);
-                document.getElementById("alert-success-messages").appendChild(node);
-                var alertElement = document.getElementById("alert-success");
-                alertElement.classList.remove("invisible");
+                showMessage('success', 'Success', ['Doctor saved successfully']);
                 if (this.props.data.doctorprofile_id == undefined) {
                     this.updateMyDoctorsAfterSavingNew(data);
                 }
             }.bind(this), error: function (xhr, status, err) {
-                el.classList.add("invisible");
-                for (var key in err) {
-                    var node = document.createElement("LI");
-                    var textnode = document.createTextNode(err[key]);
-                    node.appendChild(textnode);
-                    document.getElementById("alert-fail-messages").appendChild(node);
+                hideSpinner();
+                switch (err.toString) {
+                    case 'Forbidden':
+                        showMessage('fail', 'Error', ['Please login first']);
+                        break;
+                    default:
+                        showMessage('fail', 'Error', ['Error saving doctor details', 'Please try'
+                        + ' again later']);
                 }
-                var alertElement = document.getElementById("alert-fail");
-                alertElement.classList.remove("invisible");
             }.bind(this)
         });
     },
@@ -313,13 +303,14 @@ var DoctorEditSharedComponent = React.createClass({
                 </button>
                 <fieldset>
                     <legend className="form__header">
-                      <span>Doctor information</span>
-                      <button type="button" className="edit edit--cancel"
-                         onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}><i
-                          className="fa fa-trash"
-                          aria-hidden="true"></i>Tirar
-                          médico
-                      </button>
+                        <span>Doctor information</span>
+                        {this.props.data.doctorprofile_id ?
+                            <button type="button" className="edit edit--cancel"
+                                    onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}>
+                                <i className="fa fa-trash"
+                                   aria-hidden="true"></i>Tirar
+                                médico
+                            </button>:''}
                     </legend>
 
                     {this.props.children}

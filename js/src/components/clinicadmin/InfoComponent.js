@@ -360,7 +360,7 @@ var InfoEditForm = React.createClass({
             })
     },
 
-    dispatchFields: function (fieldName, wrong, value, type) {
+    setField: function (fieldName, wrong, value, type) {
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var tempClinicFields = (JSON.parse(JSON.stringify(this.state.clinic)));
         if (fieldName === 'state') {
@@ -370,7 +370,7 @@ var InfoEditForm = React.createClass({
             tempWrongFields[type][fieldName] = wrong;
             tempClinicFields[type][fieldName] = value;
         }
-        console.log('dispatchFields', tempClinicFields);
+        console.log('setField', tempClinicFields);
         this.setState({
             wrongFields: tempWrongFields, clinic: tempClinicFields
         })
@@ -484,11 +484,11 @@ var InfoEditForm = React.createClass({
     addBooleanField(fieldName, type, event) {
         switch (fieldName) {
             case 'stateACTIVE':
-                this.dispatchFields('state', false, 'ACTIVE', type);
+                this.setField('state', false, 'ACTIVE', type);
                 break;
 
             case 'stateNotActive':
-                this.dispatchFields('state', false, 'inactive', type);
+                this.setField('state', false, 'inactive', type);
                 break;
         }
     },
@@ -512,7 +512,7 @@ var InfoEditForm = React.createClass({
         // the result will differ. If the value is safe, the same value will be returned.
         var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
         var prohibitedTagsError = sanitizedValue !== value? SANITIZING_ERROR : false;
-        this.dispatchFields(fieldName, prohibitedTagsError?prohibitedTagsError:validationResult, value, type);
+        this.setField(fieldName, prohibitedTagsError?prohibitedTagsError:validationResult, value, type);
     },
 
     handleSaveButtonClick: function (event) {
