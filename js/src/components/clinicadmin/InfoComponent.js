@@ -106,7 +106,7 @@ var InfoComponent = React.createClass({
             cache: false,
             success: function (data) {
                 console.log("Got data", data);
-                el.classList.add("invisible");
+                hideSpinner();
                 this.props.dispatch(setMyClinicInfo(data.clinic));
                 this.props.dispatch(setMyUserInfo(data.user));
             }.bind(this),
