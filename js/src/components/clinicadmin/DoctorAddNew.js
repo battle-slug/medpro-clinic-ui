@@ -1,9 +1,9 @@
 var React = require('react');
 var Select = require('react-select');
-import MyDoctorAddShared from './DoctorEditSharedComponent.js'
+import DoctorAddShared from './DoctorEditSharedComponent.js'
 import {setAddDoctor, setNewDoctor, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './Actions.js'
 
-var MyDoctorAddNewHidden = React.createClass({
+var DoctorAddNewHidden = React.createClass({
 
     render: function () {
         return (
@@ -18,7 +18,7 @@ var MyDoctorAddNewHidden = React.createClass({
     }
 });
 
-var MyDoctorAddNew = React.createClass({
+var DoctorAddNew = React.createClass({
 
     propTypes: {
         label: React.PropTypes.string,
@@ -190,7 +190,7 @@ var MyDoctorAddNew = React.createClass({
         return (
             this.props.addDoctor ?
 
-                <MyDoctorAddShared handleShowClick={this.handleAddClick}
+                <DoctorAddShared handleShowClick={this.handleAddClick}
                                    data={this.props.newDoctor}
                                    {...this.props}
                                    saveButtonName="Adicionar"
@@ -244,10 +244,10 @@ var MyDoctorAddNew = React.createClass({
                     </div>
 
 
-                </MyDoctorAddShared> :
-                <MyDoctorAddNewHidden handleAddClick={this.handleAddClick} {...this.props}/>
+                </DoctorAddShared> :
+                <DoctorAddNewHidden handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }
 });
 
-module.exports = MyDoctorAddNew;
+module.exports = DoctorAddNew;

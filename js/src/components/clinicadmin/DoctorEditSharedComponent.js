@@ -15,7 +15,7 @@ var ImageName = React.createClass({
 
 });
 
-var MyDoctorEditSharedComponent = React.createClass({
+var DoctorEditSharedComponent = React.createClass({
 
     getInitialState: function () {
         return ({
@@ -462,4 +462,4 @@ var MyDoctorEditSharedComponent = React.createClass({
     }
 });
 
-module.exports = MyDoctorEditSharedComponent;
+module.exports = DoctorEditSharedComponent;
