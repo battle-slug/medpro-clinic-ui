@@ -1,12 +1,12 @@
 var React = require('react');
 var connect = require('react-redux').connect;
 import Tabs from './Tabs.js';
-import MyInfoComponent from './InfoComponent.js';
+import InfoComponent from './InfoComponent.js';
 import Footer from './Footer.js';
 
 import {mapStateToProps} from './Mapstatetoprops.js';
 
-var MyInfoContainer = React.createClass({
+var InfoContainer = React.createClass({
 
     render: function () {
         return (
@@ -20,7 +20,7 @@ var MyInfoContainer = React.createClass({
                     </section>
 
                     <section className="main__content">
-                        <MyInfoComponent {...this.props}/>
+                        <InfoComponent {...this.props}/>
                     </section>
                 </section>
                 <Footer/>
@@ -30,6 +30,6 @@ var MyInfoContainer = React.createClass({
 });
 
 
-var MyInfo = connect(mapStateToProps)(MyInfoContainer);
+var Info = connect(mapStateToProps)(InfoContainer);
 
-module.exports = MyInfo;
+module.exports = Info;

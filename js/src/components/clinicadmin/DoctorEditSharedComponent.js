@@ -1,7 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 
-import {PIC_PATH} from './EnvVariables.js'
+import {USER_PIC_PATH} from './EnvVariables.js'
 
 import Horario from './Schedule.js'
 import VacationsComponent from './Vacations.js'
@@ -329,7 +329,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                         <span className="no-image">
                           <i className="fa fa-camera" aria-hidden="true"></i>
                         </span>
-                        <img className="invisible" src={PIC_PATH+this.props.data.image} alt="Imagem"
+                        <img className="invisible" src={USER_PIC_PATH+this.props.data.image} alt="Imagem"
                              width="70"
                              height="70"/>
 

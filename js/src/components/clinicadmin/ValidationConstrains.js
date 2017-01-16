@@ -51,10 +51,29 @@ export const Constraints = {
             return 'Region' + SELECT_MUST_BE_SELECTED;
         }
         return undefined;
+
     }, validityDateIsInvalid: function (value) {
         console.log('checking date: ', value);
         return moment.utc(value, "DD/MM/YYYY", true).isValid() ? false :
         'Package validity' + DATE_INVALID_TEMPLATE;
+    },
+
+    password: function (value) {
+        var errors = [];
+
+        if (value.length < 8) {
+            errors.push(" Your password must be at least 8 characters")
+        }
+        if (value.search(/[a-z]/i) < 0) {
+            errors.push(" Your password must contain at least one letter.")
+        }
+        if (value.search(/[0-9]/) < 0) {
+            errors.push(" Your password must contain at least one digit.")
+        }
+        if (errors.length > 0) {
+            return errors;
+        }
+        return false;
     },
 
     returnValid: function () {

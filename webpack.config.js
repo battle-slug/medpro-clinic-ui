@@ -43,7 +43,8 @@ var config = {
                     evaluate: true,
                     drop_console: true, // strips console statements
                     sequences: true,
-                    booleans: true
+                    booleans: true,
+                    screw_ie8: true
                 }
             }),
             new webpack.optimize.DedupePlugin(),
@@ -52,7 +53,19 @@ var config = {
                     'NODE_ENV': JSON.stringify('production')
                 }
             }),
-            new webpack.optimize.AggressiveMergingPlugin()
+            new webpack.optimize.AggressiveMergingPlugin(),
+
+            //https://github.com/moment/moment/issues/1435#issuecomment-249773545
+            new webpack.ContextReplacementPlugin(/^\.\/locale$/, context => {
+                if (!/\/moment\//.test(context.context)) { return }
+                // context needs to be modified in place
+                Object.assign(context, {
+                    // include only CJK
+                    regExp: /^\.\/(pt|en)/,
+                    // point to the locale data folder relative to moment's src/lib/locale
+                    request: '../../locale'
+                })
+            })
         ]
     }
 };
