@@ -1,12 +1,6 @@
 var moment = require('moment');
 
-export const EMAIL_ERROR = "Email should be in format name@domain.zone.";
-export const PHONE_ERROR = "Phone number should contain 10 digits. No other characters allowed.";
-export const NIF_ERROR = "NIF should contain 10 digits. No other characters allowed.";
-export const NOT_EMPTY_TEMPLATE = " must not be empty. Please enter at least 5 characters.";
-export const ARRAY_NOT_EMPTY_TEMPLATE = " field must not be empty. Please select at lease one item.";
-export const DATE_INVALID_TEMPLATE = " date is invalid.";
-export const SELECT_MUST_BE_SELECTED = " must be selected.";
+import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, EMAIL_ERROR, ARRAY_NOT_EMPTY_TEMPLATE, NOT_EMPTY_TEMPLATE, NIF_ERROR, DATE_INVALID_TEMPLATE, PHONE_ERROR, SELECT_MUST_BE_SELECTED} from './Errors.js';
 
 export const Constraints = {
     email: function (value) {

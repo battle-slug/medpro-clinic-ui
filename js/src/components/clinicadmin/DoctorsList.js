@@ -1,5 +1,5 @@
 var React = require('react');
-import DoctorContainer from './DoctorContainer.js'
+import DoctorContainer from './DoctorEditExisting.js'
 
 var DoctorsList = React.createClass({
     render: function () {

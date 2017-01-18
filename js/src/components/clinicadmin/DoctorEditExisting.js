@@ -1,6 +1,6 @@
 var React = require('react');
 var Select = require('react-select');
-import DoctorEditShared from './DoctorEditSharedComponent.js'
+import DoctorEditShared from './DoctorAddAndEditShared.js'
 
 import {setEditDoctorFlag, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
 import {hideMessage, showMessage} from './Utils.js'
@@ -245,7 +245,7 @@ var MyDoctorContainer = React.createClass({
     },
 
         render: function () {
-            var isEditModule = true;
+
             return (
                 this.props.doctorEditFlag === this.props.data.doctorprofile_id ?
                     <DoctorEditShared handleShowClick={this.handleEditClick}
@@ -257,7 +257,7 @@ var MyDoctorContainer = React.createClass({
                                        newDoctor={this.props.newDoctor}
                                        saveButtonName="Guardar"
                                        hideFormSign="Hide form and reset changes"
-                                       isEditModule={isEditModule}
+                                       isEditModule={true}
                                        wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
                                        wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
 

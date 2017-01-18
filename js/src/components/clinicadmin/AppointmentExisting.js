@@ -1,7 +1,7 @@
 var React = require('react');
 var moment = require('moment');
 import {setShowAddAppointmentFlag, setEditAppointmentFlag, setEditAppointment} from './Actions.js'
-import AppointmentEditSharedComponent from './AppointmentEditSharedComponent.js'
+import AppointmentEditSharedComponent from './AppointmentAddAndEditShared.js'
 import {EMPTY_EDIT_APPOINTMENT} from './Constants.js'
 import {mapStateToProps} from './Mapstatetoprops.js';
 import {removeBusyFromChosenDate} from './Utils.js'

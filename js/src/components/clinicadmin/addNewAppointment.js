@@ -1,6 +1,6 @@
 var React = require('react');
 import {setShowAddAppointmentFlag} from './Actions.js'
-import AppointmentEditSharedComponent from './AppointmentEditSharedComponent.js'
+import AppointmentEditSharedComponent from './AppointmentAddAndEditShared.js'
 
 var ShowOrHideAppointment = React.createClass({
 

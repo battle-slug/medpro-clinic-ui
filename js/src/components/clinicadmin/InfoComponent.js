@@ -611,7 +611,7 @@ var InfoEditForm = React.createClass({
 
 
     render: function () {
-console.log('wrong fields: ', this.state.wrongFields);
+
         return (
             <form className="form form--modal">
                 <button type="reset" className="cancel" onClick={this.props.handleEditClick}>

@@ -304,7 +304,7 @@ var DoctorEditSharedComponent = React.createClass({
                 <fieldset>
                     <legend className="form__header">
                         <span>Doctor information</span>
-                        {this.props.data.doctorprofile_id ?
+                        {this.props.isEditModule ?
                             <button type="button" className="edit edit--cancel"
                                     onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}>
                                 <i className="fa fa-trash"
@@ -413,13 +413,6 @@ var DoctorEditSharedComponent = React.createClass({
                         <input type="text"
                                value={this.props.data.education}
                                onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
-                    </div>
-
-                    <div className="form__item">
-                        <label>Cursos</label>
-                        <input type="text"
-                               value={this.props.data.courses}
-                               onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
                     </div>
 
                     <div

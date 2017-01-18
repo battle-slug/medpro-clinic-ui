@@ -2,7 +2,7 @@ var React = require('react');
 var connect = require('react-redux').connect;
 import Tabs from './Tabs.js';
 import SearchDoctorLine from './SearchDoctorLine.js';
-import Doctor from './DoctorContainer.js';
+import Doctor from './DoctorEditExisting.js';
 import DoctorsList from './DoctorsList.js';
 import DoctorAddContainer from './DoctorAddNew.js';
 import PageList from './PageList.js';
