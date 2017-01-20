@@ -1,19 +1,23 @@
 var React = require('react');
 var Select = require('react-select');
+var DOMPurify = require('dompurify');
 
 import Horario from './Schedule.js'
 import VacationsComponent from './Vacations.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
-import {Constraints} from './ValidationConstrains.js';
+import {Validator} from './Validator.js';
 import {USER_PIC_PATH} from './EnvVariables.js'
 import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './Utils.js';
-
+import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './Errors.js';
+import {EMPTY_DOCTOR} from './Constants.js';
 var ImageName = React.createClass({
     render: function () {
-        return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
-                                                             aria-hidden="true"></i>{this.props.logoName}</span>)
+        return (
+            <span className="upload-image__file-name">
+                <i className="fa fa-picture-o" aria-hidden="true"></i>{this.props.logoName}
+            </span>
+        )
     }
-
 });
 
 var DoctorEditSharedComponent = React.createClass({
@@ -34,23 +38,18 @@ var DoctorEditSharedComponent = React.createClass({
         else {
             var specName = this.getSpecName(tempValue);
             var newSpec = {speciality_id: tempValue, specName: specName};
-            if (this.props.data.doctorprofile_id == undefined) {
-                var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
-                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
+            var tempFields = (JSON.parse(JSON.stringify(this.props.data)));
+            var tempWrongFields = (JSON.parse(JSON.stringify(this.props.wrongFields)));
+
+            tempWrongFields.specialitiesWrong = false;
+            tempFields.specialities.push(newSpec);
+            if (!this.props.isEditModule) {
+                this.props.dispatch(setWrongFieldsInNewDoctor(tempWrongFields));
+                this.props.dispatch(setNewDoctor(tempFields))
             }
             else {
-                var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
-                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
-            }
-            tempFieldsState.specialitiesWrong = false;
-            tempNewDoctor.specialities.push(newSpec);
-            if (this.props.data.doctorprofile_id == undefined) {
-                this.props.dispatch(setWrongFieldsInNewDoctor(tempFieldsState));
-                this.props.dispatch(setNewDoctor(tempNewDoctor))
-            }
-            else {
-                this.props.dispatch(setWrongFieldsInEditDoctor(tempFieldsState));
-                this.props.dispatch(setDoctorEdit(tempNewDoctor))
+                this.props.dispatch(setWrongFieldsInEditDoctor(tempWrongFields));
+                this.props.dispatch(setDoctorEdit(tempFields))
             }
         }
     },
@@ -63,31 +62,28 @@ var DoctorEditSharedComponent = React.createClass({
         }
     },
 
-    deleteSelectedSpec: function (id) {
-        var toDelete = (JSON.parse(JSON.stringify(this.props.data.specialities)));
-        var selectedSpecs = this.deleteFromSpecsArrayById(toDelete, id);
-        selectedSpecs.length == 0 ? this.setState({selectedSpecsEmpty: true}) :
-            this.setState({selectedSpecsEmpty: false});
-        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
-        tempData.specialities = selectedSpecs;
-        this.props.data.doctorprofile_id == undefined ?
-            this.props.dispatch(setNewDoctor(tempData)) :
-            this.props.dispatch(setDoctorEdit(tempData));
-        if (selectedSpecs.length === 0) {
-            if (this.props.data.doctorprofile_id == undefined) {
-                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
-            }
-            else {
-                var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
-            }
-            tempFieldsState.specialitiesWrong = true;
-            if (this.props.data.doctorprofile_id == undefined) {
-                this.props.dispatch(setWrongFieldsInNewDoctor(tempFieldsState));
-            }
-            else {
-                this.props.dispatch(setWrongFieldsInEditDoctor(tempFieldsState));
-            }
+    deleteSelectedSpecialities: function (id) {
+        var tempFields = (JSON.parse(JSON.stringify(this.props.data)));
+        var tempWrongFields = (JSON.parse(JSON.stringify(this.props.wrongFields)));
 
+        this.deleteFromSpecsArrayById(tempFields.specialities, id);
+
+        if (tempWrongFields.specialities.length === 0) {
+
+            tempWrongFields.specialities = 'Specialities' + ARRAY_NOT_EMPTY_TEMPLATE;
+
+        }
+        else {
+            tempWrongFields.specialities = false;
+        }
+
+        if (!this.props.isEditModule) {
+            this.props.dispatch(setNewDoctor(tempFields));
+            this.props.dispatch(setWrongFieldsInNewDoctor(tempWrongFields));
+        }
+        else {
+            this.props.dispatch(setWrongFieldsInEditDoctor(tempWrongFields));
+            this.props.dispatch(setDoctorEdit(tempFields));
         }
     },
 
@@ -116,7 +112,7 @@ var DoctorEditSharedComponent = React.createClass({
         if (specs === undefined || specs === null) {
             return;
         }
-        var deleteSelectedSpec = this.deleteSelectedSpec;
+        var deleteSelectedSpec = this.deleteSelectedSpecialities;
         var specNodes = specs.map(function (spec) {
             return (<div className="chosen-specs__item" key={spec.speciality_id}>
                 <span>{spec.specName}</span><span className="Select-clear-zone"
@@ -141,69 +137,62 @@ var DoctorEditSharedComponent = React.createClass({
         }
     },
 
-    setStateCallback: function(object) {
+    setStateCallback: function (object) {
         this.setState({imageBase64: object});
     },
 
-    addFieldToNewDoctor(fieldName, event) {
-        console.log(fieldName, event.target.value);
-        if (fieldName === 'kids' || fieldName === 'home') {
-            var value = event.target.checked;
-        }
-        else if (fieldName === 'stateName') {
-            var value;
-            event.target.checked ? value = 'ACTIVE' : 'inactive'
+    checkAndAddFieldToDoctor(fieldName, event) {
+        var value = event.target.value;
+        // Validate value with a function of which name coincides with the field name.
+        // Returns error message or undefined.
+        if (fieldName === 'nif') {
+            var validationResult = Validator.nif(value);
         }
         else {
-            console.log("else", fieldName, event.target.value);
-            var value = event.target.value;
-            this.checkValue(fieldName, event.target.value.trim());
+            var validationResult = Validator[fieldName](value);
         }
+        // Sanitize value. No html tags allowed. If the value contains html tags,
+        // the result will differ. If the value is safe, the same value will be returned.
+        var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+        var prohibitedTagsError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+        this.setField(fieldName, prohibitedTagsError ? prohibitedTagsError : validationResult,
+            value);
+    },
 
-        if (this.props.data.doctorprofile_id == undefined) {
-            var tempNewDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
-            tempNewDoctor[fieldName] = value;
-            this.props.dispatch(setNewDoctor(tempNewDoctor));
-        }
-        else {
-            var tempEditDoctor = (JSON.parse(JSON.stringify(this.props.doctorEdit)));
-            tempEditDoctor[fieldName] = value;
+    addBooleanField(fieldName, event) {
+        var value = event.target.checked;
+        switch (fieldName) {
+            case 'stateActive':
+                this.setField('state', false, 'ACTIVE');
+                break;
 
-            this.props.dispatch(setDoctorEdit(tempEditDoctor));
+            case 'stateNotActive':
+                this.setField('state', false, 'inactive');
+                break;
+            default: this.setField(fieldName, false, value);
         }
     },
 
-    checkValue: function (fieldName, value) {
-        if (this.props.data.doctorprofile_id == undefined) {
-            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
-        }
-        else {
-            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor)));
-        }
-        if ((fieldName === "firstName" || fieldName === "lastName" ) && this.props.data.doctor_id
-            == -1 || fieldName === "description" || fieldName === "services" || fieldName
-            === "startedWorking" || fieldName === "education") {
-            if (value == undefined || value.length === 0) {
+    setField: function (fieldName, wrong, value) {
+        console.log('setField ', fieldName, wrong, value);
+        var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
+        var tempFields = (JSON.parse(JSON.stringify(this.props.data)));
 
-                tempFieldsState[fieldName + 'Wrong'] = true;
-            }
-            else {
-                tempFieldsState[fieldName + 'Wrong'] = false;
-            }
+        if (fieldName === 'state') {
+            tempFields.state.type = value;
+        } else {
+            tempWrongFields[fieldName] = wrong;
+            tempFields[fieldName] = value;
         }
-        else if (fieldName === 'price') {
-            if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
-                tempFieldsState[fieldName + 'Wrong'] = true;
-            }
-            else {
-                tempFieldsState[fieldName + 'Wrong'] = false;
-            }
-        }
-        if (this.props.data.doctorprofile_id == undefined) {
-            this.props.dispatch(setWrongFieldsInNewDoctor(tempFieldsState));
+        console.log('setField ', tempWrongFields, tempFields);
+
+        if (!this.props.isEditModule) {
+            this.props.dispatch(setWrongFieldsInNewDoctor(tempWrongFields));
+            this.props.dispatch(setNewDoctor(tempFields));
         }
         else {
-            this.props.dispatch(setWrongFieldsInEditDoctor(tempFieldsState));
+            this.props.dispatch(setDoctorEdit(tempFields));
+            this.props.dispatch(setWrongFieldsInEditDoctor(tempWrongFields));
         }
     },
 
@@ -222,21 +211,11 @@ var DoctorEditSharedComponent = React.createClass({
             educationWrong: true
         }));
         this.props.dispatch(setDocOptionsCreator(tempDocOptions));
-        this.props.dispatch(setNewDoctor({
-            "firstName": "", "lastName": "", "doctorprofile_id": null, "startedWorking": "",
-            "image": null, "rating": null, "services": "", "courses": "", "nif": "",
-            "reviewsNumber": null, "description": "", "education": "", "kids": false, "home": false,
-            "price": "", "specialitiesInString": "", "reviews": [], "clinic": null, "created": null,
-            "doctorBase": null, "specialities": [], "state": null, "region": null, "schedule": {
-                "schedule_id": null, "clinic": null, "doctor": null, "created": null,
-                "startingFrom": null, "validity": null, "days": []
-            }, "clinic_id": null, "doctor_id": -1, "firstName": "", "lastName": "",
-            "stateName": null, "name": "", "region_id": null, "allIntervals": []
-        }));
+        this.props.dispatch(setNewDoctor(EMPTY_DOCTOR));
     },
 
     checkBeforeSave: function () {
-        if (this.props.data.doctorprofile_id == undefined) {
+        if (!this.props.isEditModule) {
             var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor)));
         }
         else {
@@ -255,6 +234,7 @@ var DoctorEditSharedComponent = React.createClass({
     handleSaveButtonClick: function (event) {
         console.log("handleSaveButtonClick", event);
         event.preventDefault();
+
         if (!this.checkBeforeSave()) {
             showMessage('fail', 'Error', ['Please check entered data']);
 
@@ -275,7 +255,6 @@ var DoctorEditSharedComponent = React.createClass({
             }, type: 'POST', data: JSON.stringify(this.props.data), cache: false,
             success: function (data) {
                 hideSpinner();
-                console.log(data);
                 showMessage('success', 'Success', ['Doctor saved successfully']);
                 if (this.props.data.doctorprofile_id == undefined) {
                     this.updateMyDoctorsAfterSavingNew(data);
@@ -287,14 +266,16 @@ var DoctorEditSharedComponent = React.createClass({
                         showMessage('fail', 'Error', ['Please login first']);
                         break;
                     default:
-                        showMessage('fail', 'Error', ['Error saving doctor details', 'Please try'
-                        + ' again later']);
+                        showMessage('fail', 'Error',
+                            ['Error saving doctor details', 'Please try' + ' again later']);
                 }
             }.bind(this)
         });
     },
 
     render: function () {
+        console.log('wrong fields in doctor: ', this.props.wrongFields);
+
         return (
             <form className="form form--doctors-page">
                 <button type="reset" className="cancel">
@@ -310,7 +291,7 @@ var DoctorEditSharedComponent = React.createClass({
                                 <i className="fa fa-trash"
                                    aria-hidden="true"></i>Tirar
                                 médico
-                            </button>:''}
+                            </button> : ''}
                     </legend>
 
                     {this.props.children}
@@ -320,7 +301,8 @@ var DoctorEditSharedComponent = React.createClass({
                         <span className="no-image">
                           <i className="fa fa-camera" aria-hidden="true"></i>
                         </span>
-                        <img className="invisible" src={USER_PIC_PATH+this.props.data.image} alt="Imagem"
+                        <img className="invisible" src={USER_PIC_PATH+this.props.data.image}
+                             alt="Imagem"
                              width="70"
                              height="70"/>
 
@@ -340,7 +322,7 @@ var DoctorEditSharedComponent = React.createClass({
                             <input type="checkbox" id={"check1"+this.props.data.doctorprofile_id}
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.home}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'home')}/>
+                                   onChange={this.addBooleanField.bind(this, 'home')}/>
                             <label htmlFor={"check1"+this.props.data.doctorprofile_id}>Atendimento
                                 ao
                                 domicilio</label>
@@ -350,79 +332,87 @@ var DoctorEditSharedComponent = React.createClass({
                             <input type="checkbox" id={"check22"+this.props.data.doctorprofile_id}
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.kids}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'kids')}/>
+                                   onChange={this.addBooleanField.bind(this, 'kids')}/>
                             <label htmlFor={"check22"+this.props.data.doctorprofile_id}>Para
                                 criancas</label>
                         </div>
 
-
-                        <div className="form__item">
-                            <input type="checkbox" id={"check3"+this.props.data.doctorprofile_id}
-                                   name="doctor-form-checkbox"
-                                   checked={this.props.data.stateName ==='ACTIVE'}
-                                   onChange={this.addFieldToNewDoctor.bind(this, 'stateName')}/>
-                            <label htmlFor={"check3"+this.props.data.doctorprofile_id}>Mostrar na
-                                perquisa</label>
-
-                        </div>
                     </div>
 
                     <div
-                        className={this.props.data.specialities === undefined ||  this.props.data.specialities === null || this.props.data.specialities.length == 0?"form__item invalid-input":"form__item"}>
+                        className={this.props.wrongFields.specialities?"form__item invalid-input":"form__item"}>
                         <label>Especialidade</label>
                         <Select ref="stateSelect"
                                 value={undefined}
                                 options={this.props.optionsSpec}
                                 onChange={this.updateSpecValue}
                                 searchable={this.state.searchable}
-                                placeholder="enter speciality"
-
-                            />
+                                placeholder="enter speciality"/>
 
                         {this.renderSelectedSpecs(this.props.data.specialities)}
 
                     </div>
 
                     <div
-                        className={this.props.data.description.length == 0?"form__item invalid-input":"form__item"}>
+                        className={this.props.wrongFields.description?"form__item invalid-input":"form__item"}>
                         <label htmlFor="3">Informação</label>
                         <textarea id="3"
                                   value={this.props.data.description}
-                                  onChange={this.addFieldToNewDoctor.bind(this, 'description')}></textarea>
+                                  onChange={this.checkAndAddFieldToDoctor.bind(this, 'description')}></textarea>
                     </div>
 
                     <div
-                        className={this.props.data.startedWorking.toString().length==0?"form__item invalid-input":"form__item"}>
+                        className={this.props.wrongFields.startedWorking?"form__item invalid-input":"form__item"}>
                         <label>Esperiência</label>
                         <input type="text"
                                value={this.props.data.startedWorking}
-                               onChange={this.addFieldToNewDoctor.bind(this, 'startedWorking')}/>
+                               onChange={this.checkAndAddFieldToDoctor.bind(this, 'startedWorking')}/>
                     </div>
 
                     <div
-                        className={this.props.data.services.length == 0?"form__item invalid-input":"form__item"}>
+                        className={this.props.wrongFields.services?"form__item invalid-input":"form__item"}>
                         <label>Servicos</label>
                         <input type="text"
                                value={this.props.data.services}
-                               onChange={this.addFieldToNewDoctor.bind(this, 'services')}/>
+                               onChange={this.checkAndAddFieldToDoctor.bind(this, 'services')}/>
                     </div>
 
                     <div
-                        className={this.props.data.education.length == 0?"form__item invalid-input":"form__item"}>
+                        className={this.props.wrongFields.education?"form__item invalid-input":"form__item"}>
                         <label>Formação</label>
                         <input type="text"
                                value={this.props.data.education}
-                               onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
+                               onChange={this.checkAndAddFieldToDoctor.bind(this, 'education')}/>
                     </div>
 
                     <div
-                        className={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?"form__item invalid-input":"form__item"}>
+                        className={this.props.wrongFields.price?"form__item invalid-input":"form__item"}>
                         <label>Preço</label>
                         <input type="text"
                                value={this.props.data.price}
-                               onChange={this.addFieldToNewDoctor.bind(this, 'price')}/>
+                               onChange={this.checkAndAddFieldToDoctor.bind(this, 'price')}/>
+                    </div>
+
+                    <div className="form__item">
+                        <label>Estado</label>
+
+                        <div className="form__options form__options--radio">
+                            <div className="form__item">
+                                <input type="radio" id="radio1" name="superuser-form-radio"
+                                       checked={this.props.data.state.type !='ACTIVE'}
+                                       onChange={this.addBooleanField.bind(this, 'stateNotActive')}/>
+                                <label htmlFor="radio1">Inactiva</label>
+                            </div>
+                            <div className="form__item">
+                                <input type="radio" id="radio2" name="superuser-form-radio"
+                                       checked={this.props.data.state.type ==='ACTIVE'}
+                                       onChange={this.addBooleanField.bind(this, 'stateActive')}/>
+                                <label htmlFor="radio2">Ativa</label>
+                            </div>
+                        </div>
                     </div>
                 </fieldset>
+
                 <input type="checkbox" id={'show-edit-vacation-1-'+this.props.data.doctorprofile_id}
                        className="show-input show-input--vacation"/>
                 <label htmlFor={'show-edit-vacation-1-'+this.props.data.doctorprofile_id}

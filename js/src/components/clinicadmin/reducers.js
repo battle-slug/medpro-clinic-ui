@@ -6,10 +6,10 @@ export function setTabReducer(state = initialState, action = {}) {
                 ...state,
                 tab: action.data
             };
-        case 'ADD_SPECS':
+        case 'ADD_SPECIALITIES':
             return {
                 ...state,
-                optionsSpec: action.data
+                specialitiesOptions: action.data
             };
         case 'SPEC_NAME':
             return {
@@ -141,7 +141,7 @@ export function setTabReducer(state = initialState, action = {}) {
         case 'OPTIONS_INSURANCE':
             return {
                 ...state,
-                optionsIns: action.data
+                insuranceCompaniesOptions: action.data
             };
 
         case 'OPTIONS_REGIONS':

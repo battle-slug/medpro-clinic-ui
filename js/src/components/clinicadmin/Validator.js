@@ -1,8 +1,8 @@
 var moment = require('moment');
 
-import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, EMAIL_ERROR, ARRAY_NOT_EMPTY_TEMPLATE, NOT_EMPTY_TEMPLATE, NIF_ERROR, DATE_INVALID_TEMPLATE, PHONE_ERROR, SELECT_MUST_BE_SELECTED} from './Errors.js';
+import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, EMAIL_ERROR, ARRAY_NOT_EMPTY_TEMPLATE, NOT_EMPTY_TEMPLATE, NIF_ERROR, DATE_INVALID_TEMPLATE, PHONE_ERROR, SELECT_MUST_BE_SELECTED, PRICE_ERROR} from './Errors.js';
 
-export const Constraints = {
+export const Validator = {
     email: function (value) {
         if (!value || !/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(value)) {
             return EMAIL_ERROR;
@@ -46,7 +46,13 @@ export const Constraints = {
         }
         return undefined;
 
-    }, validityDateIsInvalid: function (value) {
+    },  price: function (value) {
+        if (!value || !/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value)) {
+            return PHONE_ERROR
+        }
+        return undefined;
+
+    },validityDateIsInvalid: function (value) {
         console.log('checking date: ', value);
         return moment.utc(value, "DD/MM/YYYY", true).isValid() ? false :
         'Package validity' + DATE_INVALID_TEMPLATE;
@@ -70,7 +76,19 @@ export const Constraints = {
         return false;
     },
 
+    description: function (value) {
+      return this.returnValid();
+    },
+
+    services: function (value) {
+        return this.returnValid();
+    },
+
+    education: function (value) {
+        return this.returnValid();
+    },
+
     returnValid: function () {
-        return undefined;
+        return false;
     }
 };

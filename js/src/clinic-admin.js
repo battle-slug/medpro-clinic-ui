@@ -23,7 +23,7 @@ import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setO
 window.onload = init;
 
 var initialState = {
-    tab: window.location.pathname, optionsSpec: [{"value": 1, "label": "Anatomia Patológica"},
+    tab: window.location.pathname, specialitiesOptions: [{"value": 1, "label": "Anatomia Patológica"},
         {"value": 2, "label": "Anestesiologia"}, {
             "value": 3, "label": "Angiologia e Cirurgia Vascular"
         }, {"value": 4, "label": "Cardiologia"}, {"value": 5, "label": "Cardiologia Pediátrica"}, {
@@ -61,6 +61,7 @@ var initialState = {
         }, {"value": 43, "label": "Radiologia"}, {"value": 44, "label": "Radioncologia"}, {
             "value": 45, "label": "Reumatologia"
         }, {"value": 46, "label": "Urologia"}, {"value": 47, "label": "Medicina Dentária"}],
+    regionsOptions: [{"value": 15, "label": "Estomatologia"}, {"value": 16, "label": "Gastrenterologia"}],
     optionsDoctors: [{"value": 2, "label": "2222 Pereira"}, {"value": 3, "label": "33333 Pereira"},
         {
             "value": 1, "label": "11111 Pereira"
@@ -135,7 +136,20 @@ var initialState = {
         }], "state": "ACTIVE", "regions": null
     }]},
 
+
+    newDoctor: {
+        "state": {},
+        vacations: [], specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
+        courses: "", education: "", services: "", "schedule": {
+            "schedule_id": null,
+
+            "doctorProfile": null, "created": null, "startingFrom": null, "validity": null,
+            "days": []
+        }, allIntervals: [], startedWorking: "", description: "", price: "", stateName: ""
+    },
+
     doctorEdit: {
+        "state": {},
         vacations: [], specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
         courses: "", education: "", services: "", "schedule": {
             "schedule_id": null,
@@ -157,7 +171,7 @@ var initialState = {
         "reviews": [], "promos": [], "doctors": null, "regions": {}, "specialities": [],
         "state": {}, "insuranceCompanies": []
     }, wrongFieldsInMyClinicInfo: {}, wrongFieldsInMyUserInfo: {},
-    optionsIns: [{"value": '1', "label": "Insurance1111"},
+    insuranceCompaniesOptions: [{"value": '1', "label": "Insurance1111"},
         {"value": '2', "label": "Insurance 222"}], appointmentsFilter: {
         phone: '', patientFoundName: ''
     }, appointments: {
@@ -191,11 +205,11 @@ function loadSpecialitiesFromServer(callback) {
 
     $.ajax({
         url: "/api/specialities", dataType: 'json', cache: false, success: function (data) {
-            var optionsSpec = [];
+            var specialitiesOptions = [];
             for (var i = 0; i < data.length; i++) {
-                optionsSpec.push(new option(data[i].speciality_id, data[i].specName))
+                specialitiesOptions.push(new option(data[i].speciality_id, data[i].specName))
             };
-            callback(optionsSpec);
+            callback(specialitiesOptions);
         }.bind(this), error: function (xhr, status, err) {
             console.error(this.props.url, status, err.toString());
         }.bind(this)
