@@ -1,14 +1,9 @@
-/**
- * Created by fps on 20/04/16.
- */
 var React = require('react');
-var ReactDOM = require('react-dom');
-var Router = require('react-router').Router;
 var Select = require('react-select');
-import MyDoctorAddShared from './MyDoctorEditSharedComponent.js'
+import DoctorEditShared from './DoctorAddAndEditShared.js'
 
-import {setEditDoctorFlag, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
-import {hideMessage, showMessage} from './utils.js'
+import {setEditDoctorFlag, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
+import {hideMessage, showMessage} from './Utils.js'
 
 var MyDoctor = React.createClass({
 
@@ -184,11 +179,76 @@ var MyDoctorContainer = React.createClass({
             });
         },
 
+    setField: function (fieldName, wrong, value, type) {
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        var tempClinicFields = (JSON.parse(JSON.stringify(this.state.clinic)));
+        if (fieldName === 'state') {
+            tempClinicFields.clinic.state.type = value;
+        }
+        else {
+            tempWrongFields[type][fieldName] = wrong;
+            tempClinicFields[type][fieldName] = value;
+        }
+        console.log('setField', tempClinicFields);
+        this.setState({
+            wrongFields: tempWrongFields, clinic: tempClinicFields
+        })
+    },
+
+    validateAllDoctorFieldsBeforeSaving: function (errors, tempWrongFields) {
+        var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities','insuranceCompanies'];
+
+        for (var i=0; i<requiredFieldsInClinic.length;i++) {
+            var error = Constraints[requiredFieldsInClinic[i]](this.state.clinic.clinic[requiredFieldsInClinic[i]]);
+            if (error) {
+                tempWrongFields.clinic[requiredFieldsInClinic[i]] = error;
+                errors.push(error);
+            }
+            else {
+                tempWrongFields.clinic[requiredFieldsInClinic[i]] = false;
+            }
+        }
+    },
+
+    addBooleanField(fieldName, type, event) {
+        switch (fieldName) {
+            case 'stateACTIVE':
+                this.setField('state', false, 'ACTIVE', type);
+                break;
+
+            case 'stateNotActive':
+                this.setField('state', false, 'inactive', type);
+                break;
+        }
+    },
+
+    addFieldToInfo(fieldName, type, event) {
+        var value = event.target.value;
+        // Validate value with a function of which name coincides with the field name.
+        // Returns error message or undefined. If field name contains 'password',
+        // should be validated separately.
+        if (fieldName.indexOf('password') == -1 && fieldName.indexOf('Password') == -1 ) {
+            var validationResult = Constraints[fieldName](value);
+        } else {
+            // Don't validate current password, only new passwords.
+            if (fieldName.indexOf('current') !== -1) {
+                var validationResult = false;
+            } else {
+                var validationResult = Constraints.password(value);
+            }
+        }
+        // Sanitize value. No html tags allowed. If the value contains html tags,
+        // the result will differ. If the value is safe, the same value will be returned.
+        var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+        var prohibitedTagsError = sanitizedValue !== value? SANITIZING_ERROR : false;
+        this.setField(fieldName, prohibitedTagsError?prohibitedTagsError:validationResult, value, type);
+    },
+
         render: function () {
-            var isEditModule = true;
+
             return (
                 this.props.doctorEditFlag === this.props.data.doctorprofile_id ?
-                    <MyDoctorAddShared handleShowClick={this.handleEditClick}
+                    <DoctorEditShared handleShowClick={this.handleEditClick}
                                        data={this.props.doctorEdit}
                                        dispatch={this.props.dispatch}
                                        doctorEditFlag={this.props.doctorEditFlag}
@@ -197,7 +257,7 @@ var MyDoctorContainer = React.createClass({
                                        newDoctor={this.props.newDoctor}
                                        saveButtonName="Guardar"
                                        hideFormSign="Hide form and reset changes"
-                                       isEditModule={isEditModule}
+                                       isEditModule={true}
                                        wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
                                        wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}>
 
@@ -220,7 +280,7 @@ var MyDoctorContainer = React.createClass({
                             </div>
                         </div>
 
-                    </MyDoctorAddShared> :
+                    </DoctorEditShared> :
                     <MyDoctor handleEditClick={this.handleEditClick} {...this.props}/>
             );
         }

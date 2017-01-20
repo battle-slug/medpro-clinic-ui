@@ -1,6 +1,6 @@
 var React = require('react');
 var moment = require('moment');
-import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './actions.js'
+import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './Actions.js'
 
 
 
@@ -50,8 +50,26 @@ export function loadDataFromServer(url, callback1, callback2) {
 
 
 export function showMessage(name, header, text) {
-    document.getElementById(name+'-text').appendChild(document.createTextNode(text));
-    document.getElementById(name+'-header').appendChild(document.createTextNode(header));
+    var headerNode = document.getElementById(name + "-header");
+    while (headerNode.firstChild) {
+        headerNode.removeChild(headerNode.firstChild);
+    }
+    headerNode.appendChild(document.createTextNode(header));
+    var textNode = document.getElementById(name + "-text");
+    while (textNode.firstChild) {
+        textNode.removeChild(textNode.firstChild);
+    }
+    if (typeof text !== 'string') {
+        for (var i = 0; i < text.length; i++) {
+            textNode.appendChild(document.createTextNode(text[i]));
+            textNode.appendChild(document.createElement('BR'));
+        }
+    }
+    else {
+        textNode.appendChild(document.createTextNode(text));
+    }
+
+
     var alertElement = document.getElementById(name+"-alert");
     alertElement.classList.remove("invisible");
 }
@@ -121,4 +139,23 @@ export function getBase64Image(imgElem, callback) {
         callback(reader.result);
     }, false);
     reader.readAsDataURL(imgElem);
+}
+
+export function showSpinner() {
+    var el = document.getElementById("spinner");
+    el.classList.remove("invisible");
+}
+
+export function hideSpinner() {
+    var el = document.getElementById("spinner");
+    el.classList.add("invisible");
+}
+
+export function intersperse(arr, sep) {
+    if (arr.length === 0) {
+        return [];
+    }
+    return arr.slice(1).reduce(function (xs, x, i) {
+        return xs.concat([sep, x]);
+    }, [arr[0]]);
 }

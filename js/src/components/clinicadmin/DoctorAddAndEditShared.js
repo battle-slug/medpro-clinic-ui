@@ -1,14 +1,13 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
-var Router = require('react-router').Router;
 var Select = require('react-select');
 
-import {PIC_PATH} from './env_variables.js'
+import Horario from './Schedule.js'
+import VacationsComponent from './Vacations.js'
+import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
+import {Constraints} from './ValidationConstrains.js';
+import {USER_PIC_PATH} from './EnvVariables.js'
+import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './Utils.js';
 
-import Horario from './schedule.js'
-import VacationsComponent from './vacationsComponent.js'
-import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './actions.js'
-import {removeBusyFromChosenDate, showMessage, hideMessage, getBase64Image} from './utils.js'
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
@@ -17,7 +16,7 @@ var ImageName = React.createClass({
 
 });
 
-var MyDoctorEditSharedComponent = React.createClass({
+var DoctorEditSharedComponent = React.createClass({
 
     getInitialState: function () {
         return ({
@@ -257,21 +256,15 @@ var MyDoctorEditSharedComponent = React.createClass({
         console.log("handleSaveButtonClick", event);
         event.preventDefault();
         if (!this.checkBeforeSave()) {
-            var node = document.createElement("LI");
-            var textnode = document.createTextNode("Error, please check entered data");
-            node.appendChild(textnode);
-            document.getElementById("alert-fail-messages").appendChild(node);
+            showMessage('fail', 'Error', ['Please check entered data']);
 
-            var alertElement = document.getElementById("alert-fail");
-            alertElement.classList.remove("invisible");
             this.setState({
                 saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
             });
             return;
         }
 
-        var el = document.getElementById("spinner");
-        el.classList.remove("invisible");
+        showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
@@ -281,27 +274,22 @@ var MyDoctorEditSharedComponent = React.createClass({
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify(this.props.data), cache: false,
             success: function (data) {
-                el.classList.add("invisible");
+                hideSpinner();
                 console.log(data);
-                var node = document.createElement("LI");
-                var textnode = document.createTextNode("New doctor saved successfully");
-                node.appendChild(textnode);
-                document.getElementById("alert-success-messages").appendChild(node);
-                var alertElement = document.getElementById("alert-success");
-                alertElement.classList.remove("invisible");
+                showMessage('success', 'Success', ['Doctor saved successfully']);
                 if (this.props.data.doctorprofile_id == undefined) {
                     this.updateMyDoctorsAfterSavingNew(data);
                 }
             }.bind(this), error: function (xhr, status, err) {
-                el.classList.add("invisible");
-                for (var key in err) {
-                    var node = document.createElement("LI");
-                    var textnode = document.createTextNode(err[key]);
-                    node.appendChild(textnode);
-                    document.getElementById("alert-fail-messages").appendChild(node);
+                hideSpinner();
+                switch (err.toString) {
+                    case 'Forbidden':
+                        showMessage('fail', 'Error', ['Please login first']);
+                        break;
+                    default:
+                        showMessage('fail', 'Error', ['Error saving doctor details', 'Please try'
+                        + ' again later']);
                 }
-                var alertElement = document.getElementById("alert-fail");
-                alertElement.classList.remove("invisible");
             }.bind(this)
         });
     },
@@ -315,13 +303,14 @@ var MyDoctorEditSharedComponent = React.createClass({
                 </button>
                 <fieldset>
                     <legend className="form__header">
-                      <span>Doctor information</span>
-                      <button type="button" className="edit edit--cancel"
-                         onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}><i
-                          className="fa fa-trash"
-                          aria-hidden="true"></i>Tirar
-                          médico
-                      </button>
+                        <span>Doctor information</span>
+                        {this.props.isEditModule ?
+                            <button type="button" className="edit edit--cancel"
+                                    onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}>
+                                <i className="fa fa-trash"
+                                   aria-hidden="true"></i>Tirar
+                                médico
+                            </button>:''}
                     </legend>
 
                     {this.props.children}
@@ -331,7 +320,7 @@ var MyDoctorEditSharedComponent = React.createClass({
                         <span className="no-image">
                           <i className="fa fa-camera" aria-hidden="true"></i>
                         </span>
-                        <img className="invisible" src={PIC_PATH+this.props.data.image} alt="Imagem"
+                        <img className="invisible" src={USER_PIC_PATH+this.props.data.image} alt="Imagem"
                              width="70"
                              height="70"/>
 
@@ -426,13 +415,6 @@ var MyDoctorEditSharedComponent = React.createClass({
                                onChange={this.addFieldToNewDoctor.bind(this, 'education')}/>
                     </div>
 
-                    <div className="form__item">
-                        <label>Cursos</label>
-                        <input type="text"
-                               value={this.props.data.courses}
-                               onChange={this.addFieldToNewDoctor.bind(this, 'courses')}/>
-                    </div>
-
                     <div
                         className={!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price)||this.props.data.price.length==0?"form__item invalid-input":"form__item"}>
                         <label>Preço</label>
@@ -464,4 +446,4 @@ var MyDoctorEditSharedComponent = React.createClass({
     }
 });
 
-module.exports = MyDoctorEditSharedComponent;
+module.exports = DoctorEditSharedComponent;

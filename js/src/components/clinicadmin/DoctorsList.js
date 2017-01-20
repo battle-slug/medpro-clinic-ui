@@ -1,11 +1,11 @@
 var React = require('react');
-import MyDoctorContainer from './myDoctorContainer.js'
+import DoctorContainer from './DoctorEditExisting.js'
 
-var MyDoctorsList = React.createClass({
+var DoctorsList = React.createClass({
     render: function () {
         if (this.props.myDoctors != undefined) {
             var doctorNodes = this.props.myDoctors.resultSet.map(doctor =>
-                    <MyDoctorContainer key={doctor.doctor_id} data={doctor}
+                    <DoctorContainer key={doctor.doctor_id} data={doctor}
                                        optionsSpec={this.props.optionsSpec}
                                        dispatch={this.props.dispatch}
                                        doctorEditFlag={this.props.doctorEditFlag}
@@ -22,4 +22,4 @@ var MyDoctorsList = React.createClass({
     }
 });
 
-module.exports = MyDoctorsList;
+module.exports = DoctorsList;

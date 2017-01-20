@@ -1,11 +1,10 @@
 var React = require('react');
-var ReactDOM = require('react-dom');
 var moment = require('moment');
-import {setShowAddAppointmentFlag, setEditAppointmentFlag, setEditAppointment} from './actions.js'
-import AppointmentEditSharedComponent from './appointmentEditSharedComponent.js'
-import {EMPTY_EDIT_APPOINTMENT} from './constants.js'
-import {mapStateToProps} from './mapstatetoprops.js';
-import {removeBusyFromChosenDate} from './utils.js'
+import {setShowAddAppointmentFlag, setEditAppointmentFlag, setEditAppointment} from './Actions.js'
+import AppointmentEditSharedComponent from './AppointmentAddAndEditShared.js'
+import {EMPTY_EDIT_APPOINTMENT} from './Constants.js'
+import {mapStateToProps} from './Mapstatetoprops.js';
+import {removeBusyFromChosenDate} from './Utils.js'
 
 var ExistingAppointment = React.createClass({
 
