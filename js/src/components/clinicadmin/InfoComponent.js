@@ -535,6 +535,62 @@ var InfoEditForm = React.createClass({
         }
     },
 
+    sanitizeAllClinicFieldsBeforeSaving: function (errors, tempWrongFields) {
+        var fieldsToSanitize = ['commercial_name','email','nif','phone','address','schedule','description'];
+        var sanitizingErrors = [];
+        for (var i = 0; i < fieldsToSanitize.length; i++) {
+            var fieldName = fieldsToSanitize[i];
+            var value = this.state.clinic.clinic[fieldName];
+            if (value) {
+                var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+                var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+                if (sanitizingError) {
+                    tempWrongFields[fieldName] = sanitizingError;
+                    sanitizingErrors.push(sanitizingError);
+                }
+                else {
+                    tempWrongFields[fieldName] =
+                        tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+                }
+            }
+            else {
+                tempWrongFields[fieldName] =
+                    tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+            }
+        }
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
+        }
+    },
+
+    sanitizeAllUserFieldsBeforeSaving: function (errors, tempWrongFields) {
+        var fieldsToSanitize = ['email'];
+        var sanitizingErrors = [];
+        for (var i = 0; i < fieldsToSanitize.length; i++) {
+            var fieldName = fieldsToSanitize[i];
+            var value = this.state.clinic.user[fieldName];
+            if (value) {
+                var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+                var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+                if (sanitizingError) {
+                    tempWrongFields[fieldName] = sanitizingError;
+                    sanitizingErrors.push(sanitizingError);
+                }
+                else {
+                    tempWrongFields[fieldName] =
+                        tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+                }
+            }
+            else {
+                tempWrongFields[fieldName] =
+                    tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+            }
+        }
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
+        }
+    },
+
     checkCurrentPassword: function() {
         if (!this.state.clinic.user.currentPassword
             || this.state.clinic.user.currentPassword.length == 0) {
@@ -594,6 +650,14 @@ var InfoEditForm = React.createClass({
 
         this.validateAllClinicFieldBeforeSaving(errors, tempWrongFields);
         this.validateAllUserFieldBeforeSaving(errors, tempWrongFields);
+
+        var sanitizingErrors = [];
+        this.sanitizeAllClinicFieldsBeforeSaving(sanitizingErrors, tempWrongFields.clinic);
+        this.sanitizeAllUserFieldsBeforeSaving(sanitizingErrors, tempWrongFields.user);
+
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
+        }
 
         this.setState({
             wrongFields: tempWrongFields
