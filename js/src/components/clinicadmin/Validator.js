@@ -48,12 +48,11 @@ export const Validator = {
 
     },  price: function (value) {
         if (!value || !/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value)) {
-            return PHONE_ERROR
+            return PRICE_ERROR
         }
         return undefined;
 
     },validityDateIsInvalid: function (value) {
-        console.log('checking date: ', value);
         return moment.utc(value, "DD/MM/YYYY", true).isValid() ? false :
         'Package validity' + DATE_INVALID_TEMPLATE;
     },
@@ -86,6 +85,20 @@ export const Validator = {
 
     education: function (value) {
         return this.returnValid();
+    },
+
+    firstName: function (value) {
+        return this.notEmptyString(value)?'First name'+NOT_EMPTY_TEMPLATE:false;
+    },
+
+    lastName: function (value) {
+        return this.notEmptyString(value)?'Last name'+NOT_EMPTY_TEMPLATE:false;
+    },
+
+    startedWorking: function (value) {
+        var parsedDate = moment.utc(value, "YYYY", true);
+        return parsedDate.isValid()&&parsedDate.isAfter('1940-01-01','year') ? false :
+        'Work starting'+ DATE_INVALID_TEMPLATE;
     },
 
     returnValid: function () {

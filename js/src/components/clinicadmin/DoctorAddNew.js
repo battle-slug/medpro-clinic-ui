@@ -159,7 +159,7 @@ var DoctorAddNew = React.createClass({
     },
 
     render: function () {
-
+console.log('render wrong fields ', this.props.wrongFieldsInNewDoctor);
         return (
             this.props.addDoctor ?
                 <DoctorAddAndEditShared handleShowClick={this.handleAddClick}
