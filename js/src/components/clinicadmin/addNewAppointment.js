@@ -1,6 +1,6 @@
 var React = require('react');
 import {setShowAddAppointmentFlag} from './Actions.js'
-import AppointmentEditSharedComponent from './AppointmentAddAndEditShared.js'
+import AppointmentAddAndEditShared from './AppointmentAddAndEditShared.js'
 
 var ShowOrHideAppointment = React.createClass({
 
@@ -13,7 +13,6 @@ var ShowOrHideAppointment = React.createClass({
         );
     }
 });
-
 
 import {mapStateToProps} from './Mapstatetoprops.js';
 
@@ -31,11 +30,16 @@ var AddNewAppointment = React.createClass({
 
     render: function () {
         return (
-            this.props.showAddAppointmentFlag ? <AppointmentEditSharedComponent handleAddClick={this.handleAddClick} data={this.props.newAppointment} {...this.props}/> :
+            this.props.showAddAppointmentFlag ?
+                <AppointmentAddAndEditShared
+                    isEditModule={false}
+                    handleAddClick={this.handleAddClick}
+                    data={this.props.newAppointment}
+                    wrongFields={this.props.wrongFieldsInNewAppointment}
+                    {...this.props}/> :
                 <ShowOrHideAppointment handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }
 });
-
 
 module.exports = AddNewAppointment;

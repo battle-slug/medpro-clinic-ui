@@ -13,3 +13,5 @@ export const ARRAY_NOT_EMPTY_TEMPLATE = " field must not be empty. Please select
 export const DATE_INVALID_TEMPLATE = " date is invalid.";
 export const SELECT_MUST_BE_SELECTED = " must be selected.";
 export const PRICE_ERROR = "Price must be entered.";
+export const DOCTOR_NOT_SELECTED_ERROR = "Doctor must be selected.";
+export const TIME_NOT_SELECTED_ERROR = "Appointment time must be selected.";

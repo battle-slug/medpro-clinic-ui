@@ -8,7 +8,7 @@ import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, 
 import {Validator} from './Validator.js';
 import {USER_PIC_PATH} from './EnvVariables.js'
 import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './Utils.js';
-import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './Errors.js';
+import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 import {EMPTY_DOCTOR} from './Constants.js';
 var ImageName = React.createClass({
     render: function () {

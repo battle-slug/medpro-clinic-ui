@@ -1,6 +1,6 @@
 var moment = require('moment');
 
-import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, EMAIL_ERROR, ARRAY_NOT_EMPTY_TEMPLATE, NOT_EMPTY_TEMPLATE, NIF_ERROR, DATE_INVALID_TEMPLATE, PHONE_ERROR, SELECT_MUST_BE_SELECTED, PRICE_ERROR} from './Errors.js';
+import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, EMAIL_ERROR, ARRAY_NOT_EMPTY_TEMPLATE, NOT_EMPTY_TEMPLATE, NIF_ERROR, DATE_INVALID_TEMPLATE, PHONE_ERROR, SELECT_MUST_BE_SELECTED, PRICE_ERROR} from './ValidationErrors.js';
 
 export const Validator = {
     email: function (value) {
@@ -52,22 +52,22 @@ export const Validator = {
         }
         return undefined;
 
-    },validityDateIsInvalid: function (value) {
-        return moment.utc(value, "DD/MM/YYYY", true).isValid() ? false :
-        'Package validity' + DATE_INVALID_TEMPLATE;
+    },date: function (value) {
+        return moment.utc(value, 'DD/MM/YYYY', true).isValid() ? false :
+        true;
     },
 
     password: function (value) {
         var errors = [];
 
         if (value.length < 8) {
-            errors.push(" Your password must be at least 8 characters")
+            errors.push(' Your password must be at least 8 characters')
         }
         if (value.search(/[a-z]/i) < 0) {
-            errors.push(" Your password must contain at least one letter.")
+            errors.push(' Your password must contain at least one letter.')
         }
         if (value.search(/[0-9]/) < 0) {
-            errors.push(" Your password must contain at least one digit.")
+            errors.push(' Your password must contain at least one digit.')
         }
         if (errors.length > 0) {
             return errors;
@@ -77,6 +77,10 @@ export const Validator = {
 
     description: function (value) {
       return this.returnValid();
+    },
+
+    comments: function (value) {
+        return this.returnValid();
     },
 
     services: function (value) {
@@ -95,10 +99,30 @@ export const Validator = {
         return this.notEmptyString(value)?'Last name'+NOT_EMPTY_TEMPLATE:false;
     },
 
+    name: function (value) {
+        return this.notEmptyString(value)?'Name'+NOT_EMPTY_TEMPLATE:false;
+    },
+
+    insuranceNumber: function (value) {
+        return this.notEmptyString(value)?'Insurance number'+NOT_EMPTY_TEMPLATE:false;
+    },
+
+    cardNumber: function (value) {
+        return this.notEmptyString(value)?'Card number'+NOT_EMPTY_TEMPLATE:false;
+    },
+
     startedWorking: function (value) {
-        var parsedDate = moment.utc(value, "YYYY", true);
+        var parsedDate = moment.utc(value, 'YYYY', true);
         return parsedDate.isValid()&&parsedDate.isAfter('1940-01-01','year') ? false :
         'Work starting'+ DATE_INVALID_TEMPLATE;
+    },
+
+    birthDate: function (value) {
+        var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
+        if (!parsedDate.isValid() || parsedDate.isAfter(moment())) {
+            return 'Birth'+DATE_INVALID_TEMPLATE;
+        }
+        return false;
     },
 
     returnValid: function () {

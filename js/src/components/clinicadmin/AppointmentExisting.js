@@ -1,7 +1,7 @@
 var React = require('react');
 var moment = require('moment');
 import {setShowAddAppointmentFlag, setEditAppointmentFlag, setEditAppointment} from './Actions.js'
-import AppointmentEditSharedComponent from './AppointmentAddAndEditShared.js'
+import AppointmentAddAndEditShared from './AppointmentAddAndEditShared.js'
 import {EMPTY_EDIT_APPOINTMENT} from './Constants.js'
 import {mapStateToProps} from './Mapstatetoprops.js';
 import {removeBusyFromChosenDate} from './Utils.js'
@@ -41,8 +41,8 @@ var ExistingAppointment = React.createClass({
 
                 <div className="admin-list__block">
                     <button type="button" className="edit" onClick={this.props.handleEditClick}>
-                      <i className="fa fa-pencil" aria-hidden="true"></i>
-                      Ver e alterar dados
+                        <i className="fa fa-pencil" aria-hidden="true"></i>
+                        Ver e alterar dados
                     </button>
                 </div>
             </li>
@@ -69,12 +69,16 @@ var ExistingAppointmentContainer = React.createClass({
 
     render: function () {
         return (
-            this.props.editAppointmentFlag === this.props.data.id ? <li className="admin-list__line"><AppointmentEditSharedComponent
-                handleAddClick={this.handleEditClick}
-                {...this.props}
-                currentAppointmentId={this.props.data.id}
-                data={this.props.editAppointment}
-                /></li> : <ExistingAppointment handleEditClick={this.handleEditClick} {...this.props}/>
+            this.props.editAppointmentFlag === this.props.data.id ?
+                <li className="admin-list__line"><AppointmentAddAndEditShared
+                    isEditModule={true}
+                    handleAddClick={this.handleEditClick}
+                    {...this.props}
+                    currentAppointmentId={this.props.data.id}
+                    data={this.props.editAppointment}
+                    wrongFields={this.props.wrongFieldsInEditAppointment}
+                    /></li> :
+                <ExistingAppointment handleEditClick={this.handleEditClick} {...this.props}/>
         )
     }
 });
