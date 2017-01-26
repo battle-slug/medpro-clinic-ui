@@ -3,10 +3,10 @@ var Select = require('react-select');
 var DOMPurify = require('dompurify');
 import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setWrongFieldsInMyUserInfo, setOptionsIns, setMyUserInfo, setOptionsRegions} from './Actions.js'
 
-import {Constraints} from './ValidationConstrains.js';
+import {Validator} from './Validator.js';
 import {USER_PIC_PATH} from './EnvVariables.js'
 import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './Utils.js';
-import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, SANITIZING_ERROR} from './Errors.js';
+import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, SANITIZING_ERROR} from './ValidationErrors.js';
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
@@ -240,86 +240,128 @@ var InfoEditForm = React.createClass({
                 clinic: JSON.parse(JSON.stringify(this.props.ClinicInfo)),
                 user: JSON.parse(JSON.stringify(this.props.UserInfo))
             }, wrongFields: {clinic: {}, user: {}},
-            insuranceCompanies: this.props.insuranceCompaniesOptions,
-            specialities: this.props.specialitiesOptions
+            insuranceCompanies: [],
+            specialities: []
         })
     },
 
-    updateSpecValue: function (fieldName, newValue) {
-        var tempValue = newValue == "" ? 'all' : newValue;
-        if (tempValue === 'all' || this.valueExists(this.props.ClinicInfo[fieldName], tempValue, fieldName)) {
-            this.setState(this.state);
-        } else {
-            var optionName = this.getOptionName(tempValue, fieldName);
-            var newOption = fieldName === "specialities" ? {
-                speciality_id: tempValue,
-                specName: optionName
-            } : {id: tempValue, name: optionName};
+    componentDidMount: function () {
 
-            var tempMyInfo = (JSON.parse(JSON.stringify(this.props.ClinicInfo)));
-            var tempFieldsState = (JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo)));
-
-            tempFieldsState[fieldName + "Wrong"] = false;
-            tempMyInfo[fieldName].push(newOption);
-
-            this.props.dispatch(setWrongFieldsInMyClinicInfo(tempFieldsState));
-            this.props.dispatch(setMyClinicInfo(tempMyInfo))
-
-        }
+           this.prepareSelects();
     },
 
-    updateRegion: function (value) {
-        var tempMyInfo = JSON.parse(JSON.stringify(this.props.ClinicInfo));
-        var regName = this.getOptionName(value, 'regions');
-        tempMyInfo.regions = {region_id: value, regName: regName};
-        this.props.dispatch(setMyClinicInfo(tempMyInfo))
+
+    renderSelectedOptions: function (mode, options) {
+        if (options === undefined || options === null) {
+            return;
+        }
+        var deleteSelectedSpec = this.deleteSelectedOption;
+        var nodes = options.map(function (option) {
+            var id = mode === "specialities" ? option.speciality_id : option.id;
+            var name = mode === "specialities" ? option.specName : option.name;
+            return (<div className="chosen-specs__item" key={id}>
+                <span>{name}</span>
+                <span className="Select-clear-zone"
+                      onClick={deleteSelectedSpec.bind(null, id, mode)}></span>
+            </div>);
+        });
+        return <div className="chosen-specs">{nodes.length === 0 ? 'no options chosen' :
+            nodes}</div>;
+    },
+
+    // Function for preparing list for selects. If an item is part of the clinic then
+    // it should not appear in select list and be accessible for selecting, otherwise
+    // the user can try to select already selected item which is very confusing.
+    prepareSelects: function () {
+        // Take actual list of all items.
+        var tempInsurance = JSON.parse(JSON.stringify(this.props.insuranceCompaniesOptions));
+        // Iterate through the list of items
+        for (var i = tempInsurance.length - 1; i > -1; i--) {
+            // and try to find each of them in the corresponding list of the clinic.
+            for (var j = 0; j < this.state.clinic.clinic.insuranceCompanies.length; j++) {
+                // If found,
+                if (tempInsurance[i].value == this.state.clinic.clinic.insuranceCompanies[j].id) {
+                    // then delete from the select list.
+                    tempInsurance.splice(i, 1);
+                    break;
+                }
+            }
+        }
+        var tempSpecialities = JSON.parse(JSON.stringify(this.props.specialitiesOptions));
+        for (var i = tempSpecialities.length - 1; i > -1; i--) {
+            for (var j = 0; j < this.state.clinic.clinic.specialities.length; j++) {
+                if (tempSpecialities[i].value
+                    == this.state.clinic.clinic.specialities[j].speciality_id) {
+                    tempSpecialities.splice(i, 1);
+                    break;
+                }
+            }
+        }
+        this.setState({
+            insuranceCompanies: tempInsurance, specialities: tempSpecialities
+        });
     },
 
     getOptionName: function (id, mode) {
-
-        switch (mode) {
-
-            case 'specialities':
-                for (var i = 0; i < this.props.optionsSpec.length; i++) {
-                    if (this.props.optionsSpec[i].value === id) {
-                        return this.props.optionsSpec[i].label;
-                    }
-                }
-            case 'insuranceCompanies':
-                for (var i = 0; i < this.props.optionsIns.length; i++) {
-                    if (this.props.optionsIns[i].value === id) {
-                        return this.props.optionsIns[i].label;
-                    }
-                }
-            case 'regions':
-                for (var i = 0; i < this.props.optionsRegions.length; i++) {
-                    if (this.props.optionsRegions[i].value === id) {
-                        return this.props.optionsRegions[i].label;
-                    }
-                }
+        for (var i = 0; i < this.state[mode].length; i++) {
+            if (this.state[mode][i].value === id) {
+                return this.state[mode][i].label;
+            }
         }
     },
 
+    // Function for deletion selected items from the clinic object. After deletion
+    // the item returned to the select list to be shown in select and be accessible
+    // for selecting by user again.
     deleteSelectedOption: function (id, mode) {
+        var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
+        var toDelete = JSON.parse(JSON.stringify(this.state.clinic.clinic[mode]));
 
-        var toDelete = mode === "specialities" ? (JSON.parse(JSON.stringify(this.props.ClinicInfo.specialities))) : (JSON.parse(JSON.stringify(this.props.ClinicInfo.insuranceCompanies)));
         var selectedOptions = this.deleteFromArrayById(toDelete, id, mode);
 
-        var tempData = (JSON.parse(JSON.stringify(this.props.ClinicInfo)));
-        tempData[mode] = selectedOptions;
-        this.props.dispatch(setMyClinicInfo(tempData));
+        tempClinic.clinic[mode] = selectedOptions;
+        this.setState({
+            clinic: tempClinic
+        });
+        // All the selects we have here are obligatory. That means that if any of them
+        // contains no elements, the field should be marked as wrong.
         if (selectedOptions.length === 0) {
-            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo));
-            tempFieldsState[mode + "Wrong"] = true;
-            this.props.dispatch(setWrongFieldsInMyClinicInfo(tempFieldsState));
+            var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+            tempWrongFields.clinic[mode] = true;
+            this.setState({
+                wrongFields: tempWrongFields
+            });
         }
+        this.addDeletedOptionToSelect(id, mode);
+    },
+
+    // Helper function for returning the item that was deleted from the clinic object
+    // back to the corresponding select list.
+    addDeletedOptionToSelect: function (id, mode) {
+        var tempOptions = JSON.parse(JSON.stringify(this.state[mode]));
+        var allOptions = this.props[mode + 'Options'];
+        for (var i = 0; i < allOptions.length; i++) {
+            if (id == allOptions[i].value) {
+                tempOptions.push({value: allOptions[i].value, label: allOptions[i].label});
+                break;
+            }
+        }
+        tempOptions = tempOptions.sort(function (a, b) {
+            var keyA = a.label, keyB = b.label;
+            return keyA.localeCompare(keyB);
+        });
+        this.setState({[mode]: tempOptions});
     },
 
     deleteFromArrayById: function (array, id, mode) {
-        var fieldName = mode === "specialities" ? "speciality_id" : "id";
+        console.log(array, id, mode);
+        var fieldName = mode === "specialities" ? "speciality_id" :
+            mode === 'options' ? 'value' : "id";
+        console.log(fieldName);
         var i = 0;
         while (i < array.length) {
-            if (array[i][fieldName] === id) {
+            if (array[i][fieldName] == id) {
+                console.log('found to delete ', id);
                 array.splice(i, 1);
                 break
             }
@@ -328,26 +370,56 @@ var InfoEditForm = React.createClass({
         return array;
     },
 
+    // Checks if value already exists in the array.
     valueExists (array, id, mode) {
         var fieldName = mode === "specialities" ? "speciality_id" : "id";
         for (var i = 0; i < array.length; i++) {
-            if (array[i][fieldName] === id) return true
+            if (array[i][fieldName] == id) {
+                return true
+            }
         }
         return false
     },
 
-    renderSelectedOptions: function (mode, options) {
-        if (options === undefined || options === null) return;
-        var deleteSelectedSpec = this.deleteSelectedOption;
-        var specNodes = options.map(function (option) {
-            var id = mode === "specialities" ? option.speciality_id : option.id;
-            var name = mode === "specialities" ? option.specName : option.name;
-            return (<div className="chosen-specs__item" key={id}>
-                <span>{name}</span><span className="Select-clear-zone"
-                                         onClick={deleteSelectedSpec.bind(null, id, mode)}></span>
-            </div>);
-        });
-        return <div className="chosen-specs">{specNodes}</div>;
+    // Function for adding selected items to the clinic object. The selected values
+    // will be deleted from the corresponding select list and will not appear and
+    // accessible for selection until they are not deleted from the clinic object.
+    updateSelectedValues: function (fieldName, newValue) {
+        var tempValue = newValue == "" ? 'all' : newValue;
+        // Check if empty value selected or somehow selected a value that was already
+        // selected before, and do not proceed if any.
+        if (tempValue !== 'all' && !this.valueExists(this.state.clinic.clinic[fieldName], tempValue,
+                fieldName)) {
+
+            var optionName = this.getOptionName(tempValue, fieldName);
+
+            var newOption = fieldName === "specialities" ? {
+                speciality_id: tempValue, specName: optionName
+            } : {id: tempValue, name: optionName};
+
+            var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
+            var tempWrongFields = (JSON.parse(JSON.stringify(this.state.wrongFields)));
+
+            // if a value selected then at least one item is selected and field should
+            // not longer be marked as wrong.
+            tempWrongFields.clinic[fieldName] = false;
+            tempClinic.clinic[fieldName].push(newOption);
+
+            // Remove from the corresponding list of items accessible for selecting.
+            var tempOptions = this.deleteFromArrayById((JSON.parse(JSON.stringify(this.state[fieldName]))),
+                newValue, 'options');
+
+            this.setState({
+                clinic: tempClinic, wrongFields: tempWrongFields, [fieldName]: tempOptions
+            });
+        }
+    },
+
+    updateRegion: function (value) {
+        var tempMyInfo = JSON.parse(JSON.stringify(this.props.ClinicInfo));
+        var regName = this.getOptionName(value, 'regions');
+        tempMyInfo.regions = {region_id: value, regName: regName};
+        this.props.dispatch(setMyClinicInfo(tempMyInfo))
     },
 
     onFileChange: function (e) {
@@ -380,7 +452,7 @@ var InfoEditForm = React.createClass({
         var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities','insuranceCompanies'];
 
         for (var i=0; i<requiredFieldsInClinic.length;i++) {
-            var error = Constraints[requiredFieldsInClinic[i]](this.state.clinic.clinic[requiredFieldsInClinic[i]]);
+            var error = Validator[requiredFieldsInClinic[i]](this.state.clinic.clinic[requiredFieldsInClinic[i]]);
             if (error) {
                 tempWrongFields.clinic[requiredFieldsInClinic[i]] = error;
                 errors.push(error);
@@ -400,7 +472,7 @@ var InfoEditForm = React.createClass({
 
         // Check if user email changed.
         if (oldEmail !== newEmail) {
-            var errorEmail = Constraints.email(newEmail);
+            var errorEmail = Validator.email(newEmail);
             if (errorEmail) {
                 tempWrongFields.user.email = errorEmail;
                 errors.push(errorEmail);
@@ -424,7 +496,7 @@ var InfoEditForm = React.createClass({
         // Check if new password set.
         if (this.state.clinic.user.passwordNew && this.state.clinic.user.passwordNew.length > 0) {
 
-            var passwordNewValidationResult = Constraints.password(this.state.clinic.user.passwordNew);
+            var passwordNewValidationResult = Validator.password(this.state.clinic.user.passwordNew);
 
             if (passwordNewValidationResult) {
                 for (var i  = 0; i < passwordNewValidationResult.length; i++) {
@@ -460,6 +532,62 @@ var InfoEditForm = React.createClass({
             tempWrongFields.user.passwordNew = false;
             tempWrongFields.user.passwordNewRepeat = false;
             tempWrongFields.user.currentPassword = false;
+        }
+    },
+
+    sanitizeAllClinicFieldsBeforeSaving: function (errors, tempWrongFields) {
+        var fieldsToSanitize = ['commercial_name','email','nif','phone','address','schedule','description'];
+        var sanitizingErrors = [];
+        for (var i = 0; i < fieldsToSanitize.length; i++) {
+            var fieldName = fieldsToSanitize[i];
+            var value = this.state.clinic.clinic[fieldName];
+            if (value) {
+                var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+                var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+                if (sanitizingError) {
+                    tempWrongFields[fieldName] = sanitizingError;
+                    sanitizingErrors.push(sanitizingError);
+                }
+                else {
+                    tempWrongFields[fieldName] =
+                        tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+                }
+            }
+            else {
+                tempWrongFields[fieldName] =
+                    tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+            }
+        }
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
+        }
+    },
+
+    sanitizeAllUserFieldsBeforeSaving: function (errors, tempWrongFields) {
+        var fieldsToSanitize = ['email'];
+        var sanitizingErrors = [];
+        for (var i = 0; i < fieldsToSanitize.length; i++) {
+            var fieldName = fieldsToSanitize[i];
+            var value = this.state.clinic.user[fieldName];
+            if (value) {
+                var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+                var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+                if (sanitizingError) {
+                    tempWrongFields[fieldName] = sanitizingError;
+                    sanitizingErrors.push(sanitizingError);
+                }
+                else {
+                    tempWrongFields[fieldName] =
+                        tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+                }
+            }
+            else {
+                tempWrongFields[fieldName] =
+                    tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+            }
+        }
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
         }
     },
 
@@ -499,13 +627,13 @@ var InfoEditForm = React.createClass({
         // Returns error message or undefined. If field name contains 'password',
         // should be validated separately.
         if (fieldName.indexOf('password') == -1 && fieldName.indexOf('Password') == -1 ) {
-            var validationResult = Constraints[fieldName](value);
+            var validationResult = Validator[fieldName](value);
         } else {
             // Don't validate current password, only new passwords.
             if (fieldName.indexOf('current') !== -1) {
                 var validationResult = false;
             } else {
-                var validationResult = Constraints.password(value);
+                var validationResult = Validator.password(value);
             }
         }
         // Sanitize value. No html tags allowed. If the value contains html tags,
@@ -522,6 +650,14 @@ var InfoEditForm = React.createClass({
 
         this.validateAllClinicFieldBeforeSaving(errors, tempWrongFields);
         this.validateAllUserFieldBeforeSaving(errors, tempWrongFields);
+
+        var sanitizingErrors = [];
+        this.sanitizeAllClinicFieldsBeforeSaving(sanitizingErrors, tempWrongFields.clinic);
+        this.sanitizeAllUserFieldsBeforeSaving(sanitizingErrors, tempWrongFields.user);
+
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
+        }
 
         this.setState({
             wrongFields: tempWrongFields
@@ -575,43 +711,7 @@ var InfoEditForm = React.createClass({
         });
     },
 
-    // Function for adding selected items to the clinic object. The selected values
-    // will be deleted from the corresponding select list and will not appear and
-    // accessible for selection until they are not deleted from the clinic object.
-    updateSelectedValues: function (fieldName, newValue) {
-        var tempValue = newValue == "" ? 'all' : newValue;
-        // Check if empty value selected or somehow selected a value that was already
-        // selected before, and do not proceed if any.
-        if (tempValue !== 'all' && !this.valueExists(this.state.clinic.clinic[fieldName], tempValue,
-                fieldName)) {
-
-            var optionName = this.getOptionName(tempValue, fieldName);
-
-            var newOption = fieldName === "specialities" ? {
-                speciality_id: tempValue, specName: optionName
-            } : {id: tempValue, name: optionName};
-
-            var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
-            var tempWrongFields = (JSON.parse(JSON.stringify(this.state.wrongFields)));
-
-            // if a value selected then at least one item is selected and field should
-            // not longer be marked as wrong.
-            tempWrongFields.clinic[fieldName] = false;
-            tempClinic.clinic[fieldName].push(newOption);
-
-            // Remove from the corresponding list of items accessible for selecting.
-            var tempOptions = this.deleteFromArrayById((JSON.parse(JSON.stringify(this.state[fieldName]))),
-                newValue, 'options');
-
-            this.setState({
-                clinic: tempClinic, wrongFields: tempWrongFields, [fieldName]: tempOptions
-            });
-        }
-    },
-
-
     render: function () {
-
         return (
             <form className="form form--modal">
                 <button type="reset" className="cancel" onClick={this.props.handleEditClick}>
@@ -686,7 +786,7 @@ var InfoEditForm = React.createClass({
                         <label>Region</label>
                         <Select ref="stateSelect"
                                 value={this.state.clinic.clinic.regions.region_id}
-                                options={this.props.regionsOptions}
+                                options={this.props.optionsRegions}
                                 onChange={this.updateRegion}
                                 searchable={true}
                                 clearable={false}

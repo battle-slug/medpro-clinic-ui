@@ -11,11 +11,12 @@ var AppointmentsList = React.createClass({
             <ExistingAppointmentContainer key={appointment.id}
                                           data={appointment}
                                           optionsDoctors={this.props.optionsDoctors}
-                                          optionsIns={this.props.optionsIns}
+                                          insuranceCompaniesOptions={this.props.insuranceCompaniesOptions}
                                           dispatch={this.props.dispatch}
                                           editAppointmentFlag={this.props.editAppointmentFlag}
                                           editAppointment={this.props.editAppointment}
                                           editAppointmentTempFields={this.props.editAppointmentTempFields}
+                                          wrongFieldsInEditAppointment={this.props.wrongFieldsInEditAppointment}
                                           appointments={this.props.appointments}/>);
         return (
             <ul className="admin-list admin-list--appointments">

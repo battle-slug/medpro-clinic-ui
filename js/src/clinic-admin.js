@@ -23,7 +23,8 @@ import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setO
 window.onload = init;
 
 var initialState = {
-    tab: window.location.pathname, optionsSpec: [{"value": 1, "label": "Anatomia Patológica"},
+    tab: window.location.pathname,
+    specialitiesOptions: [{"value": 1, "label": "Anatomia Patológica"},
         {"value": 2, "label": "Anestesiologia"}, {
             "value": 3, "label": "Angiologia e Cirurgia Vascular"
         }, {"value": 4, "label": "Cardiologia"}, {"value": 5, "label": "Cardiologia Pediátrica"}, {
@@ -61,6 +62,8 @@ var initialState = {
         }, {"value": 43, "label": "Radiologia"}, {"value": 44, "label": "Radioncologia"}, {
             "value": 45, "label": "Reumatologia"
         }, {"value": 46, "label": "Urologia"}, {"value": 47, "label": "Medicina Dentária"}],
+    regionsOptions: [{"value": 15, "label": "Estomatologia"},
+        {"value": 16, "label": "Gastrenterologia"}],
     optionsDoctors: [{"value": 2, "label": "2222 Pereira"}, {"value": 3, "label": "33333 Pereira"},
         {
             "value": 1, "label": "11111 Pereira"
@@ -70,9 +73,7 @@ var initialState = {
         "doctorProfileId": null, "patient": {id: null},
 
     }, editAppointment: {
-        "id": null, "startTime": null, "endTime": null, "comments": null, "confirmed": null,
-        "cancelTime": null, "cancelledByPatient": null, "occuredByClinic": null,
-        "doctorProfile": {}, "doctorProfileId": null, "patient": {}
+        "doctorProfile": {}, "patient": {}
     }, editAppointmentTempFields: {}, newDoctor: {
         vacations: [], "doctorprofile_id": null, "startedWorking": "", "image": null,
         "rating": null, "services": "", "courses": "", "nif": "", "reviewsNumber": null,
@@ -83,61 +84,67 @@ var initialState = {
             "validity": null, "days": []
         }, "clinic_id": null, "doctor_id": -1, "firstName": "", "lastName": "", "stateName": null,
         "name": "", "region_id": null, "allIntervals": []
-    }, wrongFieldsInNewDoctor: {
-        //firstNameWrong: true,
-        //lastNameWrong: true,
-        //nifWrong: true,
-        //priceWrong: true,
-        //descriptionWrong: true,
-        //startedWorkingWrong: true,
-        //servicesWrong: true,
-        //educationWrong: true
-    }, wrongFieldsInEditDoctor: {},
-    myDoctors: {"maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
-        vacations: [], "doctor_id": 2, "firstName": "2", "lastName": "Pereira",
-        "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfaf",
-        "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
-        "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
-        "education": "adfadf", "kids": false, "home": false, "price": 100, "doctorprofile_id": 3,
-        "reviews": null, "created": 1461587533000, "specialities": null,
-        "specialitiesInString": "Anotomia Patologica", "clinics": [{
-            "id": {"clinic_id": 1, "doctor_id": 2},
-            "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
-            "address": "Braga,Avenida General Norton de Matos, 13-2º", "image": "sony", "price": 100
-        }], "state": "ACTIVE", "regions": null
-    }, {
-        vacations: [], "doctor_id": 3, "firstName": "3", "lastName": "Pereira",
-        "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfadfa",
-        "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
-        "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
-        "education": "sfgsfg", "kids": false, "home": true, "price": 132, "doctorprofile_id": 1,
-        "reviews": null, "created": 1461587533000, "specialities": null,
-        "specialitiesInString": "Anotomia Patologica", "clinics": [{
-            "id": {"clinic_id": 1, "doctor_id": 3},
-            "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
-            "address": "Braga,Avenida General Norton de Matos, 13-2º", "image": "sony", "price": 132
-        }], "state": "ACTIVE", "regions": null
-    }, {
-        vacations: [], "doctor_id": 1, "firstName": "1", "lastName": "Pereira",
-        "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfafd",
-        "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
-        "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
-        "education": "adfaf", "kids": false, "home": false, "price": 100, "doctorprofile_id": 4,
-        "reviews": null, "created": 1461587533000, "specialities": null,
-        "specialitiesInString": "Anotomia Patologica", "clinics": [{
-            "id": {"clinic_id": 67, "doctor_id": 1}, "commercial_name": "67 67 Cliave",
-            "address": "Braga,Vila Nova de Famalicão,Avenida 25 de Abril, 601", "image": "null",
-            "price": 100
+    }, wrongFieldsInEditAppointment: {patient: {}},  wrongFieldsInNewAppointment: {patient: {}},
+    wrongFieldsInNewDoctor: {}, wrongFieldsInEditDoctor: {}, myDoctors: {
+        "maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
+            vacations: [], "doctor_id": 2, "firstName": "2", "lastName": "Pereira",
+            "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfaf",
+            "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
+            "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
+            "education": "adfadf", "kids": false, "home": false, "price": 100,
+            "doctorprofile_id": 3, "reviews": null, "created": 1461587533000, "specialities": null,
+            "specialitiesInString": "Anotomia Patologica", "clinics": [{
+                "id": {"clinic_id": 1, "doctor_id": 2},
+                "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
+                "address": "Braga,Avenida General Norton de Matos, 13-2º", "image": "sony",
+                "price": 100
+            }], "state": "ACTIVE", "regions": null
         }, {
-            "id": {"clinic_id": 1, "doctor_id": 1},
-            "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
-            "address": "Braga,Avenida General Norton de Matos, 13-2º", "image": "sony", "price": 100
-        }], "state": "ACTIVE", "regions": null
-    }]},
+            vacations: [], "doctor_id": 3, "firstName": "3", "lastName": "Pereira",
+            "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfadfa",
+            "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
+            "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
+            "education": "sfgsfg", "kids": false, "home": true, "price": 132, "doctorprofile_id": 1,
+            "reviews": null, "created": 1461587533000, "specialities": null,
+            "specialitiesInString": "Anotomia Patologica", "clinics": [{
+                "id": {"clinic_id": 1, "doctor_id": 3},
+                "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
+                "address": "Braga,Avenida General Norton de Matos, 13-2º", "image": "sony",
+                "price": 132
+            }], "state": "ACTIVE", "regions": null
+        }, {
+            vacations: [], "doctor_id": 1, "firstName": "1", "lastName": "Pereira",
+            "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfafd",
+            "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
+            "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
+            "education": "adfaf", "kids": false, "home": false, "price": 100, "doctorprofile_id": 4,
+            "reviews": null, "created": 1461587533000, "specialities": null,
+            "specialitiesInString": "Anotomia Patologica", "clinics": [{
+                "id": {"clinic_id": 67, "doctor_id": 1}, "commercial_name": "67 67 Cliave",
+                "address": "Braga,Vila Nova de Famalicão,Avenida 25 de Abril, 601", "image": "null",
+                "price": 100
+            }, {
+                "id": {"clinic_id": 1, "doctor_id": 1},
+                "commercial_name": "1 1 kdjfkdjfkdjfkd jfkdjfkdjfkd jfkdjfkjdkfjkdjfkdjfkdfdfdfdfd",
+                "address": "Braga,Avenida General Norton de Matos, 13-2º", "image": "sony",
+                "price": 100
+            }], "state": "ACTIVE", "regions": null
+        }]
+    },
+
+    newDoctor: {
+        "state": {}, vacations: [], specialities: [], doctorprofile_id: "", firstName: "",
+        lastName: "", courses: "", education: "", services: "", "schedule": {
+            "schedule_id": null,
+
+            "doctorProfile": null, "created": null, "startingFrom": null, "validity": null,
+            "days": []
+        }, allIntervals: [], startedWorking: "", description: "", price: "", stateName: ""
+    },
 
     doctorEdit: {
-        vacations: [], specialities: [], doctorprofile_id: "", firstName: "", lastName: "",
-        courses: "", education: "", services: "", "schedule": {
+        "state": {}, vacations: [], specialities: [], doctorprofile_id: "", firstName: "",
+        lastName: "", courses: "", education: "", services: "", "schedule": {
             "schedule_id": null,
 
             "doctorProfile": null, "created": null, "startingFrom": null, "validity": null,
@@ -150,14 +157,14 @@ var initialState = {
 
     userInfo: {email: ""}, clinicInfo: {
         "clinic_id": null, "commercial_name": "",
-        "address": "Braga,Avenida General Norton de Matos, 13-2º", "gps_coord": "", "image": "clinic1",
-        "rating": 0, "reviewsNumber": 0, "map": null, "network": true, "description": "",
-        "schedule": "", "official_name": null, "nif": null, "cae": null, "postcode": null,
-        "phone": null, "fax": null, "telemovel": null, "email": null, "web": null, "created": null,
-        "reviews": [], "promos": [], "doctors": null, "regions": {}, "specialities": [],
-        "state": {}, "insuranceCompanies": []
+        "address": "Braga,Avenida General Norton de Matos, 13-2º", "gps_coord": "",
+        "image": "clinic1", "rating": 0, "reviewsNumber": 0, "map": null, "network": true,
+        "description": "", "schedule": "", "official_name": null, "nif": null, "cae": null,
+        "postcode": null, "phone": null, "fax": null, "telemovel": null, "email": null, "web": null,
+        "created": null, "reviews": [], "promos": [], "doctors": null, "regions": {},
+        "specialities": [], "state": {}, "insuranceCompanies": []
     }, wrongFieldsInMyClinicInfo: {}, wrongFieldsInMyUserInfo: {},
-    optionsIns: [{"value": '1', "label": "Insurance1111"},
+    insuranceCompaniesOptions: [{"value": '1', "label": "Insurance1111"},
         {"value": '2', "label": "Insurance 222"}], appointmentsFilter: {
         phone: '', patientFoundName: ''
     }, appointments: {
@@ -191,11 +198,12 @@ function loadSpecialitiesFromServer(callback) {
 
     $.ajax({
         url: "/api/specialities", dataType: 'json', cache: false, success: function (data) {
-            var optionsSpec = [];
+            var specialitiesOptions = [];
             for (var i = 0; i < data.length; i++) {
-                optionsSpec.push(new option(data[i].speciality_id, data[i].specName))
-            };
-            callback(optionsSpec);
+                specialitiesOptions.push(new option(data[i].speciality_id, data[i].specName))
+            }
+            ;
+            callback(specialitiesOptions);
         }.bind(this), error: function (xhr, status, err) {
             console.error(this.props.url, status, err.toString());
         }.bind(this)
@@ -235,7 +243,8 @@ function loadMyDocsFromServer(callback1) {
     }
 
     $.ajax({
-        url: "/api/clinic_administration/doctors", dataType: 'json', cache: false, success: function (data) {
+        url: "/api/clinic_administration/doctors", dataType: 'json', cache: false,
+        success: function (data) {
             var optionsDoctors = [];
             for (var i = 0; i < data.length; i++) {
                 optionsDoctors.push(new option(data[i].doctorprofile_id,
@@ -323,11 +332,11 @@ var history = createBrowserHistory();
 history.listen(() => fetch(store, location));
 
 ReactDOM.render(<Provider store={store}>
-      <Router history={history}>
-          <Route path="/" component={Appointments}/>
-          <Route path="/clinic_administration/" component={Appointments}/>
-          <Route path="/clinic_administration/doctors" component={Doctors}/>
-          <Route path="/clinic_administration/info" component={Info}/>
-          <Route path="/clinic_administration/appointments" component={Appointments}/>
-      </Router>
-    </Provider>, document.getElementById("react_target"));
+    <Router history={history}>
+        <Route path="/" component={Appointments}/>
+        <Route path="/clinic_administration/" component={Appointments}/>
+        <Route path="/clinic_administration/doctors" component={Doctors}/>
+        <Route path="/clinic_administration/info" component={Info}/>
+        <Route path="/clinic_administration/appointments" component={Appointments}/>
+    </Router>
+</Provider>, document.getElementById("react_target"));

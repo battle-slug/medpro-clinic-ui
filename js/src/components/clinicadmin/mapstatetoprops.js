@@ -1,7 +1,7 @@
 export function mapStateToProps(state) {
     return {
         tab: state.tab,
-        optionsSpec: state.optionsSpec,
+        specialitiesOptions: state.specialitiesOptions,
         specialityId: state.specialityId,
         specName: state.specName,
         optionsDoctors: state.optionsDoctors,
@@ -24,7 +24,7 @@ export function mapStateToProps(state) {
         myInfoEditFlag: state.myInfoEditFlag,
         wrongFieldsInMyClinicInfo: state.wrongFieldsInMyClinicInfo,
         wrongFieldsInMyUserInfo: state.wrongFieldsInMyUserInfo,
-        optionsIns: state.optionsIns,
+        insuranceCompaniesOptions: state.insuranceCompaniesOptions,
         optionsRegions: state.optionsRegions,
         showAddAppointmentFlag: state.showAddAppointmentFlag,
         appointments: state.appointments,

@@ -1,12 +1,12 @@
 var React = require('react');
 var Select = require('react-select');
 var DOMPurify = require('dompurify');
-import DoctorAddShared from './DoctorAddAndEditShared.js'
+import DoctorAddAndEditShared from './DoctorAddAndEditShared.js'
 import {setAddDoctor, setNewDoctor, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './Actions.js'
 
-import {Constraints} from './ValidationConstrains.js';
+import {Validator} from './Validator.js';
 import {USER_PIC_PATH} from './EnvVariables.js';
-import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE} from './Errors.js';
+import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 
 var DoctorAddNewHidden = React.createClass({
 
@@ -25,7 +25,7 @@ var DoctorAddNew = React.createClass({
     propTypes: {
         label: React.PropTypes.string,
         searchable: React.PropTypes.bool,
-        multi: React.PropTypes.bool,
+        multi: React.PropTypes.bool
     },
 
     getInitialState: function () {
@@ -73,9 +73,9 @@ var DoctorAddNew = React.createClass({
         // Validate value with a function of which name coincides with the field name.
         // Returns error message or undefined.
         if (fieldName === 'nif') {
-            var validationResult = Constraints.nif(value);
+            var validationResult = Validator.nif(value);
         } else {
-            var validationResult = Constraints.notEmptyString(value);
+            var validationResult = Validator.notEmptyString(value);
         }
         // Sanitize value. No html tags allowed. If the value contains html tags,
         // the result will differ. If the value is safe, the same value will be returned.
@@ -159,17 +159,16 @@ var DoctorAddNew = React.createClass({
     },
 
     render: function () {
-
+console.log('render wrong fields ', this.props.wrongFieldsInNewDoctor);
         return (
             this.props.addDoctor ?
-                <DoctorAddShared handleShowClick={this.handleAddClick}
+                <DoctorAddAndEditShared handleShowClick={this.handleAddClick}
+                    {...this.props}
                                    data={this.props.newDoctor}
-                                   {...this.props}
                                    saveButtonName="Adicionar"
                                    hideFormSign="Hide form"
                                    isEditModule={false}
-                                   wrongFieldsInEditDoctor={this.props.wrongFieldsInEditDoctor}
-                                   wrongFieldsInNewDoctor={this.props.wrongFieldsInNewDoctor}
+                                   wrongFields={this.props.wrongFieldsInNewDoctor}
                                    myDoctors={this.props.myDoctors}
                                    optionsDoctors={this.props.optionsDoctors}>
                     <div className={this.props.wrongFieldsInNewDoctor.doctor_id?"form__item invalid-input":"form__item"}>
@@ -207,7 +206,7 @@ var DoctorAddNew = React.createClass({
                                placeholder="Enter new NIF"
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'nif')}/>
                     </div>
-                </DoctorAddShared> :
+                </DoctorAddAndEditShared> :
                 <DoctorAddNewHidden handleAddClick={this.handleAddClick} {...this.props}/>
         );
     }

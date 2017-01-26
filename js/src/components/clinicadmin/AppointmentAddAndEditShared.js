@@ -1,50 +1,48 @@
 var React = require('react');
 var Select = require('react-select');
 var moment = require('moment');
+var DOMPurify = require('dompurify');
 require('moment/locale/pt');
 import Calendar from './Calendar.js'
 import{setValueToState, renderOption, renderValue} from './Utils.js'
 import {EMPTY_SCHEDULE} from './Constants.js'
-import {setEditAppointment, setEditAppointmentTempFields, setNewAppointment, setAppointments} from './Actions.js'
-import {removeBusyFromChosenDate, showMessage, hideMessage} from './Utils.js'
+import {setEditAppointment, setEditAppointmentTempFields, setNewAppointment, setWrongFieldsInEditAppointment, setWrongFieldsInNewAppointment, setAppointments} from './Actions.js'
+import {removeBusyFromChosenDate, showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js'
 
-var AppointmentEditSharedComponent = React.createClass({
+import {Validator} from './Validator.js';
+
+import {SANITIZING_ERROR, DOCTOR_NOT_SELECTED_ERROR, TIME_NOT_SELECTED_ERROR} from './ValidationErrors.js';
+
+var AppointmentAddAndEditShared = React.createClass({
 
     componentDidMount: function () {
         console.log('componentDidMount');
         // If passed data is existing appointment, get its full details.
         if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
             this.getAppointmentDetails(this.getCalendarData);
-            //document.getElementById('confirm-text').appendChild(document.createTextNode('are you'
-            //    + ' sure?'));
-            //document.getElementById('confirm-header').appendChild(document.createTextNode('Eliminar
-            // marcação?'));
             document.getElementById('confirm-button').addEventListener("click",
                 this.handleDelete.bind(this, this.props.currentAppointmentId));
         }
     },
 
     handleDelete: function (id) {
-        var el = document.getElementById("spinner");
-        el.classList.remove("invisible");
+        showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
         $.ajax({
             url: "/api/cancelAppointment?id=" + id, dataType: 'json', headers: {
                 'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
             }, type: 'DELETE', cache: false, success: function (data) {
-                el.classList.add("invisible");
+               hideSpinner();
                 hideMessage('confirm');
                 this.markCancelled(id);
             }.bind(this), error: function (xhr, status, err) {
-                el.classList.add("invisible");
+                hideSpinner();
                 hideMessage('confirm');
-                showMessage('fail', 'Failed to cancel the appointment', 'Try again later');
+                showMessage('fail', 'Failed to cancel the appointment', ['Try again later']);
                 console.error(this.props.url, status, err.toString());
             }.bind(this)
         });
     },
-
-
 
     // java.util.Date is passed from the backend as timestamp, so it needs to be formatted as
     // human readable.
@@ -59,8 +57,7 @@ var AppointmentEditSharedComponent = React.createClass({
     // Get appointment details by appointment id, get computed schedule for calendar rendering.
     getAppointmentDetails: function (callback) {
         console.log('getAppointmentDetails');
-        var el = document.getElementById("spinner");
-        el.classList.remove("invisible");
+        showSpinner();
         $.ajax({
             url: "/api/getAppointmentDetails?id=" + this.props.currentAppointmentId,
             dataType: 'json', cache: false, success: function (data) {
@@ -74,18 +71,16 @@ var AppointmentEditSharedComponent = React.createClass({
                 this.forceUpdate();
                 callback(data.doctorProfileId, moment.utc(data.startTime).month(),
                     moment.utc(data.startTime).year(), true);
-                var el = document.getElementById("spinner");
-                el.classList.add("invisible");
+                hideSpinner();
             }.bind(this), error: function (xhr, status, err) {
-                el.classList.add("invisible");
-
+                hideSpinner();
                 console.error(this.props.url, status, err.toString());
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', "Please login first");
+                        showMessage('fail', "Please login first", []);
                         break;
                     default:
-                        showMessage('fail', "Error getting appointment details");
+                        showMessage('fail', "Error getting appointment details", []);
                 }
             }.bind(this)
         });
@@ -190,7 +185,7 @@ var AppointmentEditSharedComponent = React.createClass({
                 selectedDate: undefined
             });
             showMessage('fail', 'Please choose a doctor first',
-                'I have never seen such a stupid' + ' person');
+                []);
         }
         else {
 
@@ -226,13 +221,13 @@ var AppointmentEditSharedComponent = React.createClass({
 
                 }.bind(this), error: function (xhr, status, err) {
 
-                    console.error(this.props.url, status, err.toString());
+                    console.error(this.url, status, err.toString());
                     switch (err.toString) {
                         case 'Forbidden':
-                            showMessage('fail', "Please login first");
+                            showMessage('fail', "Please login first",[]);
                             break;
                         default:
-                            showMessage('fail', "Error getting schedule");
+                            showMessage('fail', "Error getting schedule",[]);
                     }
                     this.setState({
                         schedule: EMPTY_SCHEDULE, hours: [], selectedTime: undefined,
@@ -243,14 +238,10 @@ var AppointmentEditSharedComponent = React.createClass({
         }
     },
 
-    //componentWillUnmount: function () {
-    //
-    //},
-
     // Handler function for both Insurance Company select and Doctor Profile select.
     onChangeSelect (fieldName, value) {
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
-        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
         tempData[fieldName] = value;
 
         if (value === undefined || value === null || value === '' || value.length === 0) {
@@ -290,159 +281,6 @@ var AppointmentEditSharedComponent = React.createClass({
         }
     },
 
-    dispatchFields: function (fieldName, wrong, value) {
-
-        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
-        var tempFields = JSON.parse(JSON.stringify(this.props.data));
-        var fieldNames = fieldName.split('.');
-
-        if (fieldNames.length > 1) {
-            tempFields[fieldNames[0]][fieldNames[1]] = value;
-        }
-        else {
-
-            tempFields[fieldName] = value;
-        }
-        tempWrongFields[fieldName] = wrong;
-        switch (this.props.data.id) {
-            case undefined || null:
-                this.props.dispatch(setNewAppointment(tempFields));
-                break;
-            default:
-                this.props.dispatch(setEditAppointment(tempFields));
-                break;
-        }
-        this.setState({
-            wrongFields: tempWrongFields
-        })
-    },
-
-    addFieldToComponentState(fieldName, rule, event)
-    {
-        console.log('addFieldToComponentState', this.props.data.id, fieldName, rule, event);
-        var value = event.target.value;
-        switch (rule) {
-
-            case 'notNull':
-                if (!value) {
-                    this.dispatchFields(fieldName, true, value)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value)
-                }
-                break;
-
-            case 'insuranceNumber':
-
-                if (!/^[0-9]{9,9}$/.test(value)) {
-                    this.dispatchFields(fieldName, true, value)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value)
-                }
-                break;
-
-            case 'phone':
-
-                if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value)) {
-                    this.dispatchFields(fieldName, true, value)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value)
-                }
-                break;
-
-            case 'email':
-
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                    this.dispatchFields(fieldName, true, value)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value)
-                }
-                break;
-
-            case 'dateBefore':
-                var m = moment.utc(value, "DD/MM/YYYY", true);
-                if (!m.isValid() || m.isAfter(moment())) {
-                    this.dispatchFields(fieldName, true, value)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value)
-                }
-                break;
-
-            case 'boolean':
-
-                switch (fieldName) {
-                    case 'occuredByClinic':
-                        this.markAppointmentOccured();
-                        this.dispatchFields('occuredByClinic', false, true);
-
-                        break;
-                    case 'notOccuredByClinic':
-                        this.dispatchFields('occuredByClinic', false, false);
-                        break;
-                    case 'firstConsultation':
-                        this.dispatchFields('firstConsultation', false, true);
-                        break;
-                    case 'notFirstConsultation':
-                        this.dispatchFields('firstConsultation', false, false);
-                        break;
-                }
-                break;
-
-            default:
-                this.dispatchFields(fieldName, false, value);
-                break;
-        }
-    },
-
-    checkBeforeSave: function (data) {
-        var tempWrongFieldsToUpdate = (JSON.parse(JSON.stringify(this.state.wrongFields)));
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.patient.email)) {
-            tempWrongFieldsToUpdate['patient.email'] = true;
-        }
-        if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(data.patient.phone)) {
-            tempWrongFieldsToUpdate['patient.phone'] = true;
-        }
-        //if (!/^[0-9]{9,9}$/.test(data.patient.insuranceNumber)) {
-        //    tempWrongFieldsToUpdate['patient.insuranceNumber'] = true;
-        //}
-        //if (!/^[0-9]{9,9}$/.test(data.patient.insuranceNumber)) {
-        //    tempWrongFieldsToUpdate['patient.insuranceNumber'] = true;
-        //}
-        var m = moment.utc(data.startTime);
-        if (!m.isValid()) {
-            console.log('startTime field is not valid: ', data.startTime);
-            tempWrongFieldsToUpdate['startTime'] = true;
-        }
-        if (!data.patient.name) {
-            tempWrongFieldsToUpdate['patient.name'] = true;
-        }
-        //if (!data.patient.address) {
-        //    tempWrongFieldsToUpdate['patient.address'] = true;
-        //}
-        if (!data.doctorProfileId) {
-            tempWrongFieldsToUpdate['doctorProfileId'] = true;
-        }
-        var m = moment.utc(data.patient.birthDate, "DD/MM/YYYY", true);
-        if (!m.isValid() || m.isAfter(moment.utc())) {
-            tempWrongFieldsToUpdate['patient.birthDate'] = true;
-        }
-
-        this.setState({wrongFields: tempWrongFieldsToUpdate});
-
-        for (var key in tempWrongFieldsToUpdate) {
-            if (tempWrongFieldsToUpdate[key]) {
-                console.log('found wrong field: ', key);
-                return false;
-            }
-        }
-
-        return true;
-    },
-
     /*
      Converting pure text date to the full date format suitable for deserialization on backend.
      */
@@ -468,6 +306,118 @@ var AppointmentEditSharedComponent = React.createClass({
         return data;
     },
 
+    setField: function (fieldName, wrong, value, type) {
+        var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
+        var tempFields = (JSON.parse(JSON.stringify(this.props.data)));
+        if (type) {
+            tempWrongFields[type][fieldName] = wrong;
+            tempFields[type][fieldName] = value;
+        } else {
+            tempWrongFields[fieldName] = wrong;
+            tempFields[fieldName] = value;
+        }
+        if (!this.props.isEditModule) {
+            console.log('Dispatching fields for new appointment,', tempFields, tempWrongFields);
+            this.props.dispatch(setWrongFieldsInNewAppointment(tempWrongFields));
+            this.props.dispatch(setNewAppointment(tempFields));
+        }
+        else {
+            console.log('Dispatching fields for edit appointment,', tempFields, tempWrongFields);
+            this.props.dispatch(setWrongFieldsInEditAppointment(tempWrongFields));
+            this.props.dispatch(setEditAppointment(tempFields));
+        }
+    },
+
+    addBooleanField(fieldName, type, event) {
+        switch (fieldName) {
+            case 'occuredByClinic':
+                this.setField('occuredByClinic', false, true, type);
+                break;
+
+            case 'notOccuredByClinic':
+                this.setField('occuredByClinic', false, false, type);
+                break;
+            case 'firstConsultation':
+                this.setField('firstConsultation', true, true, type);
+                break;
+
+            case 'notFirstConsultation':
+                this.setField('firstConsultation', false, false, type);
+                break;
+        }
+    },
+
+    checkAndAddField(fieldName, type, event) {
+        var value = event.target.value;
+        // Validate value with a function of which name coincides with the field name.
+        // Returns error message or undefined. If field name contains 'password',
+        // should be validated separately.
+        var validationResult = Validator[fieldName](value);
+        // Sanitize value. No html tags allowed. If the value contains html tags,
+        // the result will differ. If the value is safe, the same value will be returned.
+        var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+        var prohibitedTagsError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+        this.setField(fieldName, prohibitedTagsError ? prohibitedTagsError : validationResult,
+            value, type);
+    },
+
+    validateAllPatientFieldsBeforeSaving: function (errors, tempWrongFields) {
+        var requiredFields = ['name', 'address', 'nif', 'birthDate', 'phone',
+            'email', 'comments', 'cardNumber','insuranceNumber'];
+        for (var i = 0; i < requiredFields.length; i++) {
+            var error = Validator[requiredFields[i]](this.props.data.patient[requiredFields[i]]);
+            if (error) {
+                tempWrongFields[requiredFields[i]] = error;
+                errors.push(error);
+            }
+            else {
+                tempWrongFields[requiredFields[i]] = false;
+            }
+        }
+    },
+
+    sanitizeAllPatientFieldsBeforeSaving: function (errors, tempWrongFields) {
+        var fieldsToSanitize = ['name', 'address', 'nif', 'birthDate', 'phone',
+            'email', 'comments', 'cardNumber','insuranceNumber'];
+        var sanitizingErrors = [];
+        for (var i = 0; i < fieldsToSanitize.length; i++) {
+            var fieldName = fieldsToSanitize[i];
+            var value = this.props.data[fieldName];
+            if (value) {
+                var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+                var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+                if (sanitizingError) {
+                    tempWrongFields[fieldName] = sanitizingError;
+                    sanitizingErrors.push(sanitizingError);
+                }
+                else {
+                    tempWrongFields[fieldName] =
+                        tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+                }
+            }
+            else {
+                tempWrongFields[fieldName] =
+                    tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+            }
+        }
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
+        }
+    },
+
+    // We only need to validate two very specific fields for the appointment: that doctorId and
+    // appointment time are selected. So I decided not to put it in the validator.
+    validateAppointmentFields: function(errors, tempWrongFields) {
+        if (!this.props.data.startTime || this.props.data.startTime =='') {
+            tempWrongFields.time = TIME_NOT_SELECTED_ERROR;
+            errors.push(TIME_NOT_SELECTED_ERROR);
+        }
+        if (!this.props.data.doctorProfileId || this.props.data.doctorProfileId == '') {
+            tempWrongFields.time = DOCTOR_NOT_SELECTED_ERROR;
+            errors.push(DOCTOR_NOT_SELECTED_ERROR);
+        }
+    },
+
     handleSaveButtonClick: function (event) {
 
         event.preventDefault();
@@ -475,18 +425,35 @@ var AppointmentEditSharedComponent = React.createClass({
         // If no date were changed - no date set, and this will be detected as a wrong input
         // situation. To avoid this, before saving we set date to the existing one stored in a
         // backup set of fields if this is an existing appointment and no date were changed.
-        //if (!this.props.data.startTime && this.props.currentAppointmentId === this.props.editAppointmentFlag) {
-        //    var tempFields = JSON.parse(JSON.stringify(this.props.data));
-        //    tempFields.startTime = moment.utc(this.props.editAppointmentTempFields.startTime);
-        //    this.props.dispatch(setEditAppointment(tempFields));
-        //}
-        if (!this.checkBeforeSave(this.props.data)) {
-            showMessage('fail', 'Please fill all the inputs first', 'Really, do it right way.');
+        //if (!this.props.data.startTime && this.props.currentAppointmentId ===
+        // this.props.editAppointmentFlag) { var tempFields =
+        // JSON.parse(JSON.stringify(this.props.data)); tempFields.startTime =
+        // moment.utc(this.props.editAppointmentTempFields.startTime);
+        // this.props.dispatch(setEditAppointment(tempFields)); }
+        event.preventDefault();
+        var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
+        var errors = [];
+
+        this.validateAllPatientFieldsBeforeSaving(errors, tempWrongFields.patient);
+        this.sanitizeAllPatientFieldsBeforeSaving(errors, tempWrongFields.patient);
+        this.validateAppointmentFields(errors, tempWrongFields);
+
+        if (!this.props.isEditModule) {
+            this.props.dispatch(setWrongFieldsInNewAppointment(tempWrongFields));
+        }
+        else {
+            this.props.dispatch(setWrongFieldsInNewAppointment(tempWrongFields));
+        }
+
+        if (errors.length > 0) {
+            showMessage('fail', 'Error', errors);
+            this.setState({
+                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+            });
             return;
         }
 
-        var el = document.getElementById("spinner");
-        el.classList.remove("invisible");
+        showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
@@ -496,38 +463,37 @@ var AppointmentEditSharedComponent = React.createClass({
             }, type: 'POST',
             data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
             cache: false, success: function (data) {
-                el.classList.add("invisible");
+                hideSpinner();
                 showMessage('success', 'Appointment saved successfully',
-                    'You will receive tons' + ' of messages from us. Don\'t relax.');
+                    ['You are going to receive tons' + ' of messages from us. Don\'t relax.']);
                 this.props.data.id == this.props.editAppointmentFlag ?
                     this.updateExistingAppointmentAfterSaving(data) :
                     this.addNewToListAfterSaving(data);
 
             }.bind(this), error: function (xhr, status, err) {
-                el.classList.add("invisible");
+                hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', 'Not logged in', 'Please log in first you idiot.');
+                        showMessage('fail', 'Not logged in', ['Please log in first you idiot.']);
                         break;
                     default:
                         showMessage('fail', 'Failed saving appointment',
-                            'Please try in a year, we' + ' have no' + ' idea what is going on');
+                            ['Please try in a year, we' + ' have no' + ' idea what is going on']);
                 }
             }.bind(this)
         });
     },
 
     markAppointmentOccured: function() {
-console.log("markAppointmentOccured");
+
         event.preventDefault();
 
         if (this.props.data.id == undefined) {
-            showMessage('fail', 'Please save the appointment before');
+            showMessage('fail', 'Please save the appointment before', []);
             return;
         }
 
-        var el = document.getElementById("spinner");
-        el.classList.remove("invisible");
+      showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
@@ -537,20 +503,20 @@ console.log("markAppointmentOccured");
             }, type: 'POST',
             data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
             cache: false, success: function (data) {
-                el.classList.add("invisible");
+                hideSpinner();
                 showMessage('success', 'Appointment altered successfully',
-                    'Message to the patient inviting to leave a review sent. It will be'
+                    ['Message to the patient inviting to leave a review sent. It will be'
                     + ' both populated in your dashboard and available online to your potential'
-                    + ' clients immediately after the patient completes it.');
+                    + ' clients immediately after the patient completes it.']);
             }.bind(this), error: function (xhr, status, err) {
-                el.classList.add("invisible");
+                hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', 'Not logged in', 'Please log in first you idiot.');
+                        showMessage('fail', 'Not logged in', ['Please log in first you idiot.']);
                         break;
                     default:
                         showMessage('fail', 'Failed altering appointment',
-                            'Please try in a year, we' + ' have no' + ' idea what is going on');
+                            ['Please try in a year, we' + ' have no' + ' idea what is going on']);
                 }
             }.bind(this)
         });
@@ -606,48 +572,47 @@ console.log("markAppointmentOccured");
     },
 
     render: function () {
-        //console.log("This wrong fields: ", this.state.wrongFields);
-        //console.log("This props fields: ", this.props);
+        console.log("This wrong fields: ", this.props.wrongFields);
+        console.log("This props fields: ", this.props);
         //console.log('current state', this.state);
         return (
                 <form className="form form--appointments-page">
                     <button type="reset" className="cancel" onClick={this.props.handleAddClick}>
                         <i className="fa fa-close" aria-hidden="true"></i>
-                        <span>{this.props.data.id === this.props.editAppointmentFlag ?
-                            'Discard changes and hide the form' : 'Hide novo marcação'}</span>
+                        <span>Discard changes and hide the form</span>
                     </button>
                     <fieldset>
                         <legend className="form__header">
                             <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
-                            <button type="button" className="edit edit--cancel"
+                            {this.props.isEditModule? <button type="button" className="edit edit--cancel"
                                onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
                                 className="fa fa-trash"
                                 aria-hidden="true"></i>De-marcar
                                 consulta
-                            </button>
+                            </button> : null}
                         </legend>
 
                         <div
-                            className={this.state.wrongFields['patient.name']?'form__item invalid-input':'form__item'}>
+                            className={this.props.wrongFields.patient.name?'form__item invalid-input':'form__item'}>
                             <label htmlFor="1">Nome completo<sup>*</sup></label>
                             <input type="text" id="1" value={this.props.data.patient.name}
-                                   onChange={this.addFieldToComponentState.bind(null, 'patient.name', 'notNull')}
+                                   onChange={this.checkAndAddField.bind(null,'name', 'patient')}
                                    placeholder="Write your name and surname"/>
                         </div>
 
                         <div
-                            className={this.state.wrongFields['patient.address']?'form__item invalid-input':'form__item'}>
+                            className={this.props.wrongFields.patient.address?'form__item invalid-input':'form__item'}>
                             <label htmlFor="2">Morada<sup>*</sup></label>
                             <input type="text" id="2"
                                    value={this.props.data.patient.address}
-                                   onChange={this.addFieldToComponentState.bind(null, 'patient.address', 'notNull')}
+                                   onChange={this.checkAndAddField.bind(null, 'address', 'patient')}
                                    placeholder="Write your address"/>
                         </div>
                         <div
-                            className={this.state.wrongFields['patient.nif']?'form__item invalid-input':'form__item'}>
+                            className={this.props.wrongFields.patient.nif?'form__item invalid-input':'form__item'}>
                             <label htmlFor="31">NIF<sup>*</sup></label>
                             <input type="text" id="31" value={this.props.data.patient.nif}
-                                   onChange={this.addFieldToComponentState.bind(null, 'patient.nif', 'nif')}
+                                   onChange={this.checkAndAddField.bind(null, 'nif', 'patient')}
                                    placeholder="123456789"/>
                         </div>
 
@@ -665,43 +630,44 @@ console.log("markAppointmentOccured");
                                     placeholder="Seguro subsistema"/>
                         </div>
 
-                        <div className="form__item">
+                        <div
+                            className={this.props.wrongFields.patient.cardNumber?'form__item invalid-input':'form__item'}>
                             <label htmlFor="9">Numero de cartão<sup>*</sup></label>
-                            <input type="text" id="9" placeholder="Write your card number"/>
+                            <input type="text" id="9" value={this.props.data.patient.cardNumber}
+                                   onChange={this.checkAndAddField.bind(null, 'cardNumber','patient')} placeholder="Write your card number"/>
                         </div>
 
                         <div
-                            className={this.state.wrongFields['patient.birthDate']?'form__item invalid-input':'form__item'}>
+                            className={this.props.wrongFields.patient.birthDate?'form__item invalid-input':'form__item'}>
                             <label htmlFor="4">Data nascimento<sup>*</sup></label>
 
                             <input type="text" id="4"
                                    value={this.props.data.patient.birthDate}
-                                   onChange={this.addFieldToComponentState.bind(null, 'patient.birthDate', 'dateBefore')}
+                                   onChange={this.checkAndAddField.bind(null, 'birthDate','patient')}
                                    placeholder="DD/MM/YY"/>
                         </div>
 
                         <div
-                            className={this.state.wrongFields['patient.phone']?'form__item invalid-input':'form__item'}>
+                            className={this.props.wrongFields.patient.phone?'form__item invalid-input':'form__item'}>
                             <label htmlFor="5">Contacto telefónico<sup>*</sup></label>
                             <input type="text" id="5" value={this.props.data.patient.phone}
-                                   onChange={this.addFieldToComponentState.bind(null, 'patient.phone', 'phone')}
+                                   onChange={this.checkAndAddField.bind(null, 'phone', 'patient')}
                                    placeholder="+351 0 000 0000"/>
                         </div>
                         <div
-                            className={this.state.wrongFields['patient.email']?'form__item invalid-input':'form__item'}>
+                            className={this.props.wrongFields.patient.email?'form__item invalid-input':'form__item'}>
                             <label htmlFor="6">Email<sup>*</sup></label>
                             <input type="text" id="6" value={this.props.data.patient.email}
-                                   onChange={this.addFieldToComponentState.bind(null, 'patient.email', 'email')}
+                                   onChange={this.checkAndAddField.bind(null, 'email', 'patient')}
                                    placeholder="name@example.com"/>
                         </div>
 
-                        <div
-                            className={this.state.wrongFields['patient.insuranceNumber']?'form__item invalid-input':'form__item'}>
+                        <div className={this.props.wrongFields.patient.insuranceNumber?'form__item invalid-input':'form__item'}>
                             <label htmlFor="3">Numero utente
                                 <br/>de saúde<sup>*</sup></label>
                             <input type="text" id="3"
                                    value={this.props.data.patient.insuranceNumber}
-                                   onChange={this.addFieldToComponentState.bind(null, 'patient.insuranceNumber', 'insuranceNumber')}
+                                   onChange={this.checkAndAddField.bind(null, 'insuranceNumber', 'patient')}
                                    placeholder="Write your I don't know how to translate"/>
                         </div>
                     </fieldset>
@@ -719,7 +685,7 @@ console.log("markAppointmentOccured");
                                     <input type="radio" id={'radio4'+this.props.data.id+'n1'}
                                            name="appointment-form-radio"
                                            checked={this.props.data.firstConsultation}
-                                           onChange={this.addFieldToComponentState.bind(null, 'firstConsultation', 'boolean')}/>
+                                           onChange={this.addBooleanField.bind(null, 'firstConsultation', null)}/>
                                     <label htmlFor={'radio4'+this.props.data.id+'n1'}>1º
                                         consulta</label>
                                 </div>
@@ -728,15 +694,14 @@ console.log("markAppointmentOccured");
                                     <input type="radio" id={'radio5'+this.props.data.id+'n2'}
                                            name="appointment-form-radio"
                                            checked={!this.props.data.firstConsultation}
-                                           onChange={this.addFieldToComponentState.bind(null, 'notFirstConsultation', 'boolean')}/>
+                                           onChange={this.addBooleanField.bind(null, 'notFirstConsultation', null)}/>
                                     <label
                                         htmlFor={'radio5'+this.props.data.id+'n2'}>Subsequente</label>
                                 </div>
                             </div>
                         </div>
 
-                        <div
-                            className={this.state.wrongFields.doctorProfileId?'form__item invalid-input':'form__item'}>
+                        <div className={this.props.wrongFields.doctorProfileId?'form__item invalid-input':'form__item'}>
                             <label>Nome do médico<sup>*</sup></label>
 
                             <Select ref="stateSelect"
@@ -752,11 +717,11 @@ console.log("markAppointmentOccured");
                         <div className="form__item">
                             <label htmlFor="7">Obcervações</label>
                             <textarea id="7" value={this.props.data.comments}
-                                  onChange={this.addFieldToComponentState.bind(null, 'comments', 'notNull')}
+                                  onChange={this.checkAndAddField.bind(null, 'comments', null)}
                                   placeholder="Write your comment here"></textarea>
                         </div>
 
-                        <div className="form__item">
+                        {this.props.isEditModule? <div className="form__item">
                           <span className="form__label"></span>
                           <p className="warning-text">
                             <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
@@ -766,10 +731,9 @@ console.log("markAppointmentOccured");
                             </span>
                           </p>
 
-                        </div>
+                        </div>:null}
 
-
-                        <div className="form__item">
+                        {this.props.isEditModule?<div className="form__item">
                             <label>Cliente chegou</label>
 
                             <div className="form__options form__options--radio">
@@ -778,7 +742,7 @@ console.log("markAppointmentOccured");
                                            id={'radio41'+this.props.data.id+'n1'}
                                            name="appointment-form-checkbox"
                                            checked={this.props.data.occuredByClinic}
-                                           onChange={this.addFieldToComponentState.bind(null, 'occuredByClinic', 'boolean')}/>
+                                           onChange={this.markAppointmentOccured.bind(null)}/>
                                     <label
                                         htmlFor={'radio41'+this.props.data.id+'n1'}>Sim</label>
                                 </div>
@@ -787,13 +751,13 @@ console.log("markAppointmentOccured");
                                            id={'radio41'+this.props.data.id+'n2'}
                                            name="appointment-form-checkbox"
                                            checked={!this.props.data.occuredByClinic}
-                                           onChange={this.addFieldToComponentState.bind(null, 'notOccuredByClinic', 'boolean')}/>
+                                           onChange={this.addBooleanField.bind(null, 'notOccuredByClinic', null)}/>
 
                                     <label htmlFor={'radio41'+this.props.data.id+'n2'}
                                            className="negative">Não</label>
                                 </div>
                             </div>
-                        </div>
+                        </div>:null}
 
                         <Calendar selectDate={this.selectDate}
                                   nextMonth={this.nextMonth}
@@ -823,4 +787,4 @@ console.log("markAppointmentOccured");
     }
 });
 
-module.exports = AppointmentEditSharedComponent;
+module.exports = AppointmentAddAndEditShared;
