@@ -301,6 +301,13 @@
         }
       }
     }
+    .Select {
+      padding: 5px 0;
+      margin-top: 10px;
+      &-input {
+        width: 100%;
+      }
+    }
   }
   &--recommend {
     .doctor__item {

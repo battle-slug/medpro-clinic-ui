@@ -10,3 +10,4 @@ prepros.cfg
 .idea/
 index.html
 .gitignore
+webpack.config.js

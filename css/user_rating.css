@@ -408,7 +408,7 @@ body {
   position: relative;
   height: 100vh;
   background-color: #ffffff;
-  background-image: url("../images/main_bg.png"); }
+  background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/main_bg.png"); }
 
 * {
   font-family: "Korolev", Tahoma, Arial, sans-serif; }
@@ -466,6 +466,7 @@ textarea {
         flex-direction: column;
     min-height: 100vh;
     margin: 0 auto;
+    box-shadow: 0 0 10px 0 #a6a9ab;
     background: #ffffff; }
     .container--user .page-header {
       display: -ms-flexbox;
@@ -637,28 +638,33 @@ textarea {
   display: block;
   width: 100px;
   height: 30px;
-  background: url("../images/logo.svg") no-repeat center center;
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/logo.svg") no-repeat center center;
   background-size: contain; }
 
 .invalid-input input[type="text"],
 .invalid-input input[type="password"],
+.invalid-input textarea,
 .invalid-input .Select {
   color: #ee1d24;
   border: 1px solid #ee1d24; }
   .invalid-input input[type="text"]:hover,
   .invalid-input input[type="password"]:hover,
+  .invalid-input textarea:hover,
   .invalid-input .Select:hover {
     color: #ee1d24; }
   .invalid-input input[type="text"]:active,
   .invalid-input input[type="password"]:active,
+  .invalid-input textarea:active,
   .invalid-input .Select:active {
     color: #acdde0; }
   .invalid-input input[type="text"]:hover,
   .invalid-input input[type="password"]:hover,
+  .invalid-input textarea:hover,
   .invalid-input .Select:hover {
     box-shadow: inset 0 0 0 1px #ee1d24; }
   .invalid-input input[type="text"]:focus,
   .invalid-input input[type="password"]:focus,
+  .invalid-input textarea:focus,
   .invalid-input .Select:focus {
     color: #ee1d24;
     box-shadow: inset 0 0 0 1px #ee1d24; }
@@ -1181,6 +1187,7 @@ textarea {
   .form--promo-page .form__item--image .upload-image {
     margin-left: 20%; }
   .form--appointments-page {
+    background: #d1ecee;
     border-top: 1px solid #2bb673; }
     .form--appointments-page .calendar {
       margin: 0 auto; }
@@ -1503,6 +1510,11 @@ textarea {
     border-bottom: 1px dashed #e1e2e3; }
     .doctor--doctor-page .promotion__item:last-of-type {
       border: 0; }
+  .doctor--doctor-page .Select {
+    padding: 5px 0;
+    margin-top: 10px; }
+    .doctor--doctor-page .Select-input {
+      width: 100%; }
 .doctor--recommend .doctor__item {
   border-top: 1px dashed #e1e2e3; }
   .doctor--recommend .doctor__item:last-of-type {
@@ -1581,12 +1593,12 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain; }
     .page-footer__social--facebook {
-      background-image: url("../images/icon-facebook.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-facebook.svg"); }
     .page-footer__social--twitter {
-      background-image: url("../images/icon-twitter.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-twitter.svg"); }
     .page-footer__social--linkedin {
-      background-image: url("../images/icon-linkedin.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-linkedin.svg"); }
     .page-footer__social--google {
-      background-image: url("../images/icon-google.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-google.svg"); }
   .page-footer__copyright {
     color: #ffffff; }

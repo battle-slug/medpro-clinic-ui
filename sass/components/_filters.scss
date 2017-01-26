@@ -147,6 +147,40 @@
           @extend .mixin-pseudo;
         }
       }
+      input[type="checkbox"] {
+        & + label {
+          position: relative;
+
+          padding-left: 20px; //It gives margin 10px for label
+
+          cursor: pointer;
+
+          @extend .mixin-inline-block;
+          &:before {
+            top: ($common-form-input-height - 15px)/2;
+            left: 0;
+
+            width: $common-form-checkbox-width-height;
+            height: $common-form-checkbox-width-height;
+
+            box-shadow: inset 0 0 0 1px $green;
+
+            @extend .mixin-pseudo;
+          }
+        }
+        &:checked + label:after {
+          top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
+          ($common-form-input-height - $common-form-checkbox-width-height)/2;
+          left: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
+
+          width: $common-form-checkbox-pseudo-width-height;
+          height: $common-form-checkbox-pseudo-width-height;
+
+          background: $green;
+
+          @extend .mixin-pseudo;
+        }
+      }
     }
   }
 }

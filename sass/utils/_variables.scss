@@ -46,7 +46,7 @@ $dark-grey-edit: #221e1f; //Для кнопки Добавить нового д
 $light-grey: #939598; //Для цены и рейтинга в блоке .doctor
 $lightgreen: #c6e5cf;
 
-// Размеры
+// Sizes
 $content-width: 900px; //Ширина рабочей области
 
 $common-form-input-width: 315px;//Ширина инпута в формах
@@ -61,4 +61,6 @@ $schedule-block-interval-width: 30px; //Ширина полей интервал
 $calendar-width: 360px; //Ширина календаря
 $calendar-item-width: 47px; //Ширина каждого дня в календаре
 
-// Borders
+// Links
+
+$PIC_PATH: "https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/";

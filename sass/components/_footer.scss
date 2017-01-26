@@ -48,16 +48,16 @@
     background-repeat: no-repeat;
     background-size: contain;
     &--facebook {
-      background-image: url("../images/icon-facebook.svg");
+      background-image: url($PIC_PATH + "icon-facebook.svg");
     }
     &--twitter {
-      background-image: url("../images/icon-twitter.svg");
+      background-image: url($PIC_PATH + "icon-twitter.svg");
     }
     &--linkedin {
-      background-image: url("../images/icon-linkedin.svg");
+      background-image: url($PIC_PATH + "icon-linkedin.svg");
     }
     &--google {
-      background-image: url("../images/icon-google.svg");
+      background-image: url($PIC_PATH + "icon-google.svg");
     }
   }
   &__copyright {

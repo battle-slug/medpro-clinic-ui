@@ -11,7 +11,7 @@ body {
   height: 100vh;
 
   background-color: $white;
-  background-image: url("../images/main_bg.png");
+  background-image: url($PIC_PATH + "main_bg.png");
 }
 * {
   font-family: $font-norm;
@@ -69,7 +69,6 @@ textarea {
 .container {
   width: $content-width;
 
-  // Trash with the borders
   .main,
   .page-footer {
     padding: 20px 25px;
@@ -81,6 +80,7 @@ textarea {
     flex-direction: column;
     min-height: 100vh;
     margin: 0 auto;
+    box-shadow: 0 0 10px 0 $grey;
 
     background: $white;
     .page-header {
@@ -277,7 +277,7 @@ textarea {
   width: 100px;
   height: 30px;
 
-  background: url("../images/logo.svg") no-repeat center center;
+  background: url($PIC_PATH + "logo.svg") no-repeat center center;
   background-size: contain;
 }
 
@@ -285,6 +285,7 @@ textarea {
 .invalid-input {
   input[type="text"],
   input[type="password"],
+  textarea,
   .Select {
     color: $red;
     // box-shadow: inset 0 0 0 1px $red;
