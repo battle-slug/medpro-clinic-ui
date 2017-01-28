@@ -363,7 +363,7 @@ var AppointmentAddAndEditShared = React.createClass({
 
     validateAllPatientFieldsBeforeSaving: function (errors, tempWrongFields) {
         var requiredFields = ['name', 'address', 'nif', 'birthDate', 'phone',
-            'email', 'comments', 'cardNumber','insuranceNumber'];
+            'email', 'cardNumber','insuranceNumber'];
         for (var i = 0; i < requiredFields.length; i++) {
             var error = Validator[requiredFields[i]](this.props.data.patient[requiredFields[i]]);
             if (error) {
@@ -378,7 +378,7 @@ var AppointmentAddAndEditShared = React.createClass({
 
     sanitizeAllPatientFieldsBeforeSaving: function (errors, tempWrongFields) {
         var fieldsToSanitize = ['name', 'address', 'nif', 'birthDate', 'phone',
-            'email', 'comments', 'cardNumber','insuranceNumber'];
+            'email', 'cardNumber','insuranceNumber'];
         var sanitizingErrors = [];
         for (var i = 0; i < fieldsToSanitize.length; i++) {
             var fieldName = fieldsToSanitize[i];
@@ -418,6 +418,34 @@ var AppointmentAddAndEditShared = React.createClass({
         }
     },
 
+    sanitizeAppointmentFields: function (errors, tempWrongFields) {
+        var fieldsToSanitize = ['comments'];
+        var sanitizingErrors = [];
+        for (var i = 0; i < fieldsToSanitize.length; i++) {
+            var fieldName = fieldsToSanitize[i];
+            var value = this.props.data[fieldName];
+            if (value) {
+                var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+                var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+                if (sanitizingError) {
+                    tempWrongFields[fieldName] = sanitizingError;
+                    sanitizingErrors.push(sanitizingError);
+                }
+                else {
+                    tempWrongFields[fieldName] =
+                        tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+                }
+            }
+            else {
+                tempWrongFields[fieldName] =
+                    tempWrongFields[fieldName] ? tempWrongFields[fieldName] : false;
+            }
+        }
+        if (sanitizingErrors.length > 0) {
+            errors.push(SANITIZING_ERROR);
+        }
+    },
+
     handleSaveButtonClick: function (event) {
 
         event.preventDefault();
@@ -437,6 +465,7 @@ var AppointmentAddAndEditShared = React.createClass({
         this.validateAllPatientFieldsBeforeSaving(errors, tempWrongFields.patient);
         this.sanitizeAllPatientFieldsBeforeSaving(errors, tempWrongFields.patient);
         this.validateAppointmentFields(errors, tempWrongFields);
+        this.sanitizeAppointmentFields(errors, tempWrongFields);
 
         if (!this.props.isEditModule) {
             this.props.dispatch(setWrongFieldsInNewAppointment(tempWrongFields));
@@ -714,7 +743,7 @@ var AppointmentAddAndEditShared = React.createClass({
                                     placeholder="Nome do médico"/>
                         </div>
 
-                        <div className="form__item">
+                        <div className={this.props.wrongFields.comments?'form__item invalid-input':'form__item'}>
                             <label htmlFor="7">Obcervações</label>
                             <textarea id="7" value={this.props.data.comments}
                                   onChange={this.checkAndAddField.bind(null, 'comments', null)}
