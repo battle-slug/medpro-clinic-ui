@@ -12,3 +12,4 @@ index.html
 .gitignore
 webpack.config.js
 adminbundle.js
+resources/

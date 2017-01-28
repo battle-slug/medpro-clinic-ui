@@ -382,7 +382,7 @@ var AppointmentAddAndEditShared = React.createClass({
         var sanitizingErrors = [];
         for (var i = 0; i < fieldsToSanitize.length; i++) {
             var fieldName = fieldsToSanitize[i];
-            var value = this.props.data[fieldName];
+            var value = this.props.data.patient[fieldName];
             if (value) {
                 var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
                 var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
