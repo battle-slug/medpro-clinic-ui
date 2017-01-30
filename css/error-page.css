@@ -135,8 +135,7 @@ h4,
 p,
 ul {
   margin: 0;
-  padding: 0;
-  font-weight: normal; }
+  padding: 0; }
 
 ul {
   list-style: none; }
@@ -407,7 +406,7 @@ body {
   position: relative;
   height: 100vh;
   background-color: #ffffff;
-  background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/main_bg.png"); }
+  background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/main_bg.png"); }
 
 * {
   font-family: "Korolev", Tahoma, Arial, sans-serif; }
@@ -512,6 +511,20 @@ textarea {
         margin-left: 10px;
         padding-left: 10px;
         border-left: 1px solid #2bb673; }
+      .container--user .main__page-title {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-align: center;
+            align-items: center;
+        text-transform: uppercase;
+        font-weight: 500;
+        font-size: 76px;
+        color: #2bb673; }
+        .container--user .main__page-title--lower {
+          margin-left: 10px;
+          font-size: 24px; }
+        .container--user .main__page-title--none {
+          text-transform: none; }
       .container--user .main .select {
         margin-top: 30px;
         margin-bottom: 50px; }
@@ -571,7 +584,7 @@ textarea {
   font-size: 24px;
   color: #ffffff; }
   .add-edit:hover {
-    background: #38673d; }
+    background: #3a673d; }
   .add-edit:active {
     background: #acdde0; }
   .add-edit i {
@@ -583,7 +596,7 @@ textarea {
   font-size: 14px;
   color: #2bb673; }
   .add-new-line:hover {
-    color: #38673d; }
+    color: #3a673d; }
   .add-new-line:active {
     color: #acdde0; }
   .add-new-line i:hover {
@@ -621,7 +634,7 @@ textarea {
   font-size: 14px;
   color: #2bb673; }
   .edit:hover, .upload-image input[type="file"] + label:hover {
-    color: #38673d; }
+    color: #3a673d; }
   .edit:active, .upload-image input[type="file"] + label:active {
     color: #acdde0; }
   .edit i, .upload-image input[type="file"] + label i {
@@ -637,7 +650,7 @@ textarea {
   display: block;
   width: 100px;
   height: 30px;
-  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/logo.svg") no-repeat center center;
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/logo.svg") no-repeat center center;
   background-size: contain; }
 
 .invalid-input input[type="text"],
@@ -763,10 +776,10 @@ textarea {
   bottom: 0;
   text-decoration: none;
   font-style: italic;
-  border-bottom: 1px dashed #38673d;
+  border-bottom: 1px dashed #3a673d;
   font-weight: 300;
   font-size: 12px;
-  color: #38673d; }
+  color: #3a673d; }
   .terms:hover {
     color: #2bb673; }
   .terms:active {
@@ -858,13 +871,13 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain; }
     .page-footer__social--facebook {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-facebook.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg"); }
     .page-footer__social--twitter {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-twitter.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg"); }
     .page-footer__social--linkedin {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-linkedin.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg"); }
     .page-footer__social--google {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/icon-google.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg"); }
   .page-footer__copyright {
     color: #ffffff; }
 

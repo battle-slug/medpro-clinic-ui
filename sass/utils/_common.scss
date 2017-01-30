@@ -11,7 +11,7 @@ body {
   height: 100vh;
 
   background-color: $white;
-  background-image: url($PIC_PATH + "main_bg.png");
+  background-image: url($INTERFACE_PIC_PATH + "main_bg.png");
 }
 * {
   font-family: $font-norm;
@@ -124,6 +124,19 @@ textarea {
         padding-left: 10px;
 
         border-left: 1px solid $green;
+      }
+      &__page-title {
+        display: flex;
+        align-items: center;
+        text-transform: uppercase;
+        @include font-color($font-medium, $font-76, $green);
+        &--lower {
+          margin-left: 10px;
+          font-size: $font-24;
+        }
+        &--none {
+          text-transform: none; 
+        }
       }
       .select {
         margin-top: 30px;
@@ -277,7 +290,7 @@ textarea {
   width: 100px;
   height: 30px;
 
-  background: url($PIC_PATH + "logo.svg") no-repeat center center;
+  background: url($INTERFACE_PIC_PATH + "logo.svg") no-repeat center center;
   background-size: contain;
 }
 

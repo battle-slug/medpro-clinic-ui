@@ -1,0 +1,120 @@
+@charset "UTF-8";
+
+.additional-page {
+  @include font-color($font-light, $font-16, $dark-grey-text);
+
+  &__header {
+    margin-bottom: 10px;
+    @include font-color($font-medium, $font-20, $dark-green);
+  }
+  &__list-item {
+    margin-bottom: 30px; //Based on the maket
+    &-header {
+      @include font($font-light, $font-18);
+      text-decoration: underline;
+    }
+  }
+  &__question-list {
+    margin-left: 70px; //Based on the maket
+  }
+  &__text {
+    margin-bottom: 10px;
+  }
+}
+
+.price {
+  @include font-color($font-medium, $font-16, $dark-green);
+  &__line {
+    display: flex;
+    background: $cyan;
+    &:not(:last-of-type) {
+      margin-bottom: 10px;
+    }
+  }
+  &__block {
+    display: flex;
+    flex-direction: column;
+    // justify-content: center;
+    padding: 15px 0;
+    border: 1px solid black;
+
+    &:first-of-type {
+      width: 15%;
+      background: $green;
+    }
+    &:nth-of-type(2), &:nth-of-type(3) {
+      width: 35%;
+    }
+
+    &:nth-of-type(2) {
+      padding-left: 30px;
+      background: pink;
+    }
+    &:nth-of-type(3) {
+      .price__item {
+        & > * {
+          &:nth-of-type(2) {
+            font-size: $font-12;
+          }
+        }
+      }
+    }
+    &:last-of-type {
+      width: 25%;
+      padding-right: 35px; //Based on the maket
+      background: lightgreen;
+      text-transform: uppercase;
+      text-align: right;
+      .price__item {
+        & > * {
+          &:first-of-type {
+            font-size: $font-24;
+            margin-bottom: 20px;
+          }
+          &:nth-of-type(2) {
+            @include font($font-bold, $font-30);
+            margin-bottom: 10px;
+          }
+          &:last-of-type {
+            font-size: $font-20;
+          }
+        }
+      }
+    }
+    &:not(:first-of-type) {
+      .price__item {
+        height: 100%;
+      }
+    }
+
+    &--title {
+      position: relative;
+      text-transform: uppercase;
+      min-height: 150px;
+      @include font-color($font-medium, $font-30, $white);
+      .price__item {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        min-width: 110%; //Hack
+        transform: translateX(-50%) translateY(-50%) rotate(-90deg);
+      }
+    }
+  }
+  &__item {
+    background: lightblue;
+    & > * {
+      display: block;
+    }
+    // &--period {
+    //   font-size: $font-24;
+    // }
+    // &--price {
+    //   @include font($font-medium, $font-30);
+    // }
+    // &--tax {
+    //   font-size: $font-20;
+    // }
+  }
+}

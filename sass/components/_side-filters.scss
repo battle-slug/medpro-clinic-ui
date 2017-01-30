@@ -18,5 +18,11 @@
     text-decoration: none;
 
     @include hover-active-text($dark-green);
+    &--no-link {
+      color: $dark-grey-text;
+      &:hover, &:active {
+        color: $dark-grey-text;
+      }
+    }
   }
 }

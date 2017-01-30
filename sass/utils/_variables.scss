@@ -11,7 +11,8 @@ $font-medium: 500;
 $font-bold: 600;
 
 // Font sizes
-$font-57: 57px;
+$font-76: 76px;
+$font-60: 60px;
 $font-44: 44px;
 $font-40: 40px;
 $font-30: 30px;
@@ -38,7 +39,7 @@ $dark-cyan: darken($cyan, 15%);
 $red: #ee1d24;
 $dark-red: darken($red, 10%);
 $green: #2bb673;
-$dark-green: #38673d;
+$dark-green: #3a673d;
 $yellow: #ffcc66;
 $grey: #a6a9ab;
 $dark-grey-text: #6d6e71;
@@ -63,4 +64,5 @@ $calendar-item-width: 47px; //Ширина каждого дня в календ
 
 // Links
 
-$PIC_PATH: "https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/";
+$USER_PIC_PATH: "https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/";
+$INTERFACE_PIC_PATH: "https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/";
