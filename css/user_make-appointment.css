@@ -831,13 +831,13 @@ textarea {
   height: 16px;
   margin: 0 auto; }
 .status-clinic--inactive > * {
-  background: url("../images/icon-status-inactive.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-inactive.svg"); }
 .status-clinic--completed > * {
-  background: url("../images/icon-status-completed.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-completed.svg"); }
 .status-clinic--registered > * {
-  background: url("../images/icon-status-registered.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-registered.svg"); }
 .status-clinic--visited > * {
-  background: url("../images/icon-status-visited.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg"); }
 
 .form {
   width: 100%;

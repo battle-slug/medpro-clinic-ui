@@ -135,7 +135,7 @@ textarea {
           font-size: $font-24;
         }
         &--none {
-          text-transform: none; 
+          text-transform: none;
         }
       }
       .select {
@@ -526,22 +526,22 @@ textarea {
     }
     &--inactive {
       & > * {
-        background: url("../images/icon-status-inactive.svg");
+        background: url($INTERFACE_PIC_PATH + "icon-status-inactive.svg");
       }
     }
     &--completed {
       & > * {
-        background: url("../images/icon-status-completed.svg");
+        background: url($INTERFACE_PIC_PATH + "icon-status-completed.svg");
       }
     }
     &--registered {
       & > * {
-        background: url("../images/icon-status-registered.svg");
+        background: url($INTERFACE_PIC_PATH + "icon-status-registered.svg");
       }
     }
     &--visited {
       & > * {
-        background: url("../images/icon-status-visited.svg");
+        background: url($INTERFACE_PIC_PATH + "icon-status-visited.svg");
       }
     }
   }

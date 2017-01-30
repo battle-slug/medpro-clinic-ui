@@ -384,7 +384,7 @@ th {
 input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   display: none; }
 
-.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .form--make-appointment .suggestion__item input[type="radio"] + label:before, .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after, .filters__type-item input[type="checkbox"] + label:before, .filters__type-item input[type="checkbox"]:checked + label:after, .schedule:before, .schedule__block--left:before, .schedule__block--left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before {
+.mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .form--make-appointment .suggestion__item input[type="radio"] + label:before, .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after, .filters__type-item input[type="checkbox"] + label:before, .filters__type-item input[type="checkbox"]:checked + label:after, .schedule:before, .schedule__block--left:before, .schedule__block--left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before, .price__block--for-free:before {
   content: "";
   position: absolute;
   display: block; }
@@ -831,13 +831,13 @@ textarea {
   height: 16px;
   margin: 0 auto; }
 .status-clinic--inactive > * {
-  background: url("../images/icon-status-inactive.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-inactive.svg"); }
 .status-clinic--completed > * {
-  background: url("../images/icon-status-completed.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-completed.svg"); }
 .status-clinic--registered > * {
-  background: url("../images/icon-status-registered.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-registered.svg"); }
 .status-clinic--visited > * {
-  background: url("../images/icon-status-visited.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg"); }
 
 .form {
   width: 100%;
@@ -2895,22 +2895,17 @@ td.rdtMonth:hover, td.rdtYear:hover {
     display: flex;
     -ms-flex-direction: column;
         flex-direction: column;
-    padding: 15px 0;
-    border: 1px solid black; }
+    padding: 15px 0; }
     .price__block:first-of-type {
       width: 15%;
       background: #2bb673; }
     .price__block:nth-of-type(2), .price__block:nth-of-type(3) {
       width: 35%; }
     .price__block:nth-of-type(2) {
-      padding-left: 30px;
-      background: pink; }
-    .price__block:nth-of-type(3) .price__item > *:nth-of-type(2) {
-      font-size: 12px; }
+      padding-left: 30px; }
     .price__block:last-of-type {
       width: 25%;
-      padding-right: 35px;
-      background: lightgreen;
+      padding-right: 30px;
       text-transform: uppercase;
       text-align: right; }
       .price__block:last-of-type .price__item > *:first-of-type {
@@ -2924,6 +2919,8 @@ td.rdtMonth:hover, td.rdtYear:hover {
         font-size: 20px; }
     .price__block:not(:first-of-type) .price__item {
       height: 100%; }
+      .price__block:not(:first-of-type) .price__item:not(:last-of-type) {
+        margin-bottom: 10px; }
     .price__block--title {
       position: relative;
       text-transform: uppercase;
@@ -2939,10 +2936,28 @@ td.rdtMonth:hover, td.rdtYear:hover {
         display: flex;
         min-width: 110%;
         transform: translateX(-50%) translateY(-50%) rotate(-90deg); }
-  .price__item {
-    background: lightblue; }
-    .price__item > * {
-      display: block; }
+    .price__block--for-free {
+      position: relative; }
+      .price__block--for-free:before {
+        right: 0;
+        top: 25%;
+        border-top: 80px solid #2bb673;
+        border-left: 40px solid transparent;
+        height: 0;
+        width: 250px; }
+      .price__block--for-free:after {
+        content: "Grátis";
+        position: absolute;
+        display: block;
+        right: 30px;
+        top: 27.5%;
+        font-weight: 500;
+        font-size: 60px;
+        color: #ffffff; }
+  .price__item > * {
+    display: block; }
+  .price__small-text {
+    font-size: 12px; }
 
 .page-nav {
   display: -ms-flexbox;
@@ -3077,9 +3092,9 @@ td.rdtMonth:hover, td.rdtYear:hover {
     background-repeat: no-repeat;
     background-size: contain; }
     .error__image--404 {
-      background-image: url("../images/img-error-404.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-404.svg"); }
     .error__image--500 {
-      background-image: url("../images/img-error-500.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-500.svg"); }
   .error__title {
     text-transform: uppercase;
     font-weight: 500;

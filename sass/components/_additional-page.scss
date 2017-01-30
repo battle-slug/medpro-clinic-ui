@@ -34,9 +34,7 @@
   &__block {
     display: flex;
     flex-direction: column;
-    // justify-content: center;
     padding: 15px 0;
-    border: 1px solid black;
 
     &:first-of-type {
       width: 15%;
@@ -48,21 +46,10 @@
 
     &:nth-of-type(2) {
       padding-left: 30px;
-      background: pink;
-    }
-    &:nth-of-type(3) {
-      .price__item {
-        & > * {
-          &:nth-of-type(2) {
-            font-size: $font-12;
-          }
-        }
-      }
     }
     &:last-of-type {
       width: 25%;
-      padding-right: 35px; //Based on the maket
-      background: lightgreen;
+      padding-right: 30px; //Less a little bit than in the maket
       text-transform: uppercase;
       text-align: right;
       .price__item {
@@ -84,8 +71,28 @@
     &:not(:first-of-type) {
       .price__item {
         height: 100%;
+        &:not(:last-of-type) {
+          margin-bottom: 10px;
+        }
       }
     }
+    // &:nth-of-type(2), &:nth-of-type(3) {
+    //   .price__item {
+    //     background: lightblue;
+    //     &:first-of-type {
+    //       background: yellow;
+    //       min-height: 25%;
+    //     }
+    //     &:nth-of-type(2), &:nth-of-type(3) {
+    //       background: pink;
+    //       min-height: 20%;
+    //     }
+    //     &:nth-of-type(4) {
+    //       background: purple;
+    //       min-height: 45%;
+    //     }
+    //   }
+    // }
 
     &--title {
       position: relative;
@@ -101,20 +108,33 @@
         transform: translateX(-50%) translateY(-50%) rotate(-90deg);
       }
     }
+    &--for-free {
+      position: relative;
+      &:before {
+        @extend .mixin-pseudo;
+        right: 0;
+        top: 25%;
+        border-top: 80px solid $green;
+      	border-left: 40px solid transparent;
+      	height: 0;
+      	width: 250px;
+      }
+      &:after {
+        content: "Grátis";
+        position: absolute;
+        display: block;
+        right: 30px;
+        top: 27.5%;
+        @include font-color($font-medium, $font-60, $white);
+      }
+    }
   }
   &__item {
-    background: lightblue;
     & > * {
       display: block;
     }
-    // &--period {
-    //   font-size: $font-24;
-    // }
-    // &--price {
-    //   @include font($font-medium, $font-30);
-    // }
-    // &--tax {
-    //   font-size: $font-20;
-    // }
+  }
+  &__small-text {
+    font-size: $font-12;
   }
 }
