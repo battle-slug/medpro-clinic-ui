@@ -830,13 +830,13 @@ textarea {
   height: 16px;
   margin: 0 auto; }
 .status-clinic--inactive > * {
-  background: url("../images/icon-status-inactive.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-inactive.svg"); }
 .status-clinic--completed > * {
-  background: url("../images/icon-status-completed.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-completed.svg"); }
 .status-clinic--registered > * {
-  background: url("../images/icon-status-registered.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-registered.svg"); }
 .status-clinic--visited > * {
-  background: url("../images/icon-status-visited.svg"); }
+  background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg"); }
 
 .page-footer {
   font-size: 0; }
@@ -892,9 +892,9 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain; }
     .error__image--404 {
-      background-image: url("../images/img-error-404.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-404.svg"); }
     .error__image--500 {
-      background-image: url("../images/img-error-500.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-500.svg"); }
   .error__title {
     text-transform: uppercase;
     font-weight: 500;
