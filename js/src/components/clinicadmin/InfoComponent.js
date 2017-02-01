@@ -423,13 +423,17 @@ var InfoEditForm = React.createClass({
     },
 
     onFileChange: function (e) {
-        e.target.files[0].size > 200000 ? this.setState({
-            logoName: "Sorry, file size should not exceed 200 kb"
-        }) :
+        if (e.target.files[0].size > 200000) {
             this.setState({
-                logoName: e.target.files[0].name,
-                logoFile: e.target.files[0]
+                logoName: "Sorry, file size should not exceed 200 kb"
             })
+        }
+        else {
+            this.setState({
+                logoName: e.target.files[0].name
+            });
+            this.getBase64Image(e.target.files[0], this.setStateCallback);
+        }
     },
 
     setField: function (fieldName, wrong, value, type) {
@@ -609,6 +613,15 @@ var InfoEditForm = React.createClass({
         reader.readAsDataURL(imgElem);
     },
 
+    setStateCallback: function(object) {
+        this.setState({imageBase64: object});
+    },
+
+    prepareForSaving: function (data) {
+        data.clinic.imageBase64 = this.state.imageBase64;
+        return data;
+    },
+
     addBooleanField(fieldName, type, event) {
         switch (fieldName) {
             case 'stateACTIVE':
@@ -684,14 +697,7 @@ var InfoEditForm = React.createClass({
                 'X-CSRF-TOKEN': tokenValue
             },
             type: 'POST',
-            data: JSON.stringify(
-                {
-                    clinic: this.props.ClinicInfo,
-                    user: this.props.UserInfo,
-                    obcervacoes: '',
-                    recaptchaResponse: ''
-                }
-            ),
+            data: JSON.stringify(this.prepareForSaving(this.state.clinic)),
             cache: false,
             success: function (data) {
                 hideSpinner();
