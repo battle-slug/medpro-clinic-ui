@@ -217,6 +217,14 @@ var DoctorEditSharedComponent = React.createClass({
         }
     },
 
+    getBase64Image: function (imgElem, callback) {
+        var reader = new FileReader();
+        reader.addEventListener("load", function () {
+            callback(reader.result);
+        }, false);
+        reader.readAsDataURL(imgElem);
+    },
+
     onFileChange: function (e) {
         if (e.target.files[0].size > 200000) {
             this.setState({
@@ -227,12 +235,12 @@ var DoctorEditSharedComponent = React.createClass({
             this.setState({
                 logoName: e.target.files[0].name
             });
-            getBase64Image(e.target.files[0], this.setStateCallback);
+            this.getBase64Image(e.target.files[0], this.setStateCallback);
         }
     },
 
     setStateCallback: function (object) {
-        this.setState({imageBase64: object});
+        this.setField('imageBase64', false, object);
     },
 
     checkAndAddFieldToDoctor(fieldName, event) {
