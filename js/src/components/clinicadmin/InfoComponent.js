@@ -181,11 +181,10 @@ var InfoShow = React.createClass({
 
                     <div className="form__item form__item--image form__item--image-logo">
                         <span className="form__label">Logotipo</span>
-                        <span className="no-image">
+                        <span className="no-image" id="no-image-block">
                           <i className="fa fa-camera" aria-hidden="true"></i>
                         </span>
-                        <img className="invisible" src={'/images/clinic/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70"
-                             height="70"/>
+                        <img className="invisible" id="image-block" src={'/images/clinic/' + this.props.ClinicInfo.image + '.png'} alt="Imagem" width="70" height="70"/>
                     </div>
 
                     <div className="form__item">
@@ -723,8 +722,8 @@ var InfoEditForm = React.createClass({
 
                     <div
                         className={this.state.wrongFields.clinic.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
-                        <label htmlFor="1">Escreve o nome</label>
-                        <input type="text" id="1" placeholder="Nome"
+                        <label htmlFor="1">Nome</label>
+                        <input type="text" id="1" placeholder="Escreve o nome"
                                value={this.state.clinic.clinic.commercial_name}
                                onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'clinic')}/>
                     </div>
@@ -765,7 +764,7 @@ var InfoEditForm = React.createClass({
 
                     <div className="form__item form__item--image">
                         <label>Logotipo</label>
-                        {this.state.clinic.clinic.image?<img src={USER_PIC_PATH+this.state.clinic.clinic.image} alt="Imagem" width="70" height="70"/>:<span className="no-image">
+                        {this.state.clinic.clinic.image ? <img src={USER_PIC_PATH + this.state.clinic.clinic.image} id="image-block-upload" alt="Imagem" width="70" height="70"/> : <span className="no-image">
                           <i className="fa fa-camera" aria-hidden="true"></i>
                         </span>}
 
@@ -782,7 +781,7 @@ var InfoEditForm = React.createClass({
                         </div>
                     </div>
 
-                    <div className={this.state.wrongFields.clinic.regions?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                    <div className={this.state.wrongFields.clinic.regions ? "form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label>Region</label>
                         <Select ref="stateSelect"
                                 value={this.state.clinic.clinic.regions.region_id}
