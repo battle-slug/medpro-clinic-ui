@@ -607,6 +607,7 @@ var InfoEditForm = React.createClass({
     getBase64Image: function (imgElem, callback) {
         var reader = new FileReader();
         reader.addEventListener("load", function () {
+          console.log('UPLOAAAAD');
             callback(reader.result);
         }, false);
         reader.readAsDataURL(imgElem);
