@@ -264,6 +264,25 @@
     .doctor__name {
       max-width: 70%;
     }
+
+    .doctor__image {
+      a {
+        text-decoration: none;
+      }
+      .no-image {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        & > * {
+          font-size: 60px; // Experiment
+        }
+      }
+      &--clinic-image {
+        .no-image {
+          border-radius: 0;
+        }
+      }
+    }
   }
 
   &--admin {
@@ -292,6 +311,17 @@
       margin: 0; //Reset styles
       margin-bottom: 10px;
     }
+
+    // .doctor__image {
+    //   .no-image {
+    //     width: 115px;
+    //     height: 115px;
+    //     border-radius: 50%;
+    //     & > * {
+    //       font-size: 60px; // Experiment
+    //     }
+    //   }
+    // }
 
     .promotion {
       &__item {
@@ -357,9 +387,14 @@
       margin-bottom: 10px;
     }
     .doctor__image {
-      img {
+      img, .no-image {
         max-width: 90px;
         max-height: 90px;
+      }
+      .no-image {
+        & > * {
+          font-size: 45px;
+        }
       }
     }
   }

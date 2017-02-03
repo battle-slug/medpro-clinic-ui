@@ -116,12 +116,13 @@
     &__time {
       margin-right: ($calendar-width - 10*2 - $calendar-item-width*7)/6;
       margin-bottom: 5px;
-      // cursor: pointer;
+
       .status {
         width: $calendar-item-width;
         height: 15px;
 
         background: $grey;
+        cursor: pointer;
         // Кривота
         &.busy {
           @extend .busy;
