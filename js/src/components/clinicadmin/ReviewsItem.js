@@ -11,7 +11,6 @@ var ReviewsItem = React.createClass({
   },
 
   handleShowReviewClick: function () {
-    console.log('test1', this.state);
     var newState = this.state.hideReview === true ? false : true;
     this.setState({
       hideReview: newState
@@ -23,33 +22,27 @@ var ReviewsItem = React.createClass({
         <li className="admin-list-line">
 
           <div className="admin-list-block">
-            <div className="admin-list__item">{this.props.data.doctorName}</div>
-            <div className="admin-list__additional">{this.props.data.doctorSpeciality}</div>
+            <div className="admin-list__item">{this.props.data.doctorReview.doctorName}</div>
+            <div className="admin-list__additional">{this.props.data.doctorReview.doctorSpeciality}</div>
           </div>
 
           <div className="admin-list-block">
-            <div className="admin-list__item">{this.props.data.patientName}</div>
-            <div className="admin-list__additional">{this.props.data.patientEmail}</div>
-            <div className="admin-list__additional">{this.props.data.patientPhone}</div>
+            <div className="admin-list__item">{this.props.data.doctorReview.authorName}</div>
           </div>
 
           <div className="admin-list-block">
-            <div className="admin-list__item">18/06/16</div>
+            <div className="admin-list__item">{this.props.data.doctorReview.created}</div>
           </div>
 
           <div className="admin-list-block">
-            <div className="rating-line">
+            <div className="rating-line" style={{ justifyContent: 'space-around' }}>
               <div className="rating-line-block">
-                <div className="rating-line__title">Profisionalismo</div>
-                <div className="rating-line__value">10</div>
+                <div className="rating-line__title">Médico avaliação</div>
+                <div className="rating-line__value">{this.props.data.doctorReview.score}</div>
               </div>
               <div className="rating-line-block">
-                <div className="rating-line__title">Atenção</div>
-                <div className="rating-line__value">10 </div>
-              </div>
-              <div className="rating-line-block">
-                <div className="rating-line__title">Preço\Qualidade</div>
-                <div className="rating-line__value">9</div>
+                <div className="rating-line__title">Clínica avaliação</div>
+                <div className="rating-line__value">{this.props.data.clinicReview.score}</div>
               </div>
             </div>
           </div>
@@ -58,7 +51,8 @@ var ReviewsItem = React.createClass({
             <a className="edit" onClick={this.handleShowReviewClick}>
             <i className="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</a>
           </div>
-          {this.state.hideReview ? '' : <ReviewExpanded handleShowReviewClick={this.handleShowReviewClick}/>}
+          {this.state.hideReview ? '' : <ReviewExpanded handleShowReviewClick={this.handleShowReviewClick}
+                                                        data={this.props.data}/>}
         </li>
       )
   }

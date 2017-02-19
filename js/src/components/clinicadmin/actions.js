@@ -237,3 +237,17 @@ export function setWrongFieldsInEditAppointment(fields) {
         data: fields
     }
 };
+
+export function setReviews(reviews) {
+    return {
+        type: 'REVIEW',
+        data: reviews
+    }
+};
+
+export function setReviewsFilter(reviewsFilter) {
+    return {
+        type: 'REVIEWS_FILTER',
+        data: reviewsFilter
+    }
+};

@@ -159,9 +159,11 @@ var initialState = {
         'state': {}, 'insuranceCompanies': []
     }, wrongFieldsInMyClinicInfo: {}, wrongFieldsInMyUserInfo: {},
     optionsIns: [{'value': '1', 'label': 'Insurance1111'},
-        {'value': '2', 'label': 'Insurance 222'}], appointmentsFilter: {
+        {'value': '2', 'label': 'Insurance 222'}],
+        appointmentsFilter: {
         phone: '', patientFoundName: ''
-    }, appointments: {
+    },
+    appointments: {
         'maxPage': 2, currentPage: 1, queryParams: {}, 'resultSet': [{
             'id': 9, 'startTime': 1469448000000, 'doctorName': '1 Pereira', 'doctorProfileId': 8,
             'patientName': 'Aleksandr', 'patientPhone': '1111111111',
@@ -180,15 +182,62 @@ var initialState = {
             'patientEmail': 'demchine@mail.ru', 'state': 'deleted'
         }]
     }, editAppointmentFlag: -1,
+        // reviews: {
+        //   'maxPage': 100,
+        //   'currentPage': 56,
+        //   'queryParams': {},
+        //   'resultList': [
+        //     {'id': 10, 'doctorName': 'Tiago Jose Maria Pereira', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Alyona Goryushina',
+        //     'patientEmail': 'birra05@mail.ru', 'patientPhone': '+79267055862'},
+        //     {'id': 11, 'doctorName': 'Alexis Kurilov', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Alex Demchine',
+        //     'patientEmail': 'mail@mail.ru', 'patientPhone': '+15551234567'},
+        //     {'id': 12, 'doctorName': 'Very long long long almost endless name', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Patient name',
+        //     'patientEmail': '1234567mail@mail.ru', 'patientPhone': '77979879797977'}]
+        // },
         reviews: {
-          'maxPage': 100, 'currentPage': 56, 'queryParams': {}, 'resultList': [
-            {'id': 10, 'doctorName': 'Tiago Jose Maria Pereira', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Alyona Goryushina',
-            'patientEmail': 'birra05@mail.ru', 'patientPhone': '+79267055862'},
-            {'id': 11, 'doctorName': 'Alexis Kurilov', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Alex Demchine',
-            'patientEmail': 'mail@mail.ru', 'patientPhone': '+15551234567'},
-            {'id': 12, 'doctorName': 'Very long long long almost endless name', 'doctorSpeciality': 'Cirurgião', 'patientName': 'Patient name',
-            'patientEmail': '1234567mail@mail.ru', 'patientPhone': '77979879797977'}]
+          'totalFound': 2,
+          'currentPage': 55,
+          'maxPage': 100,
+          'queryParams': {},
+          'resultList': [
+            {
+            'clinicReview': {
+              'review_id': 1,
+              'score': 4,
+              'created': '12/12/2016',
+              'reviewText': 'kafdsjkhfajlkajklfjklaajkljkvjkalfacfjkljlkfcjkladfcvajjklavfjkafvjkavfjkajkasdfvajlajkalfmlaklkajflaafdkjvlkjamvjafmkalvajdfa'
+            },
+            'doctorReview': {
+              'review_id': 2,
+              'score': 5,
+              'created': '12/12/2016',
+              'doctorProfileId': 15,
+              'doctorName': 'Tiago Jose Maria Pereira',
+              'doctorSpeciality': 'Cirurgião',
+              'authorName': 'Alex Demchine',
+              'reviewText': 'kafdsjkhfajlkajklfjklaajkljkvjkalfacfjkljlkfcjkladfcvajjklavfjkafvjkavfjkajkasdfvajlajkalfmlaklkajflaafdkjvlkjamvjafmkalvajdfa'
+            }
+        },
+        {
+          'clinicReview': {
+            'review_id': 3,
+            'score': 1,
+            'created': '18/12/2016',
+            'reviewText': 'bla bla bla bla bla about clinic'
+          },
+          'doctorReview': {
+            'review_id': 4,
+            'score': 2,
+            'created': '18/12/2016',
+            'doctorProfileId': 20,
+            'doctorName': 'iBolit',
+            'doctorSpeciality': 'Cirurgião',
+            'authorName': 'Stupid animal',
+            'reviewText': 'a lot of bla bla bla bla bla about doctor'
+          }
         }
+      ]
+    }, reviewsFilter: {}
 };
 
 function loadSpecialitiesFromServer(callback) {

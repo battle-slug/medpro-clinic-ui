@@ -202,6 +202,18 @@ export function setTabReducer(state = initialState, action = {}) {
                 wrongFieldsInNewAppointment: action.data
             };
 
+        case 'REVIEWS':
+            return {
+                ...state,
+                reviews: action.data
+            };
+
+        case 'REVIEWS_FILTER':
+            return {
+                ...state,
+                reviewsFilter: action.data
+            };
+
         default:
             return state;
     }

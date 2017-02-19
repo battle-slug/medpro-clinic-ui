@@ -5,7 +5,7 @@ import ReviewsItem from './ReviewsItem.js';
 var ReviewsList = React.createClass({
   render: function () {
       var reviewsItemsNodes = this.props.reviews.resultList.map(review =>
-        <ReviewsItem  key={review.id}
+        <ReviewsItem  key={review.clinicReview.review_id}
                       data={review}/>
       );
 
