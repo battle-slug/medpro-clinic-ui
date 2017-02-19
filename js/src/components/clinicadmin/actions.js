@@ -240,7 +240,7 @@ export function setWrongFieldsInEditAppointment(fields) {
 
 export function setReviews(reviews) {
     return {
-        type: 'REVIEW',
+        type: 'REVIEWS',
         data: reviews
     }
 };

@@ -1,4 +1,5 @@
 var React = require('react');
+var moment = require('moment');
 
 import ReviewExpanded from './ReviewExpanded.js';
 
@@ -31,7 +32,7 @@ var ReviewsItem = React.createClass({
           </div>
 
           <div className="admin-list-block">
-            <div className="admin-list__item">{this.props.data.doctorReview.created}</div>
+            <div className="admin-list__item">{moment.utc(this.props.data.doctorReview.created).format('DD/MM/YYYY')}</div>
           </div>
 
           <div className="admin-list-block">

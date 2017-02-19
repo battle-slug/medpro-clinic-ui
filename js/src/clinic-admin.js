@@ -14,7 +14,7 @@ import MyInfo from './components/clinicadmin/myInfo.js';
 import MyAppointments from './components/clinicadmin/myAppointmentsPage.js';
 import ReviewsPage from './components/clinicadmin/ReviewsPage.js';
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/dispatchers.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher, reviewsDispatcher} from './components/clinicadmin/dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_MYINFO, URL_MYDOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
 import {hideMessage, fetch} from './components/clinicadmin/utils.js'
@@ -195,11 +195,11 @@ var initialState = {
         //     'patientEmail': '1234567mail@mail.ru', 'patientPhone': '77979879797977'}]
         // },
         reviews: {
-          'totalFound': 2,
-          'currentPage': 55,
-          'maxPage': 100,
+          'totalFound': 1,
+          'currentPage': 1,
+          'maxPage': 1,
           'queryParams': {},
-          'resultList': [
+          'resultSet': [
             {
             'clinicReview': {
               'review_id': 1,
@@ -217,25 +217,26 @@ var initialState = {
               'authorName': 'Alex Demchine',
               'reviewText': 'kafdsjkhfajlkajklfjklaajkljkvjkalfacfjkljlkfcjkladfcvajjklavfjkafvjkavfjkajkasdfvajlajkalfmlaklkajflaafdkjvlkjamvjafmkalvajdfa'
             }
-        },
-        {
-          'clinicReview': {
-            'review_id': 3,
-            'score': 1,
-            'created': '18/12/2016',
-            'reviewText': 'bla bla bla bla bla about clinic'
-          },
-          'doctorReview': {
-            'review_id': 4,
-            'score': 2,
-            'created': '18/12/2016',
-            'doctorProfileId': 20,
-            'doctorName': 'iBolit',
-            'doctorSpeciality': 'Cirurgião',
-            'authorName': 'Stupid animal',
-            'reviewText': 'a lot of bla bla bla bla bla about doctor'
-          }
         }
+      //   // ,
+      //   // {
+      //   //   'clinicReview': {
+      //   //     'review_id': 3,
+      //   //     'score': 1,
+      //   //     'created': '18/12/2016',
+      //   //     'reviewText': 'bla bla bla bla bla about clinic'
+      //   //   },
+      //   //   'doctorReview': {
+      //   //     'review_id': 4,
+      //   //     'score': 2,
+      //   //     'created': '18/12/2016',
+      //   //     'doctorProfileId': 20,
+      //   //     'doctorName': 'iBolit',
+      //   //     'doctorSpeciality': 'Cirurgião',
+      //   //     'authorName': 'Stupid animal',
+      //   //     'reviewText': 'a lot of bla bla bla bla bla about doctor'
+      //   //   }
+      //   // }
       ]
     }, reviewsFilter: {}
 };
@@ -323,6 +324,21 @@ function loadMyAppointmentsFromServer(callback1) {
     });
 }
 
+function loadReviewsFromServer(callback1) {
+
+    $.ajax({
+        url: '/api/clinic_administration/reviews',
+        dataType: 'json',
+        cache: false,
+        success: function (data) {
+          callback1(data);
+        }.bind(this),
+        error: function (xhr, status, err) {
+          console.error(this.props.url, status, err.toString());
+        }.bind(this)
+    });
+}
+
 window.__INITIAL_STATE__ = initialState;
 
 const store = createStore(setTabReducer, window.__INITIAL_STATE__);
@@ -358,6 +374,7 @@ function init() {
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store),
         docOptionsDispatcher.bind(null, store));
     loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
+    loadReviewsFromServer(reviewsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
 }
 
