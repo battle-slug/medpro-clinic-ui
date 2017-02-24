@@ -14,32 +14,25 @@ var ReviewExpanded = React.createClass({
     el.classList.add('invisible');
   },
 
-  reportReview: function(event) {
-    event.preventDefault();
-    this.showSpinner();
-    var tokenValue = $("meta[name='_csrf']").attr('content');
+    reportReview: function (event) {
+        event.preventDefault();
+        this.showSpinner();
+        var tokenValue = $("meta[name='_csrf']").attr('content');
 
-    $.ajax({
-        url: '/api/clinic_administration/send_review_to_moderator?review_id=' + this.props.data.clinicReview.review_id,
-        dataType: 'json',
-        headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': tokenValue
-        },
-        type: 'POST',
-        // data: JSON.stringify(this.props.data),
-        cache: false,
-        success: function (data) {
-          this.hideSpinner();
-          showMessage('success', 'Success', 'Your report was received');
-        }.bind(this),
-        error: function (xhr, status, err) {
-          this.hideSpinner();
-          showMessage('fail', 'Error', 'Your report could not be sent');
-        }.bind(this)
-    });
-  },
+        $.ajax({
+            url: '/api/clinic_administration/reportReview?id=' + this.props.data.id,
+            dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            }, type: 'POST', cache: false, success: function (data) {
+                this.hideSpinner();
+                showMessage('success', 'Success', 'Your report was received');
+            }.bind(this), error: function (xhr, status, err) {
+                this.hideSpinner();
+                showMessage('fail', 'Error', 'Your report could not be sent');
+            }.bind(this)
+        });
+    },
 
   render: function () {
       return (
