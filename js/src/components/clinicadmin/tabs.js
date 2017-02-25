@@ -3,8 +3,7 @@ var React = require('react');
 import {tabCreator, setMyInfoEditFlag} from './Actions.js';
 import {showMessage, hideMessage} from './Utils.js'
 
-
-import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS} from './Constants.js'
+import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS, URL_REVIEWS} from './Constants.js'
 
 
 var Tabs = React.createClass({
@@ -50,6 +49,10 @@ var Tabs = React.createClass({
                                 <span className="header-nav__link-text">Marcações</span>
                             </a>
                         </li>
+                        <li className={this.props.tab === URL_REVIEWS? "active" : "" }>
+              						  <a onClick={this.handleTab.bind(this, URL_REVIEWS)}
+                                className="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
+              					</li>
                     </ul>
                     <a onClick={this.handleTab.bind(this, 5)}
                         className={this.props.tab === 5? "current" : "header-nav__promo"}>Promoções</a>

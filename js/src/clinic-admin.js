@@ -12,8 +12,9 @@ require("../../sass/full.scss");
 import Doctors from './components/clinicadmin/DoctorsPage.js';
 import Info from './components/clinicadmin/InfoPage.js';
 import Appointments from './components/clinicadmin/AppointmentsPage.js'
+import ReviewsPage from './components/clinicadmin/ReviewsPage.js';
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/Dispatchers.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher, reviewsDispatcher} from './components/clinicadmin/Dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/Reducers.js'
 import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/Constants.js'
 import {hideMessage, fetch} from './components/clinicadmin/Utils.js'
@@ -185,7 +186,51 @@ var initialState = {
             "patientName": "sdDsd", "patientPhone": "1234567890",
             "patientEmail": "demchine@mail.ru", "state": "deleted"
         }]
-    }, editAppointmentFlag: -1
+    }, editAppointmentFlag: -1,
+    reviews: {
+        'totalFound': 2,
+        'currentPage': 55,
+        'maxPage': 100,
+        'queryParams': {},
+        'resultList': [
+            {
+                'clinicReview': {
+                    'review_id': 1,
+                    'score': 4,
+                    'created': '12/12/2016',
+                    'reviewText': 'kafdsjkhfajlkajklfjklaajkljkvjkalfacfjkljlkfcjkladfcvajjklavfjkafvjkavfjkajkasdfvajlajkalfmlaklkajflaafdkjvlkjamvjafmkalvajdfa'
+                },
+                'doctorReview': {
+                    'review_id': 2,
+                    'score': 5,
+                    'created': '12/12/2016',
+                    'doctorProfileId': 15,
+                    'doctorName': 'Tiago Jose Maria Pereira',
+                    'doctorSpeciality': 'Cirurgião',
+                    'authorName': 'Alex Demchine',
+                    'reviewText': 'kafdsjkhfajlkajklfjklaajkljkvjkalfacfjkljlkfcjkladfcvajjklavfjkafvjkavfjkajkasdfvajlajkalfmlaklkajflaafdkjvlkjamvjafmkalvajdfa'
+                }
+            },
+            {
+                'clinicReview': {
+                    'review_id': 3,
+                    'score': 1,
+                    'created': '18/12/2016',
+                    'reviewText': 'bla bla bla bla bla about clinic'
+                },
+                'doctorReview': {
+                    'review_id': 4,
+                    'score': 2,
+                    'created': '18/12/2016',
+                    'doctorProfileId': 20,
+                    'doctorName': 'iBolit',
+                    'doctorSpeciality': 'Cirurgião',
+                    'authorName': 'Stupid animal',
+                    'reviewText': 'a lot of bla bla bla bla bla about doctor'
+                }
+            }
+        ]
+    }, reviewsFilter: {}
 };
 
 function loadSpecialitiesFromServer(callback) {
@@ -289,6 +334,21 @@ function loadMyAppointmentsFromServer(callback1) {
     });
 }
 
+function loadReviewsFromServer(callback1) {
+
+    $.ajax({
+        url: '/api/clinic_administration/reviews',
+        dataType: 'json',
+        cache: false,
+        success: function (data) {
+            callback1(data);
+        }.bind(this),
+        error: function (xhr, status, err) {
+            console.error(this.props.url, status, err.toString());
+        }.bind(this)
+    });
+}
+
 window.__INITIAL_STATE__ = initialState;
 
 const store = createStore(setTabReducer, window.__INITIAL_STATE__);
@@ -325,6 +385,7 @@ function init() {
     loadDoctorsOptionsFromServer(store.dispatch, setDocOptionsCreator);
     loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
+    loadReviewsFromServer(reviewsDispatcher.bind(null, store));
 }
 
 var history = createBrowserHistory();
@@ -338,5 +399,6 @@ ReactDOM.render(<Provider store={store}>
         <Route path="/clinic_administration/doctors" component={Doctors}/>
         <Route path="/clinic_administration/info" component={Info}/>
         <Route path="/clinic_administration/appointments" component={Appointments}/>
+        <Route path='/clinic_administration/reviews' component={ReviewsPage}/>
     </Router>
 </Provider>, document.getElementById("react_target"));
