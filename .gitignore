@@ -10,7 +10,6 @@ prepros.cfg
 .idea/
 index.html
 .gitignore
-admin
 webpack.config.js
 adminbundle.js
 resources/

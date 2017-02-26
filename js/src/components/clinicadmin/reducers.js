@@ -203,6 +203,18 @@ export function setTabReducer(state = initialState, action = {}) {
                 wrongFieldsInEditAppointment: action.data
             };
 
+        case 'DISCOUNTS':
+            return {
+                ...state,
+                discounts: action.data
+            };
+
+        case 'DISCOUNTS_FILTER':
+            return {
+                ...state,
+                discountsFilter: action.data
+            };
+
         default:
             return state;
     }

@@ -238,3 +238,17 @@ export function setWrongFieldsInEditAppointment(fields) {
         data: fields
     }
 };
+
+export function setDiscounts(discounts) {
+    return {
+        type: 'DISCOUNTS',
+        data: discounts
+    }
+};
+
+export function setDiscountsFilter(discountsFilter) {
+    return {
+        type: 'DISCOUNTS_FILTER',
+        data: discountsFilter
+    }
+};

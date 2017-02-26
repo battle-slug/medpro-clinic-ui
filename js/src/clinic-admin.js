@@ -12,8 +12,9 @@ require("../../sass/full.scss");
 import Doctors from './components/clinicadmin/DoctorsPage.js';
 import Info from './components/clinicadmin/InfoPage.js';
 import Appointments from './components/clinicadmin/AppointmentsPage.js'
+import DiscountsPage from './components/clinicadmin/DiscountsPage.js'
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher} from './components/clinicadmin/Dispatchers.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher, discountsDispatcher} from './components/clinicadmin/Dispatchers.js'
 import {setTabReducer} from './components/clinicadmin/Reducers.js'
 import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/Constants.js'
 import {hideMessage, fetch} from './components/clinicadmin/Utils.js'
@@ -185,7 +186,42 @@ var initialState = {
             "patientName": "sdDsd", "patientPhone": "1234567890",
             "patientEmail": "demchine@mail.ru", "state": "deleted"
         }]
-    }, editAppointmentFlag: -1
+    }, editAppointmentFlag: -1,
+
+    discounts: {
+    "queryParams": {
+        "beginning": "2016-11-01",
+        "orderBy": "date",
+        "end": "2017-02-19",
+        "specialityId": "-1"
+    },
+    "currentPage": 13,
+    "maxPage": 100,
+    "resultSet": [
+        {
+            "id": 1,
+            "speciality": "Patalogoanatomia, Anestesia",
+            "image": "http://skladmetall.ru/files/ugolok-big.jpg",
+            "title": "This is title",
+            "text": "Nam aliquet cursus leo, quis tincidunt dolor dictum sed. Nullam malesuada ut libero ut suscipit. Aliquam porttitor odio nec risus eleifend, quis aliquam dolor ornare. Nulla consequat metus a rutrum vulputate. Curabitur nec finibus ligula, sit amet volutpat ipsum. Ut a sagittis tortor. Maecenas ex neque, gravida eget tempus sit amet, iaculis sed mi. Pellentesque eget volutpat nibh, a viverra augue. Etiam massa purus, cursus id diam non, placerat vulputate ante. Proin ullamcorper magna nec eros dictum, quis cursus est maximus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Vivamus cursus, diam porttitor posuere cursus, nisl nulla vestibulum nunc, nec bibendum nunc mauris eu libero.",
+            "created": "12-12-2016",
+            "validFrom": "12-12-2016",
+            "validTo": "05-11-2017",
+            "state": "ACTIVE"
+        },
+        {
+            "id": 2,
+            "speciality": "Cirurgia, Coprofagia",
+            "image": "http://skladmetall.ru/files/ugolok-big.jpg",
+            "title": "This is a huge title, a lot of stupid words. Really really huge title. We wrote it just for checking our title width. Will it break something? Who knows...",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lobortis ornare felis sit amet iaculis. Mauris ligula eros, commodo sit amet bibendum eget, sodales ac nibh. Nunc erat odio, blandit ut fringilla vel, pharetra a mauris. Duis molestie tempus quam blandit dapibus. Quisque lectus magna, congue venenatis justo ac, facilisis fringilla enim. Curabitur volutpat erat eu enim maximus, id porta sem mollis. Donec vel nisi non lorem tempus fringilla. Proin finibus tincidunt velit at porta.",
+            "created": "12-12-2016",
+            "validFrom": "31-12-2016",
+            "validTo": "19-03-2017",
+            "state": "ACTIVE"
+        }
+      ]
+    }, discountsFilter: {}
 };
 
 function loadSpecialitiesFromServer(callback) {
@@ -289,6 +325,21 @@ function loadMyAppointmentsFromServer(callback1) {
     });
 }
 
+function loadDiscountsFromServer(callback1) {
+
+    $.ajax({
+        url: "/api/clinic_administration/discounts",
+        dataType: 'json',
+        cache: false,
+        success: function (data) {
+          callback1(data);
+        }.bind(this),
+        error: function (xhr, status, err) {
+          console.error(this.props.url, status, err.toString());
+        }.bind(this)
+    });
+}
+
 window.__INITIAL_STATE__ = initialState;
 
 const store = createStore(setTabReducer, window.__INITIAL_STATE__);
@@ -324,6 +375,7 @@ function init() {
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store));
     loadDoctorsOptionsFromServer(store.dispatch, setDocOptionsCreator);
     loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
+    loadDiscountsFromServer(discountsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
 }
 
@@ -338,5 +390,6 @@ ReactDOM.render(<Provider store={store}>
         <Route path="/clinic_administration/doctors" component={Doctors}/>
         <Route path="/clinic_administration/info" component={Info}/>
         <Route path="/clinic_administration/appointments" component={Appointments}/>
+        <Route path="/clinic_administration/discounts" component={DiscountsPage}/>
     </Router>
 </Provider>, document.getElementById("react_target"));

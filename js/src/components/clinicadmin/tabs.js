@@ -4,7 +4,7 @@ import {tabCreator, setMyInfoEditFlag} from './Actions.js';
 import {showMessage, hideMessage} from './Utils.js'
 
 
-import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS} from './Constants.js'
+import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS, URL_DISCOUNTS} from './Constants.js'
 
 
 var Tabs = React.createClass({
@@ -29,7 +29,7 @@ var Tabs = React.createClass({
     render: function () {
         return (
             <header className="page-header">
-                <nav className="header-nav">
+                <nav className={this.props.tab === URL_DISCOUNTS? "header-nav header-nav--promo-active" : "header-nav"}>
                     <ul className="header-nav__list">
                         <li className={this.props.tab === URL_INFO? "header-nav__item header-nav__item--active" : "header-nav__item"}>
                             <a onClick={this.handleTab.bind(this, URL_INFO)}
@@ -51,8 +51,8 @@ var Tabs = React.createClass({
                             </a>
                         </li>
                     </ul>
-                    <a onClick={this.handleTab.bind(this, 5)}
-                        className={this.props.tab === 5? "current" : "header-nav__promo"}>Promoções</a>
+                    <a onClick={this.handleTab.bind(this, URL_DISCOUNTS)}
+                       className={this.props.tab === URL_DISCOUNTS? "header-nav__promo" : "header-nav__promo"}>Promoções</a>
                     <a href="/logout" className="header-nav__sign-out" title="Log out">
                         <i className="fa fa-sign-out" aria-hidden="true"></i>
                     </a>
