@@ -9,6 +9,7 @@ import Tabs from './Tabs.js';
 import SearchReviewsLine from './SearchReviewsLine.js';
 import ReviewsList from './ReviewsList.js';
 import PageList from './PageList.js';
+import Footer from './Footer.js';
 
 import {mapStateToProps} from './Mapstatetoprops.js';
 
@@ -16,23 +17,25 @@ var ReviewsPageContainer = React.createClass({
 
     render: function () {
       return (
-      <div className="container">
-        <Tabs history={this.context.history} {...this.props}/>
+        <div className="container container--admin">
+          <Tabs history={this.context.history} {...this.props}/>
 
-        <section className="main">
-          <section className="main-header">
-              <a href="#" className="logo-admin"></a>
-              <SearchReviewsLine {...this.props}/>
+          <section className="main">
+            <section className="main__header">
+                <a href="#" className="logo"></a>
+                <SearchReviewsLine {...this.props}/>
+            </section>
+            <section className="main__content">
+              <ReviewsList reviews={this.props.reviews}/>
+              <PageList maxPage={this.props.reviews.maxPage}
+                        currentPage={this.props.reviews.currentPage}
+                        queryParams={this.props.reviews.queryParams}
+                        pathname={'/clinic_administration/reviews'}/>
+            </section>
           </section>
-          <section className="main-content">
-            <ReviewsList reviews={this.props.reviews}/>
-            <PageList maxPage={this.props.reviews.maxPage}
-                      currentPage={this.props.reviews.currentPage}
-                      queryParams={this.props.reviews.queryParams}
-                      pathname={'/clinic_administration/reviews'}/>
-          </section>
-        </section>
-      </div>)
+          <Footer/>
+        </div>
+      )
     }
 });
 

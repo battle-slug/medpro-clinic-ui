@@ -192,7 +192,7 @@ var initialState = {
         'currentPage': 55,
         'maxPage': 100,
         'queryParams': {},
-        'resultList': [
+        'resultSet': [
             {
                 'clinicReview': {
                     'review_id': 1,
@@ -219,7 +219,7 @@ var initialState = {
                     'reviewText': 'bla bla bla bla bla about clinic'
                 },
                 'doctorReview': {
-                    'review_id': 4,
+                    'review_id': 4, 
                     'score': 2,
                     'created': '18/12/2016',
                     'doctorProfileId': 20,

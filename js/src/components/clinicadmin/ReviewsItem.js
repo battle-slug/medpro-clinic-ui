@@ -19,36 +19,41 @@ var ReviewsItem = React.createClass({
   },
 
   render: function () {
+      var ratingTitleStyle = {
+        fontSize: '12px'
+      }
       return (
-        <li className="admin-list-line">
+        <li className="admin-list__line">
 
-          <div className="admin-list-block">
+          <div className="admin-list__block">
             <div className="admin-list__item">{this.props.data.doctorReview.doctorName}</div>
             <div className="admin-list__additional">{this.props.data.doctorReview.doctorSpeciality}</div>
           </div>
 
-          <div className="admin-list-block">
+          <div className="admin-list__block">
             <div className="admin-list__item">{this.props.data.doctorReview.authorName}</div>
           </div>
 
-          <div className="admin-list-block">
+          <div className="admin-list__block" style={{ maxWidth: '15%' }}>
             <div className="admin-list__item">{moment.utc(this.props.data.doctorReview.created).format('DD/MM/YYYY')}</div>
           </div>
 
-          <div className="admin-list-block">
-            <div className="rating-line" style={{ justifyContent: 'space-around' }}>
-              <div className="rating-line-block">
-                <div className="rating-line__title">Médico avaliação</div>
-                <div className="rating-line__value">{this.props.data.doctorReview.score}</div>
+          <div className="admin-list__block">
+            <div className="rating" style={{display: 'flex', justifyContent: 'space-around' }}>
+              <div className="rating__block">
+                <div className="rating__title" style={ratingTitleStyle}>Médico</div>
+                <span className="rating__value">{this.props.data.doctorReview.score}</span>
+                <span className="rating__overall">5</span>
               </div>
-              <div className="rating-line-block">
-                <div className="rating-line__title">Clínica avaliação</div>
-                <div className="rating-line__value">{this.props.data.clinicReview.score}</div>
+              <div className="rating__block">
+                <div className="rating__title" style={ratingTitleStyle}>Clínica</div>
+                <span className="rating__value">{this.props.data.clinicReview.score}</span>
+                <span className="rating__overall">5</span>
               </div>
             </div>
           </div>
 
-          <div className="admin-list-block">
+          <div className="admin-list__block">
             <a className="edit" onClick={this.handleShowReviewClick}>
             <i className="fa fa-pencil" aria-hidden="true"></i>Ver comentario completo</a>
           </div>

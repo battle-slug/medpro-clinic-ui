@@ -12,25 +12,25 @@ var ReviewsList = React.createClass({
       return (
           <ul className="admin-list admin-list--reviews">
 
-              <li className="admin-list-line admin-list-line--labels">
+              <li className="admin-list__line admin-list__line--labels">
 
-                <div className="admin-list-block">
+                <div className="admin-list__block">
                   <div className="admin-list__title">Nome do médico</div>
                 </div>
 
-                <div className="admin-list-block">
+                <div className="admin-list__block">
                   <div className="admin-list__title">Nome do cliente</div>
                 </div>
 
-                <div className="admin-list-block">
+                <div className="admin-list__block" style={{ maxWidth: '15%' }}>
                   <div className="admin-list__title">Data</div>
                 </div>
 
-                <div className="admin-list-block">
+                <div className="admin-list__block">
                   <div className="admin-list__title">Avaliação</div>
                 </div>
 
-                <div className="admin-list-block">
+                <div className="admin-list__block">
                   <div className="admin-list__title"></div>
                 </div>
               </li>

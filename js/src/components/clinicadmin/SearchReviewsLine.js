@@ -58,7 +58,7 @@ var SearchReviewsLine = React.createClass({
   render: function () {
     return (
       <div>
-        <div className="select-search">
+        <div className="select__search">
           <Select ref="stateSelect"
                   options={this.props.optionsDoctors}
                   onChange={setValueToState.bind(this, 'doctorprofileId')}
@@ -74,8 +74,8 @@ var SearchReviewsLine = React.createClass({
                   searchable={this.state.searchable}
                   placeholder="Order by"/>
         </div>
-        <div className="select-period">
-          <span className="select-period__label">Choose period</span>
+        <div className="select__period">
+          <span className="select__period-label">Choose period</span>
           <Datetime onChange={setValueToState.bind(this, 'beginning')}
                     timeFormat={false}
                     value={this.state.beginning}
