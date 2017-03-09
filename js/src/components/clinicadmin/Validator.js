@@ -127,5 +127,13 @@ export const Validator = {
 
     returnValid: function () {
         return false;
+    },
+
+    title: function(value) {
+      return this.notEmptyString(value) ? 'Title' + NOT_EMPTY_TEMPLATE : false;
+    },
+
+    validTo: function(value) {
+      return moment.utc(value, 'DD/MM/YYYY', true).isValid() ? false : true;
     }
 };

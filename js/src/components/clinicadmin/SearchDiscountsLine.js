@@ -11,7 +11,7 @@ var SearchDiscountsLine = React.createClass({
     return {
       searchable: true,
       specialityId: this.props.discountsFilter.specialityId,
-      discountState: this.props.discountsFilter.discountState,
+      stateName: this.props.discountsFilter.stateName,
       orderBy: this.props.discountsFilter.orderBy,
       beginning: this.props.discountsFilter.beginning,
       end: this.props.discountsFilter.end,
@@ -26,14 +26,24 @@ var SearchDiscountsLine = React.createClass({
     }
   },
 
-  componentWillUnmount: function() {
+  // componentWillUnmount: function() {
+  //   this.props.dispatch(setDiscountsFilter({
+  //     specialityId: this.state.specialityId,
+  //     stateName: this.state.stateName,
+  //     orderBy: this.state.orderBy,
+  //     beginning: this.state.beginning,
+  //     end: this.state.end
+  //   }))
+  // },
+
+  saveFiltersInState: function() {
     this.props.dispatch(setDiscountsFilter({
       specialityId: this.state.specialityId,
-      state: this.state.discountState,
+      stateName: this.state.stateName,
       orderBy: this.state.orderBy,
       beginning: this.state.beginning,
       end: this.state.end
-    }))
+    }));
   },
 
   componentDidUpdate: function(prevProps, prevState) {
@@ -44,8 +54,8 @@ var SearchDiscountsLine = React.createClass({
           value: this.state.specialityId
         },
         {
-          name: 'discountState',
-          value: this.state.discountState
+          name: 'state',
+          value: this.state.stateName
         },
         {
           name: 'orderBy',
@@ -63,23 +73,27 @@ var SearchDiscountsLine = React.createClass({
         }
       ]);
       loadDataFromServer(url, this.props.dispatch, setDiscounts);
-      console.log('state', this.state.discountState);
+      this.saveFiltersInState();
     }
   },
 
   handleResetFilters: function(event) {
     event.preventDefault();
-    console.log('click me, baby, one more time');
     this.setState({
       specialityId: undefined,
-      discountState: undefined,
+      stateName: undefined,
       orderBy: undefined,
       beginning: undefined,
       end: undefined
     });
+
+    // var button = document.querySelector('.cancel');
+    // button.style = 'display: none';
   },
 
   render: function() {
+    // console.log('this state', this.state);
+    // console.log('this.props.discountsFilter', JSON.stringify(this.props.discountsFilter));
     return (
       <div className="select">
         <div className="select__search">
@@ -93,8 +107,8 @@ var SearchDiscountsLine = React.createClass({
 
           <Select ref="stateSelect"
                   options={this.state.discountStateOptions}
-                  onChange={setValueToState.bind(this, 'discountState')}
-                  value={this.state.discountState}
+                  onChange={setValueToState.bind(this, 'stateName')}
+                  value={this.state.stateName}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
                   placeholder="State"/>
@@ -122,10 +136,11 @@ var SearchDiscountsLine = React.createClass({
                     closeOnSelect={true}
                     locale="pt-pt"/>
         </div>
+        {JSON.stringify(this.props.discountsFilter) === {} ? '' :
         <button type="button" className="cancel" onClick={this.handleResetFilters}>
           <i className="fa fa-close" aria-hidden="true"></i>
           <span>Reset filters</span>
-        </button>
+        </button>}
       </div>
     )
   }

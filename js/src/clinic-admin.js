@@ -86,7 +86,8 @@ var initialState = {
         }, "clinic_id": null, "doctor_id": -1, "firstName": "", "lastName": "", "stateName": null,
         "name": "", "region_id": null, "allIntervals": []
     }, wrongFieldsInEditAppointment: {patient: {}},  wrongFieldsInNewAppointment: {patient: {}},
-    wrongFieldsInNewDoctor: {}, wrongFieldsInEditDoctor: {}, myDoctors: {
+    wrongFieldsInNewDoctor: {}, wrongFieldsInEditDoctor: {},
+    myDoctors: {
         "maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
             vacations: [], "doctor_id": 2, "firstName": "2", "lastName": "Pereira",
             "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfaf",
@@ -200,28 +201,41 @@ var initialState = {
     "resultSet": [
         {
             "id": 1,
-            "speciality": "Patalogoanatomia, Anestesia",
+            "specialitiesInString": "Cirurgia Geral, Pneumologia",
+            "specialities": [
+              {"speciality_id": 7, "specName": "Cirurgia Geral", "locale": "pt_PT" },
+              {"speciality_id": 40, "specName": "Pneumologia", "locale": "pt_PT" },
+              {"speciality_id": 46, "specName": "Urologia", "locale": "pt_PT"}
+            ],
             "image": "http://skladmetall.ru/files/ugolok-big.jpg",
             "title": "This is title",
             "text": "Nam aliquet cursus leo, quis tincidunt dolor dictum sed. Nullam malesuada ut libero ut suscipit. Aliquam porttitor odio nec risus eleifend, quis aliquam dolor ornare. Nulla consequat metus a rutrum vulputate. Curabitur nec finibus ligula, sit amet volutpat ipsum. Ut a sagittis tortor. Maecenas ex neque, gravida eget tempus sit amet, iaculis sed mi. Pellentesque eget volutpat nibh, a viverra augue. Etiam massa purus, cursus id diam non, placerat vulputate ante. Proin ullamcorper magna nec eros dictum, quis cursus est maximus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Vivamus cursus, diam porttitor posuere cursus, nisl nulla vestibulum nunc, nec bibendum nunc mauris eu libero.",
             "created": "12-12-2016",
             "validFrom": "12-12-2016",
             "validTo": "05-11-2017",
-            "state": "ACTIVE"
+            "stateName": "ACTIVE"
         },
         {
             "id": 2,
-            "speciality": "Cirurgia, Coprofagia",
+            "specialitiesInString": "Oftalmologia, Ortopedia",
+            "specialities": [
+              {"speciality_id": 34, "specName": "Oftalmologia", "locale": "pt_PT" },
+              {"speciality_id": 36, "specName": "Ortopedia", "locale": "pt_PT" }
+            ],
             "image": "http://skladmetall.ru/files/ugolok-big.jpg",
             "title": "This is a huge title, a lot of stupid words. Really really huge title. We wrote it just for checking our title width. Will it break something? Who knows...",
             "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lobortis ornare felis sit amet iaculis. Mauris ligula eros, commodo sit amet bibendum eget, sodales ac nibh. Nunc erat odio, blandit ut fringilla vel, pharetra a mauris. Duis molestie tempus quam blandit dapibus. Quisque lectus magna, congue venenatis justo ac, facilisis fringilla enim. Curabitur volutpat erat eu enim maximus, id porta sem mollis. Donec vel nisi non lorem tempus fringilla. Proin finibus tincidunt velit at porta.",
             "created": "12-12-2016",
             "validFrom": "31-12-2016",
             "validTo": "19-03-2017",
-            "state": "ACTIVE"
+            "stateName": "ACTIVE"
         }
       ]
-    }, discountsFilter: {}
+    }, discountsFilter: {},
+    wrongFieldsInNewDiscount: {}, wrongFieldsInEditDiscount: {},
+    newDiscount: {
+      specialities: []
+    }, editDiscount: {}
 };
 
 function loadSpecialitiesFromServer(callback) {
@@ -285,8 +299,7 @@ function loadMyDocsFromServer(callback1) {
             for (var i = 0; i < data.length; i++) {
                 optionsDoctors.push(new option(data[i].doctorprofile_id,
                     data[i].firstName + " " + data[i].lastName))
-            }
-            ;
+            };
             callback1(data);
         }.bind(this), error: function (xhr, status, err) {
             console.error(this.props.url, status, err.toString());
@@ -324,21 +337,20 @@ function loadMyAppointmentsFromServer(callback1) {
         }.bind(this)
     });
 }
-
-function loadDiscountsFromServer(callback1) {
-
-    $.ajax({
-        url: "/api/clinic_administration/discounts",
-        dataType: 'json',
-        cache: false,
-        success: function (data) {
-          callback1(data);
-        }.bind(this),
-        error: function (xhr, status, err) {
-          console.error(this.props.url, status, err.toString());
-        }.bind(this)
-    });
-}
+//
+// export function loadDiscountsFromServer(callback1) {
+//   $.ajax({
+//     url: "/api/clinic_administration/discounts",
+//     dataType: 'json',
+//     cache: false,
+//     success: function (data) {
+//       callback1(data);
+//     }.bind(this),
+//     error: function (xhr, status, err) {
+//       console.error(this.props.url, status, err.toString());
+//     }.bind(this)
+//   });
+// }
 
 window.__INITIAL_STATE__ = initialState;
 
@@ -375,7 +387,6 @@ function init() {
     loadMyDocsFromServer(myDocsDispatcher.bind(null, store));
     loadDoctorsOptionsFromServer(store.dispatch, setDocOptionsCreator);
     loadMyAppointmentsFromServer(appointmentsDispatcher.bind(null, store));
-    loadDiscountsFromServer(discountsDispatcher.bind(null, store));
     getInsuranceCompanies(insDispatcher.bind(null, store));
 }
 
@@ -383,7 +394,8 @@ var history = createBrowserHistory();
 //var history = createHashHistory();
 history.listen(() => fetch(store, location));
 
-ReactDOM.render(<Provider store={store}>
+ReactDOM.render(
+  <Provider store={store}>
     <Router history={history}>
         <Route path="/" component={Appointments}/>
         <Route path="/clinic_administration/" component={Appointments}/>

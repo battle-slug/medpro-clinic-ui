@@ -22,7 +22,7 @@ export function formUrl(pathname, parameters) {
 export function setValueToState(name, value) {
     this.setState({
         [name]: value
-    })
+    });
 }
 
 export function renderOption(option) {

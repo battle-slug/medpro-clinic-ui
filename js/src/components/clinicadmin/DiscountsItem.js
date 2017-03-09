@@ -2,10 +2,13 @@ var React = require('react');
 var moment = require('moment');
 
 import DiscountExpanded from './DiscountExpanded.js';
+import {setEditDiscount} from './Actions.js';
+import {showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js';
 
 var DiscountsItemContainer = React.createClass({
 
   render: function() {
+    // console.log('this props DiscountsItemContainer', this.props);
     var headerStyle = {
       display: 'flex',
       justifyContent: 'space-between',
@@ -27,7 +30,7 @@ var DiscountsItemContainer = React.createClass({
             </a>
           </h2>
           <div className="promotion__specs">
-            {this.props.data.speciality}
+            {this.props.data.specialitiesInString}
           </div>
         </div>
         <div className="promotion__block">
@@ -51,38 +54,102 @@ var DiscountsItemContainer = React.createClass({
 var DiscountsItem = React.createClass({
     getInitialState: function() {
       return {
-        hideDiscountExpanded: true,
-        editFormData: {}
+        hideDiscountExpanded: true
       }
+    },
+
+    getDiscountProfileDetails: function () {
+      showSpinner();
+      $.ajax({
+        url: '/api/clinic_administration/getDiscount?id=' + this.props.data.id,
+        dataType: 'json',
+        cache: false,
+        success: function (data) {
+          this.props.dispatch(setEditDiscount(data));
+          hideSpinner();
+        }.bind(this),
+        error: function (xhr, status, err) {
+          hideSpinner();
+          console.error(this.props.url, status, err);
+        }.bind(this)
+      });
     },
 
     handleEditDiscount: function() {
-      if(this.state.hideDiscountExpanded) {
-        for (var i = 0; i < this.props.discounts.resultSet.length; i++) {
-          if (this.props.data.id === this.props.discounts.resultSet[i].id) {
-            var tempData = JSON.parse(JSON.stringify(this.props.discounts.resultSet[i]));
-            break;
-          }
-        };
-        this.setState({
-          hideDiscountExpanded: false,
-          editFormData: tempData
-        });
+      // console.log('this.props.editDiscount', this.props.editDiscount);
+      var newState = !this.state.hideDiscountExpanded;
+      if (this.props.data.id === this.props.editDiscount.id) {
+        this.props.dispatch(setEditDiscount({
+          title: '',
+          validTo: '',
+          specialities: [],
+          text: '',
+          image: ''
+        }));
+      } else {
+        this.props.dispatch(setEditDiscount(this.props.data));
+        // this.getDiscountProfileDetails();
+        document.getElementById('confirm-button').addEventListener('click', this.handleDeleteClick.bind(this, this.props.data.id));
       }
-      else {
-        this.setState({
-          hideDiscountExpanded: true,
-          editFormData: {}
-        });
+      this.setState({
+        hideDiscountExpanded: newState
+      });
+    },
+
+    removeDeletedFromList: function (id) {
+      var tempDiscounts = (JSON.parse(JSON.stringify(this.props.discounts.resultSet)));
+      for (var i = tempDiscounts.length - 1; i >= 0; i--) {
+        if (tempDiscounts[i].id == id) {
+          tempDiscounts.splice(i, 1);
+          break;
+        }
       }
+      this.props.dispatch(setDiscounts(this.props.discounts));
+    },
+
+    handleDeleteClick: function (id) {
+      showSpinner();
+      var tokenValue = $("meta[name='_csrf']").attr("content");
+      $.ajax({
+        url: "/api/deleteDoctor?id=" + id,
+        dataType: 'json',
+        headers: {
+            'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
+        },
+        type: 'DELETE', cache: false, success: function (data) {
+          hideSpinner();
+          hideMessage('confirm');
+          this.props.dispatch(setEditDiscount({
+            title: '',
+            validTo: '',
+            specialities: [],
+            text: '',
+            image: ''
+          }));
+          this.removeDeletedFromList(id);
+        }.bind(this),
+        error: function (xhr, status, err) {
+          hideSpinner();
+          hideMessage('confirm');
+          showMessage('fail', 'Failed to delete the discount', 'Try again later');
+          this.setState({
+            deletedError: true, justDeleted: true, deletedMessages: err
+          });
+          console.error(this.props.url, status, err.toString());
+        }.bind(this)
+      });
     },
 
     render: function() {
-        return (
-          this.state.hideDiscountExpanded ?
-          <DiscountsItemContainer {...this.props} handleEditDiscount={this.handleEditDiscount}/> :
-          <DiscountExpanded data={this.state.editFormData} {...this.props} handleEditDiscount={this.handleEditDiscount}/>
-        )
+      return (
+        this.state.hideDiscountExpanded ?
+        <DiscountsItemContainer {...this.props}
+                                handleEditDiscount={this.handleEditDiscount}/> :
+        <DiscountExpanded data={this.props.editDiscount}
+                          isEditModule={true}
+                          {...this.props}
+                          handleEditDiscount={this.handleEditDiscount}/>
+      )
     }
 });
 

@@ -252,3 +252,31 @@ export function setDiscountsFilter(discountsFilter) {
         data: discountsFilter
     }
 };
+
+export function setNewDiscount(newDiscount) {
+    return {
+        type: 'NEW_DISCOUNT',
+        data: newDiscount
+    }
+};
+
+export function setEditDiscount(editDiscount) {
+    return {
+        type: 'EDIT_DISCOUNT',
+        data: editDiscount
+    }
+};
+
+export function setWrongFieldsInNewDiscount(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_NEW_DISCOUNT',
+        data: fields
+    }
+};
+
+export function setWrongFieldsInEditDiscount(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_EDIT_DISCOUNT',
+        data: fields
+    }
+};

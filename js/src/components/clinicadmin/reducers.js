@@ -215,6 +215,31 @@ export function setTabReducer(state = initialState, action = {}) {
                 discountsFilter: action.data
             };
 
+        case 'NEW_DISCOUNT':
+            return {
+                ...state,
+                newDiscount: action.data
+            };
+
+        case 'EDIT_DISCOUNT':
+            return {
+                ...state,
+                editDiscount: action.data
+            };
+
+        case 'WRONG_FIELDS_IN_NEW_DISCOUNT':
+            return {
+                ...state,
+                wrongFieldsInNewDiscount: action.data
+            };
+
+        case 'WRONG_FIELDS_IN_EDIT_DISCOUNT':
+            return {
+                ...state,
+                wrongFieldsInEditDiscount: action.data
+            };
+
+
         default:
             return state;
     }
