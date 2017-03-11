@@ -133,7 +133,19 @@ export const Validator = {
       return this.notEmptyString(value) ? 'Title' + NOT_EMPTY_TEMPLATE : false;
     },
 
-    validTo: function(value) {
-      return moment.utc(value, 'DD/MM/YYYY', true).isValid() ? false : true;
+    validFrom: function (value) {
+      var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
+      if (!parsedDate.isValid()) {
+        return 'Beginning' + DATE_INVALID_TEMPLATE;
+      }
+      return false;
+    },
+
+    validTo: function (value) {
+      var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
+      if (!parsedDate.isValid()) {
+        return 'Expiration' + DATE_INVALID_TEMPLATE;
+      }
+      return false;
     }
 };

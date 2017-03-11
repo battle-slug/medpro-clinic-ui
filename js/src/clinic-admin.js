@@ -210,9 +210,9 @@ var initialState = {
             "image": "http://skladmetall.ru/files/ugolok-big.jpg",
             "title": "This is title",
             "text": "Nam aliquet cursus leo, quis tincidunt dolor dictum sed. Nullam malesuada ut libero ut suscipit. Aliquam porttitor odio nec risus eleifend, quis aliquam dolor ornare. Nulla consequat metus a rutrum vulputate. Curabitur nec finibus ligula, sit amet volutpat ipsum. Ut a sagittis tortor. Maecenas ex neque, gravida eget tempus sit amet, iaculis sed mi. Pellentesque eget volutpat nibh, a viverra augue. Etiam massa purus, cursus id diam non, placerat vulputate ante. Proin ullamcorper magna nec eros dictum, quis cursus est maximus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Vivamus cursus, diam porttitor posuere cursus, nisl nulla vestibulum nunc, nec bibendum nunc mauris eu libero.",
-            "created": "12-12-2016",
-            "validFrom": "12-12-2016",
-            "validTo": "05-11-2017",
+            "created": "12/12/2016",
+            "validFrom": "01/03/2017",
+            "validTo": "20/03/2017",
             "stateName": "ACTIVE"
         },
         {
@@ -225,9 +225,9 @@ var initialState = {
             "image": "http://skladmetall.ru/files/ugolok-big.jpg",
             "title": "This is a huge title, a lot of stupid words. Really really huge title. We wrote it just for checking our title width. Will it break something? Who knows...",
             "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lobortis ornare felis sit amet iaculis. Mauris ligula eros, commodo sit amet bibendum eget, sodales ac nibh. Nunc erat odio, blandit ut fringilla vel, pharetra a mauris. Duis molestie tempus quam blandit dapibus. Quisque lectus magna, congue venenatis justo ac, facilisis fringilla enim. Curabitur volutpat erat eu enim maximus, id porta sem mollis. Donec vel nisi non lorem tempus fringilla. Proin finibus tincidunt velit at porta.",
-            "created": "12-12-2016",
-            "validFrom": "31-12-2016",
-            "validTo": "19-03-2017",
+            "created": "12/12/2016",
+            "validFrom": "01/04/2017",
+            "validTo": "19/04/2017",
             "stateName": "ACTIVE"
         }
       ]
@@ -255,7 +255,7 @@ function loadSpecialitiesFromServer(callback) {
             ;
             callback(specialitiesOptions);
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }
@@ -279,7 +279,7 @@ function getInsuranceCompanies(callback) {
             ;
             callback(options);
         }.bind(this), error: function (xhr, status, err) {
-            console.error(xhr, status, err);
+            // console.error(xhr, status, err);
         }.bind(this)
     });
 }
@@ -302,7 +302,7 @@ function loadMyDocsFromServer(callback1) {
             };
             callback1(data);
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }
@@ -319,7 +319,7 @@ function loadDoctorsOptionsFromServer(callback1, callback2) {
         url: "/api/doctorOptions", dataType: 'json', cache: false, success: function (data) {
             callback1(callback2(data));
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }
@@ -333,7 +333,7 @@ function loadMyAppointmentsFromServer(callback1) {
             callback1(data);
 
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }

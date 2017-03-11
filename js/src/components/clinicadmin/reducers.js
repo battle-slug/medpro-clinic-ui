@@ -24,7 +24,7 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'ADD_DOCS':
-            console.log('options doctors in reducer: ',action.data);
+            // console.log('options doctors in reducer: ',action.data);
             return {
                 ...state,
                 optionsDoctors: action.data
@@ -204,24 +204,28 @@ export function setTabReducer(state = initialState, action = {}) {
             };
 
         case 'DISCOUNTS':
+            // console.log('reducer discounts', action.data);
             return {
                 ...state,
                 discounts: action.data
             };
 
         case 'DISCOUNTS_FILTER':
+            // console.log('reducer discounts filters', action.data);
             return {
                 ...state,
                 discountsFilter: action.data
             };
 
         case 'NEW_DISCOUNT':
+            // console.log('reducer newDiscount', action.data);
             return {
                 ...state,
                 newDiscount: action.data
             };
 
         case 'EDIT_DISCOUNT':
+            // console.log('reducer editDiscount', action.data);
             return {
                 ...state,
                 editDiscount: action.data
@@ -238,7 +242,6 @@ export function setTabReducer(state = initialState, action = {}) {
                 ...state,
                 wrongFieldsInEditDiscount: action.data
             };
-
 
         default:
             return state;

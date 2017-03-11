@@ -77,23 +77,39 @@ var SearchDiscountsLine = React.createClass({
     }
   },
 
+  cleanedFiltersObject: function() {
+    var discountObject = JSON.parse(JSON.stringify(this.props.discountsFilter));
+    for (var key in discountObject) {
+      discountObject[key] = undefined;
+    };
+    return discountObject;
+  },
+
+  keysInObject: function() {
+    var discountObject = JSON.parse(JSON.stringify(this.props.discountsFilter));
+    var array = [];
+    for (var key in discountObject) {
+      array.push(discountObject[key]);
+    };
+    return array;
+  },
+
+  discountsFilterEmpty: function() {
+    if(this.keysInObject().length === 0) {
+      return true;
+    } else {
+      return false;
+    }
+  },
+
   handleResetFilters: function(event) {
     event.preventDefault();
-    this.setState({
-      specialityId: undefined,
-      stateName: undefined,
-      orderBy: undefined,
-      beginning: undefined,
-      end: undefined
-    });
-
-    // var button = document.querySelector('.cancel');
-    // button.style = 'display: none';
+    this.setState(this.cleanedFiltersObject());
   },
 
   render: function() {
-    // console.log('this state', this.state);
-    // console.log('this.props.discountsFilter', JSON.stringify(this.props.discountsFilter));
+    // console.log('discountsFilterEmpty', this.discountsFilterEmpty());
+    // console.log('keysInObject', this.keysInObject());
     return (
       <div className="select">
         <div className="select__search">
@@ -136,8 +152,8 @@ var SearchDiscountsLine = React.createClass({
                     closeOnSelect={true}
                     locale="pt-pt"/>
         </div>
-        {JSON.stringify(this.props.discountsFilter) === {} ? '' :
-        <button type="button" className="cancel" onClick={this.handleResetFilters}>
+        {this.discountsFilterEmpty() ? '' :
+        <button type="button" className="cancel" id="reset-filters" onClick={this.handleResetFilters}>
           <i className="fa fa-close" aria-hidden="true"></i>
           <span>Reset filters</span>
         </button>}

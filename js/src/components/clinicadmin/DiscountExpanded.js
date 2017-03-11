@@ -5,7 +5,7 @@ var moment = require('moment');
 var DOMPurify = require('dompurify');
 
 import {Validator} from './Validator.js';
-import {SANITIZING_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
+import {SANITIZING_ERROR, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 import {setWrongFieldsInNewDiscount, setWrongFieldsInEditDiscount, setDiscounts, setNewDiscount, setEditDiscount} from './Actions.js';
 import {USER_PIC_PATH} from './EnvVariables.js';
 import {showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js';
@@ -50,7 +50,7 @@ var DiscountExpanded = React.createClass({
   deleteSelectedOption: function(id, mode) {
     // console.log('deleteSelectedOption', 'id', id, 'mode', mode);
     var tempFields = (JSON.parse(JSON.stringify(this.props.data)));
-    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFieldsInDiscount));
+    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
     var toDelete = JSON.parse(JSON.stringify(this.props.data[mode]));
 
     var selectedOptions = this.deleteFromArrayById(toDelete, id, mode);
@@ -122,7 +122,7 @@ var DiscountExpanded = React.createClass({
 
   setField: function (fieldName, wrong, value) {
     // console.log('setField ', fieldName, wrong, value);
-    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFieldsInDiscount));
+    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
     var tempFields = JSON.parse(JSON.stringify(this.props.data));
 
     if (fieldName === 'state') {
@@ -197,7 +197,7 @@ var DiscountExpanded = React.createClass({
       } : {id: tempValue, name: optionName};
 
       var tempFields = JSON.parse(JSON.stringify(this.props.data));
-      var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFieldsInDiscount));
+      var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
 
       // if a value selected then at least one item is selected and field should
       // not longer be marked as wrong.
@@ -224,10 +224,20 @@ var DiscountExpanded = React.createClass({
   },
 
   updateDate: function(fieldName, value) {
-    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFieldsInDiscount));
+    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
     var tempFields = JSON.parse(JSON.stringify(this.props.data));
 
-    tempFields[fieldName] = moment(value).format('DD-MM-YYYY');
+    tempFields[fieldName] = moment(value).format('DD/MM/YYYY');
+    // console.log('date value in updateDate', fieldName, moment(value).format('DD/MM/YYYY'));
+
+    var error = Validator[fieldName](value);
+    // console.log('error date', error);
+
+    if(error) {
+      tempWrongFields[fieldName] = error;
+    } else {
+      tempWrongFields[fieldName] = false;
+    }
 
     if (this.props.isEditModule) {
       this.props.dispatch(setEditDiscount(tempFields));
@@ -238,6 +248,23 @@ var DiscountExpanded = React.createClass({
       this.props.dispatch(setNewDiscount(tempFields));
       this.props.dispatch(setWrongFieldsInNewDiscount(tempWrongFields));
     }
+  },
+
+  // For valid intervals in the calendar
+  validDatesFrom: function(current) {
+    var validTo = moment.utc(this.props.data.validTo, 'DD/MM/YYYY', true);
+    if(this.props.data.validTo === undefined) {
+      return current;
+    }
+    return current.isBefore(validTo);
+  },
+
+  validDatesTo: function(current) {
+    var validFrom = moment.utc(this.props.data.validFrom, 'DD/MM/YYYY', true);
+    if(this.props.data.validFrom === undefined) {
+      return current;
+    }
+    return current.isAfter(validFrom);
   },
 
   getBase64Image: function (imgElem, callback) {
@@ -268,6 +295,7 @@ var DiscountExpanded = React.createClass({
 
 
   checkAndAddFieldToDiscount(fieldName, event) {
+    // console.log('checkAndAddFieldToDiscount', fieldName);
       var value = event.target.value;
       // Validate value with a function of which name coincides with the field name.
       // Returns error message or undefined.
@@ -281,9 +309,8 @@ var DiscountExpanded = React.createClass({
   },
 
   validateAllFieldsBeforeSaving: function (errors, tempWrongFields) {
-    console.log('validateAllFieldsBeforeSaving');
-    // var requiredFields = ['title', 'validTo', 'specialities'];
-    var requiredFields = [];
+    // console.log('validateAllFieldsBeforeSaving');
+    var requiredFields = ['title', 'validFrom', 'validTo', 'specialities'];
     for (var i = 0; i < requiredFields.length; i++) {
       var error = Validator[requiredFields[i]](this.props.data[requiredFields[i]]);
       if (error) {
@@ -297,8 +324,8 @@ var DiscountExpanded = React.createClass({
   },
 
   sanitizeAllFieldsBeforeSaving: function (errors, tempWrongFields) {
-    console.log('sanitizeAllFieldsBeforeSaving');
-    var fieldsToSanitize = ['title', 'validTo', 'specialities', 'description'];
+    // console.log('sanitizeAllFieldsBeforeSaving');
+    var fieldsToSanitize = ['title', 'description'];
     var sanitizingErrors = [];
     for (var i = 0; i < fieldsToSanitize.length; i++) {
       var fieldName = fieldsToSanitize[i];
@@ -307,8 +334,7 @@ var DiscountExpanded = React.createClass({
         var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
         var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
         if (sanitizingError) {
-            console.log('sanitizing error for field ', fieldName,
-                this.props.data[fieldName]);
+            // console.log('sanitizing error for field ', fieldName, this.props.data[fieldName]);
             tempWrongFields[fieldName] = sanitizingError;
             sanitizingErrors.push(sanitizingError);
         }
@@ -326,15 +352,16 @@ var DiscountExpanded = React.createClass({
   },
 
   updateDiscountsAfterSavingNew(data) {
-    var tempDiscounts = (JSON.parse(JSON.stringify(this.props.discounts.resultSet)));
-    tempDiscounts.unshift(data);
-    this.props.dispatch(setDiscounts(this.props.discounts));
+    var tempDiscounts = JSON.parse(JSON.stringify(this.props.discounts));
+    tempDiscounts.resultSet.unshift(data);
+    this.props.dispatch(setDiscounts(tempDiscounts));
+    this.props.dispatch(setNewDiscount(this.props.cleanedObject(this.props.data)));
   },
 
   handleSaveButtonClick: function(event) {
     event.preventDefault();
 
-    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFieldsInDiscount));
+    var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
     var errors = [];
 
     this.validateAllFieldsBeforeSaving(errors, tempWrongFields);
@@ -350,10 +377,14 @@ var DiscountExpanded = React.createClass({
     if (errors.length > 0) {
       showMessage('fail', 'Error', errors);
       this.setState({
-          saveError: true, justSaved: true, saveMessages: ['Error, please check entered data']
+          saveError: true,
+          justSaved: true,
+          saveMessages: ['Error, please check entered data']
       });
       return;
     }
+
+    // this.updateDiscountsAfterSavingNew(JSON.parse(JSON.stringify(this.props.data)));
 
     showSpinner();
 
@@ -387,11 +418,10 @@ var DiscountExpanded = React.createClass({
           }
       }.bind(this)
     });
+    this.props.handleEditDiscount();
   },
 
   render: function() {
-    // console.log('wrongFieldsInNewDiscount', this.props.wrongFieldsInNewDiscount);
-    // console.log('wrongFieldsInEditDiscount', this.props.wrongFieldsInEditDiscount);
     return (
       <form className='form form--promo-page'>
         <a className='cancel' onClick={this.props.handleEditDiscount}>
@@ -406,7 +436,7 @@ var DiscountExpanded = React.createClass({
              <i className='fa fa-trash' aria-hidden='true'></i>De-marcar promoção</button> : null}
           </legend>
 
-          <div className={this.props.wrongFieldsInDiscount.title ? 'form__item invalid-input' : 'form__item'}>
+          <div className={this.props.wrongFields.title ? 'form__item invalid-input' : 'form__item'}>
             <label htmlFor='1'>Nome do promoção<sup>*</sup></label>
             <input type='text'
                   id='1'
@@ -416,18 +446,25 @@ var DiscountExpanded = React.createClass({
                   style={{ width: '100%' }}/>
           </div>
 
-          <div className={this.props.wrongFieldsInDiscount.validTo ? 'form__item invalid-input' : 'form__item'}>
+          <div className={this.props.wrongFields.validFrom || this.props.wrongFields.validTo ? 'form__item invalid-input' : 'form__item'}>
             <label>Validade da promoção<sup>*</sup></label>
+            <Datetime onChange={this.updateDate.bind(this, 'validFrom')}
+                      value={this.props.data.validFrom}
+                      isValidDate={this.validDatesFrom}
+                      timeFormat={false}
+                      input={true}
+                      closeOnSelect={true}
+                      locale='pt-pt'/>
             <Datetime onChange={this.updateDate.bind(this, 'validTo')}
-                      value={moment(this.props.data.validTo, 'DD/MM/YYYY')}
-                      placeholder='Escolha data de validade'
+                      value={this.props.data.validTo}
+                      isValidDate={this.validDatesTo}
                       timeFormat={false}
                       input={true}
                       closeOnSelect={true}
                       locale='pt-pt'/>
           </div>
 
-          <div className={this.props.wrongFieldsInDiscount.specialities ? 'form__item invalid-input' : 'form__item'}>
+          <div className={this.props.wrongFields.specialities ? 'form__item invalid-input' : 'form__item'}>
             <label>Especialidades</label>
             <Select ref='stateSelect'
                     value={undefined}
@@ -439,7 +476,7 @@ var DiscountExpanded = React.createClass({
 
           </div>
 
-          <div className={this.props.wrongFieldsInDiscount.description ? 'form__item invalid-input' : 'form__item'}>
+          <div className={this.props.wrongFields.description ? 'form__item invalid-input' : 'form__item'}>
             <label htmlFor='4'>Informação</label>
             <textarea id='4'
                       placeholder='Do something'

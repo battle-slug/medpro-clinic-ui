@@ -8,7 +8,6 @@ import {showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js';
 var DiscountsItemContainer = React.createClass({
 
   render: function() {
-    // console.log('this props DiscountsItemContainer', this.props);
     var headerStyle = {
       display: 'flex',
       justifyContent: 'space-between',
@@ -79,16 +78,10 @@ var DiscountsItem = React.createClass({
       // console.log('this.props.editDiscount', this.props.editDiscount);
       var newState = !this.state.hideDiscountExpanded;
       if (this.props.data.id === this.props.editDiscount.id) {
-        this.props.dispatch(setEditDiscount({
-          title: '',
-          validTo: '',
-          specialities: [],
-          text: '',
-          image: ''
-        }));
+        this.props.dispatch(setEditDiscount(this.props.cleanedObject(this.props.data)));
       } else {
-        this.props.dispatch(setEditDiscount(this.props.data));
-        // this.getDiscountProfileDetails();
+        // this.props.dispatch(setEditDiscount(this.props.data));
+        this.getDiscountProfileDetails();
         document.getElementById('confirm-button').addEventListener('click', this.handleDeleteClick.bind(this, this.props.data.id));
       }
       this.setState({
@@ -97,8 +90,8 @@ var DiscountsItem = React.createClass({
     },
 
     removeDeletedFromList: function (id) {
-      var tempDiscounts = (JSON.parse(JSON.stringify(this.props.discounts.resultSet)));
-      for (var i = tempDiscounts.length - 1; i >= 0; i--) {
+      var tempDiscounts = (JSON.parse(JSON.stringify(this.props.discounts)));
+      for (var i = tempDiscounts.resultSet.length - 1; i >= 0; i--) {
         if (tempDiscounts[i].id == id) {
           tempDiscounts.splice(i, 1);
           break;
@@ -111,12 +104,14 @@ var DiscountsItem = React.createClass({
       showSpinner();
       var tokenValue = $("meta[name='_csrf']").attr("content");
       $.ajax({
-        url: "/api/deleteDoctor?id=" + id,
+        url: "/api/deleteDiscount?id=" + id,
         dataType: 'json',
         headers: {
             'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
         },
-        type: 'DELETE', cache: false, success: function (data) {
+        type: 'DELETE',
+        cache: false,
+        success: function (data) {
           hideSpinner();
           hideMessage('confirm');
           this.props.dispatch(setEditDiscount({
@@ -135,7 +130,7 @@ var DiscountsItem = React.createClass({
           this.setState({
             deletedError: true, justDeleted: true, deletedMessages: err
           });
-          console.error(this.props.url, status, err.toString());
+          // console.error(this.props.url, status, err.toString());
         }.bind(this)
       });
     },
@@ -146,8 +141,11 @@ var DiscountsItem = React.createClass({
         <DiscountsItemContainer {...this.props}
                                 handleEditDiscount={this.handleEditDiscount}/> :
         <DiscountExpanded data={this.props.editDiscount}
+                          discounts={this.props.discounts}
+                          wrongFields={this.props.wrongFields}
+                          specialitiesOptions={this.props.specialitiesOptions}
+                          dispatch={this.props.dispatch}
                           isEditModule={true}
-                          {...this.props}
                           handleEditDiscount={this.handleEditDiscount}/>
       )
     }

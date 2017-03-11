@@ -16,6 +16,8 @@ import Footer from './Footer.js';
 import {discountsDispatcher} from './dispatchers.js';
 import {mapStateToProps} from './mapstatetoprops.js';
 
+import {setNewDiscount} from './Actions.js';
+
 var DiscountsPageContainer = React.createClass({
 
     getInitialState: function() {
@@ -33,7 +35,7 @@ var DiscountsPageContainer = React.createClass({
           callback1(data);
         }.bind(this),
         error: function (xhr, status, err) {
-          console.error(this.props.url, status, err.toString());
+          // console.error(this.props.url, status, err.toString());
         }.bind(this)
       });
     },
@@ -47,10 +49,23 @@ var DiscountsPageContainer = React.createClass({
       this.setState({
         hideDiscountForm: newState
       });
+      this.props.dispatch(setNewDiscount(this.cleanedObject(this.props.newDiscount)));
+    },
+
+    cleanedObject: function(object) {
+      var discountObject = JSON.parse(JSON.stringify(object));
+      for (var key in discountObject) {
+        if(key === 'specialities') {
+          discountObject[key] = [];
+        } else {
+          discountObject[key] = undefined;
+        }
+      };
+      return discountObject;
     },
 
     render: function() {
-
+      // console.log('this.props.newDiscount Discount Page', this.props.newDiscount);
       return (
         <div className='container container--admin'>
           <Tabs history={this.context.history} {...this.props}/>
@@ -63,11 +78,15 @@ var DiscountsPageContainer = React.createClass({
                 {this.state.hideDiscountForm ?
                   <AddDiscountClinicButton handleAddDiscountClick={this.handleAddDiscountClick}/> :
                   <DiscountExpanded handleEditDiscount={this.handleAddDiscountClick}
-                                    data = {this.props.newDiscount}
-                                    {...this.props}
-                                    wrongFieldsInDiscount={this.props.wrongFieldsInNewDiscount}
+                                    data={this.props.newDiscount}
+                                    discounts={this.props.discounts}
+                                    cleanedObject={this.cleanedObject}
+                                    wrongFields={this.props.wrongFieldsInNewDiscount}
+                                    specialitiesOptions={this.props.specialitiesOptions}
+                                    dispatch={this.props.dispatch}
                                     isEditModule={false}/>}
-                <DiscountsList {...this.props}/>
+                <DiscountsList {...this.props}
+                                cleanedObject={this.cleanedObject}/>
                 <PageList maxPage={this.props.discounts.maxPage}
                           currentPage={this.props.discounts.currentPage}
                           queryParams={this.props.discounts.queryParams}
