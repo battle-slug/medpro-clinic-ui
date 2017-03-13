@@ -17,7 +17,7 @@ var DiscountsList = React.createClass({
                     handleAddDiscountClick={this.props.handleAddDiscountClick}/>
     );
     return (
-      <ul className="promotion promotion--admin">
+      <ul className='promotion promotion--admin'>
           {discountsItemsNodes}
       </ul>
     )

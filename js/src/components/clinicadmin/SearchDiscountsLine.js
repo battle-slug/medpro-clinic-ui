@@ -1,9 +1,21 @@
 var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
+var moment = require('moment');
 
 import{formUrl, setValueToState, loadDataFromServer, renderValue} from './Utils.js'
 import{setDiscounts, setDiscountsFilter} from './Actions.js'
+
+var ResetFiltersButton = React.createClass({
+  render: function() {
+    return (
+      <button type='button' className='cancel' id='reset-filters' onClick={this.props.handleResetFilters}>
+        <i className='fa fa-close' aria-hidden='true'></i>
+        <span>Reset filters</span>
+      </button>
+    )
+  }
+});
 
 var SearchDiscountsLine = React.createClass({
 
@@ -64,17 +76,35 @@ var SearchDiscountsLine = React.createClass({
         {
           name: 'beginning',
           value: this.state.beginning == undefined ? undefined :
-                 this.state.beginning.format("YYYY-MM-DD")
+                 this.state.beginning.format('YYYY-MM-DD')
         },
         {
           name: 'end',
           value: this.state.end == undefined ? undefined :
-                 this.state.end.format("YYYY-MM-DD")
+                 this.state.end.format('YYYY-MM-DD')
         }
       ]);
       loadDataFromServer(url, this.props.dispatch, setDiscounts);
       this.saveFiltersInState();
     }
+  },
+
+  // For valid intervals in the select
+  validDatesFrom: function(current) {
+    var validTo = moment.utc(this.state.end, 'DD/MM/YYYY', true);
+    if(this.state.end === undefined) {
+      return current;
+    }
+    // console.log('validDatesFrom defined');
+    return current.isBefore(validTo);
+  },
+
+  validDatesTo: function(current) {
+    var validFrom = moment.utc(this.state.beginning, 'DD/MM/YYYY', true);
+    if(this.state.beginning === undefined) {
+      return current;
+    }
+    return current.isAfter(validFrom);
   },
 
   cleanedFiltersObject: function() {
@@ -110,53 +140,53 @@ var SearchDiscountsLine = React.createClass({
   render: function() {
     // console.log('discountsFilterEmpty', this.discountsFilterEmpty());
     // console.log('keysInObject', this.keysInObject());
+    // console.log('this state date from', this.state.beginning);
+    // console.log('this state date to', this.state.end);
     return (
-      <div className="select">
-        <div className="select__search">
-          <Select ref="stateSelect"
+      <div className='select'>
+        <div className='select__search'>
+          <Select ref='stateSelect'
                   options={this.props.specialitiesOptions}
                   onChange={setValueToState.bind(this, 'specialityId')}
                   value={this.state.specialityId}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder="Enter speciality"/>
+                  placeholder='Enter speciality'/>
 
-          <Select ref="stateSelect"
+          <Select ref='stateSelect'
                   options={this.state.discountStateOptions}
                   onChange={setValueToState.bind(this, 'stateName')}
                   value={this.state.stateName}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder="State"/>
+                  placeholder='State'/>
 
-          <Select ref="stateSelect"
+          <Select ref='stateSelect'
                   options={this.state.orderOptions}
                   onChange={setValueToState.bind(this, 'orderBy')}
                   value={this.state.orderBy}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder="Order by"/>
+                  placeholder='Order by'/>
         </div>
-        <div className="select__period">
-          <span className="select__period-label">Choose period</span>
+        <div className='select__period'>
+          <span className='select__period-label'>Choose period</span>
           <Datetime onChange={setValueToState.bind(this, 'beginning')}
                     timeFormat={false}
                     value={this.state.beginning}
+                    isValidDate={this.validDatesFrom}
                     input={true}
                     closeOnSelect={true}
-                    locale="pt-pt"/>
+                    locale='pt-pt'/>
           <Datetime onChange={setValueToState.bind(this, 'end')}
                     timeFormat={false}
                     value={this.state.end}
+                    isValidDate={this.validDatesTo}
                     input={true}
                     closeOnSelect={true}
-                    locale="pt-pt"/>
+                    locale='pt-pt'/>
         </div>
-        {this.discountsFilterEmpty() ? '' :
-        <button type="button" className="cancel" id="reset-filters" onClick={this.handleResetFilters}>
-          <i className="fa fa-close" aria-hidden="true"></i>
-          <span>Reset filters</span>
-        </button>}
+        {this.discountsFilterEmpty() ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
       </div>
     )
   }

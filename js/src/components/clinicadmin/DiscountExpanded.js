@@ -388,7 +388,7 @@ var DiscountExpanded = React.createClass({
 
     showSpinner();
 
-    var tokenValue = $("meta[name='_csrf']").attr('content');
+    var tokenValue = $('meta[name=`_csrf`]').attr('content');
 
     $.ajax({
       url: this.props.data.id == undefined ? '/api/clinic_administration/createDiscount' :
@@ -488,7 +488,8 @@ var DiscountExpanded = React.createClass({
           <div className='form__upload-promo-image'>
             <div className='form__item form__item--image'>
               <label>Imagem</label>
-              <img src={USER_PIC_PATH + this.props.data.image} alt='Imagem' width='520' height='150'/>
+              {this.props.data.image === undefined ? <span className='no-image'><i className='fa fa-camera' aria-hidden='true'></i></span> :
+              <img src={USER_PIC_PATH + this.props.data.image} alt={this.props.title} width='520' height='150'/>}
             </div>
             <div className='upload-image'>
               <input type='file'

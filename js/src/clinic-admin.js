@@ -207,7 +207,7 @@ var initialState = {
               {"speciality_id": 40, "specName": "Pneumologia", "locale": "pt_PT" },
               {"speciality_id": 46, "specName": "Urologia", "locale": "pt_PT"}
             ],
-            "image": "http://skladmetall.ru/files/ugolok-big.jpg",
+            "image": "lkjafjklfadljkfaj",
             "title": "This is title",
             "text": "Nam aliquet cursus leo, quis tincidunt dolor dictum sed. Nullam malesuada ut libero ut suscipit. Aliquam porttitor odio nec risus eleifend, quis aliquam dolor ornare. Nulla consequat metus a rutrum vulputate. Curabitur nec finibus ligula, sit amet volutpat ipsum. Ut a sagittis tortor. Maecenas ex neque, gravida eget tempus sit amet, iaculis sed mi. Pellentesque eget volutpat nibh, a viverra augue. Etiam massa purus, cursus id diam non, placerat vulputate ante. Proin ullamcorper magna nec eros dictum, quis cursus est maximus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Vivamus cursus, diam porttitor posuere cursus, nisl nulla vestibulum nunc, nec bibendum nunc mauris eu libero.",
             "created": "12/12/2016",
@@ -222,7 +222,7 @@ var initialState = {
               {"speciality_id": 34, "specName": "Oftalmologia", "locale": "pt_PT" },
               {"speciality_id": 36, "specName": "Ortopedia", "locale": "pt_PT" }
             ],
-            "image": "http://skladmetall.ru/files/ugolok-big.jpg",
+            "image": "lkjafjklfadljkfaj",
             "title": "This is a huge title, a lot of stupid words. Really really huge title. We wrote it just for checking our title width. Will it break something? Who knows...",
             "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lobortis ornare felis sit amet iaculis. Mauris ligula eros, commodo sit amet bibendum eget, sodales ac nibh. Nunc erat odio, blandit ut fringilla vel, pharetra a mauris. Duis molestie tempus quam blandit dapibus. Quisque lectus magna, congue venenatis justo ac, facilisis fringilla enim. Curabitur volutpat erat eu enim maximus, id porta sem mollis. Donec vel nisi non lorem tempus fringilla. Proin finibus tincidunt velit at porta.",
             "created": "12/12/2016",

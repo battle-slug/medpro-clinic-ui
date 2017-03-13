@@ -4,6 +4,7 @@ var moment = require('moment');
 import DiscountExpanded from './DiscountExpanded.js';
 import {setEditDiscount} from './Actions.js';
 import {showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js';
+import {USER_PIC_PATH} from './EnvVariables.js';
 
 var DiscountsItemContainer = React.createClass({
 
@@ -14,35 +15,36 @@ var DiscountsItemContainer = React.createClass({
       alignItems: 'center'
     }
 
-    var discountDateValidTo = moment(this.props.data.validTo, "DD/MM/YYYY").date();
-    var discountMonthValidTo = moment.months()[moment(this.props.data.validTo, "DD/MM/YYYY").month()];
-    var discountYearValidTo = moment(this.props.data.validTo, "DD/MM/YYYY").year();
+    var discountDateValidTo = moment(this.props.data.validTo, 'DD/MM/YYYY').date();
+    var discountMonthValidTo = moment.months()[moment(this.props.data.validTo, 'DD/MM/YYYY').month()];
+    var discountYearValidTo = moment(this.props.data.validTo, 'DD/MM/YYYY').year();
 
     return (
-      <li className="promotion__item">
-        <div className="promotion__header">
-          <h2 className="promotion__title" style={headerStyle}>
+      <li className='promotion__item'>
+        <div className='promotion__header'>
+          <h2 className='promotion__title' style={headerStyle}>
             <span style={{ maxWidth: '90%' }}>{this.props.data.title}</span>
-            <a className="edit" onClick={this.props.handleEditDiscount} style={{ textTransform: 'capitalize' }}>
-              <i className="fa fa-pencil" aria-hidden="true"></i>
+            <a className='edit' onClick={this.props.handleEditDiscount} style={{ textTransform: 'capitalize' }}>
+              <i className='fa fa-pencil' aria-hidden='true'></i>
               <span>Editar</span>
             </a>
           </h2>
-          <div className="promotion__specs">
+          <div className='promotion__specs'>
             {this.props.data.specialitiesInString}
           </div>
         </div>
-        <div className="promotion__block">
-          <div className="promotion__valid">
-            <span className="promotion__valid-text">valido até</span>
-            <span className="promotion__valid-text promotion__valid-text--date">{discountDateValidTo}</span>
-            <span className="promotion__valid-text">de {discountMonthValidTo} de {discountYearValidTo}</span>
+        <div className='promotion__block'>
+          <div className='promotion__valid'>
+            <span className='promotion__valid-text'>valido até</span>
+            <span className='promotion__valid-text promotion__valid-text--date'>{discountDateValidTo}</span>
+            <span className='promotion__valid-text'>de {discountMonthValidTo} de {discountYearValidTo}</span>
           </div>
-          <div className="promotion__banner">
-            <img src={this.props.data.image} alt={this.props.data.title} width="520" height="150"/>
+          <div className='promotion__banner'>
+            {this.props.data.image === undefined ? <span className='no-image'><i className='fa fa-camera' aria-hidden='true'></i></span> :
+            <img src={USER_PIC_PATH + this.props.data.image} alt={this.props.title} width='520' height='150'/>}
           </div>
         </div>
-        <p className="promotion__describe">
+        <p className='promotion__describe'>
           {this.props.data.text}
         </p>
       </li>
@@ -102,9 +104,9 @@ var DiscountsItem = React.createClass({
 
     handleDeleteClick: function (id) {
       showSpinner();
-      var tokenValue = $("meta[name='_csrf']").attr("content");
+      var tokenValue = $('meta[name=`_csrf`]').attr('content');
       $.ajax({
-        url: "/api/deleteDiscount?id=" + id,
+        url: '/api/deleteDiscount?id=' + id,
         dataType: 'json',
         headers: {
             'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue

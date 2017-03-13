@@ -72,7 +72,10 @@ var DiscountsPageContainer = React.createClass({
           <section className='main'>
             <section className='main__header'>
                 <a href='/' className='logo'></a>
-                <SearchDiscountsLine {...this.props}/>
+                <SearchDiscountsLine discounts={this.props.discounts}
+                                     discountsFilter={this.props.discountsFilter}
+                                     dispatch={this.props.dispatch}
+                                     specialitiesOptions={this.props.specialitiesOptions}/>
             </section>
             <section className='main__content'>
                 {this.state.hideDiscountForm ?
