@@ -235,7 +235,7 @@ var initialState = {
     wrongFieldsInNewDiscount: {}, wrongFieldsInEditDiscount: {},
     newDiscount: {
       specialities: []
-    }, editDiscount: {}
+    }, editDiscount: {specialities: []}
 };
 
 function loadSpecialitiesFromServer(callback) {

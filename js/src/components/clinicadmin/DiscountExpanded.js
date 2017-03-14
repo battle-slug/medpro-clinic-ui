@@ -28,9 +28,11 @@ var DiscountExpanded = React.createClass({
     });
   },
 
-  componentDidMount: function () {
-    this.prepareSelects();
-  },
+   componentDidUpdate(prevProps, prevState) {
+      if (this.props.data != prevProps.data) {
+          this.prepareSelects();
+      }
+   },
 
   prepareSelects: function() {
     var tempSpecialities = JSON.parse(JSON.stringify(this.props.specialitiesOptions));
@@ -227,7 +229,7 @@ var DiscountExpanded = React.createClass({
     var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
     var tempFields = JSON.parse(JSON.stringify(this.props.data));
 
-    tempFields[fieldName] = moment(value).format('DD/MM/YYYY');
+    tempFields[fieldName] = moment(value).format('YYYY-MM-DD');
     // console.log('date value in updateDate', fieldName, moment(value).format('DD/MM/YYYY'));
 
     var error = Validator[fieldName](value);
@@ -252,7 +254,7 @@ var DiscountExpanded = React.createClass({
 
   // For valid intervals in the calendar
   validDatesFrom: function(current) {
-    var validTo = moment.utc(this.props.data.validTo, 'DD/MM/YYYY', true);
+    var validTo = moment.utc(this.props.data.validTo, 'YYYY-MM-DD', true);
     if(this.props.data.validTo === undefined) {
       return current;
     }
@@ -260,7 +262,7 @@ var DiscountExpanded = React.createClass({
   },
 
   validDatesTo: function(current) {
-    var validFrom = moment.utc(this.props.data.validFrom, 'DD/MM/YYYY', true);
+    var validFrom = moment.utc(this.props.data.validFrom, 'YYYY-MM-DD', true);
     if(this.props.data.validFrom === undefined) {
       return current;
     }
@@ -442,7 +444,7 @@ var DiscountExpanded = React.createClass({
                   id='1'
                   onChange={this.checkAndAddFieldToDiscount.bind(this, 'title')}
                   placeholder='Write discount`s title'
-                  defaultValue={this.props.data.title}
+                  value={this.props.data.title}
                   style={{ width: '100%' }}/>
           </div>
 
@@ -480,7 +482,7 @@ var DiscountExpanded = React.createClass({
             <label htmlFor='4'>Informação</label>
             <textarea id='4'
                       placeholder='Do something'
-                      defaultValue={this.props.data.text}
+                      value={this.props.data.text}
                       onChange={this.checkAndAddFieldToDiscount.bind(this, 'description')}>
             </textarea>
           </div>

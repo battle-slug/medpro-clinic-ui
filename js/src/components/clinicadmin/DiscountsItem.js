@@ -15,9 +15,9 @@ var DiscountsItemContainer = React.createClass({
       alignItems: 'center'
     }
 
-    var discountDateValidTo = moment(this.props.data.validTo, 'DD/MM/YYYY').date();
-    var discountMonthValidTo = moment.months()[moment(this.props.data.validTo, 'DD/MM/YYYY').month()];
-    var discountYearValidTo = moment(this.props.data.validTo, 'DD/MM/YYYY').year();
+    var discountDateValidTo = moment(this.props.data.validTo, 'YYYY-MM-DD').date();
+    var discountMonthValidTo = moment.months()[moment(this.props.data.validTo, 'YYYY-MM-DD').month()];
+    var discountYearValidTo = moment(this.props.data.validTo, 'YYYY-MM-DD').year();
 
     return (
       <li className='promotion__item'>
@@ -63,6 +63,7 @@ var DiscountsItem = React.createClass({
       showSpinner();
       $.ajax({
         url: '/api/clinic_administration/getDiscount?id=' + this.props.data.id,
+          type: 'GET',
         dataType: 'json',
         cache: false,
         success: function (data) {
@@ -104,7 +105,7 @@ var DiscountsItem = React.createClass({
 
     handleDeleteClick: function (id) {
       showSpinner();
-      var tokenValue = $('meta[name=`_csrf`]').attr('content');
+      var tokenValue = $("meta[name='_csrf']").attr('content');
       $.ajax({
         url: '/api/deleteDiscount?id=' + id,
         dataType: 'json',
