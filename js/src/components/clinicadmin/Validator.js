@@ -133,8 +133,13 @@ export const Validator = {
       return this.notEmptyString(value) ? 'Title' + NOT_EMPTY_TEMPLATE : false;
     },
 
+    text: function(value) {
+        return this.returnValid();
+    },
+
+
     validFrom: function (value) {
-      var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
+      var parsedDate = moment.utc(value, 'YYYY-MM-DD', true);
       if (!parsedDate.isValid()) {
         return 'Beginning' + DATE_INVALID_TEMPLATE;
       }
@@ -142,7 +147,7 @@ export const Validator = {
     },
 
     validTo: function (value) {
-      var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
+      var parsedDate = moment.utc(value, 'YYYY-MM-DD', true);
       if (!parsedDate.isValid()) {
         return 'Expiration' + DATE_INVALID_TEMPLATE;
       }

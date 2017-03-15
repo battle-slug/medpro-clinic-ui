@@ -326,8 +326,8 @@ var DiscountExpanded = React.createClass({
   },
 
   sanitizeAllFieldsBeforeSaving: function (errors, tempWrongFields) {
-    // console.log('sanitizeAllFieldsBeforeSaving');
-    var fieldsToSanitize = ['title', 'description'];
+     console.log('this.props.data', this.props.data);
+    var fieldsToSanitize = ['title', 'text'];
     var sanitizingErrors = [];
     for (var i = 0; i < fieldsToSanitize.length; i++) {
       var fieldName = fieldsToSanitize[i];
@@ -390,7 +390,7 @@ var DiscountExpanded = React.createClass({
 
     showSpinner();
 
-    var tokenValue = $('meta[name=`_csrf`]').attr('content');
+      var tokenValue = $("meta[name='_csrf']").attr('content');
 
     $.ajax({
       url: this.props.data.id == undefined ? '/api/clinic_administration/createDiscount' :
@@ -483,7 +483,7 @@ var DiscountExpanded = React.createClass({
             <textarea id='4'
                       placeholder='Do something'
                       value={this.props.data.text}
-                      onChange={this.checkAndAddFieldToDiscount.bind(this, 'description')}>
+                      onChange={this.checkAndAddFieldToDiscount.bind(this, 'text')}>
             </textarea>
           </div>
 

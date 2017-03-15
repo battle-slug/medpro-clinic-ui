@@ -107,7 +107,7 @@ var DiscountsItem = React.createClass({
       showSpinner();
       var tokenValue = $("meta[name='_csrf']").attr('content');
       $.ajax({
-        url: '/api/deleteDiscount?id=' + id,
+        url: '/api/clinic_administration/deleteDiscount?id=' + id,
         dataType: 'json',
         headers: {
             'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
