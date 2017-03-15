@@ -326,7 +326,7 @@ var DiscountExpanded = React.createClass({
   },
 
   sanitizeAllFieldsBeforeSaving: function (errors, tempWrongFields) {
-     console.log('this.props.data', this.props.data);
+    //  console.log('this.props.data', this.props.data);
     var fieldsToSanitize = ['title', 'text'];
     var sanitizingErrors = [];
     for (var i = 0; i < fieldsToSanitize.length; i++) {
@@ -358,6 +358,19 @@ var DiscountExpanded = React.createClass({
     tempDiscounts.resultSet.unshift(data);
     this.props.dispatch(setDiscounts(tempDiscounts));
     this.props.dispatch(setNewDiscount(this.props.cleanedObject(this.props.data)));
+  },
+
+  updateExistingDiscountAfterSaving: function (data) {
+    var tempDiscounts = JSON.parse(JSON.stringify(this.props.discounts));
+    console.log(tempDiscounts);
+    for (var i = 0; i < tempDiscounts.resultSet.length; i++) {
+      if (tempDiscounts.resultSet[i].id == data.id) {
+          tempDiscounts.resultSet[i] = data;
+          console.log(data);
+          break;
+      }
+    }
+    this.props.dispatch(setDiscounts(tempDiscounts));
   },
 
   handleSaveButtonClick: function(event) {
@@ -406,9 +419,9 @@ var DiscountExpanded = React.createClass({
       success: function (data) {
           hideSpinner();
           showMessage('success', 'Success', ['Discount was saved successfully']);
-          if (this.props.data.id == undefined) {
-              this.updateDiscountsAfterSavingNew(data);
-          }
+          this.props.data.id == undefined ?
+          this.updateDiscountsAfterSavingNew(data) : this.updateExistingDiscountAfterSaving(data);
+          this.props.handleEditDiscount();
       }.bind(this), error: function (xhr, status, err) {
           hideSpinner();
           switch (err.toString) {
@@ -420,10 +433,11 @@ var DiscountExpanded = React.createClass({
           }
       }.bind(this)
     });
-    this.props.handleEditDiscount();
   },
 
   render: function() {
+    // console.log('valid From', this.props.data.validFrom);
+    // console.log('formatted date',  moment(this.props.data.validTo).format('DD/MM/YYYY'));
     return (
       <form className='form form--promo-page'>
         <a className='cancel' onClick={this.props.handleEditDiscount}>
@@ -451,14 +465,14 @@ var DiscountExpanded = React.createClass({
           <div className={this.props.wrongFields.validFrom || this.props.wrongFields.validTo ? 'form__item invalid-input' : 'form__item'}>
             <label>Validade da promoção<sup>*</sup></label>
             <Datetime onChange={this.updateDate.bind(this, 'validFrom')}
-                      value={this.props.data.validFrom}
+                      value={moment(this.props.data.validFrom).format('DD/MM/YYYY')}
                       isValidDate={this.validDatesFrom}
                       timeFormat={false}
                       input={true}
                       closeOnSelect={true}
                       locale='pt-pt'/>
             <Datetime onChange={this.updateDate.bind(this, 'validTo')}
-                      value={this.props.data.validTo}
+                      value={moment(this.props.data.validTo).format('DD/MM/YYYY')}
                       isValidDate={this.validDatesTo}
                       timeFormat={false}
                       input={true}

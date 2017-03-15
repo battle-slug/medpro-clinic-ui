@@ -138,10 +138,6 @@ var SearchDiscountsLine = React.createClass({
   },
 
   render: function() {
-    // console.log('discountsFilterEmpty', this.discountsFilterEmpty());
-    // console.log('keysInObject', this.keysInObject());
-    // console.log('this state date from', this.state.beginning);
-    // console.log('this state date to', this.state.end);
     return (
       <div className='select'>
         <div className='select__search'>

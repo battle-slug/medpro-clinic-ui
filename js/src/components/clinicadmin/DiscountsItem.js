@@ -9,6 +9,7 @@ import {USER_PIC_PATH} from './EnvVariables.js';
 var DiscountsItemContainer = React.createClass({
 
   render: function() {
+    console.log('this.props.data.validTo', this.props.data.validTo);
     var headerStyle = {
       display: 'flex',
       justifyContent: 'space-between',
@@ -117,13 +118,7 @@ var DiscountsItem = React.createClass({
         success: function (data) {
           hideSpinner();
           hideMessage('confirm');
-          this.props.dispatch(setEditDiscount({
-            title: '',
-            validTo: '',
-            specialities: [],
-            text: '',
-            image: ''
-          }));
+          this.props.dispatch(setEditDiscount(this.props.cleanedObject(this.props.data)));
           this.removeDeletedFromList(id);
         }.bind(this),
         error: function (xhr, status, err) {
