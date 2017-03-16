@@ -23,14 +23,9 @@ var SearchDiscountsLine = React.createClass({
     return {
       searchable: true,
       specialityId: this.props.discountsFilter.specialityId,
-      stateName: this.props.discountsFilter.stateName,
       orderBy: this.props.discountsFilter.orderBy,
       beginning: this.props.discountsFilter.beginning,
       end: this.props.discountsFilter.end,
-      discountStateOptions: [
-        {value: 'ACTIVE', label: 'Active'},
-        {value: 'INACTIVE', label: 'Inactive'}
-      ],
       orderOptions: [
         {value: 'date', label: 'by date'},
         {value: 'speciality', label: 'by speciality'}
@@ -38,20 +33,9 @@ var SearchDiscountsLine = React.createClass({
     }
   },
 
-  // componentWillUnmount: function() {
-  //   this.props.dispatch(setDiscountsFilter({
-  //     specialityId: this.state.specialityId,
-  //     stateName: this.state.stateName,
-  //     orderBy: this.state.orderBy,
-  //     beginning: this.state.beginning,
-  //     end: this.state.end
-  //   }))
-  // },
-
   saveFiltersInState: function() {
     this.props.dispatch(setDiscountsFilter({
       specialityId: this.state.specialityId,
-      stateName: this.state.stateName,
       orderBy: this.state.orderBy,
       beginning: this.state.beginning,
       end: this.state.end
@@ -64,10 +48,6 @@ var SearchDiscountsLine = React.createClass({
         {
           name: 'specialityId',
           value: this.state.specialityId
-        },
-        {
-          name: 'state',
-          value: this.state.stateName
         },
         {
           name: 'orderBy',
@@ -148,14 +128,6 @@ var SearchDiscountsLine = React.createClass({
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
                   placeholder='Enter speciality'/>
-
-          <Select ref='stateSelect'
-                  options={this.state.discountStateOptions}
-                  onChange={setValueToState.bind(this, 'stateName')}
-                  value={this.state.stateName}
-                  valueRenderer={renderValue.bind(this)}
-                  searchable={this.state.searchable}
-                  placeholder='State'/>
 
           <Select ref='stateSelect'
                   options={this.state.orderOptions}

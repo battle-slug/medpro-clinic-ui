@@ -2,14 +2,13 @@ var React = require('react');
 var moment = require('moment');
 
 import DiscountExpanded from './DiscountExpanded.js';
-import {setEditDiscount} from './Actions.js';
+import {setEditDiscount, setDiscounts} from './Actions.js';
 import {showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js';
 import {USER_PIC_PATH} from './EnvVariables.js';
 
 var DiscountsItemContainer = React.createClass({
 
   render: function() {
-    console.log('this.props.data.validTo', this.props.data.validTo);
     var headerStyle = {
       display: 'flex',
       justifyContent: 'space-between',
@@ -94,14 +93,14 @@ var DiscountsItem = React.createClass({
     },
 
     removeDeletedFromList: function (id) {
-      var tempDiscounts = (JSON.parse(JSON.stringify(this.props.discounts)));
+      var tempDiscounts = JSON.parse(JSON.stringify(this.props.discounts));
       for (var i = tempDiscounts.resultSet.length - 1; i >= 0; i--) {
-        if (tempDiscounts[i].id == id) {
-          tempDiscounts.splice(i, 1);
+        if (tempDiscounts.resultSet[i].id == id) {
+          tempDiscounts.resultSet.splice(i, 1);
           break;
         }
       }
-      this.props.dispatch(setDiscounts(this.props.discounts));
+      this.props.dispatch(setDiscounts(tempDiscounts));
     },
 
     handleDeleteClick: function (id) {

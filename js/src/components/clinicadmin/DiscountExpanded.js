@@ -362,11 +362,9 @@ var DiscountExpanded = React.createClass({
 
   updateExistingDiscountAfterSaving: function (data) {
     var tempDiscounts = JSON.parse(JSON.stringify(this.props.discounts));
-    console.log(tempDiscounts);
     for (var i = 0; i < tempDiscounts.resultSet.length; i++) {
       if (tempDiscounts.resultSet[i].id == data.id) {
           tempDiscounts.resultSet[i] = data;
-          console.log(data);
           break;
       }
     }
@@ -436,8 +434,8 @@ var DiscountExpanded = React.createClass({
   },
 
   render: function() {
-    // console.log('valid From', this.props.data.validFrom);
-    // console.log('formatted date',  moment(this.props.data.validTo).format('DD/MM/YYYY'));
+    console.log('valid From', this.props.data.validFrom);
+    console.log('formatted date', moment(this.props.data.validFrom).format('DD/MM/YYYY'));
     return (
       <form className='form form--promo-page'>
         <a className='cancel' onClick={this.props.handleEditDiscount}>
@@ -465,14 +463,14 @@ var DiscountExpanded = React.createClass({
           <div className={this.props.wrongFields.validFrom || this.props.wrongFields.validTo ? 'form__item invalid-input' : 'form__item'}>
             <label>Validade da promoção<sup>*</sup></label>
             <Datetime onChange={this.updateDate.bind(this, 'validFrom')}
-                      value={moment(this.props.data.validFrom).format('DD/MM/YYYY')}
+                      value={this.props.data.validFrom == undefined ? '' : moment(this.props.data.validFrom).format('DD/MM/YYYY')}
                       isValidDate={this.validDatesFrom}
                       timeFormat={false}
                       input={true}
                       closeOnSelect={true}
                       locale='pt-pt'/>
             <Datetime onChange={this.updateDate.bind(this, 'validTo')}
-                      value={moment(this.props.data.validTo).format('DD/MM/YYYY')}
+                      value={this.props.data.validTo == undefined ? '' : moment(this.props.data.validTo).format('DD/MM/YYYY')}
                       isValidDate={this.validDatesTo}
                       timeFormat={false}
                       input={true}
