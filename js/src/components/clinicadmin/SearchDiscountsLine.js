@@ -27,8 +27,8 @@ var SearchDiscountsLine = React.createClass({
       beginning: this.props.discountsFilter.beginning,
       end: this.props.discountsFilter.end,
       orderOptions: [
-        {value: 'date', label: 'by date'},
-        {value: 'speciality', label: 'by speciality'}
+        {value: 'validToAsc', label: 'valid to date ascending order'},
+        {value: 'validToDesc', label: 'valid to date descending order'}
       ]
     }
   },

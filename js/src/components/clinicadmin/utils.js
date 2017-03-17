@@ -1,6 +1,6 @@
 var React = require('react');
 var moment = require('moment');
-import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './Actions.js'
+import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments, setDiscounts} from './Actions.js'
 
 
 
@@ -130,6 +130,9 @@ export function fetch(store, location) {
     }
     else if (location.pathname.indexOf("doctors") > -1) {
         loadDataFromServer(url,  store.dispatch, setMyDocsCreator);
+    }
+    else if (location.pathname.indexOf("discounts") > -1) {
+        loadDataFromServer(url,  store.dispatch, setDiscounts);
     }
 }
 
