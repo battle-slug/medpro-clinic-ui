@@ -73,7 +73,7 @@ var DoctorEditSharedComponent = React.createClass({
         for (var i = tempSpecialities.length - 1; i > -1; i--) {
             for (var j = 0; j < this.props.data.specialities.length; j++) {
                 if (tempSpecialities[i].value
-                    == this.state.clinic.clinic.specialities[j].speciality_id) {
+                    == this.props.data.specialities[j].speciality_id) {
                     tempSpecialities.splice(i, 1);
                     break;
                 }
@@ -425,7 +425,7 @@ var DoctorEditSharedComponent = React.createClass({
     },
 
     render: function () {
-        console.log('wrong fields in doctor: ', this.props.wrongFields);
+        console.log("This props in doctor: ", this.props);
 
         return (
             <form className="form form--doctors-page">

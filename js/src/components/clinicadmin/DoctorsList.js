@@ -6,7 +6,7 @@ var DoctorsList = React.createClass({
         if (this.props.myDoctors != undefined) {
             var doctorNodes = this.props.myDoctors.resultSet.map(doctor =>
                     <DoctorContainer key={doctor.doctor_id} data={doctor}
-                                       optionsSpec={this.props.optionsSpec}
+                                       specialitiesOptions={this.props.specialitiesOptions}
                                        dispatch={this.props.dispatch}
                                        doctorEditFlag={this.props.doctorEditFlag}
                                        newDoctor={this.props.newDoctor}
