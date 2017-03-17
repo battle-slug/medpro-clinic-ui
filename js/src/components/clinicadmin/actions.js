@@ -27,7 +27,6 @@ export function currentSpecIdCreator(specialityId) {
 };
 
 export function setDocOptionsCreator(optionsDoctors) {
-    console.log('options doctors in action: ',optionsDoctors);
     return {
         type: 'ADD_DOCS',
         data: optionsDoctors
@@ -239,6 +238,7 @@ export function setWrongFieldsInEditAppointment(fields) {
     }
 };
 
+
 export function setReviews(reviews) {
     return {
         type: 'REVIEWS',
@@ -248,7 +248,52 @@ export function setReviews(reviews) {
 
 export function setReviewsFilter(reviewsFilter) {
     return {
-        type: 'REVIEWS_FILTER',
-        data: reviewsFilter
+        type: 'REVIEWS_FILTER', data: reviewsFilter
+    }
+}
+export function setDiscounts(discounts) {
+  // console.log('we set discounts', discounts);
+    return {
+        type: 'DISCOUNTS',
+        data: discounts
+    }
+};
+
+export function setDiscountsFilter(discountsFilter) {
+  // console.log('we set discounts filters', discountsFilter);
+    return {
+        type: 'DISCOUNTS_FILTER',
+        data: discountsFilter
+    }
+};
+
+export function setNewDiscount(newDiscount) {
+  // console.log('we set newDiscount', newDiscount);
+    return {
+        type: 'NEW_DISCOUNT',
+        data: newDiscount
+    }
+};
+
+export function setEditDiscount(editDiscount) {
+    // console.log('we set editDiscount', editDiscount);
+    return {
+        type: 'EDIT_DISCOUNT',
+        data: editDiscount
+    }
+};
+
+export function setWrongFieldsInNewDiscount(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_NEW_DISCOUNT',
+        data: fields
+    }
+};
+
+export function setWrongFieldsInEditDiscount(fields) {
+    return {
+        type: 'WRONG_FIELDS_IN_EDIT_DISCOUNT',
+        data: fields
+
     }
 };

@@ -12,9 +12,13 @@ require("../../sass/full.scss");
 import Doctors from './components/clinicadmin/DoctorsPage.js';
 import Info from './components/clinicadmin/InfoPage.js';
 import Appointments from './components/clinicadmin/AppointmentsPage.js'
+
 import ReviewsPage from './components/clinicadmin/ReviewsPage.js';
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher, reviewsDispatcher} from './components/clinicadmin/Dispatchers.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher, discountsDispatcher, reviewsDispatcher} from './components/clinicadmin/Dispatchers.js'
+
+import DiscountsPage from './components/clinicadmin/DiscountsPage.js'
+
 import {setTabReducer} from './components/clinicadmin/Reducers.js'
 import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/Constants.js'
 import {hideMessage, fetch} from './components/clinicadmin/Utils.js'
@@ -86,7 +90,8 @@ var initialState = {
         }, "clinic_id": null, "doctor_id": -1, "firstName": "", "lastName": "", "stateName": null,
         "name": "", "region_id": null, "allIntervals": []
     }, wrongFieldsInEditAppointment: {patient: {}},  wrongFieldsInNewAppointment: {patient: {}},
-    wrongFieldsInNewDoctor: {}, wrongFieldsInEditDoctor: {}, myDoctors: {
+    wrongFieldsInNewDoctor: {}, wrongFieldsInEditDoctor: {},
+    myDoctors: {
         "maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
             vacations: [], "doctor_id": 2, "firstName": "2", "lastName": "Pereira",
             "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfaf",
@@ -187,6 +192,7 @@ var initialState = {
             "patientEmail": "demchine@mail.ru", "state": "deleted"
         }]
     }, editAppointmentFlag: -1,
+
     reviews: {
         'totalFound': 2,
         'currentPage': 55,
@@ -230,7 +236,57 @@ var initialState = {
                 }
             }
         ]
-    }, reviewsFilter: {}
+    }, reviewsFilter: {},
+
+
+    discounts: {
+    "queryParams": {
+        "beginning": "2016-11-01",
+        "orderBy": "date",
+        "end": "2017-02-19",
+        "specialityId": "-1"
+    },
+    "currentPage": 13,
+    "maxPage": 100,
+    "resultSet": [
+        {
+            "id": 1,
+            "specialitiesInString": "Cirurgia Geral, Pneumologia",
+            "specialities": [
+              {"speciality_id": 7, "specName": "Cirurgia Geral", "locale": "pt_PT" },
+              {"speciality_id": 40, "specName": "Pneumologia", "locale": "pt_PT" },
+              {"speciality_id": 46, "specName": "Urologia", "locale": "pt_PT"}
+            ],
+            "image": "lkjafjklfadljkfaj",
+            "title": "This is title",
+            "text": "Nam aliquet cursus leo, quis tincidunt dolor dictum sed. Nullam malesuada ut libero ut suscipit. Aliquam porttitor odio nec risus eleifend, quis aliquam dolor ornare. Nulla consequat metus a rutrum vulputate. Curabitur nec finibus ligula, sit amet volutpat ipsum. Ut a sagittis tortor. Maecenas ex neque, gravida eget tempus sit amet, iaculis sed mi. Pellentesque eget volutpat nibh, a viverra augue. Etiam massa purus, cursus id diam non, placerat vulputate ante. Proin ullamcorper magna nec eros dictum, quis cursus est maximus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Vivamus cursus, diam porttitor posuere cursus, nisl nulla vestibulum nunc, nec bibendum nunc mauris eu libero.",
+            "created": "12/12/2016",
+            "validFrom": "01/03/2017",
+            "validTo": "20/03/2017",
+            "stateName": "ACTIVE"
+        },
+        {
+            "id": 2,
+            "specialitiesInString": "Oftalmologia, Ortopedia",
+            "specialities": [
+              {"speciality_id": 34, "specName": "Oftalmologia", "locale": "pt_PT" },
+              {"speciality_id": 36, "specName": "Ortopedia", "locale": "pt_PT" }
+            ],
+            "image": "lkjafjklfadljkfaj",
+            "title": "This is a huge title, a lot of stupid words. Really really huge title. We wrote it just for checking our title width. Will it break something? Who knows...",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lobortis ornare felis sit amet iaculis. Mauris ligula eros, commodo sit amet bibendum eget, sodales ac nibh. Nunc erat odio, blandit ut fringilla vel, pharetra a mauris. Duis molestie tempus quam blandit dapibus. Quisque lectus magna, congue venenatis justo ac, facilisis fringilla enim. Curabitur volutpat erat eu enim maximus, id porta sem mollis. Donec vel nisi non lorem tempus fringilla. Proin finibus tincidunt velit at porta.",
+            "created": "12/12/2016",
+            "validFrom": "01/04/2017",
+            "validTo": "19/04/2017",
+            "stateName": "ACTIVE"
+        }
+      ]
+    }, discountsFilter: {},
+    wrongFieldsInNewDiscount: {}, wrongFieldsInEditDiscount: {},
+    newDiscount: {
+      specialities: []
+    }, editDiscount: {specialities: []}
+
 };
 
 function loadSpecialitiesFromServer(callback) {
@@ -250,7 +306,7 @@ function loadSpecialitiesFromServer(callback) {
             ;
             callback(specialitiesOptions);
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }
@@ -274,7 +330,7 @@ function getInsuranceCompanies(callback) {
             ;
             callback(options);
         }.bind(this), error: function (xhr, status, err) {
-            console.error(xhr, status, err);
+            // console.error(xhr, status, err);
         }.bind(this)
     });
 }
@@ -294,11 +350,10 @@ function loadMyDocsFromServer(callback1) {
             for (var i = 0; i < data.length; i++) {
                 optionsDoctors.push(new option(data[i].doctorprofile_id,
                     data[i].firstName + " " + data[i].lastName))
-            }
-            ;
+            };
             callback1(data);
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }
@@ -315,7 +370,7 @@ function loadDoctorsOptionsFromServer(callback1, callback2) {
         url: "/api/doctorOptions", dataType: 'json', cache: false, success: function (data) {
             callback1(callback2(data));
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }
@@ -329,10 +384,24 @@ function loadMyAppointmentsFromServer(callback1) {
             callback1(data);
 
         }.bind(this), error: function (xhr, status, err) {
-            console.error(this.props.url, status, err.toString());
+            // console.error(this.props.url, status, err.toString());
         }.bind(this)
     });
 }
+//
+// export function loadDiscountsFromServer(callback1) {
+//   $.ajax({
+//     url: "/api/clinic_administration/discounts",
+//     dataType: 'json',
+//     cache: false,
+//     success: function (data) {
+//       callback1(data);
+//     }.bind(this),
+//     error: function (xhr, status, err) {
+//       console.error(this.props.url, status, err.toString());
+//     }.bind(this)
+//   });
+// }
 
 function loadReviewsFromServer(callback1) {
 
@@ -392,7 +461,8 @@ var history = createBrowserHistory();
 //var history = createHashHistory();
 history.listen(() => fetch(store, location));
 
-ReactDOM.render(<Provider store={store}>
+ReactDOM.render(
+  <Provider store={store}>
     <Router history={history}>
         <Route path="/" component={Appointments}/>
         <Route path="/clinic_administration/" component={Appointments}/>
@@ -400,5 +470,6 @@ ReactDOM.render(<Provider store={store}>
         <Route path="/clinic_administration/info" component={Info}/>
         <Route path="/clinic_administration/appointments" component={Appointments}/>
         <Route path='/clinic_administration/reviews' component={ReviewsPage}/>
+        <Route path="/clinic_administration/discounts" component={DiscountsPage}/>
     </Router>
 </Provider>, document.getElementById("react_target"));
