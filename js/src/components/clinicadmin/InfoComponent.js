@@ -705,6 +705,7 @@ var InfoEditForm = React.createClass({
             }.bind(this),
             error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
+                hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
                         showMessage('fail', 'Error', ['Please login first']);
