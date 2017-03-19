@@ -134,6 +134,7 @@
   &__btn {
     flex-grow: 1;
     width: $schedule-block-item-width;
+
     @extend .add-new-line;
   }
 }

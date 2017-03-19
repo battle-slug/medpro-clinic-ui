@@ -14,7 +14,7 @@ var ShowOrHideAppointment = React.createClass({
     }
 });
 
-import {mapStateToProps} from './Mapstatetoprops.js';
+import {mapStateToProps} from './mapstatetoprops.js';
 
 var AddNewAppointment = React.createClass({
 

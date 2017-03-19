@@ -6,8 +6,8 @@ import Horario from './Schedule.js'
 import VacationsComponent from './Vacations.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
 import {Validator} from './Validator.js';
-import {USER_PIC_PATH} from './EnvVariables.js'
-import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './Utils.js';
+import {USER_PIC_PATH} from './envVariables.js'
+import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './utils.js';
 import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 import {EMPTY_DOCTOR} from './Constants.js';
 var ImageName = React.createClass({
@@ -147,14 +147,14 @@ var DoctorEditSharedComponent = React.createClass({
     },
 
     deleteFromArrayById: function (array, id, mode) {
-        console.log(array, id, mode);
+        // console.log(array, id, mode);
         var fieldName = mode === "specialities" ? "speciality_id" :
             mode === 'options' ? 'value' : "id";
-        console.log(fieldName);
+        // console.log(fieldName);
         var i = 0;
         while (i < array.length) {
             if (array[i][fieldName] == id) {
-                console.log('found to delete ', id);
+                // console.log('found to delete ', id);
                 array.splice(i, 1);
                 break
             }
@@ -272,7 +272,7 @@ var DoctorEditSharedComponent = React.createClass({
     },
 
     setField: function (fieldName, wrong, value) {
-        console.log('setField ', fieldName, wrong, value);
+        // console.log('setField ', fieldName, wrong, value);
         var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
         var tempFields = (JSON.parse(JSON.stringify(this.props.data)));
 
@@ -283,7 +283,7 @@ var DoctorEditSharedComponent = React.createClass({
             tempWrongFields[fieldName] = wrong;
             tempFields[fieldName] = value;
         }
-        console.log('setField ', tempWrongFields, tempFields);
+        // console.log('setField ', tempWrongFields, tempFields);
 
         if (!this.props.isEditModule) {
             this.props.dispatch(setWrongFieldsInNewDoctor(tempWrongFields));
@@ -351,8 +351,8 @@ var DoctorEditSharedComponent = React.createClass({
                 var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
                 var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
                 if (sanitizingError) {
-                    console.log('sanitizing error for field ', fieldName,
-                        this.props.data[fieldName]);
+                    // console.log('sanitizing error for field ', fieldName,
+                    //     this.props.data[fieldName]);
                     tempWrongFields[fieldName] = sanitizingError;
                     sanitizingErrors.push(sanitizingError);
                 }
@@ -425,8 +425,6 @@ var DoctorEditSharedComponent = React.createClass({
     },
 
     render: function () {
-        console.log("This props in doctor: ", this.props);
-
         return (
             <form className="form form--doctors-page">
                 <button type="reset" className="cancel">

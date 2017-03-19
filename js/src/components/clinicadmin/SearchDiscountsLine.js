@@ -3,7 +3,7 @@ var Select = require('react-select');
 var Datetime = require('react-datetime');
 var moment = require('moment');
 
-import{formUrl, setValueToState, loadDataFromServer, renderValue} from './Utils.js'
+import{formUrl, setValueToState, loadDataFromServer, renderValue} from './utils.js'
 import{setDiscounts, setDiscountsFilter} from './Actions.js'
 
 var ResetFiltersButton = React.createClass({

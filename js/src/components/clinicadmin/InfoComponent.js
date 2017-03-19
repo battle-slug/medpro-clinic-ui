@@ -4,8 +4,8 @@ var DOMPurify = require('dompurify');
 import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setWrongFieldsInMyUserInfo, setOptionsIns, setMyUserInfo, setOptionsRegions} from './Actions.js'
 
 import {Validator} from './Validator.js';
-import {USER_PIC_PATH} from './EnvVariables.js'
-import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './Utils.js';
+import {USER_PIC_PATH} from './envVariables.js'
+import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './utils.js';
 import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, SANITIZING_ERROR} from './ValidationErrors.js';
 var ImageName = React.createClass({
     render: function () {
@@ -18,7 +18,7 @@ var ImageName = React.createClass({
 var InfoComponent = React.createClass({
 
     prepareForSaving: function (data) {
-        console.log('prepareForSaving', data);
+        // console.log('prepareForSaving', data);
         data.clinic.paidTill = moment.utc(data.clinic.paidTill, "MM/DD/YYYY").toDate();
         data.clinic.imageBase64 = this.state.imageBase64;
         return data;
@@ -105,7 +105,7 @@ var InfoComponent = React.createClass({
             type: 'GET',
             cache: false,
             success: function (data) {
-                console.log("Got data", data);
+                // console.log("Got data", data);
                 hideSpinner();
                 this.props.dispatch(setMyClinicInfo(data.clinic));
                 this.props.dispatch(setMyUserInfo(data.user));
@@ -353,10 +353,10 @@ var InfoEditForm = React.createClass({
     },
 
     deleteFromArrayById: function (array, id, mode) {
-        console.log(array, id, mode);
+        // console.log(array, id, mode);
         var fieldName = mode === "specialities" ? "speciality_id" :
             mode === 'options' ? 'value' : "id";
-        console.log(fieldName);
+        // console.log(fieldName);
         var i = 0;
         while (i < array.length) {
             if (array[i][fieldName] == id) {
@@ -445,7 +445,7 @@ var InfoEditForm = React.createClass({
             tempWrongFields[type][fieldName] = wrong;
             tempClinicFields[type][fieldName] = value;
         }
-        console.log('setField', tempClinicFields);
+        // console.log('setField', tempClinicFields);
         this.setState({
             wrongFields: tempWrongFields, clinic: tempClinicFields
         })
@@ -607,7 +607,7 @@ var InfoEditForm = React.createClass({
     getBase64Image: function (imgElem, callback) {
         var reader = new FileReader();
         reader.addEventListener("load", function () {
-          console.log('UPLOAAAAD');
+          // console.log('UPLOAAAAD');
             callback(reader.result);
         }, false);
         reader.readAsDataURL(imgElem);
@@ -704,7 +704,7 @@ var InfoEditForm = React.createClass({
                 showMessage('success', 'Success', ['Clinic saved successfully']);
             }.bind(this),
             error: function (xhr, status, err) {
-                console.log("Error", xhr, status, err);
+                // console.log("Error", xhr, status, err);
                 hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':

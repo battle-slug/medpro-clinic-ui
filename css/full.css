@@ -923,8 +923,8 @@ textarea {
       width: 100%;
       text-align: center;
       background: #ffffff;
-      cursor: pointer;
       box-shadow: inset 0 0 0 1px #2bb673;
+      cursor: pointer;
       transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
@@ -956,6 +956,7 @@ textarea {
         border-radius: 0; }
     .form__item--full-width input,
     .form__item--full-width input[type="text"],
+    .form__item--full-width input[type="password"],
     .form__item--full-width textarea {
       -ms-flex-positive: 1;
           flex-grow: 1;
@@ -1103,14 +1104,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 4.5px;
+          top: 79996.5px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 8.5px;
+        top: 80000.5px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1425,9 +1426,8 @@ form .Select {
     -ms-flex-positive: 1;
         flex-grow: 1; }
   .header-nav__item {
-    max-width: 130px; }
+    max-width: 30%; }
     .header-nav__item:first-of-type {
-      max-width: 230px;
       padding-left: 12px;
       background: #ffffff;
       border-left: 1px solid #99d5d9;
@@ -1563,13 +1563,13 @@ form .Select {
   .select__search {
     display: -ms-flexbox;
     display: flex;
-    -ms-flex-align: center;
-        align-items: center;
     -ms-flex-pack: justify;
         justify-content: space-between;
-    line-height: 2;
+    -ms-flex-align: center;
+        align-items: center;
     margin-bottom: 10px;
     padding: 15px 10px;
+    line-height: 2;
     background: #ffffff;
     box-shadow: 0 0 0 1px #2bb673; }
     .select__search .Select {
@@ -1601,14 +1601,14 @@ form .Select {
         width: 150%; }
     .select__search-btn {
       min-width: 15%;
+      text-align: center;
+      text-decoration: none;
       background: #2bb673;
+      border-radius: 3px;
       font-weight: 300;
       font-size: 16px;
       color: #ffffff;
-      border-radius: 3px;
-      transition: background 0.5s ease;
-      text-align: center;
-      text-decoration: none; }
+      transition: background 0.5s ease; }
       .select__search-btn i {
         margin-right: 2px; }
       .select__search-btn:hover {
@@ -1616,13 +1616,13 @@ form .Select {
       .select__search-btn:active {
         background: #d1ecee; }
     .select__search--index .select__form {
-      width: 100%;
       display: -ms-flexbox;
       display: flex;
       -ms-flex-pack: justify;
           justify-content: space-between;
       -ms-flex-align: center;
           align-items: center;
+      width: 100%;
       line-height: 2; }
   .select__period {
     display: -ms-flexbox;
@@ -2095,8 +2095,8 @@ form .Select {
     padding-right: 15px;
     padding-left: 8px;
     line-height: 33px;
-    cursor: pointer;
     box-shadow: inset 0 0 0 1px #2bb673;
+    cursor: pointer;
     transition: all 0.5s ease; }
     .chosen-specs__item:last-child {
       margin-right: 0; }
@@ -2728,9 +2728,9 @@ td.rdtMonth:hover, td.rdtYear:hover {
       border: 0; }
   .doctor--doctor-page .Select {
     height: 33px;
-    line-height: 33px;
     margin: 10px 0;
     padding: 0 10px;
+    line-height: 33px;
     border: 1px solid #2bb673;
     transition: box-shadow 0.5s ease; }
     .doctor--doctor-page .Select-input {
@@ -2760,7 +2760,8 @@ td.rdtMonth:hover, td.rdtYear:hover {
     margin-bottom: -10px; }
 .doctor--recommend .doctor__specs {
   margin-bottom: 10px; }
-.doctor--recommend .doctor__image img, .doctor--recommend .doctor__image .no-image {
+.doctor--recommend .doctor__image img,
+.doctor--recommend .doctor__image .no-image {
   max-width: 90px;
   max-height: 90px; }
 .doctor--recommend .doctor__image .no-image > * {
@@ -2768,8 +2769,8 @@ td.rdtMonth:hover, td.rdtYear:hover {
 .doctor--clinic-page .doctor__item {
   border-bottom: 1px dashed #e1e2e3; }
   .doctor--clinic-page .doctor__item:last-of-type {
-    border: 0;
-    margin-bottom: -10px; }
+    margin-bottom: -10px;
+    border: 0; }
 .doctor--clinic-page .btn {
   margin-top: 10px; }
 
@@ -2909,13 +2910,15 @@ td.rdtMonth:hover, td.rdtYear:hover {
   .additional-page__list-item {
     margin-bottom: 30px; }
     .additional-page__list-item-header {
+      text-decoration: underline;
       font-weight: 300;
-      font-size: 18px;
-      text-decoration: underline; }
+      font-size: 18px; }
   .additional-page__question-list {
     margin-left: 70px; }
   .additional-page__text {
     margin-bottom: 10px; }
+  .additional-page__last-paragraph {
+    text-transform: uppercase; }
 
 .price {
   font-weight: 500;
@@ -2943,15 +2946,15 @@ td.rdtMonth:hover, td.rdtYear:hover {
     .price__block:last-of-type {
       width: 25%;
       padding-right: 30px;
-      text-transform: uppercase;
-      text-align: right; }
+      text-align: right;
+      text-transform: uppercase; }
       .price__block:last-of-type .price__item > *:first-of-type {
-        font-size: 24px;
-        margin-bottom: 20px; }
+        margin-bottom: 20px;
+        font-size: 24px; }
       .price__block:last-of-type .price__item > *:nth-of-type(2) {
+        margin-bottom: 10px;
         font-weight: 600;
-        font-size: 30px;
-        margin-bottom: 10px; }
+        font-size: 30px; }
       .price__block:last-of-type .price__item > *:last-of-type {
         font-size: 20px; }
     .price__block:not(:first-of-type) .price__item {
@@ -2960,8 +2963,8 @@ td.rdtMonth:hover, td.rdtYear:hover {
         margin-bottom: 10px; }
     .price__block--title {
       position: relative;
-      text-transform: uppercase;
       min-height: 150px;
+      text-transform: uppercase;
       font-weight: 500;
       font-size: 30px;
       color: #ffffff; }
@@ -2976,18 +2979,18 @@ td.rdtMonth:hover, td.rdtYear:hover {
     .price__block--for-free {
       position: relative; }
       .price__block--for-free:before {
-        right: 0;
         top: 25%;
-        border-top: 80px solid #2bb673;
-        border-left: 40px solid transparent;
+        right: 0;
+        width: 250px;
         height: 0;
-        width: 250px; }
+        border-top: 80px solid #2bb673;
+        border-left: 40px solid transparent; }
       .price__block--for-free:after {
         content: "Grátis";
         position: absolute;
-        display: block;
-        right: 30px;
         top: 27.5%;
+        right: 30px;
+        display: block;
         font-weight: 500;
         font-size: 60px;
         color: #ffffff; }
@@ -3108,13 +3111,13 @@ td.rdtMonth:hover, td.rdtYear:hover {
     background-repeat: no-repeat;
     background-size: contain; }
     .page-footer__social--facebook {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-facebook.svg"; }
     .page-footer__social--twitter {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-twitter.svg"; }
     .page-footer__social--linkedin {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-linkedin.svg"; }
     .page-footer__social--google {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-google.svg"; }
   .page-footer__copyright {
     color: #ffffff; }
 
@@ -3129,9 +3132,9 @@ td.rdtMonth:hover, td.rdtYear:hover {
     background-repeat: no-repeat;
     background-size: contain; }
     .error__image--404 {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-404.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "img-error-404.svg"; }
     .error__image--500 {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-500.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "img-error-500.svg"; }
   .error__title {
     text-transform: uppercase;
     font-weight: 500;

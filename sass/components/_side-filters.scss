@@ -20,7 +20,8 @@
     @include hover-active-text($dark-green);
     &--no-link {
       color: $dark-grey-text;
-      &:hover, &:active {
+      &:hover,
+      &:active {
         color: $dark-grey-text;
       }
     }

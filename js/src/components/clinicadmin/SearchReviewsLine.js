@@ -1,7 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
-import{formUrl, setValueToState, loadDataFromServer, renderValue} from './Utils.js'
+import{formUrl, setValueToState, loadDataFromServer, renderValue} from './utils.js'
 import {setReviews, setReviewsFilter} from './Actions.js'
 
 var SearchReviewsLine = React.createClass({

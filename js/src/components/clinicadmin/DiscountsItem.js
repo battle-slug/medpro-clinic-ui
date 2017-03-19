@@ -3,17 +3,17 @@ var moment = require('moment');
 
 import DiscountExpanded from './DiscountExpanded.js';
 import {setEditDiscount, setDiscounts} from './Actions.js';
-import {showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js';
-import {USER_PIC_PATH} from './EnvVariables.js';
+import {showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js';
+import {USER_PIC_PATH} from './envVariables.js';
 
 var DiscountsItemContainer = React.createClass({
 
   render: function() {
-    var headerStyle = {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center'
-    }
+    // var headerStyle = {
+    //   display: 'flex',
+    //   justifyContent: 'space-between',
+    //   alignItems: 'center'
+    // }
 
     var discountDateValidTo = moment(this.props.data.validTo, 'YYYY-MM-DD').date();
     var discountMonthValidTo = moment.months()[moment(this.props.data.validTo, 'YYYY-MM-DD').month()];
@@ -22,8 +22,8 @@ var DiscountsItemContainer = React.createClass({
     return (
       <li className='promotion__item'>
         <div className='promotion__header'>
-          <h2 className='promotion__title' style={headerStyle}>
-            <span style={{ maxWidth: '90%' }}>{this.props.data.title}</span>
+          <h2 className='promotion__title'>
+            <span>{this.props.data.title}</span>
             <a className='edit' onClick={this.props.handleEditDiscount} style={{ textTransform: 'capitalize' }}>
               <i className='fa fa-pencil' aria-hidden='true'></i>
               <span>Editar</span>

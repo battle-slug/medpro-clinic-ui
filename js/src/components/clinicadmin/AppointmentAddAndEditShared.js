@@ -4,10 +4,10 @@ var moment = require('moment');
 var DOMPurify = require('dompurify');
 require('moment/locale/pt');
 import Calendar from './Calendar.js'
-import{setValueToState, renderOption, renderValue} from './Utils.js'
+import{setValueToState, renderOption, renderValue} from './utils.js'
 import {EMPTY_SCHEDULE} from './Constants.js'
 import {setEditAppointment, setEditAppointmentTempFields, setNewAppointment, setWrongFieldsInEditAppointment, setWrongFieldsInNewAppointment, setAppointments} from './Actions.js'
-import {removeBusyFromChosenDate, showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js'
+import {removeBusyFromChosenDate, showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js'
 
 import {Validator} from './Validator.js';
 
@@ -16,7 +16,6 @@ import {SANITIZING_ERROR, DOCTOR_NOT_SELECTED_ERROR, TIME_NOT_SELECTED_ERROR} fr
 var AppointmentAddAndEditShared = React.createClass({
 
     componentDidMount: function () {
-        console.log('componentDidMount');
         // If passed data is existing appointment, get its full details.
         if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
             this.getAppointmentDetails(this.getCalendarData);
@@ -56,7 +55,6 @@ var AppointmentAddAndEditShared = React.createClass({
 
     // Get appointment details by appointment id, get computed schedule for calendar rendering.
     getAppointmentDetails: function (callback) {
-        console.log('getAppointmentDetails');
         showSpinner();
         $.ajax({
             url: "/api/getAppointmentDetails?id=" + this.props.currentAppointmentId,
@@ -289,7 +287,7 @@ var AppointmentAddAndEditShared = React.createClass({
     },
 
     prepareForSaving: function (data) {
-        console.log('prepareForSaving', data);
+        // console.log('prepareForSaving', data);
         data.patient.birthDate = this.addBirthDateOnSave(data.patient.birthDate);
         if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
             data.created = undefined;
@@ -302,7 +300,7 @@ var AppointmentAddAndEditShared = React.createClass({
                 data.endTime = moment.utc(data.endTime, "YYYY-MM-DD-HH:mm Z").toDate();
             }
         }
-        console.log('dates: ', data.patient.birthDate, data.startTime, data.endTime);
+        // console.log('dates: ', data.patient.birthDate, data.startTime, data.endTime);
         return data;
     },
 
@@ -317,12 +315,12 @@ var AppointmentAddAndEditShared = React.createClass({
             tempFields[fieldName] = value;
         }
         if (!this.props.isEditModule) {
-            console.log('Dispatching fields for new appointment,', tempFields, tempWrongFields);
+            // console.log('Dispatching fields for new appointment,', tempFields, tempWrongFields);
             this.props.dispatch(setWrongFieldsInNewAppointment(tempWrongFields));
             this.props.dispatch(setNewAppointment(tempFields));
         }
         else {
-            console.log('Dispatching fields for edit appointment,', tempFields, tempWrongFields);
+            // console.log('Dispatching fields for edit appointment,', tempFields, tempWrongFields);
             this.props.dispatch(setWrongFieldsInEditAppointment(tempWrongFields));
             this.props.dispatch(setEditAppointment(tempFields));
         }
@@ -601,8 +599,8 @@ var AppointmentAddAndEditShared = React.createClass({
     },
 
     render: function () {
-        console.log("This wrong fields: ", this.props.wrongFields);
-        console.log("This props fields: ", this.props);
+        // console.log("This wrong fields: ", this.props.wrongFields);
+        // console.log("This props fields: ", this.props);
         //console.log('current state', this.state);
         return (
                 <form className="form form--appointments-page">

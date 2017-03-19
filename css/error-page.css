@@ -871,13 +871,13 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain; }
     .page-footer__social--facebook {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-facebook.svg"; }
     .page-footer__social--twitter {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-twitter.svg"; }
     .page-footer__social--linkedin {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-linkedin.svg"; }
     .page-footer__social--google {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-google.svg"; }
   .page-footer__copyright {
     color: #ffffff; }
 
@@ -892,9 +892,9 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain; }
     .error__image--404 {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-404.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "img-error-404.svg"; }
     .error__image--500 {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-500.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "img-error-500.svg"; }
   .error__title {
     text-transform: uppercase;
     font-weight: 500;

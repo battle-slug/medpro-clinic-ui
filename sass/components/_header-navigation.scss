@@ -27,9 +27,9 @@
   }
   // The li element
   &__item {
-    max-width: 130px;
+    max-width: 30%;
     &:first-of-type {
-      max-width: 230px; //Based on the maket
+      // max-width: 230px; //Based on the maket
       padding-left: 12px; //Experiment
 
       background: $white;

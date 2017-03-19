@@ -3,7 +3,7 @@ var Select = require('react-select');
 import DoctorAddAndEditShared from './DoctorAddAndEditShared.js'
 
 import {setEditDoctorFlag, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
-import {hideMessage, showMessage, showSpinner, hideSpinner} from './Utils.js'
+import {hideMessage, showMessage, showSpinner, hideSpinner} from './utils.js'
 
 var MyDoctor = React.createClass({
 
@@ -116,17 +116,13 @@ var MyDoctorContainer = React.createClass({
     removeDeletedFromList: function (doctor_id) {
         var tempDocOptions = (JSON.parse(JSON.stringify(this.props.optionsDoctors)));
         var tempDoctors = (JSON.parse(JSON.stringify(this.props.myDoctors)));
-        console.log("tempDocOptions", tempDocOptions);
-        console.log("tempDoctors", tempDoctors);
         for (var i = tempDoctors.length - 1; i >= 0; i--) {
-            console.log("tempDoctors[i] ", i, " ", tempDoctors[i]);
             if (tempDoctors[i].doctorprofile_id == doctor_id) {
                 tempDoctors.splice(i, 1);
                 break;
             }
         }
         for (var i = tempDocOptions.length - 1; i >= 0; i--) {
-            console.log("tempDocOptions[i] ", i, " ", tempDocOptions[i]);
             if (tempDocOptions[i].value == doctor_id) {
                 tempDocOptions.splice(i, 1);
                 break;

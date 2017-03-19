@@ -1,6 +1,6 @@
 var React = require('react');
 
-import{showMessage, hideMessage} from './Utils.js'
+import{showMessage, hideMessage} from './utils.js'
 
 var ReviewExpanded = React.createClass({
 

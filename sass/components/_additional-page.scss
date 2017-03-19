@@ -5,13 +5,15 @@
 
   &__header {
     margin-bottom: 10px;
+
     @include font-color($font-medium, $font-20, $dark-green);
   }
   &__list-item {
     margin-bottom: 30px; //Based on the maket
     &-header {
-      @include font($font-light, $font-18);
       text-decoration: underline;
+
+      @include font($font-light, $font-18);
     }
   }
   &__question-list {
@@ -20,12 +22,16 @@
   &__text {
     margin-bottom: 10px;
   }
+  &__last-paragraph {
+    text-transform: uppercase;
+  }
 }
 
 .price {
   @include font-color($font-medium, $font-16, $dark-green);
   &__line {
     display: flex;
+
     background: $cyan;
     &:not(:last-of-type) {
       margin-bottom: 10px;
@@ -38,9 +44,11 @@
 
     &:first-of-type {
       width: 15%;
+
       background: $green;
     }
-    &:nth-of-type(2), &:nth-of-type(3) {
+    &:nth-of-type(2),
+    &:nth-of-type(3) {
       width: 35%;
     }
 
@@ -50,17 +58,20 @@
     &:last-of-type {
       width: 25%;
       padding-right: 30px; //Less a little bit than in the maket
-      text-transform: uppercase;
+
       text-align: right;
+      text-transform: uppercase;
       .price__item {
         & > * {
           &:first-of-type {
-            font-size: $font-24;
             margin-bottom: 20px;
+
+            font-size: $font-24;
           }
           &:nth-of-type(2) {
-            @include font($font-bold, $font-30);
             margin-bottom: 10px;
+
+            @include font($font-bold, $font-30);
           }
           &:last-of-type {
             font-size: $font-20;
@@ -96,35 +107,45 @@
 
     &--title {
       position: relative;
-      text-transform: uppercase;
+
       min-height: 150px;
+
+      text-transform: uppercase;
+
       @include font-color($font-medium, $font-30, $white);
       .price__item {
         position: absolute;
         top: 50%;
         left: 50%;
+
         display: flex;
         min-width: 110%; //Hack
+
         transform: translateX(-50%) translateY(-50%) rotate(-90deg);
       }
     }
     &--for-free {
       position: relative;
       &:before {
-        @extend .mixin-pseudo;
-        right: 0;
         top: 25%;
+        right: 0;
+
+        width: 250px;
+        height: 0;
+
         border-top: 80px solid $green;
-      	border-left: 40px solid transparent;
-      	height: 0;
-      	width: 250px;
+        border-left: 40px solid transparent;
+
+        @extend .mixin-pseudo;
       }
       &:after {
         content: "Grátis";
         position: absolute;
-        display: block;
-        right: 30px;
         top: 27.5%;
+        right: 30px;
+
+        display: block;
+
         @include font-color($font-medium, $font-60, $white);
       }
     }

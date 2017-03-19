@@ -329,7 +329,7 @@ var Day = React.createClass({
             tempDoctor = (JSON.parse(JSON.stringify(this.props.newDoctor)));
         }
         if (tempDoctor.schedule === "" || tempDoctor.schedule === undefined || tempDoctor.schedule === null) {
-            console.log("schedule is emptly, creating new");
+            // console.log("schedule is emptly, creating new");
             var schedule = {days: []};
             schedule.days.push(tempDay);
             tempDoctor.schedule = schedule;
@@ -347,10 +347,10 @@ var Day = React.createClass({
             if (!changed) {
                 days.push(tempDay);
             }
-            console.log("schedule is not empty, putting new intervals to the current day");
+            // console.log("schedule is not empty, putting new intervals to the current day");
         }
         for (var i = tempDoctor.allIntervals.length - 1; i >= 0; i--) {
-            console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
+            // console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
             if (tempDoctor.allIntervals[i].dayNumber == this.props.dayNumber) {
                 tempDoctor.allIntervals.splice(i, 1);
             }
@@ -500,13 +500,13 @@ var Horario = React.createClass({
     },
 
     componentWillReceiveProps: function (nextProps) {
-        console.log("componentWillReceiveProps");
+        // console.log("componentWillReceiveProps");
         var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
-        console.log("prevSchedule", prevSchedule);
+        // console.log("prevSchedule", prevSchedule);
         var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
-        console.log("nextSchedule", nextSchedule);
+        // console.log("nextSchedule", nextSchedule);
         if (prevSchedule != nextSchedule && nextSchedule.days.length>0) {
-            console.log("prevSchedule != nextSchedule");
+            // console.log("prevSchedule != nextSchedule");
             this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
         }
     },
@@ -546,7 +546,7 @@ var Horario = React.createClass({
     },
 
     getCalendarData: function (schedule, vacations, month, year) {
-        console.log(month, year);
+        // console.log(month, year);
         //var el = document.getElementById("spinner");
         //el.classList.remove("invisible");
         var tokenValue = $("meta[name='_csrf']").attr("content");
@@ -563,7 +563,7 @@ var Horario = React.createClass({
             cache: false,
             success: function (data) {
                 //el.classList.add("invisible");
-                console.log("Received new schedule from the server", data);
+                // console.log("Received new schedule from the server", data);
 
                 this.setState({
                     schedule: data,
@@ -580,7 +580,7 @@ var Horario = React.createClass({
                 //}
                 var alertElement = document.getElementById("alert-fail");
                 alertElement.classList.remove("invisible");
-                console.error(this.props.url, status, err.toString());
+                // console.error(this.props.url, status, err.toString());
                 this.setState({schedule: [], hours: []});
             }.bind(this)
         });

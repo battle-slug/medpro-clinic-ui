@@ -34,7 +34,7 @@ export function renderValue(option) {
 }
 
 export function loadDataFromServer(url, callback1, callback2) {
-    console.log("Loading from server", url);
+    // console.log("Loading from server", url);
     $.ajax({
         url: url,
         dataType: 'json',
@@ -88,7 +88,7 @@ export function hideMessage(name) {
 }
 
 export function getAsyncSearchResults (url, fieldName, input, callback) {
-    console.log("getSearchResults", fieldName, url, input);
+    // console.log("getSearchResults", fieldName, url, input);
     var result = {
         complete: false
     };
@@ -123,7 +123,7 @@ export function findNameById(fielName, id) {
 }
 
 export function fetch(store, location) {
-    console.log("Location in fetch is ", location);
+    // console.log("Location in fetch is ", location);
     var url = "/api" + location.pathname + location.search;
     if (location.pathname.indexOf("appointments") > -1) {
         loadDataFromServer(url, store.dispatch, setAppointments);

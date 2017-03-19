@@ -1,7 +1,7 @@
 var React = require('react');
 
 import {tabCreator, setMyInfoEditFlag} from './Actions.js';
-import {showMessage, hideMessage} from './Utils.js'
+import {showMessage, hideMessage} from './utils.js'
 
 import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS, URL_REVIEWS, URL_DISCOUNTS} from './Constants.js'
 
@@ -29,10 +29,11 @@ var Tabs = React.createClass({
             <header className="page-header">
                 <nav className={this.props.tab === URL_DISCOUNTS? "header-nav header-nav--promo-active" : "header-nav"}>
                     <ul className="header-nav__list">
-                        <li className={this.props.tab === URL_INFO? "header-nav__item header-nav__item--active" : "header-nav__item"}>
-                            <a onClick={this.handleTab.bind(this, URL_INFO)}
-                               className="header-nav__link">
-                               <span className="header-nav__link-text">Informação do clínica</span>
+                        <li className={this.props.tab === URL_APPOINTMENTS
+                          || this.props.tab === URL_ROOT || this.props.tab === '/' ? "header-nav__item header-nav__item--active" : "header-nav__item"}>
+                            <a onClick={this.handleTab.bind(this, URL_APPOINTMENTS)}
+                                className="header-nav__link">
+                                <span className="header-nav__link-text">Marcações</span>
                             </a>
                         </li>
                         <li className={this.props.tab === URL_DOCTORS? "header-nav__item header-nav__item--active" : "header-nav__item"}>
@@ -41,17 +42,16 @@ var Tabs = React.createClass({
                                <span className="header-nav__link-text">Médicos</span>
                             </a>
                         </li>
-                        <li className={this.props.tab === URL_APPOINTMENTS
-                          || this.props.tab === URL_ROOT || this.props.tab === '/' ? "header-nav__item header-nav__item--active" : "header-nav__item"}>
-                            <a onClick={this.handleTab.bind(this, URL_APPOINTMENTS)}
-                                className="header-nav__link">
-                                <span className="header-nav__link-text">Marcações</span>
-                            </a>
-                        </li>
                         <li className={this.props.tab === URL_REVIEWS? "header-nav__item header-nav__item--active" : "header-nav__item"}>
                             <a onClick={this.handleTab.bind(this, URL_REVIEWS)}
                                 className="header-nav__link">
                                 <span className="header-nav__link-text">Avaliaçoes</span>
+                            </a>
+                        </li>
+                        <li className={this.props.tab === URL_INFO? "header-nav__item header-nav__item--active" : "header-nav__item"}>
+                            <a onClick={this.handleTab.bind(this, URL_INFO)}
+                               className="header-nav__link">
+                               <span className="header-nav__link-text">Informação do clínica</span>
                             </a>
                         </li>
                     </ul>

@@ -7,7 +7,7 @@ import AppointmentsList from './AppointmentsList.js';
 import PageList from './PageList.js';
 import Footer from './Footer.js';
 
-import {mapStateToProps} from './Mapstatetoprops.js';
+import {mapStateToProps} from './mapstatetoprops.js';
 
 var AppointmentsContainer = React.createClass({
 

@@ -6,7 +6,7 @@ import Doctor from './DoctorEditExisting.js';
 import DoctorsList from './DoctorsList.js';
 import DoctorAddContainer from './DoctorAddNew.js';
 import PageList from './PageList.js';
-import {mapStateToProps} from './Mapstatetoprops.js';
+import {mapStateToProps} from './mapstatetoprops.js';
 import Footer from './Footer.js';
 
 var DoctorsContainer = React.createClass({

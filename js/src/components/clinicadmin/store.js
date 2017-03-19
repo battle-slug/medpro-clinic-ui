@@ -1,4 +1,4 @@
-import {setTabReducer} from './Reducers.js'
+import {setTabReducer} from './reducers.js'
 var createStore = require('redux').createStore;
 
 

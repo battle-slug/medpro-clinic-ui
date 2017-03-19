@@ -1057,8 +1057,8 @@ textarea {
       width: 100%;
       text-align: center;
       background: #ffffff;
-      cursor: pointer;
       box-shadow: inset 0 0 0 1px #2bb673;
+      cursor: pointer;
       transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
@@ -1090,6 +1090,7 @@ textarea {
         border-radius: 0; }
     .form__item--full-width input,
     .form__item--full-width input[type="text"],
+    .form__item--full-width input[type="password"],
     .form__item--full-width textarea {
       -ms-flex-positive: 1;
           flex-grow: 1;
@@ -1237,14 +1238,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 4.5px;
+          top: 79996.5px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 8.5px;
+        top: 80000.5px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1401,8 +1402,8 @@ form .Select {
     padding-right: 15px;
     padding-left: 8px;
     line-height: 33px;
-    cursor: pointer;
     box-shadow: inset 0 0 0 1px #2bb673;
+    cursor: pointer;
     transition: all 0.5s ease; }
     .chosen-specs__item:last-child {
       margin-right: 0; }
@@ -1487,12 +1488,12 @@ form .Select {
     background-repeat: no-repeat;
     background-size: contain; }
     .page-footer__social--facebook {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-facebook.svg"; }
     .page-footer__social--twitter {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-twitter.svg"; }
     .page-footer__social--linkedin {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-linkedin.svg"; }
     .page-footer__social--google {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-google.svg"; }
   .page-footer__copyright {
     color: #ffffff; }

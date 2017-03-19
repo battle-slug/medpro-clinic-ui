@@ -3,8 +3,8 @@ var moment = require('moment');
 import {setShowAddAppointmentFlag, setEditAppointmentFlag, setEditAppointment} from './Actions.js'
 import AppointmentAddAndEditShared from './AppointmentAddAndEditShared.js'
 import {EMPTY_EDIT_APPOINTMENT} from './Constants.js'
-import {mapStateToProps} from './Mapstatetoprops.js';
-import {removeBusyFromChosenDate} from './Utils.js'
+import {mapStateToProps} from './mapstatetoprops.js';
+import {removeBusyFromChosenDate} from './utils.js'
 
 var ExistingAppointment = React.createClass({
 
@@ -58,7 +58,7 @@ var ExistingAppointmentContainer = React.createClass({
     },
 
     handleEditClick: function () {
-        console.log('handleEditClick, this.props.data.id ', this.props.data.id);
+        // console.log('handleEditClick, this.props.data.id ', this.props.data.id);
         if (this.props.editAppointmentFlag === this.props.data.id) {
             this.props.dispatch(setEditAppointmentFlag(-1));
             this.props.dispatch(setEditAppointment(EMPTY_EDIT_APPOINTMENT));

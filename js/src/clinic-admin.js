@@ -15,13 +15,13 @@ import Appointments from './components/clinicadmin/AppointmentsPage.js'
 
 import ReviewsPage from './components/clinicadmin/ReviewsPage.js';
 
-import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher, discountsDispatcher, reviewsDispatcher} from './components/clinicadmin/Dispatchers.js'
+import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, appointmentsDispatcher, discountsDispatcher, reviewsDispatcher} from './components/clinicadmin/dispatchers.js'
 
 import DiscountsPage from './components/clinicadmin/DiscountsPage.js'
 
-import {setTabReducer} from './components/clinicadmin/Reducers.js'
+import {setTabReducer} from './components/clinicadmin/reducers.js'
 import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/Constants.js'
-import {hideMessage, fetch} from './components/clinicadmin/Utils.js'
+import {hideMessage, fetch} from './components/clinicadmin/utils.js'
 var createStore = require('redux').createStore;
 import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './components/clinicadmin/Actions.js'
 
@@ -225,7 +225,7 @@ var initialState = {
                     'reviewText': 'bla bla bla bla bla about clinic'
                 },
                 'doctorReview': {
-                    'review_id': 4, 
+                    'review_id': 4,
                     'score': 2,
                     'created': '18/12/2016',
                     'doctorProfileId': 20,

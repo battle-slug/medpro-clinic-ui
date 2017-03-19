@@ -48,16 +48,16 @@
     background-repeat: no-repeat;
     background-size: contain;
     &--facebook {
-      background-image: url($INTERFACE_PIC_PATH + "icon-facebook.svg");
+      background-image: url($INTERFACE_PIC_PATH ) "icon-facebook.svg";;
     }
     &--twitter {
-      background-image: url($INTERFACE_PIC_PATH + "icon-twitter.svg");
+      background-image: url($INTERFACE_PIC_PATH ) "icon-twitter.svg";;
     }
     &--linkedin {
-      background-image: url($INTERFACE_PIC_PATH + "icon-linkedin.svg");
+      background-image: url($INTERFACE_PIC_PATH ) "icon-linkedin.svg";;
     }
     &--google {
-      background-image: url($INTERFACE_PIC_PATH + "icon-google.svg");
+      background-image: url($INTERFACE_PIC_PATH ) "icon-google.svg";;
     }
   }
   &__copyright {

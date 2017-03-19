@@ -1,7 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 import {setStoreDoctorsState, setMyDocsCreator} from './Actions.js'
-import{formUrl} from './Utils.js'
+import{formUrl} from './utils.js'
 
 var SearchDoctorLine = React.createClass({
 
@@ -121,7 +121,7 @@ var SearchDoctorLine = React.createClass({
     },
 
     render: function () {
-        console.log('this.props.optionsDoctors', this.props.optionsDoctors);
+        // console.log('this.props.optionsDoctors', this.props.optionsDoctors);
         return (
 
                 <div className="select__search">

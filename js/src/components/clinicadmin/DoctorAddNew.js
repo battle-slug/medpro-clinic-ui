@@ -5,7 +5,7 @@ import DoctorAddAndEditShared from './DoctorAddAndEditShared.js'
 import {setAddDoctor, setNewDoctor, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './Actions.js'
 
 import {Validator} from './Validator.js';
-import {USER_PIC_PATH} from './EnvVariables.js';
+import {USER_PIC_PATH} from './envVariables.js';
 import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 
 var DoctorAddNewHidden = React.createClass({
@@ -95,7 +95,7 @@ var DoctorAddNew = React.createClass({
     },
 
     getSearchResults (input, callback) {
-        console.log("getSearchResults", input);
+        // console.log("getSearchResults", input);
         var result = {
             complete: false
         };
@@ -159,7 +159,6 @@ var DoctorAddNew = React.createClass({
     },
 
     render: function () {
-console.log('render wrong fields ', this.props.wrongFieldsInNewDoctor);
         return (
             this.props.addDoctor ?
                 <DoctorAddAndEditShared handleShowClick={this.handleAddClick}

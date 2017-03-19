@@ -256,6 +256,7 @@
   &--user {
     .doctor__item {
       padding: 10px 0;
+
       border-top: 1px solid $dark-cyan;
       &:last-of-type {
         border-bottom: 1px solid $dark-cyan;
@@ -272,6 +273,7 @@
       .no-image {
         width: 115px;
         height: 115px;
+
         border-radius: 50%;
         & > * {
           font-size: 60px; // Experiment
@@ -288,6 +290,7 @@
   &--admin {
     .doctor__item {
       padding: 10px;
+
       border-top: 1px solid $green;
       &:last-of-type {
         border-bottom: 1px solid $green;
@@ -297,7 +300,8 @@
 
   &--user-rating {
     .doctor {
-      &__title, &__specs {
+      &__title,
+      &__specs {
         margin-bottom: 10px;
       }
     }
@@ -334,10 +338,13 @@
     }
     .Select {
       height: $common-form-input-height;
-      line-height: $common-form-input-height;
       margin: 10px 0;
       padding: 0 10px;
+
+      line-height: $common-form-input-height;
+
       border: 1px solid $green;
+
       @include smooth-hover(box-shadow);
 
       &-input {
@@ -353,11 +360,13 @@
           @include smooth-hover(box-shadow);
         }
       }
-      &-value, &-placeholder {
+      &-value,
+      &-placeholder {
         top: 0;
       }
       &-placeholder {
         height: $common-form-input-height;
+
         line-height: inherit;
       }
       &-arrow-zone {
@@ -387,7 +396,8 @@
       margin-bottom: 10px;
     }
     .doctor__image {
-      img, .no-image {
+      img,
+      .no-image {
         max-width: 90px;
         max-height: 90px;
       }
@@ -402,8 +412,9 @@
     .doctor__item {
       border-bottom: 1px dashed lighten($light-grey, 30%);
       &:last-of-type {
-        border: 0;
         margin-bottom: -10px;
+
+        border: 0;
       }
     }
     .btn {

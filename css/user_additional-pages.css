@@ -1006,13 +1006,15 @@ textarea {
   .additional-page__list-item {
     margin-bottom: 30px; }
     .additional-page__list-item-header {
+      text-decoration: underline;
       font-weight: 300;
-      font-size: 18px;
-      text-decoration: underline; }
+      font-size: 18px; }
   .additional-page__question-list {
     margin-left: 70px; }
   .additional-page__text {
     margin-bottom: 10px; }
+  .additional-page__last-paragraph {
+    text-transform: uppercase; }
 
 .price {
   font-weight: 500;
@@ -1040,15 +1042,15 @@ textarea {
     .price__block:last-of-type {
       width: 25%;
       padding-right: 30px;
-      text-transform: uppercase;
-      text-align: right; }
+      text-align: right;
+      text-transform: uppercase; }
       .price__block:last-of-type .price__item > *:first-of-type {
-        font-size: 24px;
-        margin-bottom: 20px; }
+        margin-bottom: 20px;
+        font-size: 24px; }
       .price__block:last-of-type .price__item > *:nth-of-type(2) {
+        margin-bottom: 10px;
         font-weight: 600;
-        font-size: 30px;
-        margin-bottom: 10px; }
+        font-size: 30px; }
       .price__block:last-of-type .price__item > *:last-of-type {
         font-size: 20px; }
     .price__block:not(:first-of-type) .price__item {
@@ -1057,8 +1059,8 @@ textarea {
         margin-bottom: 10px; }
     .price__block--title {
       position: relative;
-      text-transform: uppercase;
       min-height: 150px;
+      text-transform: uppercase;
       font-weight: 500;
       font-size: 30px;
       color: #ffffff; }
@@ -1073,18 +1075,18 @@ textarea {
     .price__block--for-free {
       position: relative; }
       .price__block--for-free:before {
-        right: 0;
         top: 25%;
-        border-top: 80px solid #2bb673;
-        border-left: 40px solid transparent;
+        right: 0;
+        width: 250px;
         height: 0;
-        width: 250px; }
+        border-top: 80px solid #2bb673;
+        border-left: 40px solid transparent; }
       .price__block--for-free:after {
         content: "Grátis";
         position: absolute;
-        display: block;
-        right: 30px;
         top: 27.5%;
+        right: 30px;
+        display: block;
         font-weight: 500;
         font-size: 60px;
         color: #ffffff; }
@@ -1126,12 +1128,12 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain; }
     .page-footer__social--facebook {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-facebook.svg"; }
     .page-footer__social--twitter {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-twitter.svg"; }
     .page-footer__social--linkedin {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-linkedin.svg"; }
     .page-footer__social--google {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg"); }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-google.svg"; }
   .page-footer__copyright {
     color: #ffffff; }

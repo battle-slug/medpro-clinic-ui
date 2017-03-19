@@ -2,7 +2,7 @@ var React = require('react');
 import {setShowAddAppointmentFlag} from './Actions.js'
 import ExistingAppointmentContainer from './AppointmentExisting.js'
 
-import {mapStateToProps} from './Mapstatetoprops.js';
+import {mapStateToProps} from './mapstatetoprops.js';
 
 var AppointmentsList = React.createClass({
 

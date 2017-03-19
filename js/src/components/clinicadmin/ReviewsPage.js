@@ -11,7 +11,7 @@ import ReviewsList from './ReviewsList.js';
 import PageList from './PageList.js';
 import Footer from './Footer.js';
 
-import {mapStateToProps} from './Mapstatetoprops.js';
+import {mapStateToProps} from './mapstatetoprops.js';
 
 var ReviewsPageContainer = React.createClass({
 

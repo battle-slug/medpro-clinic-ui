@@ -7,8 +7,8 @@ var DOMPurify = require('dompurify');
 import {Validator} from './Validator.js';
 import {SANITIZING_ERROR, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 import {setWrongFieldsInNewDiscount, setWrongFieldsInEditDiscount, setDiscounts, setNewDiscount, setEditDiscount} from './Actions.js';
-import {USER_PIC_PATH} from './EnvVariables.js';
-import {showMessage, hideMessage, showSpinner, hideSpinner} from './Utils.js';
+import {USER_PIC_PATH} from './envVariables.js';
+import {showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js';
 
 var ImageName = React.createClass({
   render: function () {
@@ -434,8 +434,6 @@ var DiscountExpanded = React.createClass({
   },
 
   render: function() {
-    console.log('valid From', this.props.data.validFrom);
-    console.log('formatted date', moment(this.props.data.validFrom).format('DD/MM/YYYY'));
     return (
       <form className='form form--promo-page'>
         <a className='cancel' onClick={this.props.handleEditDiscount}>
@@ -450,14 +448,13 @@ var DiscountExpanded = React.createClass({
              <i className='fa fa-trash' aria-hidden='true'></i>De-marcar promoção</button> : null}
           </legend>
 
-          <div className={this.props.wrongFields.title ? 'form__item invalid-input' : 'form__item'}>
+          <div className={this.props.wrongFields.title ? 'form__item form__item--full-width invalid-input' : 'form__item form__item--full-width'}>
             <label htmlFor='1'>Nome do promoção<sup>*</sup></label>
             <input type='text'
                   id='1'
                   onChange={this.checkAndAddFieldToDiscount.bind(this, 'title')}
                   placeholder='Write discount`s title'
-                  value={this.props.data.title}
-                  style={{ width: '100%' }}/>
+                  value={this.props.data.title}/>
           </div>
 
           <div className={this.props.wrongFields.validFrom || this.props.wrongFields.validTo ? 'form__item invalid-input' : 'form__item'}>

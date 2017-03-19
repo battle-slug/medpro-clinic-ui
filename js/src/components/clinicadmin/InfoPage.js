@@ -4,7 +4,7 @@ import Tabs from './Tabs.js';
 import InfoComponent from './InfoComponent.js';
 import Footer from './Footer.js';
 
-import {mapStateToProps} from './Mapstatetoprops.js';
+import {mapStateToProps} from './mapstatetoprops.js';
 
 var InfoContainer = React.createClass({
 

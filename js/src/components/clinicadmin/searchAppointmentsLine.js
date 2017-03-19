@@ -5,7 +5,7 @@ var moment = require('moment');
 require('moment/locale/pt');
 var Datetime = require('react-datetime');
 import{formUrl, setValueToState, renderOption, renderValue, loadDataFromServer, updateFilterValue,
-    getAsyncSearchResults, findNameById} from './Utils.js'
+    getAsyncSearchResults, findNameById} from './utils.js'
 import {setAppointmentsFilter, setAppointments} from './Actions.js'
 
 var HeaderWithSearchAppointmentsLine = React.createClass({
@@ -83,7 +83,7 @@ var HeaderWithSearchAppointmentsLine = React.createClass({
 
 
     render: function () {
-        console.log('patientFoundName', this.state.patientFoundName);
+        // console.log('patientFoundName', this.state.patientFoundName);
         return (
             <section className="main__header">
                 <a href="#" className="logo"></a>
