@@ -215,6 +215,10 @@
     }
   }
 
+  // 100% width for the div wrapper, which we need to combine doctor__section elements
+  &__wrapper {
+    width: 100%;
+  }
   .admin-list {
     // margin-left: -10px;
     // margin-right: -10px;
