@@ -6,7 +6,8 @@ var ReviewsList = React.createClass({
   render: function () {
       var reviewsItemsNodes = this.props.reviews.resultSet.map(review =>
         <ReviewsItem  key={review.clinicReview.review_id}
-                      data={review}/>
+                      data={review}
+                      {...this.props}/>
       );
 
       return (
@@ -22,7 +23,7 @@ var ReviewsList = React.createClass({
                   <div className="admin-list__title">Nome do cliente</div>
                 </div>
 
-                <div className="admin-list__block" style={{ maxWidth: '15%' }}>
+                <div className="admin-list__block">
                   <div className="admin-list__title">Data</div>
                 </div>
 

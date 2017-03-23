@@ -1059,10 +1059,10 @@ textarea {
       background: #ffffff;
       box-shadow: inset 0 0 0 1px #2bb673;
       cursor: pointer;
-      transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #6d6e71; }
+      color: #6d6e71;
+      transition: box-shadow 0.5s ease; }
     .form__item input[type="radio"]:checked + label {
       color: #ffffff;
       background: #2bb673; }
@@ -1238,14 +1238,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 79996.5px;
+          top: 79999996.5px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 80000.5px;
+        top: 80000000.5px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1303,13 +1303,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
-      transition: all 0.5s ease;
-      font-weight: 300;
-      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome"; }
+      font-family: "FontAwesome";
+      font-weight: 300;
+      font-size: 12px;
+      transition: all 0.5s ease; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1426,12 +1426,14 @@ form .Select {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
-  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px; }
+  font-size: 19px;
+  transition: background 0.5s ease; }
   .btn > * {
     display: block;
     padding: 0 30px;
+    color: #ffffff;
+    text-decoration: none;
     text-overflow: clip;
     transform: skewX(-30deg);
     max-width: 100%;

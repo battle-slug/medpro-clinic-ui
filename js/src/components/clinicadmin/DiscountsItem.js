@@ -7,14 +7,7 @@ import {showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js';
 import {USER_PIC_PATH} from './envVariables.js';
 
 var DiscountsItemContainer = React.createClass({
-
   render: function() {
-    // var headerStyle = {
-    //   display: 'flex',
-    //   justifyContent: 'space-between',
-    //   alignItems: 'center'
-    // }
-
     var discountDateValidTo = moment(this.props.data.validTo, 'YYYY-MM-DD').date();
     var discountMonthValidTo = moment.months()[moment(this.props.data.validTo, 'YYYY-MM-DD').month()];
     var discountYearValidTo = moment(this.props.data.validTo, 'YYYY-MM-DD').year();
@@ -24,7 +17,7 @@ var DiscountsItemContainer = React.createClass({
         <div className='promotion__header'>
           <h2 className='promotion__title'>
             <span>{this.props.data.title}</span>
-            <a className='edit' onClick={this.props.handleEditDiscount} style={{ textTransform: 'capitalize' }}>
+            <a className='edit' onClick={this.props.handleEditDiscount}>
               <i className='fa fa-pencil' aria-hidden='true'></i>
               <span>Editar</span>
             </a>

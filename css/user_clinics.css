@@ -877,13 +877,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
-      transition: all 0.5s ease;
-      font-weight: 300;
-      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome"; }
+      font-family: "FontAwesome";
+      font-weight: 300;
+      font-size: 12px;
+      transition: all 0.5s ease; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1113,10 +1113,10 @@ textarea {
       text-decoration: none;
       background: #2bb673;
       transform: skewX(30deg);
-      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff; }
+      color: #ffffff;
+      transition: all 0.5s ease; }
       .select__tabs-link-text {
         display: block;
         transform: skewX(-30deg); }
@@ -1170,10 +1170,10 @@ textarea {
       text-decoration: none;
       background: #2bb673;
       border-radius: 3px;
+      transition: background 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff;
-      transition: background 0.5s ease; }
+      color: #ffffff; }
       .select__search-btn i {
         margin-right: 2px; }
       .select__search-btn:hover {
@@ -1381,12 +1381,14 @@ textarea {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
-  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px; }
+  font-size: 19px;
+  transition: background 0.5s ease; }
   .btn > * {
     display: block;
     padding: 0 30px;
+    color: #ffffff;
+    text-decoration: none;
     text-overflow: clip;
     transform: skewX(-30deg);
     max-width: 100%;
@@ -1596,10 +1598,10 @@ textarea {
     text-decoration: none;
     background: #2bb673;
     transform: skewX(30deg);
-    transition: all 0.5s ease;
     font-weight: 300;
     font-size: 16px;
-    color: #ffffff; }
+    color: #ffffff;
+    transition: all 0.5s ease; }
     .doctor__tabs-link-text {
       display: block;
       transform: skewX(-30deg); }
@@ -1608,6 +1610,8 @@ textarea {
     .doctor__tabs-link:active {
       color: #2bb673;
       background: #d1ecee; }
+.doctor__wrapper {
+  width: 100%; }
 .doctor .admin-list__block {
   padding: 0;
   border-left: 0; }
@@ -1761,10 +1765,10 @@ textarea {
       text-decoration: none;
       background: #ffffff;
       box-shadow: inset 0 0 0 1px #2bb673;
-      transition: all 0.5s ease;
       font-weight: 600;
       font-size: 14px;
-      color: #2bb673; }
+      color: #2bb673;
+      transition: all 0.5s ease; }
     .page-nav__item:hover > * {
       color: #ffffff;
       background: #3a673d;
@@ -1795,10 +1799,10 @@ textarea {
     .page-nav__switch-page > * {
       position: relative;
       text-decoration: none;
-      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #2bb673; }
+      color: #2bb673;
+      transition: all 0.5s ease; }
       .page-nav__switch-page > *:hover {
         color: #3a673d; }
       .page-nav__switch-page > *:active {

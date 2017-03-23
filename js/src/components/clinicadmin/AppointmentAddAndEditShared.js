@@ -561,7 +561,6 @@ var AppointmentAddAndEditShared = React.createClass({
     },
 
     markCancelled: function (id) {
-
         var tempAppointments = (JSON.parse(JSON.stringify(this.props.appointments)));
         for (var i = 0; i < tempAppointments.resultSet.length; i++) {
             if (tempAppointments.resultSet[i].id == id) {

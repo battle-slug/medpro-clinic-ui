@@ -40,12 +40,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     text-transform: uppercase;
 
     @include font-color($font-medium, $font-20, $dark-green);
 
     span {
       max-width: 90%;
+    }
+    .edit {
+      text-transform: capitalize;
     }
   }
   &__specs {

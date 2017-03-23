@@ -16,14 +16,9 @@
 
       opacity: 1;
       &:before {
-        content: "Eliminado";
-        top: 68px; //Experiment
-        left: -18px; //Experiment
-
         text-transform: uppercase;
 
-        transform: rotate(-90deg);
-        transform-origin: top left;
+        transform: rotate(-90deg) translateX(-50%) translateY(-50%);
         opacity: 0.5;
 
         @extend .mixin-pseudo;
@@ -33,7 +28,7 @@
         &:not(:last-of-type) {
           opacity: 0.5;
         }
-        a {
+        .edit {
           visibility: visible;
 
           @include font-color($font-light, $font-14, $green);
@@ -42,13 +37,39 @@
       &--expired {
         &:before {
           content: "Pasado";
-          top: 60px; //Experiment
+          left: -22px; //Experiment
+        }
+      }
+      &--cancelled, &--complained {
+        background: lighten($red, 45%);
+        &:before {
+          left: -30px;
+        }
+      }
+      &--cancelled {
+        &:before {
+          content: "Eliminado";
+        }
+      }
+      &--complained {
+        &:before {
+          content: "Complained";
+          font-size: $font-10;
+        }
+      }
+      .admin-list__block {
+        .rating {
+          color: $light-grey;
         }
       }
     }
     &--labels {
       background: $cyan;
       border-top: 1px solid $green;
+
+      .admin-list__block {
+        padding: 0 10px;
+      }
     }
   }
   &__block {
@@ -57,7 +78,7 @@
     flex-direction: column;
     justify-content: center;
     width: 20%;
-    padding: 0 10px;
+    padding: 10px;
 
     text-align: center;
 
@@ -65,16 +86,11 @@
     // background: $white;
     &:first-of-type,
     &:nth-of-type(2) {
-      align-self: flex-start;
+      justify-content: flex-start;
 
       text-align: left;
-      .admin-list__item {
-        margin-top: 10px; //Experiment
-        margin-bottom: 5px; //Experiment
-      }
     }
     &:first-of-type {
-      // padding-left: 10px;
       border-left: 0;
     }
   }
@@ -82,7 +98,7 @@
   &--reviews {
     .admin-list__block {
       &:nth-of-type(3) {
-        max-width: 10%;
+        max-width: 15%;
       }
       &:nth-of-type(4) {
         max-width: 15%;
@@ -90,12 +106,17 @@
       &:last-of-type {
         min-width: 20%;
       }
-
-      .rating__block {
-        margin-left: 0; //Reset style
+      .rating {
+        display: flex;
+        justify-content: space-around;
 
         color: $green;
-        font-style: italic;
+        font-size: 12px;
+        &__block {
+          margin-left: 0; //Reset style
+
+          font-style: italic;
+        }
       }
     }
   }
@@ -178,8 +199,8 @@
     line-height: 1.5;
 
     @include font-color($font-light, $font-12, $dark-grey-text);
-    &:last-of-type {
-      margin-bottom: 10px; //Experiment
-    }
+    // &:last-of-type {
+    //   margin-bottom: 10px; //Experiment
+    // }
   }
 }

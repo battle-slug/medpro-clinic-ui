@@ -21,7 +21,7 @@ var ExistingAppointment = React.createClass({
     render: function () {
         return (
             <li className={this.props.data.state!=='deleted'?"admin-list__line":"admin-list__line"
-            + " disabled"}>
+            + " disabled disabled--cancelled"}>
                 <div className="admin-list__block">
                     <div className="admin-list__item">{this.props.data.doctorName}</div>
                     <div className="admin-list__additional"></div>

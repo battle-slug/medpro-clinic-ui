@@ -26,7 +26,8 @@ var ReviewsPageContainer = React.createClass({
                 <SearchReviewsLine {...this.props}/>
             </section>
             <section className="main__content">
-              <ReviewsList reviews={this.props.reviews}/>
+              <ReviewsList reviews={this.props.reviews}
+                           dispatch={this.props.dispatch}/>
               <PageList maxPage={this.props.reviews.maxPage}
                         currentPage={this.props.reviews.currentPage}
                         queryParams={this.props.reviews.queryParams}

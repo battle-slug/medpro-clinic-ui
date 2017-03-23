@@ -80,8 +80,8 @@
       background: $green;
       transform: skewX(30deg);
 
-      @include smooth-hover(all);
       @include font-color($font-light, $font-16, $white);
+      @include smooth-hover(all);
       &-text {
         display: block;
 
@@ -157,8 +157,8 @@
       background: $green;
       border-radius: 3px;
 
-      @include font-color($font-light, $font-16, $white);
       @include smooth-hover(background);
+      @include font-color($font-light, $font-16, $white);
       i {
         margin-right: 2px;
       }

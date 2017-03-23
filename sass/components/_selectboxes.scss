@@ -103,9 +103,9 @@
       line-height: 1;
       color: $light-grey;
 
-      @include smooth-hover(all);
-      @include font($font-light, $font-12);
       @include pseudo-icon("\f00d");
+      @include font($font-light, $font-12);
+      @include smooth-hover(all);
     }
   }
   &-clear {

@@ -7,7 +7,7 @@ var Footer = React.createClass({
 			<a href="/" className="logo"></a>
 			<ul className="page-footer__block">
 				<li className="page-footer__item">
-					<a className="page-footer__link" href="#">Sobre nos</a>
+					<a className="page-footer__link" href="#">Sobre nós</a>
 				</li>
 				<li className="page-footer__item">
 					<a className="page-footer__link" href="#">FAQ</a>
@@ -16,7 +16,7 @@ var Footer = React.createClass({
 					<a className="page-footer__link" href="#">Termos e condições</a>
 				</li>
 				<li className="page-footer__item">
-					<a className="page-footer__link" href="#">Programma dos parceiros</a>
+					<a className="page-footer__link" href="#">Programa de Parceiros</a>
 				</li>
 				<li className="page-footer__item">
 					<a className="page-footer__link" href="#">Contatos</a>
@@ -37,7 +37,7 @@ var Footer = React.createClass({
 				</li>
 			</ul>
 			<div className="page-footer__block">
-				<span className="page-footer__copyright">All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
+				<span className="page-footer__copyright">Copyright © 2016-2017 MedPro, LDA</span>
 			</div>
 	  </footer>
     )

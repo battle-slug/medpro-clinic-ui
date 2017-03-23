@@ -1011,13 +1011,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
-      transition: all 0.5s ease;
-      font-weight: 300;
-      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome"; }
+      font-family: "FontAwesome";
+      font-weight: 300;
+      font-size: 12px;
+      transition: all 0.5s ease; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1142,10 +1142,10 @@ form .Select {
       text-decoration: none;
       background: #2bb673;
       transform: skewX(30deg);
-      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff; }
+      color: #ffffff;
+      transition: all 0.5s ease; }
       .select__tabs-link-text {
         display: block;
         transform: skewX(-30deg); }
@@ -1199,10 +1199,10 @@ form .Select {
       text-decoration: none;
       background: #2bb673;
       border-radius: 3px;
+      transition: background 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff;
-      transition: background 0.5s ease; }
+      color: #ffffff; }
       .select__search-btn i {
         margin-right: 2px; }
       .select__search-btn:hover {
@@ -1431,10 +1431,20 @@ form .Select {
   width: 100%;
   margin-bottom: 10px; }
 .promotion__title {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-pack: justify;
+      justify-content: space-between;
+  -ms-flex-align: center;
+      align-items: center;
   text-transform: uppercase;
   font-weight: 500;
   font-size: 20px;
   color: #3a673d; }
+  .promotion__title span {
+    max-width: 90%; }
+  .promotion__title .edit, .promotion__title .upload-image input[type="file"] + label, .upload-image .promotion__title input[type="file"] + label {
+    text-transform: capitalize; }
 .promotion__specs {
   text-transform: lowercase;
   font-weight: 300;
@@ -1474,10 +1484,10 @@ form .Select {
       text-decoration: none;
       background: #ffffff;
       box-shadow: inset 0 0 0 1px #2bb673;
-      transition: all 0.5s ease;
       font-weight: 600;
       font-size: 14px;
-      color: #2bb673; }
+      color: #2bb673;
+      transition: all 0.5s ease; }
     .page-nav__item:hover > * {
       color: #ffffff;
       background: #3a673d;
@@ -1508,10 +1518,10 @@ form .Select {
     .page-nav__switch-page > * {
       position: relative;
       text-decoration: none;
-      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #2bb673; }
+      color: #2bb673;
+      transition: all 0.5s ease; }
       .page-nav__switch-page > *:hover {
         color: #3a673d; }
       .page-nav__switch-page > *:active {
