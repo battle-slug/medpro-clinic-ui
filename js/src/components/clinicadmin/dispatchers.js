@@ -2,6 +2,7 @@ import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setO
 
 
 export function  specDispatcher(store, optionsSpec) {
+  console.log('specDispatcher optionsSpec');
     store.dispatch(setSpecCreator(optionsSpec))
 };
 

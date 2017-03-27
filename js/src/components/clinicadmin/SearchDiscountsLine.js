@@ -3,19 +3,10 @@ var Select = require('react-select');
 var Datetime = require('react-datetime');
 var moment = require('moment');
 
-import{formUrl, setValueToState, loadDataFromServer, renderValue} from './utils.js'
+import{formUrl, setValueToState, loadDataFromServer, renderValue, cleanedFiltersObject, isFilterEmpty} from './utils.js'
 import{setDiscounts, setDiscountsFilter} from './Actions.js'
 
-var ResetFiltersButton = React.createClass({
-  render: function() {
-    return (
-      <button type='button' className='cancel' id='reset-filters' onClick={this.props.handleResetFilters}>
-        <i className='fa fa-close' aria-hidden='true'></i>
-        <span>Reset filters</span>
-      </button>
-    )
-  }
-});
+import ResetFiltersButton from './ResetFiltersButton.js'
 
 var SearchDiscountsLine = React.createClass({
 
@@ -69,55 +60,29 @@ var SearchDiscountsLine = React.createClass({
     }
   },
 
-  // For valid intervals in the select
   validDatesFrom: function(current) {
-    var validTo = moment.utc(this.state.end, 'DD/MM/YYYY', true);
+    var validTo = moment.utc(this.state.end, 'YYYY-MM-DD', true);
     if(this.state.end === undefined) {
       return current;
     }
-    // console.log('validDatesFrom defined');
     return current.isBefore(validTo);
   },
 
   validDatesTo: function(current) {
-    var validFrom = moment.utc(this.state.beginning, 'DD/MM/YYYY', true);
+    var validFrom = moment.utc(this.state.beginning, 'YYYY-MM-DD', true);
     if(this.state.beginning === undefined) {
       return current;
     }
     return current.isAfter(validFrom);
   },
 
-  cleanedFiltersObject: function() {
-    var discountObject = JSON.parse(JSON.stringify(this.props.discountsFilter));
-    for (var key in discountObject) {
-      discountObject[key] = undefined;
-    };
-    return discountObject;
-  },
-
-  keysInObject: function() {
-    var discountObject = JSON.parse(JSON.stringify(this.props.discountsFilter));
-    var array = [];
-    for (var key in discountObject) {
-      array.push(discountObject[key]);
-    };
-    return array;
-  },
-
-  discountsFilterEmpty: function() {
-    if(this.keysInObject().length === 0) {
-      return true;
-    } else {
-      return false;
-    }
-  },
-
   handleResetFilters: function(event) {
     event.preventDefault();
-    this.setState(this.cleanedFiltersObject());
+    this.setState(cleanedFiltersObject(this.props.discountsFilter));
   },
 
   render: function() {
+    // console.log(this.valuesFiltersInState());
     return (
       <div className='select'>
         <div className='select__search'>
@@ -154,7 +119,7 @@ var SearchDiscountsLine = React.createClass({
                     closeOnSelect={true}
                     locale='pt-pt'/>
         </div>
-        {this.discountsFilterEmpty() ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
+        {isFilterEmpty(this.props.discountsFilter) ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
       </div>
     )
   }

@@ -468,6 +468,7 @@ textarea {
     box-shadow: 0 0 10px 0 #a6a9ab;
     background: #ffffff; }
     .container--user .page-header {
+      position: relative;
       display: -ms-flexbox;
       display: flex;
       -ms-flex-align: center;
@@ -531,7 +532,8 @@ textarea {
         margin-bottom: 50px; }
     .container--user .promo-btn {
       position: absolute;
-      top: 0;
+      z-index: 10;
+      bottom: -25px;
       right: 25px; }
   .container--admin {
     margin: 30px auto; }
@@ -1059,10 +1061,10 @@ textarea {
       background: #ffffff;
       box-shadow: inset 0 0 0 1px #2bb673;
       cursor: pointer;
+      transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #6d6e71;
-      transition: box-shadow 0.5s ease; }
+      color: #6d6e71; }
     .form__item input[type="radio"]:checked + label {
       color: #ffffff;
       background: #2bb673; }
@@ -1238,14 +1240,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 79999996.5px;
+          top: 80000000000000000px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 80000000.5px;
+        top: 80000000000000000px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1303,13 +1305,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
+      transition: all 0.5s ease;
+      font-weight: 300;
+      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome";
-      font-weight: 300;
-      font-size: 12px;
-      transition: all 0.5s ease; }
+      font-family: "FontAwesome"; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1426,9 +1428,9 @@ form .Select {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
+  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px;
-  transition: background 0.5s ease; }
+  font-size: 19px; }
   .btn > * {
     display: block;
     padding: 0 30px;

@@ -40,6 +40,10 @@ var ReviewExpanded = React.createClass({
     this.props.dispatch(setReviews(tempReviews));
   },
 
+  componentDidUpdate: function() {
+    console.log('componentDidUpdate');
+  },
+
   render: function () {
       return (
         <section className='review'>

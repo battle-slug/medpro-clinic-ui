@@ -34,18 +34,18 @@ export function renderValue(option) {
 }
 
 export function loadDataFromServer(url, callback1, callback2) {
-    // console.log("Loading from server", url);
-    $.ajax({
-        url: url,
-        dataType: 'json',
-        cache: false,
-        success: function (data) {
-            callback1(callback2(data));
-        }.bind(this),
-        error: function (xhr, status, err) {
-            console.error(url, status, err.toString());
-        }.bind(this)
-    });
+  // console.log("Loading from server", url);
+  $.ajax({
+    url: url,
+    dataType: 'json',
+    cache: false,
+    success: function (data) {
+        callback1(callback2(data));
+    }.bind(this),
+    error: function (xhr, status, err) {
+        console.error(url, status, err.toString());
+    }.bind(this)
+  });
 }
 
 
@@ -161,4 +161,32 @@ export function intersperse(arr, sep) {
     return arr.slice(1).reduce(function (xs, x, i) {
         return xs.concat([sep, x]);
     }, [arr[0]]);
+}
+
+export function cleanedFiltersObject(object) {
+  var objectToClean = JSON.parse(JSON.stringify(object));
+  for (var key in objectToClean) {
+    objectToClean[key] = undefined;
+  };
+  return objectToClean;
+}
+
+export function isFilterEmpty(object) {
+  var keysInObject = function(object) {
+    var checkedObject = JSON.parse(JSON.stringify(object));
+    var array = [];
+    for (var key in checkedObject) {
+      array.push(checkedObject[key]);
+    };
+    // console.log('array', array);
+    return array;
+  };
+
+  if(keysInObject(object).length === 0) {
+    // console.log('true')
+    return true;
+  } else {
+    // console.log('false');
+    return false;
+  }
 }

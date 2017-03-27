@@ -1,7 +1,7 @@
 var React = require('react');
 var connect = require('react-redux').connect;
 import Tabs from './Tabs.js';
-import HeaderWithSearchAppointmentsLine from './SearchAppointmentsLine.js';
+import SearchAppointmentsLine from './SearchAppointmentsLine.js';
 import AddNewAppointment from './AddNewAppointment.js';
 import AppointmentsList from './AppointmentsList.js';
 import PageList from './PageList.js';
@@ -12,23 +12,26 @@ import {mapStateToProps} from './mapstatetoprops.js';
 var AppointmentsContainer = React.createClass({
 
     render: function () {
-        return (
-            <div className="container container--admin">
-                <Tabs history={this.context.history} {...this.props}/>
-                <section className="main">
-                    <HeaderWithSearchAppointmentsLine {...this.props}/>
-                    <section className="main__content">
-                        <AddNewAppointment {...this.props}/>
-                        <AppointmentsList {...this.props}/>
-                        <PageList maxPage={this.props.appointments.maxPage}
-                                  currentPage={this.props.appointments.currentPage}
-                                  queryParams={this.props.appointments.queryParams}
-                                  pathname={'/clinic_administration/appointments'}/>
-                    </section>
-                </section>
-                <Footer/>
-            </div>
-        );
+      return (
+        <div className="container container--admin">
+          <Tabs history={this.context.history} {...this.props}/>
+          <section className="main">
+            <section className="main__header">
+              <a href="#" className="logo"></a>
+              <SearchAppointmentsLine {...this.props}/>
+            </section>
+            <section className="main__content">
+              <AddNewAppointment {...this.props}/>
+              <AppointmentsList {...this.props}/>
+              <PageList maxPage={this.props.appointments.maxPage}
+                        currentPage={this.props.appointments.currentPage}
+                        queryParams={this.props.appointments.queryParams}
+                        pathname={'/clinic_administration/appointments'}/>
+            </section>
+          </section>
+          <Footer/>
+        </div>
+      );
     }
 });
 

@@ -172,7 +172,7 @@ var initialState = {
     }, wrongFieldsInMyClinicInfo: {}, wrongFieldsInMyUserInfo: {},
     insuranceCompaniesOptions: [{"value": '1', "label": "Insurance1111"},
         {"value": '2', "label": "Insurance 222"}], appointmentsFilter: {
-        phone: '', patientFoundName: ''
+        phone: undefined, patientFoundName: undefined
     }, appointments: {
         "maxPage": 2, currentPage: 1, queryParams: {}, "resultSet": [{
             "id": 9, "startTime": 1469448000000, "doctorName": "1 Pereira", "doctorProfileId": 8,

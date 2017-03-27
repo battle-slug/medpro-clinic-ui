@@ -102,8 +102,8 @@
     border-right: 1px solid $dark-cyan;
     transform: skewX(30deg);
 
-    @include font-color($font-bold, $font-20, $green);
     @include smooth-hover(all);
+    @include font-color($font-bold, $font-20, $green);
     &-text {
       display: block;
 

@@ -468,6 +468,7 @@ textarea {
     box-shadow: 0 0 10px 0 #a6a9ab;
     background: #ffffff; }
     .container--user .page-header {
+      position: relative;
       display: -ms-flexbox;
       display: flex;
       -ms-flex-align: center;
@@ -531,7 +532,8 @@ textarea {
         margin-bottom: 50px; }
     .container--user .promo-btn, .container--user .header-nav__promo {
       position: absolute;
-      top: 0;
+      z-index: 10;
+      bottom: -25px;
       right: 25px; }
   .container--admin {
     margin: 30px auto; }
@@ -925,10 +927,10 @@ textarea {
       background: #ffffff;
       box-shadow: inset 0 0 0 1px #2bb673;
       cursor: pointer;
+      transition: box-shadow 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #6d6e71;
-      transition: box-shadow 0.5s ease; }
+      color: #6d6e71; }
     .form__item input[type="radio"]:checked + label {
       color: #ffffff;
       background: #2bb673; }
@@ -1104,14 +1106,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 79999996.5px;
+          top: 80000000000000000px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 80000000.5px;
+        top: 80000000000000000px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1190,13 +1192,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
+      transition: all 0.5s ease;
+      font-weight: 300;
+      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome";
-      font-weight: 300;
-      font-size: 12px;
-      transition: all 0.5s ease; }
+      font-family: "FontAwesome"; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1473,10 +1475,10 @@ form .Select {
     border-top: 1px solid #99d5d9;
     border-right: 1px solid #99d5d9;
     transform: skewX(30deg);
+    transition: all 0.5s ease;
     font-weight: 600;
     font-size: 20px;
-    color: #2bb673;
-    transition: all 0.5s ease; }
+    color: #2bb673; }
     .header-nav__link-text {
       display: block;
       text-overflow: clip;
@@ -1548,10 +1550,10 @@ form .Select {
       text-decoration: none;
       background: #2bb673;
       transform: skewX(30deg);
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff;
-      transition: all 0.5s ease; }
+      color: #ffffff; }
       .select__tabs-link-text {
         display: block;
         transform: skewX(-30deg); }
@@ -1605,10 +1607,10 @@ form .Select {
       text-decoration: none;
       background: #2bb673;
       border-radius: 3px;
-      transition: background 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff; }
+      color: #ffffff;
+      transition: background 0.5s ease; }
       .select__search-btn i {
         margin-right: 2px; }
       .select__search-btn:hover {
@@ -1626,7 +1628,8 @@ form .Select {
       line-height: 2; }
   .select__period {
     display: -ms-flexbox;
-    display: flex; }
+    display: flex;
+    height: 33px; }
     .select__period-label {
       display: inline-block;
       line-height: 33px;
@@ -1816,9 +1819,9 @@ form .Select {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
+  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px;
-  transition: background 0.5s ease; }
+  font-size: 19px; }
   .btn > * {
     display: block;
     padding: 0 30px;
@@ -2416,8 +2419,8 @@ td.rdtMonth:hover, td.rdtYear:hover {
     display: flex;
     -ms-flex-pack: distribute;
         justify-content: space-around;
-    color: #2bb673;
-    font-size: 12px; }
+    font-size: 12px;
+    color: #2bb673; }
     .admin-list--reviews .admin-list__block .rating__block {
       margin-left: 0;
       font-style: italic; }
@@ -2678,10 +2681,10 @@ td.rdtMonth:hover, td.rdtYear:hover {
     text-decoration: none;
     background: #2bb673;
     transform: skewX(30deg);
+    transition: all 0.5s ease;
     font-weight: 300;
     font-size: 16px;
-    color: #ffffff;
-    transition: all 0.5s ease; }
+    color: #ffffff; }
     .doctor__tabs-link-text {
       display: block;
       transform: skewX(-30deg); }
@@ -3044,10 +3047,10 @@ td.rdtMonth:hover, td.rdtYear:hover {
       text-decoration: none;
       background: #ffffff;
       box-shadow: inset 0 0 0 1px #2bb673;
+      transition: all 0.5s ease;
       font-weight: 600;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
     .page-nav__item:hover > * {
       color: #ffffff;
       background: #3a673d;
@@ -3078,10 +3081,10 @@ td.rdtMonth:hover, td.rdtYear:hover {
     .page-nav__switch-page > * {
       position: relative;
       text-decoration: none;
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
       .page-nav__switch-page > *:hover {
         color: #3a673d; }
       .page-nav__switch-page > *:active {

@@ -40,7 +40,8 @@
           left: -22px; //Experiment
         }
       }
-      &--cancelled, &--complained {
+      &--cancelled,
+      &--complained {
         background: lighten($red, 45%);
         &:before {
           left: -30px;
@@ -54,6 +55,7 @@
       &--complained {
         &:before {
           content: "Complained";
+
           font-size: $font-10;
         }
       }
@@ -110,8 +112,8 @@
         display: flex;
         justify-content: space-around;
 
-        color: $green;
         font-size: 12px;
+        color: $green;
         &__block {
           margin-left: 0; //Reset style
 

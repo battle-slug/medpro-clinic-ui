@@ -84,6 +84,7 @@ textarea {
 
     background: $white;
     .page-header {
+      position: relative;
       display: flex;
       align-items: center;
       min-height: 100px;
@@ -145,7 +146,8 @@ textarea {
     }
     .promo-btn {
       position: absolute;
-      top: 0;
+      z-index: 10;
+      bottom: -25px;
       right: 25px;
     }
   }

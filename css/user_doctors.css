@@ -467,6 +467,7 @@ textarea {
     box-shadow: 0 0 10px 0 #a6a9ab;
     background: #ffffff; }
     .container--user .page-header {
+      position: relative;
       display: -ms-flexbox;
       display: flex;
       -ms-flex-align: center;
@@ -530,7 +531,8 @@ textarea {
         margin-bottom: 50px; }
     .container--user .promo-btn {
       position: absolute;
-      top: 0;
+      z-index: 10;
+      bottom: -25px;
       right: 25px; }
   .container--admin {
     margin: 30px auto; }
@@ -877,13 +879,13 @@ textarea {
       left: 0;
       line-height: 1;
       color: #939598;
+      transition: all 0.5s ease;
+      font-weight: 300;
+      font-size: 12px;
       content: "";
       position: absolute;
       display: block;
-      font-family: "FontAwesome";
-      font-weight: 300;
-      font-size: 12px;
-      transition: all 0.5s ease; }
+      font-family: "FontAwesome"; }
   .Select-clear {
     display: none; }
   .Select-arrow {
@@ -1113,10 +1115,10 @@ textarea {
       text-decoration: none;
       background: #2bb673;
       transform: skewX(30deg);
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff;
-      transition: all 0.5s ease; }
+      color: #ffffff; }
       .select__tabs-link-text {
         display: block;
         transform: skewX(-30deg); }
@@ -1170,10 +1172,10 @@ textarea {
       text-decoration: none;
       background: #2bb673;
       border-radius: 3px;
-      transition: background 0.5s ease;
       font-weight: 300;
       font-size: 16px;
-      color: #ffffff; }
+      color: #ffffff;
+      transition: background 0.5s ease; }
       .select__search-btn i {
         margin-right: 2px; }
       .select__search-btn:hover {
@@ -1191,7 +1193,8 @@ textarea {
       line-height: 2; }
   .select__period {
     display: -ms-flexbox;
-    display: flex; }
+    display: flex;
+    height: 33px; }
     .select__period-label {
       display: inline-block;
       line-height: 33px;
@@ -1381,9 +1384,9 @@ textarea {
   background: #2bb673;
   border: 0;
   transform: skewX(30deg);
+  transition: background 0.5s ease;
   font-weight: 600;
-  font-size: 19px;
-  transition: background 0.5s ease; }
+  font-size: 19px; }
   .btn > * {
     display: block;
     padding: 0 30px;
@@ -1598,10 +1601,10 @@ textarea {
     text-decoration: none;
     background: #2bb673;
     transform: skewX(30deg);
+    transition: all 0.5s ease;
     font-weight: 300;
     font-size: 16px;
-    color: #ffffff;
-    transition: all 0.5s ease; }
+    color: #ffffff; }
     .doctor__tabs-link-text {
       display: block;
       transform: skewX(-30deg); }
@@ -1765,10 +1768,10 @@ textarea {
       text-decoration: none;
       background: #ffffff;
       box-shadow: inset 0 0 0 1px #2bb673;
+      transition: all 0.5s ease;
       font-weight: 600;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
     .page-nav__item:hover > * {
       color: #ffffff;
       background: #3a673d;
@@ -1799,10 +1802,10 @@ textarea {
     .page-nav__switch-page > * {
       position: relative;
       text-decoration: none;
+      transition: all 0.5s ease;
       font-weight: 300;
       font-size: 14px;
-      color: #2bb673;
-      transition: all 0.5s ease; }
+      color: #2bb673; }
       .page-nav__switch-page > *:hover {
         color: #3a673d; }
       .page-nav__switch-page > *:active {

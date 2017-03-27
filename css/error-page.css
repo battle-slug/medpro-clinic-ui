@@ -467,6 +467,7 @@ textarea {
     box-shadow: 0 0 10px 0 #a6a9ab;
     background: #ffffff; }
     .container--user .page-header {
+      position: relative;
       display: -ms-flexbox;
       display: flex;
       -ms-flex-align: center;
@@ -530,7 +531,8 @@ textarea {
         margin-bottom: 50px; }
     .container--user .promo-btn {
       position: absolute;
-      top: 0;
+      z-index: 10;
+      bottom: -25px;
       right: 25px; }
   .container--admin {
     margin: 30px auto; }

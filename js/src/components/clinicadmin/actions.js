@@ -6,6 +6,7 @@ export function tabCreator(tab) {
 };
 
 export function setSpecCreator(optionsSpec) {
+  console.log('optionsSpec');
     return {
         type: 'ADD_SPECIALITIES',
         data: optionsSpec

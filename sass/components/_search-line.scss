@@ -80,8 +80,8 @@
       background: $green;
       transform: skewX(30deg);
 
-      @include font-color($font-light, $font-16, $white);
       @include smooth-hover(all);
+      @include font-color($font-light, $font-16, $white);
       &-text {
         display: block;
 
@@ -157,8 +157,8 @@
       background: $green;
       border-radius: 3px;
 
-      @include smooth-hover(background);
       @include font-color($font-light, $font-16, $white);
+      @include smooth-hover(background);
       i {
         margin-right: 2px;
       }
@@ -182,6 +182,7 @@
   }
   &__period {
     display: flex;
+    height: $common-form-input-height;
     &-label {
       display: inline-block;
 
@@ -201,7 +202,7 @@
       }
       &:last-of-type {
         .rdtPicker {
-          right: 0; //Otherwise it's beyound the content area
+          right: 0; //Otherwise it's beyond the content area
         }
       }
     }

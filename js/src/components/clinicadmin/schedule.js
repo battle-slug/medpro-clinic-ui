@@ -134,25 +134,25 @@ var Day = React.createClass({
 
     areAllParamsSet: function () {
         var smthWrong = false;
-        if (this.state.inicio === undefined || this.state.inicio == '') {
+        if (this.state.begin === undefined || this.state.begin == '') {
             this.setState({
-                inicioWrong: true
+                beginWrong: true
             });
             smthWrong = true;
         }
         else {
             this.setState({
-                inicioWrong: false
+                beginWrong: false
             });
         }
-        if (this.state.fim === undefined || this.state.fim == '') {
+        if (this.state.end === undefined || this.state.end == '') {
             this.setState({
-                fimWrong: true
+                endWrong: true
             });
             smthWrong = true;
         } else {
             this.setState({
-                fimWrong: false
+                endWrong: false
             });
         }
         if (this.state.interval === undefined || this.state.interval == '') {
@@ -168,22 +168,22 @@ var Day = React.createClass({
         if (smthWrong) return false;
 
 
-        var inicio = moment(this.state.inicio, 'hh:mm');
-        var fim = moment(this.state.fim, 'hh:mm');
-        if (!inicio.isBefore(fim)) {
+        var begin = moment(this.state.begin, 'hh:mm');
+        var end = moment(this.state.end, 'hh:mm');
+        if (!begin.isBefore(end)) {
             this.setState({
-                fimWrong: true,
-                inicioWrong: true
+                endWrong: true,
+                beginWrong: true
             });
 
             return false;
         } else {
             this.setState({
-                fimWrong: false,
-                inicioWrong: false
+                endWrong: false,
+                beginWrong: false
             });
         }
-        var interval = fim.diff(inicio, 'minutes');
+        var interval = end.diff(begin, 'minutes');
         if (interval < this.state.interval) {
             this.setState({
                 intervalWrong: true
@@ -195,51 +195,51 @@ var Day = React.createClass({
                 intervalWrong: false
             });
         }
-        if ((this.state.iniciointerval === undefined || this.state.iniciointerval == '') && (this.state.fiminterval != undefined && this.state.fiminterval != '')) {
+        if ((this.state.beginInterval === undefined || this.state.beginInterval == '') && (this.state.endInterval != undefined && this.state.endInterval != '')) {
             this.setState({
-                iniciointervalWrong: true
+                beginIntervalWrong: true
             });
             smthWrong = true;
 
         }
         else {
             this.setState({
-                iniciointervalWrong: false
+                beginIntervalWrong: false
             });
         }
-        if ((this.state.iniciointerval != undefined && this.state.iniciointerval != '') && (this.state.fiminterval === undefined || this.state.fiminterval == '')) {
+        if ((this.state.beginInterval != undefined && this.state.beginInterval != '') && (this.state.endInterval === undefined || this.state.endInterval == '')) {
             this.setState({
-                fimintervalWrong: true
+                endIntervalWrong: true
             });
             smthWrong = true;
         } else {
             this.setState({
-                fimintervalWrong: false
+                endIntervalWrong: false
             });
         }
 
-        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
-            var iniciointerval = moment(this.state.iniciointerval, 'hh:mm');
-            var fiminterval = moment(this.state.fiminterval, 'hh:mm');
-            if (!iniciointerval.isBefore(fiminterval) || !inicio.isBefore(iniciointerval) || iniciointerval.isAfter(fim)) {
+        if (this.state.beginInterval != undefined && this.state.beginInterval != '' && this.state.endInterval != undefined && this.state.endInterval != '') {
+            var beginInterval = moment(this.state.beginInterval, 'hh:mm');
+            var endInterval = moment(this.state.endInterval, 'hh:mm');
+            if (!beginInterval.isBefore(endInterval) || !begin.isBefore(beginInterval) || beginInterval.isAfter(end)) {
                 this.setState({
-                    iniciointervalWrong: true
+                    beginIntervalWrong: true
                 });
                 smthWrong = true;
             }
             else {
                 this.setState({
-                    iniciointervalWrong: false
+                    beginIntervalWrong: false
                 });
             }
-            if (!fiminterval.isBefore(fim) || !inicio.isBefore(fiminterval)) {
+            if (!endInterval.isBefore(end) || !begin.isBefore(endInterval)) {
                 this.setState({
-                    fimintervalWrong: true
+                    endIntervalWrong: true
                 });
                 smthWrong = true;
             } else {
                 this.setState({
-                    fimintervalWrong: false
+                    endIntervalWrong: false
                 });
             }
         }
@@ -251,8 +251,8 @@ var Day = React.createClass({
     },
 
     overlapping: function () {
-        var start = moment(this.state.inicio, 'hh:mm');
-        var end = moment(this.state.fim, 'hh:mm');
+        var start = moment(this.state.begin, 'hh:mm');
+        var end = moment(this.state.end, 'hh:mm');
         for (var i = 0; i < this.state.addedIntervals.length; i++) {
             var startOther = moment(this.state.addedIntervals[i].start, 'hh:mm');
             var endOther = moment(this.state.addedIntervals[i].end, 'hh:mm');
@@ -271,37 +271,37 @@ var Day = React.createClass({
 
                 var spans = this.getSpans();
                 var newInterval = {
-                    start: this.state.inicio,
-                    end: this.state.fim,
+                    start: this.state.begin,
+                    end: this.state.end,
                     length: this.state.interval,
-                    startBreak: this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? null : this.state.iniciointerval,
-                    endBreak: this.state.fiminterval === undefined || this.state.fiminterval == '' ? null : this.state.fiminterval,
+                    startBreak: this.state.beginInterval === undefined || this.state.beginInterval == '' ? null : this.state.beginInterval,
+                    endBreak: this.state.endInterval === undefined || this.state.endInterval == '' ? null : this.state.endInterval,
                     spans: spans,
                     doctorprofile_id: this.props.doctorEdit.doctorprofile_id
                 };
                 var addedIntervals = (JSON.parse(JSON.stringify(this.state.addedIntervals)));
                 addedIntervals.push(newInterval);
                 this.setState({
-                    inicio: undefined,
-                    fim: undefined,
+                    begin: undefined,
+                    end: undefined,
                     interval: undefined,
-                    iniciointerval: undefined,
-                    fiminterval: undefined
+                    beginInterval: undefined,
+                    endInterval: undefined
                 });
-                ReactDOM.findDOMNode(this.refs.inicio).value = "";
-                ReactDOM.findDOMNode(this.refs.fim).value = "";
+                ReactDOM.findDOMNode(this.refs.begin).value = "";
+                ReactDOM.findDOMNode(this.refs.end).value = "";
                 ReactDOM.findDOMNode(this.refs.interval).value = "";
-                ReactDOM.findDOMNode(this.refs.iniciointerval).value = "";
-                ReactDOM.findDOMNode(this.refs.fiminterval).value = "";
+                ReactDOM.findDOMNode(this.refs.beginInterval).value = "";
+                ReactDOM.findDOMNode(this.refs.endInterval).value = "";
                 this.updateDoctorWithIntervals(addedIntervals);
             }
             else {
                 this.setState({
-                    inicioWrong: true,
-                    fimWrong: true,
+                    beginWrong: true,
+                    endWrong: true,
                     intervalWrong: true,
-                    iniciointervalWrong: true,
-                    fimintervalWrong: true
+                    beginIntervalWrong: true,
+                    endIntervalWrong: true
                 })
             }
         }
@@ -370,9 +370,9 @@ var Day = React.createClass({
 
     getSpans: function () {
 
-        var spans = this.fillSpans(this.state.inicio, this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? this.state.fim : this.state.iniciointerval);
-        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
-            spans = spans.concat(this.fillSpans(this.state.fiminterval, this.state.fim));
+        var spans = this.fillSpans(this.state.begin, this.state.beginInterval === undefined || this.state.beginInterval == '' ? this.state.end : this.state.beginInterval);
+        if (this.state.beginInterval != undefined && this.state.beginInterval != '' && this.state.endInterval != undefined && this.state.endInterval != '') {
+            spans = spans.concat(this.fillSpans(this.state.endInterval, this.state.end));
         }
         return spans;
     },
@@ -425,43 +425,39 @@ var Day = React.createClass({
 
     render: function () {
 
-        var redBorder = {
-            boxShadow: 'inset 0 0 0 1px red'
-        };
+        // var redBorder = {
+        //     boxShadow: 'inset 0 0 0 1px red'
+        // };
         return (
             <div>
                 <div className="schedule__day">
-                    <label className="schedule__day-title" htmlFor="seg-inicio-left">{this.props.dayName}</label>
+                    <label className="schedule__day-title" htmlFor="monday-begin-left">{this.props.dayName}</label>
 
-                    <div className="schedule__item">
-                        <input type="text" name="inicio" id="seg-inicio-left"
-                               style={this.state.inicioWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'inicio')} placeholder='00:00' ref="inicio"/>
+                    <div className={this.state.beginWrong ? "schedule__item invalid-input" : "schedule__item"}>
+                        <input type="text" name="begin" id="monday-begin-left"
+                               onChange={this.checkTimeFormat.bind(this, 'begin')} placeholder='00:00' ref="begin"/>
                     </div>
 
-                    <div className="schedule__item">
-                        <input type="text" name="fim" id="seg-fim-left" style={this.state.fimWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'fim')} placeholder='00:00' ref="fim"/>
+                    <div className={this.state.endWrong ? "schedule__item invalid-input" : "schedule__item"}>
+                        <input type="text" name="end" id="monday-end-left"
+                               onChange={this.checkTimeFormat.bind(this, 'end')} placeholder='00:00' ref="end"/>
                     </div>
 
-                    <div className="schedule__item schedule__item--interval">
-                        <input type="text" name="interval" id="seg-interval-left"
-                               style={this.state.intervalWrong? redBorder: {}}
+                    <div className={this.state.intervalWrong ? "schedule__item schedule__item--interval invalid-input" : "schedule__item schedule__item--interval"}>
+                        <input type="text" name="interval" id="monday-interval-left"
                                onChange={this.checkTimeFormat.bind(this, 'interval')} placeholder='00' ref="interval"/>
                     </div>
 
-                    <div className="schedule__item">
-                        <input type="text" name="inicio-interval" id="seg-inicio-interval-left"
-                               style={this.state.iniciointervalWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'iniciointerval')} placeholder='00:00'
-                               ref="iniciointerval"/>
+                    <div className={this.state.beginIntervalWrong ? "schedule__item invalid-input" : "schedule__item"}>
+                        <input type="text" name="begin-interval" id="monday-begin-interval-left"
+                               onChange={this.checkTimeFormat.bind(this, 'beginInterval')} placeholder='00:00'
+                               ref="beginInterval"/>
                     </div>
 
-                    <div className="schedule__item">
-                        <input type="text" name="fim-interval" id="seg-fim-interval-left"
-                               style={this.state.fimintervalWrong? redBorder: {}}
-                               onChange={this.checkTimeFormat.bind(this, 'fiminterval')} placeholder='00:00'
-                               ref="fiminterval"/>
+                    <div className={this.state.endIntervalWrong ? "schedule__item invalid-input" : "schedule__item"}>
+                        <input type="text" name="end-interval" id="monday-end-interval-left"
+                               onChange={this.checkTimeFormat.bind(this, 'endInterval')} placeholder='00:00'
+                               ref="endInterval"/>
                     </div>
                     <a onClick={this.addDay} className="schedule__btn">Adicionar</a>
 
