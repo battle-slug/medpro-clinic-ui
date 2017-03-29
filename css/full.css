@@ -471,10 +471,25 @@ textarea {
       position: relative;
       display: -ms-flexbox;
       display: flex;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
       -ms-flex-align: center;
           align-items: center;
       min-height: 100px;
       padding: 20px 25px; }
+      .container--user .page-header__login {
+        border: 1px solid #87cdd2;
+        border-radius: 3px;
+        padding: 0 10px;
+        font-size: 18px;
+        line-height: 33px;
+        background: #87cdd2;
+        color: #ffffff;
+        text-decoration: none; }
+        .container--user .page-header__login i {
+          margin-right: 5px; }
+        .container--user .page-header__login:hover {
+          background: #74c6cc; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
@@ -1106,14 +1121,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 80000000000000000px;
+          top: 800000000000000000000px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 80000000000000000px;
+        top: 800000000000000000000px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -2905,8 +2920,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   min-height: 150px;
   margin-top: 50px; }
   .counter__item {
-    text-align: center;
-    color: #99d5d9; }
+    text-align: center; }
   .counter__number {
     font-family: "Korolev Compressed", Tahoma, Arial, sans-serif;
     font-weight: 300;
@@ -2916,14 +2930,15 @@ td.rdtMonth:hover, td.rdtYear:hover {
     padding: 0 5px;
     line-height: 1.5;
     font-family: "Korolev Condensed", Tahoma, Arial, sans-serif;
+    color: #99d5d9;
     border-radius: 3px;
     font-weight: 300;
     font-size: 16px; }
-    .counter__value:hover {
+    .counter__value--link:hover {
       color: #ffffff;
       text-decoration: none;
       background: #99d5d9; }
-    .counter__value:active {
+    .counter__value--link:active {
       background: #d1ecee; }
 
 .additional-page {

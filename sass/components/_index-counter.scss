@@ -8,7 +8,7 @@
   // background: $white;
   &__item {
     text-align: center;
-    color: $dark-cyan;
+    // color: $dark-cyan;
   }
   &__number {
     font-family: $font-comp;
@@ -21,18 +21,21 @@
 
     line-height: 1.5;
     font-family: $font-cond;
+    color: $dark-cyan;
 
     border-radius: 3px;
 
     @include font($font-light, $font-16);
-    &:hover {
-      color: $white;
-      text-decoration: none;
+    &--link {
+      &:hover {
+        color: $white;
+        text-decoration: none;
 
-      background: $dark-cyan;
-    }
-    &:active {
-      background: $cyan;
+        background: $dark-cyan;
+      }
+      &:active {
+        background: $cyan;
+      }
     }
   }
 }

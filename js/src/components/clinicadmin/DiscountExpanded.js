@@ -30,7 +30,7 @@ var DiscountExpanded = React.createClass({
 
    componentDidUpdate(prevProps, prevState) {
       if (this.props.data != prevProps.data) {
-          this.prepareSelects();
+        this.prepareSelects();
       }
    },
 

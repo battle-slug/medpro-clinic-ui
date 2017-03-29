@@ -19,10 +19,12 @@ export function formUrl(pathname, parameters) {
     return url
 }
 
+export var filterValue = 0;
+
 export function setValueToState(name, value) {
-    this.setState({
-        [name]: value
-    });
+  this.setState({
+      [name]: value
+  });
 }
 
 export function renderOption(option) {
@@ -168,6 +170,7 @@ export function cleanedFiltersObject(object) {
   for (var key in objectToClean) {
     objectToClean[key] = undefined;
   };
+  // filterValue = 0;
   return objectToClean;
 }
 
@@ -190,3 +193,15 @@ export function isFilterEmpty(object) {
     return false;
   }
 }
+
+// export function isFilterEmpty(object) {
+//   var checkedObject = JSON.parse(JSON.stringify(object));
+//   for (var key in checkedObject) {
+//     if(checkedObject[key] == '') {
+//       console.log('filterValue before deleting', filterValue);
+//       filterValue--;
+//       console.log('filterValue after deleting', filterValue);
+//     }
+//   };
+//   return filterValue;
+// }
