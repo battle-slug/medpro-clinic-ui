@@ -1121,14 +1121,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 800000000000000000000px;
+          top: 80000000000000000000000px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 800000000000000000000px;
+        top: 80000000000000000000000px;
         left: 4px;
         width: 7px;
         height: 7px;

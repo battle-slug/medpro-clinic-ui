@@ -2,7 +2,7 @@ var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
 var moment = require('moment');
-import{formUrl, setValueToState, loadDataFromServer, renderValue, cleanedFiltersObject, isFilterEmpty} from './utils.js'
+import{formUrl, setValueToState, loadDataFromServer, renderValue, cleanedFiltersObject, filterValue} from './utils.js'
 import {setReviews, setReviewsFilter} from './Actions.js'
 
 import ResetFiltersButton from './ResetFiltersButton.js';
@@ -124,7 +124,7 @@ var SearchReviewsLine = React.createClass({
                     closeOnSelect={true}
                     locale="pt-pt"/>
         </div>
-        {isFilterEmpty(this.props.reviewsFilter) ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
+        {filterValue == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
       </div>
     )
   }

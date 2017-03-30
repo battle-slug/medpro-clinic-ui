@@ -5,7 +5,7 @@ var moment = require('moment');
 require('moment/locale/pt');
 var Datetime = require('react-datetime');
 import{formUrl, setValueToState, renderOption, renderValue, loadDataFromServer, updateFilterValue,
-    getAsyncSearchResults, findNameById, cleanedFiltersObject, isFilterEmpty} from './utils.js'
+    getAsyncSearchResults, findNameById, cleanedFiltersObject, filterValue} from './utils.js'
 import {setAppointmentsFilter, setAppointments} from './Actions.js'
 
 import ResetFiltersButton from './ResetFiltersButton.js';
@@ -45,6 +45,7 @@ var SearchAppointmentsLine = React.createClass({
     //     patientFound: this.state.patientFound, phoneFound: this.state.phoneFound
     //   }));
     // },
+    //
 
     saveFiltersInState: function() {
       this.props.dispatch(setAppointmentsFilter({
@@ -117,7 +118,6 @@ var SearchAppointmentsLine = React.createClass({
     },
 
     render: function () {
-      // console.log('this.props.optionsSpec', this.props.optionsSpec);
       return (
         <div className='select'>
           <div className="select__search">
@@ -196,7 +196,7 @@ var SearchAppointmentsLine = React.createClass({
                       input={true}
                       closeOnSelect={true}/>
           </div>
-          {isFilterEmpty(this.props.appointmentsFilter) ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
+          {filterValue == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
         </div>
       )
     }

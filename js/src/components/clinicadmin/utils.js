@@ -23,8 +23,13 @@ export var filterValue = 0;
 
 export function setValueToState(name, value) {
   this.setState({
-      [name]: value
+    [name]: value
   });
+  if(value == undefined || value == '') {
+    filterValue--;
+  } else {
+    filterValue++;
+  }
 }
 
 export function renderOption(option) {
@@ -170,38 +175,6 @@ export function cleanedFiltersObject(object) {
   for (var key in objectToClean) {
     objectToClean[key] = undefined;
   };
-  // filterValue = 0;
+  filterValue = 0;
   return objectToClean;
 }
-
-export function isFilterEmpty(object) {
-  var keysInObject = function(object) {
-    var checkedObject = JSON.parse(JSON.stringify(object));
-    var array = [];
-    for (var key in checkedObject) {
-      array.push(checkedObject[key]);
-    };
-    // console.log('array', array);
-    return array;
-  };
-
-  if(keysInObject(object).length === 0) {
-    // console.log('true')
-    return true;
-  } else {
-    // console.log('false');
-    return false;
-  }
-}
-
-// export function isFilterEmpty(object) {
-//   var checkedObject = JSON.parse(JSON.stringify(object));
-//   for (var key in checkedObject) {
-//     if(checkedObject[key] == '') {
-//       console.log('filterValue before deleting', filterValue);
-//       filterValue--;
-//       console.log('filterValue after deleting', filterValue);
-//     }
-//   };
-//   return filterValue;
-// }

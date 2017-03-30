@@ -1,7 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 import {setStoreDoctorsState, setMyDocsCreator} from './Actions.js'
-import{formUrl, loadDataFromServer, renderValue, setValueToState, cleanedFiltersObject, isFilterEmpty} from './utils.js'
+import{formUrl, loadDataFromServer, renderValue, setValueToState, cleanedFiltersObject, filterValue} from './utils.js'
 
 import ResetFiltersButton from './ResetFiltersButton.js'
 
@@ -175,7 +175,7 @@ var SearchDoctorLine = React.createClass({
                       placeholder="Order by"/>
           </div>
           <div className="select__period"></div>
-          {isFilterEmpty(this.props.doctorsState) ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
+          {filterValue == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
         </div>
       )
     }

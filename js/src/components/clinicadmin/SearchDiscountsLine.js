@@ -3,7 +3,7 @@ var Select = require('react-select');
 var Datetime = require('react-datetime');
 var moment = require('moment');
 
-import{formUrl, setValueToState, loadDataFromServer, renderValue, cleanedFiltersObject, isFilterEmpty, filterValue} from './utils.js'
+import{formUrl, setValueToState, loadDataFromServer, renderValue, cleanedFiltersObject, filterValue} from './utils.js'
 import{setDiscounts, setDiscountsFilter} from './Actions.js'
 
 import ResetFiltersButton from './ResetFiltersButton.js'
@@ -119,7 +119,7 @@ var SearchDiscountsLine = React.createClass({
                     closeOnSelect={true}
                     locale='pt-pt'/>
         </div>
-        {isFilterEmpty(this.props.discountsFilter) ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
+        {filterValue == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
       </div>
     )
   }
