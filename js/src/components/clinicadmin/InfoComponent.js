@@ -797,7 +797,7 @@ var InfoEditForm = React.createClass({
                                 onChange={this.updateRegion}
                                 searchable={true}
                                 clearable={false}
-                                placeholder="enter region"/>
+                                placeholder="Enter region"/>
                     </div>
 
                     <div className={this.state.wrongFields.clinic.specialities?"form__item invalid-input":"form__item"}>
@@ -808,7 +808,7 @@ var InfoEditForm = React.createClass({
                                 options={this.state.specialities}
                                 onChange={this.updateSelectedValues.bind(this, "specialities")}
                                 searchable={true}
-                                placeholder="enter speciality"/>
+                                placeholder="Enter speciality"/>
 
                         {this.renderSelectedOptions("specialities",
                             this.state.clinic.clinic.specialities)}
@@ -822,7 +822,7 @@ var InfoEditForm = React.createClass({
                                 options={this.state.insuranceCompanies}
                                 onChange={this.updateSelectedValues.bind(this, "insuranceCompanies")}
                                 searchable={true}
-                                placeholder="enter insurance company"/>
+                                placeholder="Enter insurance company"/>
 
 
                         {this.renderSelectedOptions("insuranceCompanies",

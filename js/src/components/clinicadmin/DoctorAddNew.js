@@ -179,7 +179,7 @@ var DoctorAddNew = React.createClass({
                             clearAllText="Clear value"
                             searchingText="searching text"
                             searchPromptText="start typing to search"
-                            placeholder="start typing"
+                            placeholder="Start typing"
                             onChange={this.onChangeNewDoctorId}
                             cacheAsyncResults={true}/>
                     </div>

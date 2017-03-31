@@ -477,18 +477,17 @@ textarea {
       min-height: 100px;
       padding: 20px 25px; }
       .container--user .page-header__login {
-        border: 1px solid #87cdd2;
         border-radius: 3px;
         padding: 0 10px;
         font-size: 18px;
         line-height: 33px;
-        background: #87cdd2;
+        background: #acdde0;
         color: #ffffff;
         text-decoration: none; }
         .container--user .page-header__login i {
           margin-right: 5px; }
         .container--user .page-header__login:hover {
-          background: #74c6cc; }
+          background: #87cdd2; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
@@ -1677,9 +1676,9 @@ textarea {
     border: 0; }
 .doctor--user .doctor__item {
   padding: 10px 0;
-  border-top: 1px solid #99d5d9; }
+  border-top: 1px solid #acdde0; }
   .doctor--user .doctor__item:last-of-type {
-    border-bottom: 1px solid #99d5d9; }
+    border-bottom: 1px solid #acdde0; }
 .doctor--user .doctor__name, .doctor--user .doctor__contacts-clinic {
   max-width: 70%; }
 .doctor--user .doctor__image a {

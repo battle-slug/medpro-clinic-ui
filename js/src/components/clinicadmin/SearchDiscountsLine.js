@@ -3,7 +3,7 @@ var Select = require('react-select');
 var Datetime = require('react-datetime');
 var moment = require('moment');
 
-import{formUrl, setValueToState, loadDataFromServer, renderValue, cleanedFiltersObject, filterValue} from './utils.js'
+import{formUrl, setSelectValueToState, loadDataFromServer, renderValue, cleanedFiltersObject} from './utils.js'
 import{setDiscounts, setDiscountsFilter} from './Actions.js'
 
 import ResetFiltersButton from './ResetFiltersButton.js'
@@ -17,6 +17,8 @@ var SearchDiscountsLine = React.createClass({
       orderBy: this.props.discountsFilter.orderBy,
       beginning: this.props.discountsFilter.beginning,
       end: this.props.discountsFilter.end,
+      filterCounter: this.props.discountsFilter.filterCounter == undefined ? 0 : this.props.discountsFilter.filterCounter,
+
       orderOptions: [
         {value: 'validToAsc', label: 'valid to date ascending order'},
         {value: 'validToDesc', label: 'valid to date descending order'}
@@ -29,7 +31,8 @@ var SearchDiscountsLine = React.createClass({
       specialityId: this.state.specialityId,
       orderBy: this.state.orderBy,
       beginning: this.state.beginning,
-      end: this.state.end
+      end: this.state.end,
+      filterCounter: this.state.filterCounter
     }));
   },
 
@@ -88,7 +91,7 @@ var SearchDiscountsLine = React.createClass({
         <div className='select__search'>
           <Select ref='stateSelect'
                   options={this.props.specialitiesOptions}
-                  onChange={setValueToState.bind(this, 'specialityId')}
+                  onChange={setSelectValueToState.bind(this, 'specialityId')}
                   value={this.state.specialityId}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
@@ -96,7 +99,7 @@ var SearchDiscountsLine = React.createClass({
 
           <Select ref='stateSelect'
                   options={this.state.orderOptions}
-                  onChange={setValueToState.bind(this, 'orderBy')}
+                  onChange={setSelectValueToState.bind(this, 'orderBy')}
                   value={this.state.orderBy}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
@@ -104,14 +107,14 @@ var SearchDiscountsLine = React.createClass({
         </div>
         <div className='select__period'>
           <span className='select__period-label'>Choose period</span>
-          <Datetime onChange={setValueToState.bind(this, 'beginning')}
+          <Datetime onChange={setSelectValueToState.bind(this, 'beginning')}
                     timeFormat={false}
                     value={this.state.beginning}
                     isValidDate={this.validDatesFrom}
                     input={true}
                     closeOnSelect={true}
                     locale='pt-pt'/>
-          <Datetime onChange={setValueToState.bind(this, 'end')}
+          <Datetime onChange={setSelectValueToState.bind(this, 'end')}
                     timeFormat={false}
                     value={this.state.end}
                     isValidDate={this.validDatesTo}
@@ -119,7 +122,7 @@ var SearchDiscountsLine = React.createClass({
                     closeOnSelect={true}
                     locale='pt-pt'/>
         </div>
-        {filterValue == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
+        {this.state.filterCounter == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
       </div>
     )
   }

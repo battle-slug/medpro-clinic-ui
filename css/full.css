@@ -478,18 +478,17 @@ textarea {
       min-height: 100px;
       padding: 20px 25px; }
       .container--user .page-header__login {
-        border: 1px solid #87cdd2;
         border-radius: 3px;
         padding: 0 10px;
         font-size: 18px;
         line-height: 33px;
-        background: #87cdd2;
+        background: #acdde0;
         color: #ffffff;
         text-decoration: none; }
         .container--user .page-header__login i {
           margin-right: 5px; }
         .container--user .page-header__login:hover {
-          background: #74c6cc; }
+          background: #87cdd2; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
@@ -1074,7 +1073,8 @@ textarea {
           justify-content: flex-end;
       margin-bottom: 10px; }
   .form--promo-page .form__item .rdt input[type="text"] {
-    width: 157.5px; }
+    width: 150px;
+    margin-right: 15px; }
   .form--promo-page .form__item--image img {
     -ms-flex-positive: 1;
         flex-grow: 1;
@@ -1121,14 +1121,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 80000000000000000000000px;
+          top: 79999999999999996664957894656px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 80000000000000000000000px;
+        top: 79999999999999996664957894656px;
         left: 4px;
         width: 7px;
         height: 7px;
@@ -1447,7 +1447,7 @@ form .Select {
     .header-nav__item:first-of-type {
       padding-left: 12px;
       background: #ffffff;
-      border-left: 1px solid #99d5d9;
+      border-left: 1px solid #acdde0;
       transition: background 0.5s ease; }
       .header-nav__item:first-of-type:hover {
         background: #3a673d;
@@ -1487,8 +1487,8 @@ form .Select {
     line-height: 40px;
     text-decoration: none;
     background: #ffffff;
-    border-top: 1px solid #99d5d9;
-    border-right: 1px solid #99d5d9;
+    border-top: 1px solid #acdde0;
+    border-right: 1px solid #acdde0;
     transform: skewX(30deg);
     transition: all 0.5s ease;
     font-weight: 600;
@@ -1704,7 +1704,7 @@ form .Select {
       align-items: center;
   padding: 10px 0;
   line-height: 33px;
-  border-top: 1px solid #99d5d9;
+  border-top: 1px solid #acdde0;
   font-weight: 300;
   font-size: 13px; }
   .filters__found-items {
@@ -2545,9 +2545,9 @@ td.rdtMonth:hover, td.rdtYear:hover {
   font-size: 14px;
   color: #6d6e71; }
 .promotion--user .promotion__item {
-  border-top: 1px solid #99d5d9; }
+  border-top: 1px solid #acdde0; }
   .promotion--user .promotion__item:last-of-type {
-    border-bottom: 1px solid #99d5d9; }
+    border-bottom: 1px solid #acdde0; }
 .promotion--admin .promotion__item {
   border-top: 1px solid #2bb673; }
   .promotion--admin .promotion__item:last-of-type {
@@ -2734,9 +2734,9 @@ td.rdtMonth:hover, td.rdtYear:hover {
     border: 0; }
 .doctor--user .doctor__item {
   padding: 10px 0;
-  border-top: 1px solid #99d5d9; }
+  border-top: 1px solid #acdde0; }
   .doctor--user .doctor__item:last-of-type {
-    border-bottom: 1px solid #99d5d9; }
+    border-bottom: 1px solid #acdde0; }
 .doctor--user .doctor__name, .doctor--user .doctor__contacts-clinic {
   max-width: 70%; }
 .doctor--user .doctor__image a {
@@ -2921,7 +2921,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   margin-top: 50px; }
   .counter__item {
     text-align: center;
-    color: #99d5d9; }
+    color: #acdde0; }
   .counter__number {
     font-family: "Korolev Compressed", Tahoma, Arial, sans-serif;
     font-weight: 300;
@@ -2931,16 +2931,10 @@ td.rdtMonth:hover, td.rdtYear:hover {
     padding: 0 5px;
     line-height: 1.5;
     font-family: "Korolev Condensed", Tahoma, Arial, sans-serif;
-    color: #99d5d9;
+    color: #acdde0;
     border-radius: 3px;
     font-weight: 300;
     font-size: 16px; }
-    .counter__value--link:hover {
-      color: #ffffff;
-      text-decoration: none;
-      background: #99d5d9; }
-    .counter__value--link:active {
-      background: #d1ecee; }
 
 .additional-page {
   font-weight: 300;

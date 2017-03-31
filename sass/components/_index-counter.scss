@@ -26,16 +26,5 @@
     border-radius: 3px;
 
     @include font($font-light, $font-16);
-    &--link {
-      &:hover {
-        color: $white;
-        text-decoration: none;
-
-        background: $dark-cyan;
-      }
-      &:active {
-        background: $cyan;
-      }
-    }
   }
 }

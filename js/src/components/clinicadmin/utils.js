@@ -5,31 +5,37 @@ import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setO
 
 
 export function formUrl(pathname, parameters) {
-    console.log('FormUrl parameters are ', parameters);
-    var url = pathname
-    for (var i = 0; i < parameters.length; i++) {
-        if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
-            continue
-        }
-        else {
-            url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value)
-        }
-    }
-    console.log('FormUrl final url is ', url);
-    return url
+  // console.log('FormUrl parameters are ', parameters);
+  var url = pathname
+  for (var i = 0; i < parameters.length; i++) {
+      if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
+          continue
+      }
+      else {
+          url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value)
+      }
+  }
+  // console.log('FormUrl final url is ', url);
+  return url
 }
-
-export var filterValue = 0;
 
 export function setValueToState(name, value) {
   this.setState({
     [name]: value
   });
+}
+
+export function setSelectValueToState(name, value) {
+  var tempFilterCounter = this.state.filterCounter;
   if(value == undefined || value == '') {
-    filterValue--;
+    tempFilterCounter--;
   } else {
-    filterValue++;
+    tempFilterCounter++;
   }
+  this.setState({
+    [name]: value,
+    filterCounter: tempFilterCounter
+  });
 }
 
 export function renderOption(option) {
@@ -172,9 +178,14 @@ export function intersperse(arr, sep) {
 
 export function cleanedFiltersObject(object) {
   var objectToClean = JSON.parse(JSON.stringify(object));
+  // var tempFilterCounter = this.state.filterCounter;
   for (var key in objectToClean) {
-    objectToClean[key] = undefined;
+    if(key == 'filterCounter') {
+      objectToClean[key] = 0;
+    } else {
+      objectToClean[key] = undefined;
+    }
   };
-  filterValue = 0;
+  // console.log('objectToClean after cleaning', objectToClean);
   return objectToClean;
 }

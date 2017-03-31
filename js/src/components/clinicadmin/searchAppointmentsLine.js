@@ -4,8 +4,8 @@ import {} from './Actions.js'
 var moment = require('moment');
 require('moment/locale/pt');
 var Datetime = require('react-datetime');
-import{formUrl, setValueToState, renderOption, renderValue, loadDataFromServer, updateFilterValue,
-    getAsyncSearchResults, findNameById, cleanedFiltersObject, filterValue} from './utils.js'
+import{formUrl, renderOption, renderValue, loadDataFromServer, getAsyncSearchResults, findNameById,
+  cleanedFiltersObject, setSelectValueToState} from './utils.js'
 import {setAppointmentsFilter, setAppointments} from './Actions.js'
 
 import ResetFiltersButton from './ResetFiltersButton.js';
@@ -13,7 +13,7 @@ import ResetFiltersButton from './ResetFiltersButton.js';
 var SearchAppointmentsLine = React.createClass({
 
     propTypes: {
-        label: React.PropTypes.string, searchable: React.PropTypes.bool
+      label: React.PropTypes.string, searchable: React.PropTypes.bool
     },
 
     getInitialState: function() {
@@ -27,6 +27,8 @@ var SearchAppointmentsLine = React.createClass({
         orderBy: this.props.appointmentsFilter.orderBy,
         beginning: this.props.appointmentsFilter.beginning,
         end: this.props.appointmentsFilter.end,
+        filterCounter: this.props.appointmentsFilter.filterCounter == undefined ? 0 : this.props.appointmentsFilter.filterCounter,
+
         appointmentStateOptions: [{value: 'ACTIVE', label: 'active'},
             {value: 'deleted', label: 'cancelled'}, {value: 'all', label: 'all'}],
         orderOptions: [{value: 'date', label: 'by date'}, {value: 'doctor', label: 'by doctor'},
@@ -58,7 +60,8 @@ var SearchAppointmentsLine = React.createClass({
         beginning: this.state.beginning,
         end: this.state.end,
         patientFound: this.state.patientFound,
-        phoneFound: this.state.phoneFound
+        phoneFound: this.state.phoneFound,
+        filterCounter: this.state.filterCounter
       }));
     },
 
@@ -91,8 +94,8 @@ var SearchAppointmentsLine = React.createClass({
     storeValueAndName: function (fieldName, value) {
       switch (fieldName){
         case 'patientId':
-            var name = findNameById.call(this, 'patientFound', value);
-            this.setState({patientId: value, patientFoundName: name})
+        var name = findNameById.call(this, 'patientFound', value);
+        this.setState({patientId: value, patientFoundName: name})
       }
     },
 
@@ -125,78 +128,78 @@ var SearchAppointmentsLine = React.createClass({
                       options={this.props.specialitiesOptions}
                       optionRenderer={renderOption.bind(this)}
                       value={this.state.specialityId}
-                      onChange={setValueToState.bind(this, 'specialityId')}
+                      onChange={setSelectValueToState.bind(this, 'specialityId')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder="especialidad"/>
+                      placeholder="Especialidad"/>
 
               <Select ref="stateSelect"
                       options={this.props.optionsDoctors}
                       optionRenderer={renderOption.bind(this)}
                       value={this.state.doctorprofileId}
-                      onChange={setValueToState.bind(this, 'doctorprofileId')}
+                      onChange={setSelectValueToState.bind(this, 'doctorprofileId')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder="medico"/>
+                      placeholder="Medico"/>
 
               <Select ref="stateSelect"
                       asyncOptions={getAsyncSearchResults.bind(this, '/api/findPatientByName?input='
       , 'patientFound')}
                       value={this.state.patient}
-                      onChange={setValueToState.bind(this, 'patient')}
+                      onChange={setSelectValueToState.bind(this, 'patient')}
                       noResultsText="No result found"
                       clearAllText="Clear value"
                       searchingText="searching text"
                       searchPromptText="start typing to search"
-                      placeholder="patient name"
+                      placeholder="Patient name"
                       cacheAsyncResults={true}/>
 
               <Select ref="stateSelect"
                       asyncOptions={getAsyncSearchResults.bind(this, '/api/findPatientPhone?input=', 'phoneFound')}
                       value={this.state.phone}
-                      onChange={setValueToState.bind(this, 'phone')}
+                      onChange={setSelectValueToState.bind(this, 'phone')}
                       noResultsText="No result found"
                       clearAllText="Clear value"
                       searchingText="searching text"
                       searchPromptText="start typing to search"
-                      placeholder="patient phone"
+                      placeholder="Patient phone"
                       cacheAsyncResults={true}/>
 
               <Select ref="stateSelect"
                       options={this.state.appointmentStateOptions}
                       optionRenderer={renderOption.bind(this)}
                       value={this.state.appointmentState}
-                      onChange={setValueToState.bind(this, 'appointmentState')}
+                      onChange={setSelectValueToState.bind(this, 'appointmentState')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder="state"/>
+                      placeholder="State"/>
 
               <Select ref="stateSelect"
                       options={this.state.orderOptions}
                       optionRenderer={renderOption.bind(this)}
                       value={this.state.orderBy}
-                      onChange={setValueToState.bind(this, 'orderBy')}
+                      onChange={setSelectValueToState.bind(this, 'orderBy')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder="ordenar por"/>
+                      placeholder="Ordenar por"/>
           </div>
           <div className="select__period">
             <span className="select__period-label">Choose period</span>
-            <Datetime onChange={setValueToState.bind(this, 'beginning')}
+            <Datetime onChange={setSelectValueToState.bind(this, 'beginning')}
                       isValidDate={this.validDatesFrom}
                       timeFormat={false} value={this.state.beginning}
                       locale="pt-pt"
                       input={true}
                       closeOnSelect={true}/>
 
-            <Datetime onChange={setValueToState.bind(this, 'end')}
+            <Datetime onChange={setSelectValueToState.bind(this, 'end')}
                       isValidDate={this.validDatesTo}
                       timeFormat={false} value={this.state.end}
                       locale="pt-pt"
                       input={true}
                       closeOnSelect={true}/>
           </div>
-          {filterValue == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
+          {this.state.filterCounter == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
         </div>
       )
     }

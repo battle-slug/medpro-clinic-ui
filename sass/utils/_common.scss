@@ -30,6 +30,11 @@ button {
   cursor: pointer;
 }
 
+// Hack
+// input:-webkit-autofill {
+//   box-shadow: 0 0 0px 100px $white inset;
+// }
+
 // Basic style for textarea and text inputs
 input,
 textarea {
@@ -91,12 +96,12 @@ textarea {
       min-height: 100px;
       padding: 20px 25px;
       &__login {
-        border: 1px solid darken($cyan, 20%);
+        // border: 1px solid darken($cyan, 20%);
         border-radius: 3px;
         padding: 0 10px;
         font-size: $font-18;
         line-height: $common-form-input-height;
-        background: darken($cyan, 20%);
+        background: $dark-cyan;
         color: $white;
         text-decoration: none;
         i {

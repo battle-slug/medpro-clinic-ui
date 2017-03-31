@@ -157,8 +157,8 @@ var initialState = {
             "days": []
         }, allIntervals: [], startedWorking: "", description: "", price: "", stateName: ""
     }, doctorEditFlag: false, addDoctor: false, doctorsState: {
-        speciality_id: undefined, doctor_id: undefined, showInSearch: 'all', kids: 'all',
-        home: 'all', orderBy: 'lastname'
+        speciality_id: undefined, doctor_id: undefined, showInSearch: undefined, kids: undefined,
+        home: undefined, orderBy: undefined
     },
 
     userInfo: {email: ""}, clinicInfo: {

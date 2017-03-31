@@ -478,18 +478,17 @@ textarea {
       min-height: 100px;
       padding: 20px 25px; }
       .container--user .page-header__login {
-        border: 1px solid #87cdd2;
         border-radius: 3px;
         padding: 0 10px;
         font-size: 18px;
         line-height: 33px;
-        background: #87cdd2;
+        background: #acdde0;
         color: #ffffff;
         text-decoration: none; }
         .container--user .page-header__login i {
           margin-right: 5px; }
         .container--user .page-header__login:hover {
-          background: #74c6cc; }
+          background: #87cdd2; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
@@ -1208,7 +1207,8 @@ textarea {
           justify-content: flex-end;
       margin-bottom: 10px; }
   .form--promo-page .form__item .rdt input[type="text"] {
-    width: 157.5px; }
+    width: 150px;
+    margin-right: 15px; }
   .form--promo-page .form__item--image img {
     -ms-flex-positive: 1;
         flex-grow: 1;
@@ -1255,14 +1255,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 80000000000000000000000px;
+          top: 79999999999999996664957894656px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 80000000000000000000000px;
+        top: 79999999999999996664957894656px;
         left: 4px;
         width: 7px;
         height: 7px;

@@ -477,18 +477,17 @@ textarea {
       min-height: 100px;
       padding: 20px 25px; }
       .container--user .page-header__login {
-        border: 1px solid #87cdd2;
         border-radius: 3px;
         padding: 0 10px;
         font-size: 18px;
         line-height: 33px;
-        background: #87cdd2;
+        background: #acdde0;
         color: #ffffff;
         text-decoration: none; }
         .container--user .page-header__login i {
           margin-right: 5px; }
         .container--user .page-header__login:hover {
-          background: #74c6cc; }
+          background: #87cdd2; }
     .container--user .page-header,
     .container--user .page-footer {
       background: #d1ecee; }
@@ -1106,7 +1105,7 @@ textarea {
   margin-top: 50px; }
   .counter__item {
     text-align: center;
-    color: #99d5d9; }
+    color: #acdde0; }
   .counter__number {
     font-family: "Korolev Compressed", Tahoma, Arial, sans-serif;
     font-weight: 300;
@@ -1116,16 +1115,10 @@ textarea {
     padding: 0 5px;
     line-height: 1.5;
     font-family: "Korolev Condensed", Tahoma, Arial, sans-serif;
-    color: #99d5d9;
+    color: #acdde0;
     border-radius: 3px;
     font-weight: 300;
     font-size: 16px; }
-    .counter__value--link:hover {
-      color: #ffffff;
-      text-decoration: none;
-      background: #99d5d9; }
-    .counter__value--link:active {
-      background: #d1ecee; }
 
 .btn {
   display: block;
