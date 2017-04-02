@@ -220,6 +220,14 @@
       }
     }
   }
+  &__error {
+    margin-bottom: 10px;
+    padding: 5px 10px; 
+    background: $red;
+    color: $white;
+    text-align: center;
+    border-radius: 3px;
+  }
   // For the pages without inputs and other form's stuff
   &__value {
     @include font-color($font-light, $font-16, $dark-grey-text);

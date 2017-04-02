@@ -382,7 +382,7 @@ th {
 
 .invisible, input[type="checkbox"],
 input[type="radio"], .shadow-layer.invisible, .alert.invisible {
-  display: none; }
+  display: none !important; }
 
 .mixin-pseudo, .form__item input[type="checkbox"] + label:before, .form__item input[type="checkbox"]:checked + label:after, .form--make-appointment .suggestion__item input[type="radio"] + label:before, .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type="radio"] + label:before, .filters__type-item input[type="radio"]:checked + label:after, .filters__type-item input[type="checkbox"] + label:before, .filters__type-item input[type="checkbox"]:checked + label:after, .schedule:before, .schedule__block--left:before, .schedule__block--left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before, .price__block--for-free:before {
   content: "";
@@ -400,12 +400,14 @@ input[type="radio"], .shadow-layer.invisible, .alert.invisible {
   margin-right: 20px; }
 
 html {
-  min-height: 100vh;
   overflow-y: scroll; }
 
 body {
   position: relative;
-  height: 100vh;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-pack: center;
+      justify-content: center;
   background-color: #ffffff;
   background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/main_bg.png"); }
 
@@ -453,6 +455,12 @@ textarea {
   line-height: 1.5;
   resize: vertical; }
 
+#react_target {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-pack: center;
+      justify-content: center; }
+
 .container {
   width: 900px; }
   .container .main,
@@ -478,6 +486,7 @@ textarea {
       min-height: 100px;
       padding: 20px 25px; }
       .container--user .page-header__login {
+        margin-left: auto;
         border-radius: 3px;
         padding: 0 10px;
         font-size: 18px;
@@ -494,8 +503,8 @@ textarea {
       background: #d1ecee; }
     .container--user .main {
       position: relative;
-      -ms-flex-positive: 1;
-          flex-grow: 1; }
+      -ms-flex: 1 0 auto;
+          flex: 1 0 auto; }
       .container--user .main__content {
         display: -ms-flexbox;
         display: flex; }
@@ -991,6 +1000,13 @@ textarea {
         .form__item--terms-checkbox a:hover, .form__item--terms-checkbox a:active {
           color: #2bb673;
           border-color: #2bb673; }
+  .form__error {
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    background: #ee1d24;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 3px; }
   .form__value {
     font-weight: 300;
     font-size: 16px;

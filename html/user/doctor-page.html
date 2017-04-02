@@ -6,7 +6,7 @@
 
 	<link rel="stylesheet" type="text/css" href="../../css/fonts/font-awesome/css/font-awesome.min.css">
 	<link rel="stylesheet" type="text/css" href="../../css/fonts/Korolev/stylesheet.css">
-	<link rel="stylesheet" type="text/css" href="../../css/user_doctor-page.min.css">
+	<link rel="stylesheet" type="text/css" href="../../css/min/user_doctor-page.min.css">
 
 </head>
 <body>
@@ -16,10 +16,14 @@
 	<div class="container container--user">
 		<!-- Header -->
 		<header class="page-header">
-			<a href="user_index.html" class="logo"></a>
-		</header>
+      <a href="/" class="logo"></a>
+      <a href="/login" class="page-header__login">
+        <i class="fa fa-lock" aria-hidden="true"></i>
+        <span>Login for clinics</span>
+      </a>
+      <a href="/search/promos" class="promo-btn">Promoções</a>
+    </header>
 		<section class="main">
-			<a href="#" class="promo-btn">Promoções</a>
 			<section class="main__header">
 				<div class="select">
 					<ul class="select__tabs">
@@ -357,9 +361,6 @@
 		<footer class="page-footer">
 			<a href="/" class="logo"></a>
 			<ul class="page-footer__block">
-				<li class="page-footer__item">
-					<a class="page-footer__link" href="login.html">Login</a>
-				</li>
 				<li class="page-footer__item">
 					<a class="page-footer__link" href="about.html">Sobre nos</a>
 				</li>

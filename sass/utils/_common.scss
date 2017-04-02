@@ -1,14 +1,13 @@
 @charset "UTF-8";
 // Common styles
 html {
-  min-height: 100vh;
+  // min-height: 100%;
   overflow-y: scroll;
 }
 body {
   position: relative;
-  // For the 100% height
-
-  height: 100vh;
+  display: flex;
+  justify-content: center;
 
   background-color: $white;
   background-image: url($INTERFACE_PIC_PATH + "main_bg.png");
@@ -71,6 +70,11 @@ textarea {
   resize: vertical;
 }
 
+#react_target {
+  display: flex;
+  justify-content: center;
+}
+
 .container {
   width: $content-width;
 
@@ -96,7 +100,7 @@ textarea {
       min-height: 100px;
       padding: 20px 25px;
       &__login {
-        // border: 1px solid darken($cyan, 20%);
+        margin-left: auto;
         border-radius: 3px;
         padding: 0 10px;
         font-size: $font-18;
@@ -118,7 +122,8 @@ textarea {
     }
     .main {
       position: relative;
-      flex-grow: 1;
+      flex: 1 0 auto;
+      // flex: 1 1 auto;
       &__content {
         display: flex;
         &-wrapper {

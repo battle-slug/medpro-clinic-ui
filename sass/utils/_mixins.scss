@@ -48,7 +48,7 @@
 }
 // Hiding elements
 .invisible {
-  display: none;
+  display: none !important;
 }
 // Inheritance for pseudoelements
 .mixin-pseudo {
