@@ -1137,9 +1137,9 @@ textarea {
   .form__error {
     margin-bottom: 10px;
     padding: 5px 10px;
-    background: #ee1d24;
-    color: #ffffff;
     text-align: center;
+    color: #ffffff;
+    background: #ee1d24;
     border-radius: 3px; }
   .form__value {
     font-weight: 300;
@@ -1271,14 +1271,14 @@ textarea {
         padding-left: 20px;
         cursor: pointer; }
         .form--make-appointment .suggestion__item input[type="radio"] + label:before {
-          top: 79999999999999996664957894656px;
+          top: 800000000000000042929297635147776px;
           left: 0;
           width: 15px;
           height: 15px;
           border-radius: 50%;
           box-shadow: inset 0 0 0 1px #2bb673; }
       .form--make-appointment .suggestion__item input[type="radio"]:checked + label:after {
-        top: 79999999999999996664957894656px;
+        top: 800000000000000042929297635147776px;
         left: 4px;
         width: 7px;
         height: 7px;

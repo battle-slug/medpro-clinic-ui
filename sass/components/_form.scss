@@ -222,10 +222,12 @@
   }
   &__error {
     margin-bottom: 10px;
-    padding: 5px 10px; 
-    background: $red;
-    color: $white;
+    padding: 5px 10px;
+
     text-align: center;
+    color: $white;
+
+    background: $red;
     border-radius: 3px;
   }
   // For the pages without inputs and other form's stuff
@@ -439,7 +441,7 @@
 
             @extend .mixin-inline-block;
             &:before {
-              top: ($font-16*10000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
+              top: ($font-16*100000000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
               left: 0;
 
               width: $common-form-checkbox-width-height;
@@ -453,7 +455,7 @@
           }
           &:checked + label:after {
             top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
-            ($font-16*10000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
+            ($font-16*100000000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
             left: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
 
             width: $common-form-checkbox-pseudo-width-height;
