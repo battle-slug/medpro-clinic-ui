@@ -464,7 +464,13 @@ textarea {
   width: 900px; }
   .container .main,
   .container .page-footer {
-    padding: 20px 25px; }
+    padding: 30px 25px; }
+  .container .main--center {
+    display: -ms-flexbox;
+    display: flex; }
+    .container .main--center .main__content {
+      width: 100%;
+      margin: auto; }
   .container--user {
     display: -ms-flexbox;
     display: flex;
@@ -864,30 +870,28 @@ textarea {
   background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg"); }
 
 .page-footer {
-  font-size: 0; }
-  .page-footer .logo {
-    margin: 0 auto;
-    margin-bottom: 50px; }
-  .page-footer__block {
-    text-align: center; }
-    .page-footer__block > * {
-      font-weight: 300;
-      font-size: 16px; }
-    .page-footer__block:not(:last-child) {
-      margin-bottom: 20px; }
-  .page-footer__item {
-    display: inline-block; }
-    .page-footer__item:not(:last-of-type) .page-footer__link {
-      border-right: 1px solid #2bb673; }
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-align: center;
+      align-items: center;
+  -ms-flex-pack: justify;
+      justify-content: space-between;
+  font-size: 0;
+  color: #3a673d; }
+  .page-footer__block > * {
+    font-weight: 300;
+    font-size: 16px; }
+  .page-footer__block--social {
+    display: -ms-flexbox;
+    display: flex; }
+  .page-footer__item:not(:last-child) {
+    margin-bottom: 10px; }
+  .page-footer__item i {
+    margin-right: 5px; }
   .page-footer__link {
-    padding: 0 10px;
-    color: #2bb673;
-    text-decoration: none;
-    transition: all 0.5s ease; }
+    color: #2bb673; }
     .page-footer__link:hover {
-      color: #ffffff;
-      background: #2bb673;
-      border-radius: 3px; }
+      text-decoration: none; }
   .page-footer__social {
     display: inline-block;
     width: 30px;
@@ -896,30 +900,27 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain; }
     .page-footer__social--facebook {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-facebook.svg"; }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg"); }
     .page-footer__social--twitter {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-twitter.svg"; }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg"); }
     .page-footer__social--linkedin {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-linkedin.svg"; }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg"); }
     .page-footer__social--google {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "icon-google.svg"; }
-  .page-footer__copyright {
-    color: #ffffff; }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg"); }
 
 .error {
-  padding: 150px 0;
+  margin: auto;
   text-align: center; }
   .error__image {
     display: block;
     width: 480px;
     height: 210px;
-    margin: 0 auto;
     background-repeat: no-repeat;
     background-size: contain; }
     .error__image--404 {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "img-error-404.svg"; }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-404.svg"); }
     .error__image--500 {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/") "img-error-500.svg"; }
+      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-500.svg"); }
   .error__title {
     text-transform: uppercase;
     font-weight: 500;

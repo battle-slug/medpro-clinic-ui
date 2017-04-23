@@ -464,7 +464,13 @@ textarea {
   width: 900px; }
   .container .main,
   .container .page-footer {
-    padding: 20px 25px; }
+    padding: 30px 25px; }
+  .container .main--center {
+    display: -ms-flexbox;
+    display: flex; }
+    .container .main--center .main__content {
+      width: 100%;
+      margin: auto; }
   .container--user {
     display: -ms-flexbox;
     display: flex;

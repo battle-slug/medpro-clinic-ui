@@ -1,42 +1,31 @@
 
-
 // Footer
 .page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 0;
-  .logo {
-    margin: 0 auto;
-    margin-bottom: 50px; //Based on the maket
-  }
+  color: $dark-green;
   &__block {
-    text-align: center;
     & > * {
       @include font($font-light, $font-16);
     }
-    &:not(:last-child) {
-      margin-bottom: 20px;
+    &--social {
+      display: flex;
     }
   }
   &__item {
-    display: inline-block;
-    &:not(:last-of-type) {
-      .page-footer__link {
-        border-right: 1px solid $green;
-      }
+    &:not(:last-child) {
+      margin-bottom: 10px;
+    }
+    i {
+      margin-right: 5px;
     }
   }
   &__link {
-    padding: 0 10px;
-
     color: $green;
-    text-decoration: none;
-
-    @include smooth-hover(all);
-    //Experiment
     &:hover {
-      color: $white;
-
-      background: $green;
-      border-radius: 3px;
+      text-decoration: none;
     }
   }
   &__social {
@@ -48,19 +37,16 @@
     background-repeat: no-repeat;
     background-size: contain;
     &--facebook {
-      background-image: url($INTERFACE_PIC_PATH ) "icon-facebook.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "icon-facebook.svg");
     }
     &--twitter {
-      background-image: url($INTERFACE_PIC_PATH ) "icon-twitter.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "icon-twitter.svg");
     }
     &--linkedin {
-      background-image: url($INTERFACE_PIC_PATH ) "icon-linkedin.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "icon-linkedin.svg");
     }
     &--google {
-      background-image: url($INTERFACE_PIC_PATH ) "icon-google.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "icon-google.svg");
     }
-  }
-  &__copyright {
-    color: $white;
   }
 }

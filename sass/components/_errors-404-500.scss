@@ -3,22 +3,21 @@
 .error {
   // padding-top: 250px;
   // padding-bottom: 200px;
-  padding: 150px 0;
-
+  margin: auto;
   text-align: center;
   &__image {
     display: block;
     width: 480px;
     height: 210px;
-    margin: 0 auto;
+    // margin: 0 auto;
 
     background-repeat: no-repeat;
     background-size: contain;
     &--404 {
-      background-image: url($INTERFACE_PIC_PATH ) "img-error-404.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "img-error-404.svg");
     }
     &--500 {
-      background-image: url($INTERFACE_PIC_PATH ) "img-error-500.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "img-error-500.svg");
     }
   }
 
