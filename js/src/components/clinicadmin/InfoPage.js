@@ -9,23 +9,22 @@ import {mapStateToProps} from './mapstatetoprops.js';
 var InfoContainer = React.createClass({
 
     render: function () {
-        return (
-            <div className="container container--admin">
-                <Tabs history={this.context.history} {...this.props}/>
+      return (
+        <div className="container container--admin">
+          <Tabs history={this.context.history} {...this.props}/>
 
-                <section className="main">
-                    <section className="main__header">
-                        <a href="#" className="logo"></a>
+          <section className="main">
+            <section className="main__header">
+              <a href="/" className="logo"></a>
+            </section>
 
-                    </section>
-
-                    <section className="main__content">
-                        <InfoComponent {...this.props}/>
-                    </section>
-                </section>
-                <Footer/>
-            </div>
-        );
+            <section className="main__content">
+              <InfoComponent {...this.props}/>
+            </section>
+          </section>
+          <Footer/>
+        </div>
+      );
     }
 });
 

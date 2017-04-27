@@ -7,7 +7,7 @@ var Footer = React.createClass({
       <footer className="page-footer">
   			<ul className="page-footer__block">
   				<li className="page-footer__item">
-  					<Link to="/" className="logo"></Link>
+  					<a href="/" className="logo"></a>
   				</li>
   				<li className="page-footer__item">
   					<i className="fa fa-phone" aria-hidden="true"></i>

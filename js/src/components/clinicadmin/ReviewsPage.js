@@ -22,8 +22,8 @@ var ReviewsPageContainer = React.createClass({
 
           <section className="main">
             <section className="main__header">
-                <a href="#" className="logo"></a>
-                <SearchReviewsLine {...this.props}/>
+              <a href="/" className="logo"></a>
+              <SearchReviewsLine {...this.props}/>
             </section>
             <section className="main__content">
               <ReviewsList reviews={this.props.reviews}

@@ -17,7 +17,7 @@ var AppointmentsContainer = React.createClass({
           <Tabs history={this.context.history} {...this.props}/>
           <section className="main">
             <section className="main__header">
-              <a href="#" className="logo"></a>
+              <a href="/" className="logo"></a>
               <SearchAppointmentsLine {...this.props}/>
             </section>
             <section className="main__content">
