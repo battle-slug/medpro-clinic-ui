@@ -25,30 +25,27 @@ var Footer = React.createClass({
   			</ul>
   			<ul className="page-footer__block">
   				<li className="page-footer__item">
-  					<a className="page-footer__link" href="about.html">Sobre nos</a>
+  					<a className="page-footer__link" href="/about.html">Sobre nos</a>
   				</li>
   				<li className="page-footer__item">
-  					<a className="page-footer__link" href="faq.html">FAQ</a>
+  					<a className="page-footer__link" href="/faq.html">FAQ</a>
   				</li>
   				<li className="page-footer__item">
-  					<a className="page-footer__link" href="terms.html">Termos e condições</a>
+  					<a className="page-footer__link" href="/terms.html">Termos e condições</a>
   				</li>
   				<li className="page-footer__item">
-  					<a className="page-footer__link" href="prices.html">Programma dos parceiros</a>
+  					<a className="page-footer__link" href="/prices.html">Programma dos parceiros</a>
   				</li>
   			</ul>
   			<ul className="page-footer__block page-footer__block--social">
   				<li className="page-footer__item">
-  					<a className="page-footer__social page-footer__social--facebook" href="#"></a>
+  					<a className="page-footer__social page-footer__social--facebook" href="https://www.facebook.com/medpropt"></a>
   				</li>
   				<li className="page-footer__item">
-  					<a className="page-footer__social page-footer__social--twitter" href="#"></a>
+  					<a className="page-footer__social page-footer__social--twitter" href="https://twitter.com/MedMedproinbox"></a>
   				</li>
   				<li className="page-footer__item">
-  					<a className="page-footer__social page-footer__social--linkedin" href="#"></a>
-  				</li>
-  				<li className="page-footer__item">
-  					<a className="page-footer__social page-footer__social--google" href="#"></a>
+  					<a className="page-footer__social page-footer__social--linkedin" href="https://www.linkedin.com/company/medpropt"></a>
   				</li>
   			</ul>
     	</footer>
