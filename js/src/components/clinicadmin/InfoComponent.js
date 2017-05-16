@@ -4,7 +4,7 @@ var DOMPurify = require('dompurify');
 import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setWrongFieldsInMyUserInfo, setOptionsIns, setMyUserInfo, setOptionsRegions} from './Actions.js'
 
 import {Validator} from './Validator.js';
-import {USER_PIC_PATH} from './envVariables.js'
+import {USER_PIC_PATH, GOOGLE_MAPS_API_KEY} from './EnvVariables.js'
 import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './utils.js';
 import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, SANITIZING_ERROR} from './ValidationErrors.js';
 var ImageName = React.createClass({
@@ -199,8 +199,8 @@ var InfoShow = React.createClass({
 
                     <div className="map">
                       <iframe
-                          src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.ClinicInfo.address)}
-                          allowFullScreen>
+                          src= {"https://www.google.com/maps/embed/v1/place?q="+encodeURIComponent(this.props.ClinicInfo.address)+"&key="+GOOGLE_MAPS_API_KEY}
+                          width="540" height="450" allowFullScreen>
                       </iframe>
                     </div>
                 </section>
