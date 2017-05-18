@@ -7,7 +7,7 @@ var DOMPurify = require('dompurify');
 import {Validator} from './Validator.js';
 import {SANITIZING_ERROR, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 import {setWrongFieldsInNewDiscount, setWrongFieldsInEditDiscount, setDiscounts, setNewDiscount, setEditDiscount} from './Actions.js';
-import {USER_PIC_PATH} from './envVariables.js';
+import {USER_PIC_PATH} from './EnvVariables.js';
 import {showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js';
 
 var ImageName = React.createClass({

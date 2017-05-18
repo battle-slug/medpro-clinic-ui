@@ -5,7 +5,7 @@ import DoctorAddAndEditShared from './DoctorAddAndEditShared.js'
 import {setAddDoctor, setNewDoctor, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor} from './Actions.js'
 
 import {Validator} from './Validator.js';
-import {USER_PIC_PATH} from './envVariables.js';
+import {USER_PIC_PATH} from './EnvVariables.js';
 import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 
 var DoctorAddNewHidden = React.createClass({

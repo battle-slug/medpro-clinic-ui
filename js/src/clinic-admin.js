@@ -75,12 +75,12 @@ var initialState = {
         }], newAppointment: {
         "id": null, "startTime": null, "endTime": null, "comments": null, "confirmed": null,
         "cancelTime": null, "cancelledByPatient": null, "occuredByClinic": null,
-        "doctorProfileId": null, "patient": {id: null},
+        "doctorProfileId": '', "patient": {id: null},
 
     }, editAppointment: {
         "doctorProfile": {}, "patient": {}
     }, editAppointmentTempFields: {}, newDoctor: {
-        vacations: [], "doctorprofile_id": null, "startedWorking": "", "image": null,
+        vacations: [], "doctorprofile_id": '', "startedWorking": "", "image": null,
         "rating": null, "services": "", "courses": "", "nif": "", "reviewsNumber": null,
         "description": "", "education": "", "kids": false, "home": false, "price": "",
         "specialitiesInString": "", "reviews": [], "clinic": null, "created": null,

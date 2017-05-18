@@ -6,7 +6,7 @@ import Horario from './Schedule.js'
 import VacationsComponent from './Vacations.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
 import {Validator} from './Validator.js';
-import {USER_PIC_PATH} from './envVariables.js'
+import {USER_PIC_PATH} from './EnvVariables.js'
 import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './utils.js';
 import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 import {EMPTY_DOCTOR} from './Constants.js';

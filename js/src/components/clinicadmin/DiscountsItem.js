@@ -4,7 +4,7 @@ var moment = require('moment');
 import DiscountExpanded from './DiscountExpanded.js';
 import {setEditDiscount, setDiscounts} from './Actions.js';
 import {showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js';
-import {USER_PIC_PATH} from './envVariables.js';
+import {USER_PIC_PATH} from './EnvVariables.js';
 
 var DiscountsItemContainer = React.createClass({
   render: function() {
