@@ -14,7 +14,7 @@ export const Validator = {
         }
         return undefined;
     }, phone: function (value) {
-        if (!value || !/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value)) {
+        if (!value || value.length < 9 || value.length > 15 || !/^\+?\d+(-\d+)*$/.test(value)) {
             return PHONE_ERROR
         }
         return undefined;

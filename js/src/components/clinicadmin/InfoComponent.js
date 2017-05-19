@@ -324,7 +324,7 @@ var InfoEditForm = React.createClass({
         });
         // All the selects we have here are obligatory. That means that if any of them
         // contains no elements, the field should be marked as wrong.
-        if (selectedOptions.length === 0) {
+        if (selectedOptions.length === 0 && mode == 'specialities') {
             var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
             tempWrongFields.clinic[mode] = true;
             this.setState({
@@ -452,7 +452,7 @@ var InfoEditForm = React.createClass({
     },
 
     validateAllClinicFieldBeforeSaving: function (errors, tempWrongFields) {
-        var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities','insuranceCompanies'];
+        var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities'];
 
         for (var i=0; i<requiredFieldsInClinic.length;i++) {
             var error = Validator[requiredFieldsInClinic[i]](this.state.clinic.clinic[requiredFieldsInClinic[i]]);
