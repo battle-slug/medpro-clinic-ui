@@ -1,0 +1,26 @@
+@charset "UTF-8";
+// Utilites
+// Reset browsers settings
+@import "utils/reset";
+// Variables
+@import "utils/variables";
+// Mixins and often used formulas
+@import "utils/mixins";
+// Common styles
+@import "utils/common";
+// Downloading screen
+@import "components/shadow-layer";
+// Success or failure alert
+@import "components/alert";
+// Forms
+@import "components/form";
+// Selectboxes
+@import "components/selectboxes";
+// Selectboxes in forms
+@import "components/selectboxes-forms";
+// Common big green button
+@import "components/btn";
+// Additional page style
+@import "components/additional-page";
+// Footer on the user pages
+@import "components/footer";

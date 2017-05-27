@@ -535,6 +535,9 @@ textarea {
               flex-grow: 1;
           -ms-flex-preferred-size: 75%;
               flex-basis: 75%; }
+        .container--user .main__content--feedback {
+          -ms-flex-direction: column;
+              flex-direction: column; }
       .container--user .main__side-block {
         -ms-flex-preferred-size: 20%;
             flex-basis: 20%;
@@ -548,7 +551,7 @@ textarea {
             align-items: center;
         text-transform: uppercase;
         font-weight: 500;
-        font-size: 76px;
+        font-size: 60px;
         color: #2bb673; }
         .container--user .main__page-title--lower {
           margin-left: 10px;
@@ -679,7 +682,7 @@ textarea {
 
 .logo {
   display: block;
-  width: 100px;
+  width: 150px;
   height: 30px;
   background: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/logo.svg") no-repeat center center;
   background-size: contain; }
@@ -1611,5 +1614,3 @@ form .Select {
       background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg"); }
     .page-footer__social--linkedin {
       background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg"); }
-    .page-footer__social--google {
-      background-image: url("https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg"); }

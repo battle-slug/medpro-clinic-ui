@@ -25,6 +25,12 @@
   &__last-paragraph {
     text-transform: uppercase;
   }
+  &__feedback-link {
+    color: $dark-grey-text;
+    &:hover {
+      color: $green;
+    }
+  }
 }
 
 .price {
