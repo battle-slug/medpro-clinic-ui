@@ -5,7 +5,7 @@ var moment = require('moment');
 require('moment/locale/pt');
 import Calendar from './Calendar.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './Actions.js'
-import {EMPTY_SCHEDULE} from './Constants.js'
+import {EMPTY_SCHEDULE} from './constants.js'
 
 var AddedDaySchedule = React.createClass({
     render: function () {

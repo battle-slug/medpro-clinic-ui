@@ -12,6 +12,7 @@ import {mapStateToProps} from './mapstatetoprops.js';
 var AppointmentsContainer = React.createClass({
 
     render: function () {
+      // console.log('this.props', this.props);
       return (
         <div className="container container--admin">
           <Tabs history={this.context.history} {...this.props}/>

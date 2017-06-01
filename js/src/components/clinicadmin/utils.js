@@ -1,7 +1,7 @@
 var React = require('react');
 var moment = require('moment');
 import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments, setDiscounts} from './Actions.js'
-
+import {TEXTAREA_MAX_VALUE} from './constants.js'
 
 
 export function formUrl(pathname, parameters) {
@@ -188,4 +188,15 @@ export function cleanedFiltersObject(object) {
   };
   // console.log('objectToClean after cleaning', objectToClean);
   return objectToClean;
+}
+
+export function charactersLeft(text) {
+  if (text !== undefined && text !== null) {
+    var textareaValue = TEXTAREA_MAX_VALUE - text.length;
+    if (textareaValue <= 0) {
+      return 0;
+    }
+    return textareaValue;
+  }
+  return TEXTAREA_MAX_VALUE;
 }

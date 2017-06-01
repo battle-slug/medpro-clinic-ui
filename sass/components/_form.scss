@@ -219,6 +219,11 @@
         }
       }
     }
+    &--textarea {
+      position: relative;
+
+      margin-top: 20px;
+    }
   }
   &__error {
     margin-bottom: 10px;
@@ -236,6 +241,18 @@
     &--info {
       line-height: 1.5;
     }
+  }
+  &__counter {
+    position: absolute;
+    top: -25px; //Experiment
+    right: 0;
+
+    @include font-color($font-light, $font-12, $dark-grey-text);
+  }
+  &__characters {
+    margin-right: 2px;
+
+    @extend .mixin-inline-block;
   }
   // Upload image to the promotion block
   &__upload-promo-image {
@@ -441,7 +458,7 @@
 
             @extend .mixin-inline-block;
             &:before {
-              top: ($font-16*10000000000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
+              top: ($font-16*1000000000000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
               left: 0;
 
               width: $common-form-checkbox-width-height;
@@ -455,7 +472,7 @@
           }
           &:checked + label:after {
             top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
-            ($font-16*10000000000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
+            ($font-16*1000000000000000000000000000000000000.5 - $common-form-checkbox-width-height)/2;
             left: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
 
             width: $common-form-checkbox-pseudo-width-height;

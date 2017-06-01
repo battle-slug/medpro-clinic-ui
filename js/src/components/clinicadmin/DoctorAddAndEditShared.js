@@ -7,9 +7,10 @@ import VacationsComponent from './Vacations.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit, setWrongFieldsInEditDoctor, setWrongFieldsInNewDoctor, setDocOptionsCreator, setMyDocsCreator} from './Actions.js'
 import {Validator} from './Validator.js';
 import {USER_PIC_PATH} from './EnvVariables.js'
-import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './utils.js';
+import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse, charactersLeft} from './utils.js';
 import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
-import {EMPTY_DOCTOR} from './Constants.js';
+import {EMPTY_DOCTOR, TEXTAREA_MAX_VALUE} from './constants.js';
+
 var ImageName = React.createClass({
     render: function () {
         return (
@@ -482,7 +483,7 @@ var DoctorEditSharedComponent = React.createClass({
                                    name="doctor-form-checkbox"
                                    checked={this.props.data.kids}
                                    onChange={this.addBooleanField.bind(this, 'kids')}/>
-                            <label htmlFor={"check22"+this.props.data.doctorprofile_id}>Para
+                            <label htmlFor={"check2"+this.props.data.doctorprofile_id}>Para
                                 criancas</label>
                         </div>
 
@@ -502,34 +503,41 @@ var DoctorEditSharedComponent = React.createClass({
 
                     </div>
 
-                    <div
-                        className={this.props.wrongFields.description?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="3">Informação</label>
-                        <textarea id="3"
+                    <div className={this.props.wrongFields.description?"form__item form__item--textarea invalid-input":"form__item form__item--textarea"}>
+                        <div className="form__counter">
+                          <span className="form__characters">{charactersLeft(this.props.data.description)}</span>
+                          <span>characters left</span>
+                        </div>
+                        <label htmlFor="info">Informação</label>
+                        <textarea id="info"
                                   value={this.props.data.description}
+                                  maxLength={TEXTAREA_MAX_VALUE}
                                   onChange={this.checkAndAddFieldToDoctor.bind(this, 'description')}></textarea>
                     </div>
 
                     <div
                         className={this.props.wrongFields.startedWorking?"form__item invalid-input":"form__item"}>
-                        <label>Esperiência</label>
+                        <label htmlFor="started-working">Esperiência</label>
                         <input type="text"
+                               id="started-working"
                                value={this.props.data.startedWorking}
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'startedWorking')}/>
                     </div>
 
                     <div
                         className={this.props.wrongFields.services?"form__item invalid-input":"form__item"}>
-                        <label>Servicos</label>
+                        <label htmlFor="services">Servicos</label>
                         <input type="text"
+                               id="services"
                                value={this.props.data.services}
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'services')}/>
                     </div>
 
                     <div
                         className={this.props.wrongFields.education?"form__item invalid-input":"form__item"}>
-                        <label>Formação</label>
+                        <label htmlFor="education">Formação</label>
                         <input type="text"
+                               id="education"
                                value={this.props.data.education}
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'education')}/>
                     </div>
@@ -547,16 +555,16 @@ var DoctorEditSharedComponent = React.createClass({
 
                         <div className="form__options form__options--radio">
                             <div className="form__item">
-                                <input type="radio" id="radio1" name="superuser-form-radio"
+                                <input type="radio" id="inactive" name="superuser-form-radio"
                                        checked={this.props.data.state.type !='ACTIVE'}
                                        onChange={this.addBooleanField.bind(this, 'stateNotActive')}/>
-                                <label htmlFor="radio1">Inactiva</label>
+                                <label htmlFor="inactive">Inactiva</label>
                             </div>
                             <div className="form__item">
-                                <input type="radio" id="radio2" name="superuser-form-radio"
+                                <input type="radio" id="active" name="superuser-form-radio"
                                        checked={this.props.data.state.type ==='ACTIVE'}
                                        onChange={this.addBooleanField.bind(this, 'stateActive')}/>
-                                <label htmlFor="radio2">Ativa</label>
+                                <label htmlFor="active">Ativa</label>
                             </div>
                         </div>
                     </div>

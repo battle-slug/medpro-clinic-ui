@@ -3,7 +3,7 @@ var React = require('react');
 import {tabCreator, setMyInfoEditFlag} from './Actions.js';
 import {showMessage, hideMessage} from './utils.js'
 
-import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS, URL_REVIEWS, URL_DISCOUNTS} from './Constants.js'
+import {URL_ROOT, URL_INFO, URL_DOCTORS, URL_APPOINTMENTS, URL_REVIEWS, URL_DISCOUNTS} from './constants.js'
 
 var Tabs = React.createClass({
 

@@ -8,7 +8,8 @@ import {Validator} from './Validator.js';
 import {SANITIZING_ERROR, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
 import {setWrongFieldsInNewDiscount, setWrongFieldsInEditDiscount, setDiscounts, setNewDiscount, setEditDiscount} from './Actions.js';
 import {USER_PIC_PATH} from './EnvVariables.js';
-import {showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js';
+import {showMessage, hideMessage, showSpinner, hideSpinner, charactersLeft} from './utils.js';
+import {TEXTAREA_MAX_VALUE} from './constants.js';
 
 var ImageName = React.createClass({
   render: function () {
@@ -449,9 +450,9 @@ var DiscountExpanded = React.createClass({
           </legend>
 
           <div className={this.props.wrongFields.title ? 'form__item form__item--full-width invalid-input' : 'form__item form__item--full-width'}>
-            <label htmlFor='1'>Nome do promoção<sup>*</sup></label>
+            <label htmlFor='name'>Nome do promoção<sup>*</sup></label>
             <input type='text'
-                  id='1'
+                  id='name'
                   onChange={this.checkAndAddFieldToDiscount.bind(this, 'title')}
                   placeholder='Write discount`s title'
                   value={this.props.data.title}/>
@@ -487,10 +488,14 @@ var DiscountExpanded = React.createClass({
 
           </div>
 
-          <div className={this.props.wrongFields.description ? 'form__item invalid-input' : 'form__item'}>
-            <label htmlFor='4'>Informação</label>
-            <textarea id='4'
-                      placeholder='Do something'
+          <div className={this.props.wrongFields.description ? 'form__item form__item--textarea invalid-input' : 'form__item form__item--textarea'}>
+            <div className="form__counter">
+              <span className="form__characters">{charactersLeft(this.props.data.text)}</span>
+              <span>characters left</span>
+            </div>
+            <label htmlFor='info'>Informação</label>
+            <textarea id='info'
+                      placeholder='Describe the discount'
                       value={this.props.data.text}
                       onChange={this.checkAndAddFieldToDiscount.bind(this, 'text')}>
             </textarea>
@@ -504,10 +509,10 @@ var DiscountExpanded = React.createClass({
             </div>
             <div className='upload-image'>
               <input type='file'
-                     id='211'
+                     id='image'
                      accept='image/gif, image/jpeg, image/png'
                      onChange={this.onFileChange}/>
-              <label htmlFor='211'>
+              <label htmlFor='image'>
                 <i className='fa fa-pencil' aria-hidden='true'></i>Escolher imagem</label>
                 {this.state.logoName === undefined ? '' :
                     <ImageName logoName={this.state.logoName}/>}

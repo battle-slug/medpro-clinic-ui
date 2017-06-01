@@ -59,3 +59,5 @@ export const EMPTY_DOCTOR = {
     "name": "", "region_id": null, "allIntervals": []
 
 };
+
+export const TEXTAREA_MAX_VALUE = 2000;

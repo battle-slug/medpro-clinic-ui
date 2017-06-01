@@ -5,8 +5,10 @@ import {setMyClinicInfo, setMyInfoEditFlag, setWrongFieldsInMyClinicInfo, setWro
 
 import {Validator} from './Validator.js';
 import {USER_PIC_PATH, GOOGLE_MAPS_API_KEY} from './EnvVariables.js'
-import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse} from './utils.js';
+import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse, charactersLeft} from './utils.js';
 import {CURRENT_PASSWORD_ERROR, REPEATE_PASSWORD_ERROR, SANITIZING_ERROR} from './ValidationErrors.js';
+import {TEXTAREA_MAX_VALUE} from './constants.js';
+
 var ImageName = React.createClass({
     render: function () {
         return (<span className="upload-image__file-name"><i className="fa fa-picture-o"
@@ -719,187 +721,193 @@ var InfoEditForm = React.createClass({
     },
 
     render: function () {
-        return (
-            <form className="form form--modal">
-                <button type="reset" className="cancel" onClick={this.props.handleEditClick}>
-                    <i className="fa fa-close" aria-hidden="true"></i>
-                    <span>Fechar forma e acabar mudanças</span>
-                </button>
+      return (
+        <form className="form form--modal">
+            <button type="reset" className="cancel" onClick={this.props.handleEditClick}>
+                <i className="fa fa-close" aria-hidden="true"></i>
+                <span>Fechar forma e acabar mudanças</span>
+            </button>
 
-                <fieldset>
+            <fieldset>
 
-                    <div
-                        className={this.state.wrongFields.clinic.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
-                        <label htmlFor="1">Nome</label>
-                        <input type="text" id="1" placeholder="Escreve o nome"
-                               value={this.state.clinic.clinic.commercial_name}
-                               onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'clinic')}/>
+                <div
+                    className={this.state.wrongFields.clinic.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                    <label htmlFor="name">Nome</label>
+                    <input type="text" id="name" placeholder="Escreve o nome"
+                           value={this.state.clinic.clinic.commercial_name}
+                           onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'clinic')}/>
+                </div>
+
+                <div
+                    className={this.state.wrongFields.clinic.address?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                    <label htmlFor="address">Endereço</label>
+                    <input type="text" id="address" placeholder="Escreve a morada"
+                           value={this.state.clinic.clinic.address}
+                           onChange={this.addFieldToInfo.bind(this, 'address', 'clinic')}/>
+                </div>
+
+                <div
+                    className={this.state.wrongFields.clinic.nif?"form__item invalid-input":"form__item"}>
+                    <label htmlFor="nif">NIF</label>
+                    <input type="text" id="nif" placeholder="Escreve o NIF"
+                           value={this.state.clinic.clinic.nif}
+                           onChange={this.addFieldToInfo.bind(this, 'nif', 'clinic')}/>
+                </div>
+
+                <div
+                    className={this.state.wrongFields.clinic.phone?"form__item invalid-input":"form__item"}>
+                    <label htmlFor="phone">Telefone</label>
+                    <input type="text" id="phone" placeholder="Escreve o telefone"
+                           value={this.state.clinic.clinic.phone}
+                           onChange={this.addFieldToInfo.bind(this, 'phone', 'clinic')}/>
+                    <a className="add-new-line">Adicionar</a>
+                </div>
+
+                <div
+                    className={this.state.wrongFields.clinic.email?"form__item invalid-input":"form__item"}>
+                    <label htmlFor="email">Contacto email</label>
+                    <input type="text" id="email" placeholder="Escreve o email principal"
+                           value={this.state.clinic.clinic.email}
+                           onChange={this.addFieldToInfo.bind(this, 'email', 'clinic')}/>
+                    <a className="add-new-line">Adicionar</a>
+                </div>
+
+                <div className="form__item form__item--image">
+                    <label>Logotipo</label>
+                    {this.state.clinic.clinic.image ? <img src={USER_PIC_PATH + this.state.clinic.clinic.image} id="image-block-upload" alt="Imagem" width="70" height="70"/> : <span className="no-image">
+                      <i className="fa fa-camera" aria-hidden="true"></i>
+                    </span>}
+
+                    <div className="upload-image">
+                        <input type="file" id="image" accept="image/gif, image/jpeg, image/png"
+                               onChange={this.onFileChange}/>
+                        <label htmlFor="image">
+                            <i className="fa fa-pencil"
+                               aria-hidden="true"></i>{this.state.logoName == undefined ?
+                            'Escoger imagem' : this.state.logoName}</label>
+                        <span className="upload-image__file-name invisible"><i
+                            className="fa fa-picture-o"
+                            aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
                     </div>
+                </div>
 
-                    <div
-                        className={this.state.wrongFields.clinic.address?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
-                        <label htmlFor="2">Endereço</label>
-                        <input type="text" id="2" placeholder="Escreve a morada"
-                               value={this.state.clinic.clinic.address}
-                               onChange={this.addFieldToInfo.bind(this, 'address', 'clinic')}/>
+                <div className={this.state.wrongFields.clinic.regions ? "form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                    <label>Region</label>
+                    <Select ref="stateSelect"
+                            value={this.state.clinic.clinic.regions.region_id}
+                            options={this.props.optionsRegions}
+                            onChange={this.updateRegion}
+                            searchable={true}
+                            clearable={false}
+                            placeholder="Enter region"/>
+                </div>
+
+                <div className={this.state.wrongFields.clinic.specialities?"form__item invalid-input":"form__item"}>
+                    <label>Especialidades</label>
+
+                    <Select ref="stateSelect"
+                            value={undefined}
+                            options={this.state.specialities}
+                            onChange={this.updateSelectedValues.bind(this, "specialities")}
+                            searchable={true}
+                            placeholder="Enter speciality"/>
+
+                    {this.renderSelectedOptions("specialities",
+                        this.state.clinic.clinic.specialities)}
+                </div>
+
+                <div className={this.state.wrongFields.clinic.insuranceCompanies?"form__item invalid-input":"form__item"}>
+                    <label>Seguro</label>
+
+                    <Select ref="stateSelect"
+                            value={undefined}
+                            options={this.state.insuranceCompanies}
+                            onChange={this.updateSelectedValues.bind(this, "insuranceCompanies")}
+                            searchable={true}
+                            placeholder="Enter insurance company"/>
+
+
+                    {this.renderSelectedOptions("insuranceCompanies",
+                        this.state.clinic.clinic.insuranceCompanies)}
+
+                </div>
+
+                <div
+                    className={this.state.wrongFields.clinic.description?"form__item form__item--textarea invalid-input":"form__item form__item--textarea"}>
+                    <div className="form__counter">
+                      <span className="form__characters">{charactersLeft(this.state.clinic.clinic.description)}</span>
+                      <span>characters left</span>
                     </div>
+                    <label htmlFor="info">Informação</label>
+                    <textarea id="info"
+                              value={this.state.clinic.clinic.description}
+                              maxLength={TEXTAREA_MAX_VALUE}
+                              onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}
+                              placeholder="Describe the clinic">
+                    </textarea>
+                </div>
 
-                    <div
-                        className={this.state.wrongFields.clinic.nif?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="4">NIF</label>
-                        <input type="text" id="4" placeholder="Escreve o NIF"
-                               value={this.state.clinic.clinic.nif}
-                               onChange={this.addFieldToInfo.bind(this, 'nif', 'clinic')}/>
-                    </div>
+                <div
+                    className={this.state.wrongFields.clinic.schedule?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                    <label htmlFor="schedule">Hórario</label>
+                    <input type="text" id="schedule" placeholder="Escreve o hórario da clinica"
+                           value={this.state.clinic.clinic.schedule}
+                           onChange={this.addFieldToInfo.bind(this, 'schedule', 'clinic')}/>
+                </div>
+                <div className="form__item">
+                    <label>Estado</label>
 
-                    <div
-                        className={this.state.wrongFields.clinic.phone?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="3">Telefone</label>
-                        <input type="text" id="3" placeholder="Escreve o telefone"
-                               value={this.state.clinic.clinic.phone}
-                               onChange={this.addFieldToInfo.bind(this, 'phone', 'clinic')}/>
-                        <a className="add-new-line">Adicionar</a>
-                    </div>
-
-                    <div
-                        className={this.state.wrongFields.clinic.email?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="5">Contacto email</label>
-                        <input type="text" id="5" placeholder="Escreve o email principal"
-                               value={this.state.clinic.clinic.email}
-                               onChange={this.addFieldToInfo.bind(this, 'email', 'clinic')}/>
-                        <a className="add-new-line">Adicionar</a>
-                    </div>
-
-                    <div className="form__item form__item--image">
-                        <label>Logotipo</label>
-                        {this.state.clinic.clinic.image ? <img src={USER_PIC_PATH + this.state.clinic.clinic.image} id="image-block-upload" alt="Imagem" width="70" height="70"/> : <span className="no-image">
-                          <i className="fa fa-camera" aria-hidden="true"></i>
-                        </span>}
-
-                        <div className="upload-image">
-                            <input type="file" id="6" accept="image/gif, image/jpeg, image/png"
-                                   onChange={this.onFileChange}/>
-                            <label htmlFor="6">
-                                <i className="fa fa-pencil"
-                                   aria-hidden="true"></i>{this.state.logoName == undefined ?
-                                'Escoger imagem' : this.state.logoName}</label>
-                            <span className="upload-image__file-name invisible"><i
-                                className="fa fa-picture-o"
-                                aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
+                    <div className="form__options form__options--radio">
+                        <div className="form__item">
+                            <input type="radio" id="info-radio-1" name="information-form-radio"
+                                   checked={this.state.clinic.clinic.state.type !='ACTIVE'}
+                                   onChange={this.addBooleanField.bind(this, 'stateNotActive', 'clinic')}/>
+                            <label htmlFor="info-radio-1">Inactiva</label>
+                        </div>
+                        <div className="form__item">
+                            <input type="radio" id="info-radio-2" name="information-form-radio"
+                                   checked={this.state.clinic.clinic.state.type ==='ACTIVE'}
+                                   onChange={this.addBooleanField.bind(this, 'stateACTIVE', 'clinic')}/>
+                            <label htmlFor="info-radio-2">Ativa</label>
                         </div>
                     </div>
+                </div>
 
-                    <div className={this.state.wrongFields.clinic.regions ? "form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
-                        <label>Region</label>
-                        <Select ref="stateSelect"
-                                value={this.state.clinic.clinic.regions.region_id}
-                                options={this.props.optionsRegions}
-                                onChange={this.updateRegion}
-                                searchable={true}
-                                clearable={false}
-                                placeholder="Enter region"/>
-                    </div>
+            </fieldset>
 
-                    <div className={this.state.wrongFields.clinic.specialities?"form__item invalid-input":"form__item"}>
-                        <label>Especialidades</label>
+            <fieldset>
+                <legend className="form__header">Аuthorization information</legend>
 
-                        <Select ref="stateSelect"
-                                value={undefined}
-                                options={this.state.specialities}
-                                onChange={this.updateSelectedValues.bind(this, "specialities")}
-                                searchable={true}
-                                placeholder="Enter speciality"/>
+                <div className={this.state.wrongFields.user.email?"form__item invalid-input":"form__item"}>
+                    <label htmlFor="auth-email">Email<sup>*</sup></label>
+                    <input type="text"
+                           id="auth-email" placeholder="Do something" value={this.state.clinic.user.email}
+                           onChange={this.addFieldToInfo.bind(this, 'email','user')}/>
+                </div>
 
-                        {this.renderSelectedOptions("specialities",
-                            this.state.clinic.clinic.specialities)}
-                    </div>
+                <div className={this.state.wrongFields.user.currentPassword?"form__item invalid-input":"form__item"}>
+                    <label htmlFor="current-password">Current password</label>
+                    <input type="password" id="current-password" placeholder="Do something"
+                           onChange={this.addFieldToInfo.bind(this, 'currentPassword','user')}/>
+                </div>
+                <div className={this.state.wrongFields.user.passwordNew?"form__item invalid-input":"form__item"}>
+                    <label htmlFor="repeat-password">Mudar o password<sup>*</sup></label>
+                    <input type="password" id="repeat-password" placeholder="Do something"
+                           onChange={this.addFieldToInfo.bind(this, 'passwordNew','user')}/>
+                </div>
+                <div className={this.state.wrongFields.user.passwordNewRepeat?"form__item invalid-input":"form__item"}>
+                    <label htmlFor="confirm-password">Confirme o password<sup>*</sup></label>
+                    <input type="password" id="confirm-password" placeholder="Do something"
+                           onChange={this.addFieldToInfo.bind(this, 'passwordNewRepeat','user')}/>
+                </div>
 
-                    <div className={this.state.wrongFields.clinic.insuranceCompanies?"form__item invalid-input":"form__item"}>
-                        <label>Seguro</label>
-
-                        <Select ref="stateSelect"
-                                value={undefined}
-                                options={this.state.insuranceCompanies}
-                                onChange={this.updateSelectedValues.bind(this, "insuranceCompanies")}
-                                searchable={true}
-                                placeholder="Enter insurance company"/>
-
-
-                        {this.renderSelectedOptions("insuranceCompanies",
-                            this.state.clinic.clinic.insuranceCompanies)}
-
-                    </div>
-
-                    <div
-                        className={this.state.wrongFields.clinic.description?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="7">Informação</label>
-                        <textarea id="7" value={this.state.clinic.clinic.description}
-                                  onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}/>
-                    </div>
-
-                    <div
-                        className={this.state.wrongFields.clinic.schedule?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
-                        <label htmlFor="8">Hórario</label>
-                        <input type="text" id="8" placeholder="Escreve o hórario da clinica"
-                               value={this.state.clinic.clinic.schedule}
-                               onChange={this.addFieldToInfo.bind(this, 'schedule', 'clinic')}/>
-                    </div>
-                    <div className="form__item">
-                        <label>Estado</label>
-
-                        <div className="form__options form__options--radio">
-                            <div className="form__item">
-                                <input type="radio" id="radio1" name="superuser-form-radio"
-                                       checked={this.state.clinic.clinic.state.type !='ACTIVE'}
-                                       onChange={this.addBooleanField.bind(this, 'stateNotActive', 'clinic')}/>
-                                <label htmlFor="radio1">Inactiva</label>
-                            </div>
-                            <div className="form__item">
-                                <input type="radio" id="radio2" name="superuser-form-radio"
-                                       checked={this.state.clinic.clinic.state.type ==='ACTIVE'}
-                                       onChange={this.addBooleanField.bind(this, 'stateACTIVE', 'clinic')}/>
-                                <label htmlFor="radio2">Ativa</label>
-                            </div>
-                        </div>
-                    </div>
-
-
-                </fieldset>
-
-
-                <fieldset>
-                    <legend className="form__header">Аuthorization information</legend>
-
-                    <div className={this.state.wrongFields.user.email?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="10">Email<sup>*</sup></label>
-                        <input type="text"
-                               id="10" placeholder="Do something" value={this.state.clinic.user.email}
-                               onChange={this.addFieldToInfo.bind(this, 'email','user')}/>
-                    </div>
-
-                    <div className={this.state.wrongFields.user.currentPassword?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="12">Current password</label>
-                        <input type="password" id="12" placeholder="Do something"
-                               onChange={this.addFieldToInfo.bind(this, 'currentPassword','user')}/>
-                    </div>
-                    <div className={this.state.wrongFields.user.passwordNew?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="13">Mudar o password<sup>*</sup></label>
-                        <input type="password" id="13" placeholder="Do something"
-                               onChange={this.addFieldToInfo.bind(this, 'passwordNew','user')}/>
-                    </div>
-                    <div className={this.state.wrongFields.user.passwordNewRepeat?"form__item invalid-input":"form__item"}>
-                        <label htmlFor="14">Confirme o password<sup>*</sup></label>
-                        <input type="password" id="14" placeholder="Do something"
-                               onChange={this.addFieldToInfo.bind(this, 'passwordNewRepeat','user')}/>
-                    </div>
-
-                </fieldset>
-                <button className="btn form__btn" onClick={this.handleSaveButtonClick}>
-                    <span>Guardar</span>
-                </button>
-                <a className="terms">Termos e condições do MedPRO</a>
-            </form>
-        );
+            </fieldset>
+            <button className="btn form__btn" onClick={this.handleSaveButtonClick}>
+                <span>Guardar</span>
+            </button>
+            <a className="terms">Termos e condições do MedPRO</a>
+        </form>
+      );
     }
 });
 

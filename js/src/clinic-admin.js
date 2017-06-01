@@ -20,7 +20,7 @@ import {specDispatcher, docOptionsDispatcher, myDocsDispatcher, insDispatcher, a
 import DiscountsPage from './components/clinicadmin/DiscountsPage.js'
 
 import {setTabReducer} from './components/clinicadmin/reducers.js'
-import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/Constants.js'
+import {URL_INFO, URL_DOCTORS, URL_ROOT} from './components/clinicadmin/constants.js'
 import {hideMessage, fetch} from './components/clinicadmin/utils.js'
 var createStore = require('redux').createStore;
 import {tabCreator, setSpecCreator, setDocOptionsCreator, setMyDocsCreator, setOptionsIns, setAppointments} from './components/clinicadmin/Actions.js'
