@@ -60,4 +60,4 @@ export const EMPTY_DOCTOR = {
 
 };
 
-export const TEXTAREA_MAX_VALUE = 2000;
+export const TEXTAREA_MAX_VALUE = 500;

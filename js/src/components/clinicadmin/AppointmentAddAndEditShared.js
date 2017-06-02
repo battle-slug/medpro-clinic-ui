@@ -59,7 +59,11 @@ var AppointmentAddAndEditShared = React.createClass({
             dataType: 'json', cache: false, success: function (data) {
                 this.props.dispatch(setEditAppointment(this.addBirthDateOnFirstRender(data)));
                 this.props.dispatch(setEditAppointmentTempFields(data));
+
+                var isDisabled = data.past || data.state.type == 'deleted';
+
                 this.setState({
+                    isDisabled: isDisabled,
                     month: moment.utc(data.startTime),
                     selectedDate: moment.utc(data.startTime).startOf('day'),
                     selectedTime: moment.utc(data.startTime).format('HH:mm')
@@ -616,7 +620,9 @@ var AppointmentAddAndEditShared = React.createClass({
                 <div
                     className={this.props.wrongFields.patient.name?'form__item invalid-input':'form__item'}>
                     <label htmlFor="name">Nome completo<sup>*</sup></label>
-                    <input type="text" id="name" value={this.props.data.patient.name}
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="name"
+                           value={this.props.data.patient.name}
                            onChange={this.checkAndAddField.bind(null,'name', 'patient')}
                            placeholder="Write your name and surname"/>
                 </div>
@@ -624,7 +630,8 @@ var AppointmentAddAndEditShared = React.createClass({
                 <div
                     className={this.props.wrongFields.patient.address?'form__item invalid-input':'form__item'}>
                     <label htmlFor="address">Morada<sup>*</sup></label>
-                    <input type="text" id="address"
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="address"
                            value={this.props.data.patient.address}
                            onChange={this.checkAndAddField.bind(null, 'address', 'patient')}
                            placeholder="Write your address"/>
@@ -632,7 +639,9 @@ var AppointmentAddAndEditShared = React.createClass({
                 <div
                     className={this.props.wrongFields.patient.nif?'form__item invalid-input':'form__item'}>
                     <label htmlFor="nif">NIF<sup>*</sup></label>
-                    <input type="text" id="nif" value={this.props.data.patient.nif}
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="nif"
+                           value={this.props.data.patient.nif}
                            onChange={this.checkAndAddField.bind(null, 'nif', 'patient')}
                            placeholder="123456789"/>
                 </div>
@@ -648,20 +657,24 @@ var AppointmentAddAndEditShared = React.createClass({
                             onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
                             valueRenderer={renderValue.bind(this)}
                             searchable={this.state.searchable}
+                            disabled = {this.state.isDisabled}
                             placeholder="Seguro subsistema"/>
                 </div>
 
                 <div
                     className={this.props.wrongFields.patient.cardNumber?'form__item invalid-input':'form__item'}>
                     <label htmlFor="card-number">Numero de cartão<sup>*</sup></label>
-                    <input type="text" id="card-number" value={this.props.data.patient.cardNumber}
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="card-number"
+                           value={this.props.data.patient.cardNumber}
                            onChange={this.checkAndAddField.bind(null, 'cardNumber','patient')} placeholder="Write your card number"/>
                 </div>
 
                 <div
                     className={this.props.wrongFields.patient.birthDate?'form__item invalid-input':'form__item'}>
                     <label htmlFor="birthdate">Data nascimento<sup>*</sup></label>
-                    <input type="text" id="birthdate"
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="birthdate"
                            value={this.props.data.patient.birthDate}
                            onChange={this.checkAndAddField.bind(null, 'birthDate','patient')}
                            placeholder="DD/MM/YYYY"/>
@@ -670,14 +683,16 @@ var AppointmentAddAndEditShared = React.createClass({
                 <div
                     className={this.props.wrongFields.patient.phone?'form__item invalid-input':'form__item'}>
                     <label htmlFor="contact-phone">Contacto telefónico<sup>*</sup></label>
-                    <input type="text" id="contact-phone" value={this.props.data.patient.phone}
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="contact-phone" value={this.props.data.patient.phone}
                            onChange={this.checkAndAddField.bind(null, 'phone', 'patient')}
                            placeholder="+351 0 000 0000"/>
                 </div>
                 <div
                     className={this.props.wrongFields.patient.email?'form__item invalid-input':'form__item'}>
                     <label htmlFor="email">Email<sup>*</sup></label>
-                    <input type="text" id="email" value={this.props.data.patient.email}
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="email" value={this.props.data.patient.email}
                            onChange={this.checkAndAddField.bind(null, 'email', 'patient')}
                            placeholder="name@example.com"/>
                 </div>
@@ -685,7 +700,8 @@ var AppointmentAddAndEditShared = React.createClass({
                 <div className={this.props.wrongFields.patient.insuranceNumber?'form__item invalid-input':'form__item'}>
                     <label htmlFor="insurance-number">Numero utente
                         <br/>de saúde<sup>*</sup></label>
-                    <input type="text" id="insurance-number"
+                    <input disabled = {this.state.isDisabled}
+                           type="text" id="insurance-number"
                            value={this.props.data.patient.insuranceNumber}
                            onChange={this.checkAndAddField.bind(null, 'insuranceNumber', 'patient')}
                            placeholder="Write your I don't know how to translate"/>
@@ -702,7 +718,8 @@ var AppointmentAddAndEditShared = React.createClass({
                     <span className="form__label"></span>
                     <div className="form__options form__options--radio">
                         <div className="form__item">
-                            <input type="radio" id={'consult'+this.props.data.id+'n1'}
+                            <input disabled = {this.state.isDisabled}
+                                   type="radio" id={'consult'+this.props.data.id+'n1'}
                                    name="appointment-form-radio"
                                    checked={this.props.data.firstConsultation}
                                    onChange={this.addBooleanField.bind(null, 'firstConsultation', null)}/>
@@ -711,7 +728,8 @@ var AppointmentAddAndEditShared = React.createClass({
                         </div>
 
                         <div className="form__item">
-                            <input type="radio" id={'consult'+this.props.data.id+'n2'}
+                            <input disabled = {this.state.isDisabled}
+                                   type="radio" id={'consult'+this.props.data.id+'n2'}
                                    name="appointment-form-radio"
                                    checked={!this.props.data.firstConsultation}
                                    onChange={this.addBooleanField.bind(null, 'notFirstConsultation', null)}/>
@@ -731,6 +749,7 @@ var AppointmentAddAndEditShared = React.createClass({
                             onChange={this.onChangeSelect.bind(this, "doctorProfileId")}
                             valueRenderer={renderValue.bind(this)}
                             searchable={this.state.searchable}
+                            disabled = {this.state.isDisabled}
                             placeholder="Nome do médico"/>
                 </div>
 
@@ -740,7 +759,8 @@ var AppointmentAddAndEditShared = React.createClass({
                       <span>characters left</span>
                     </div>
                     <label htmlFor="comment">Obcervações</label>
-                    <textarea id="comment"
+                    <textarea disabled = {this.state.isDisabled}
+                              id="comment"
                               value={this.props.data.comments}
                               maxLength={TEXTAREA_MAX_VALUE}
                               onChange={this.checkAndAddField.bind(null, 'comments', null)}
@@ -787,6 +807,7 @@ var AppointmentAddAndEditShared = React.createClass({
                 </div>:null}
 
                 <Calendar selectDate={this.selectDate}
+                          isDisabled={this.state.isDisabled}
                           nextMonth={this.nextMonth}
                           previousMonth={this.previousMonth}
                           selectTime={this.selectTime}

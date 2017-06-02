@@ -191,7 +191,7 @@ export function cleanedFiltersObject(object) {
 }
 
 export function charactersLeft(text) {
-  if (text !== undefined && text !== null) {
+  if (text != undefined) {
     var textareaValue = TEXTAREA_MAX_VALUE - text.length;
     if (textareaValue <= 0) {
       return 0;
