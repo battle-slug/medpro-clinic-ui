@@ -629,7 +629,7 @@ var AppointmentAddAndEditShared = React.createClass({
                 <legend className="form__header">
                     <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
                     {this.props.isEditModule? <button type="button" className="edit edit--cancel"
-                       onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
+                       onClick={this.state.isDisabled?showMessage.bind(null,'fail', 'Error', ['You cannot alter cancelled or past appointment.']):showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
                         className="fa fa-trash"
                         aria-hidden="true"></i>De-marcar
                         consulta
