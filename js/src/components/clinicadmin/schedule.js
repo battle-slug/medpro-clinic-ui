@@ -508,18 +508,27 @@ var Horario = React.createClass({
     },
 
     previousMonth: function () {
+        if (this.props.isDisabled) {
+            return;
+        }
         var month = this.state.month.add(-1, "M");
         this.getCalendarData(this.props.data.schedule,this.props.data.vacations, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
 
     nextMonth: function () {
+        if (this.props.isDisabled) {
+            return;
+        }
         var month = this.state.month.add(1, "M");
         this.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
 
     selectDate: function (day) {
+        if (this.props.isDisabled) {
+            return;
+        }
         this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
         var tempData = (JSON.parse(JSON.stringify(this.props.data)));
         tempData.startTime = null;
@@ -528,6 +537,9 @@ var Horario = React.createClass({
     },
 
     selectTime: function (hour) {
+        if (this.props.isDisabled) {
+            return;
+        }
         var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-HH:mm Z");
 
         var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-HH:mm Z");
