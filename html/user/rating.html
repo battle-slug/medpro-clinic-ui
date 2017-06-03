@@ -91,9 +91,13 @@
 								<label for="score-point-5"></label>
 							</div>
 						</div>
-						<div class="form__item">
-							<label for="111111">Comentario</label>
-							<textarea id="111111" name="comment-doctor" placeholder="Write your comment here"></textarea>
+						<div class="form__item form__item--textarea">
+							<div class="form__counter">
+								<span class="form__characters"></span>
+								<span>You may insert just 500 characters</span>
+							</div>
+							<label for="doctor-comment">Comentario</label>
+							<textarea id="doctor-comment" name="comment-doctor" placeholder="Write your comment here" maxlength="500"></textarea>
 						</div>
 					</fieldset>
 					<!-- Clinic's rating -->
@@ -141,9 +145,13 @@
 								<label for="score-point-51"></label>
 							</div>
 						</div>
-						<div class="form__item">
-							<label for="22222">Comentario</label>
-							<textarea id="22222" name="comment-clinic" placeholder="Write your comment here"></textarea>
+						<div class="form__item form__item--textarea">
+							<div class="form__counter">
+								<span class="form__characters"></span>
+								<span>You may insert just 500 characters</span>
+							</div>
+							<label for="clinic-comment">Comentario</label>
+							<textarea id="clinic-comment" name="comment-clinic" placeholder="Write your comment here" maxlength="500"></textarea>
 						</div>
 					</fieldset>
 					<button class="btn form__btn" id="btn">
@@ -153,54 +161,48 @@
 			</section>
 		</section>
 		<!-- Footer -->
-		<footer class="page-footer">
-			<ul class="page-footer__block">
-				<li class="page-footer__item">
-					<a href="/" class="logo"></a>
-				</li>
-				<li class="page-footer__item">
-					<i class="fa fa-phone" aria-hidden="true"></i>
-					<span>(351) 934 087560, 10:00-19:00 em dias de semana</span>
-				</li>
-				<li class="page-footer__item">
-					<a class="page-footer__link" href="mailto:ceo@medpro.pt">
-						<i class="fa fa-envelope" aria-hidden="true"></i>
-						<span>ceo@medpro.pt</span>
-					</a>
-				</li>
-				<li class="page-footer__item">
-					<span>All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
-				</li>
-			</ul>
-			<ul class="page-footer__block">
-				<li class="page-footer__item">
-					<a class="page-footer__link" href="about.html">Sobre nos</a>
-				</li>
-				<li class="page-footer__item">
-					<a class="page-footer__link" href="faq.html">FAQ</a>
-				</li>
-				<li class="page-footer__item">
-					<a class="page-footer__link" href="terms.html">Termos e condições</a>
-				</li>
-				<li class="page-footer__item">
-					<a class="page-footer__link" href="prices.html">Programma dos parceiros</a>
-				</li>
-			</ul>
-			<ul class="page-footer__block page-footer__block--social">
-				<li class="page-footer__item">
-					<a class="page-footer__social page-footer__social--facebook" href="#"></a>
-				</li>
-				<li class="page-footer__item">
-					<a class="page-footer__social page-footer__social--twitter" href="#"></a>
-				</li>
-				<li class="page-footer__item">
-					<a class="page-footer__social page-footer__social--linkedin" href="#"></a>
-				</li>
-				<li class="page-footer__item">
-					<a class="page-footer__social page-footer__social--google" href="#"></a>
-				</li>
-			</ul>
-		</footer>
+    <footer class="page-footer">
+      <ul class="page-footer__block">
+        <li class="page-footer__item">
+          <a href="/" class="logo"></a>
+        </li>
+        <li class="page-footer__item">
+          <i class="fa fa-phone" aria-hidden="true"></i>
+          <span>(351) 934 087560, 10:00-19:00 em dias de semana</span>
+        </li>
+        <li class="page-footer__item">
+          <span>All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
+        </li>
+      </ul>
+      <ul class="page-footer__block">
+        <li class="page-footer__item">
+          <a class="page-footer__link" href="/about.html">Sobre nos</a>
+        </li>
+        <li class="page-footer__item">
+          <a class="page-footer__link" href="/feedback.html">Feedback</a>
+        </li>
+        <li class="page-footer__item">
+          <a class="page-footer__link" href="/faq.html">FAQ</a>
+        </li>
+        <li class="page-footer__item">
+          <a class="page-footer__link" href="/terms.html">Termos e condições</a>
+        </li>
+        <li class="page-footer__item">
+          <a class="page-footer__link" href="/prices.html">Programma dos parceiros</a>
+        </li>
+      </ul>
+      <ul class="page-footer__block page-footer__block--social">
+        <li class="page-footer__item">
+          <a class="page-footer__social page-footer__social--facebook" href="#"></a>
+        </li>
+        <li class="page-footer__item">
+          <a class="page-footer__social page-footer__social--twitter" href="#"></a>
+        </li>
+        <li class="page-footer__item">
+          <a class="page-footer__social page-footer__social--linkedin" href="#"></a>
+        </li>
+      </ul>
+    </footer>
 	</div>
 
 	<!-- Alert_success -->
