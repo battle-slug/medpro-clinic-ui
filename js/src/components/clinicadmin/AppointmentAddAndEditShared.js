@@ -604,6 +604,7 @@ var AppointmentAddAndEditShared = React.createClass({
                     ['Message to the patient inviting to leave a review sent. It will be'
                     + ' both populated in your dashboard and available online to your potential'
                     + ' clients immediately after the patient completes it.']);
+                this.addBooleanField('occuredByClinic', null, null)
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 switch (err.toString) {
