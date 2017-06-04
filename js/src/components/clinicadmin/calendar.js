@@ -21,6 +21,7 @@ var Calendar = React.createClass({
     },
 
     render: function () {
+        console.log("This.props in calendar", this.props);
         var leftArr;
         if (this.props.month.isAfter(moment(), 'month')) {
             leftArr = <LeftArrow previousMonth={this.props.previousMonth}/>
@@ -91,6 +92,7 @@ var DayNames = React.createClass({
 var Times = React.createClass({
 
     render: function () {
+        console.log("This.props in Times", this.props);
         var selectTime = this.props.selectTime;
         var selectedTime = this.props.selectedTime;
         var hourNodes = this.props.hours.map(function (hour) {

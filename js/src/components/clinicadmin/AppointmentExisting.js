@@ -61,7 +61,8 @@ var ExistingAppointmentContainer = React.createClass({
         // console.log('handleEditClick, this.props.data.id ', this.props.data.id);
         if (this.props.editAppointmentFlag === this.props.data.id) {
             this.props.dispatch(setEditAppointmentFlag(-1));
-            this.props.dispatch(setEditAppointment(EMPTY_EDIT_APPOINTMENT));
+            //this.props.dispatch(setEditAppointment(EMPTY_EDIT_APPOINTMENT));
+            //this.props.dispatch(setEditAppointmentTempFields(EMPTY_EDIT_APPOINTMENT));
         }
         else {
             this.props.dispatch(setEditAppointmentFlag(this.props.data.id));

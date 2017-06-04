@@ -66,11 +66,14 @@ var AppointmentAddAndEditShared = React.createClass({
                     isDisabled: isDisabled,
                     month: moment.utc(data.startTime),
                     selectedDate: moment.utc(data.startTime).startOf('day'),
-                    selectedTime: moment.utc(data.startTime).format('HH:mm')
+                    selectedTime: moment.utc(data.startTime).format('HH:mm'),
+                    schedule: data.currentCalendar,
+                    hours: data.currentCalendar[moment.utc(data.startTime).format('DD')
+                    - 1].spans
                 });
                 this.forceUpdate();
-                callback(data.doctorProfileId, moment.utc(data.startTime).month(),
-                    moment.utc(data.startTime).year(), true);
+                //callback(data.doctorProfileId, moment.utc(data.startTime).month(),
+                //    moment.utc(data.startTime).year(), true);
                 hideSpinner();
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
@@ -89,39 +92,50 @@ var AppointmentAddAndEditShared = React.createClass({
     getInitialState: function () {
 
         return {
-            firstRender: this.props.data.id, wrongFields: {}, schedule: EMPTY_SCHEDULE,
+            //firstRender: this.props.data.id,
+            wrongFields: {}, schedule: EMPTY_SCHEDULE,
             month: moment(), selectedDate: moment().startOf("day"), hours: []
         }
     },
 
-    // Every time this component receives new props the doctorprofile id should be checked. If
+    // Every time this component receives new doctor or month the doctorprofile id should be checked. If
     // it's the same as stored for this appointment, the calendar should be restored to show
     // current appointment date. Otherwise information about chosen date should be cleared.
-    componentWillReceiveProps: function (nextProps) {
+    onDoctorOrMonthChange: function (doctorProfileId, month) {
         var appDate = moment.utc(this.props.editAppointmentTempFields.startTime);
-        if (this.props.data.doctorProfileId != nextProps.data.doctorProfileId
-            && nextProps.data.doctorProfileId != undefined && nextProps.data.doctorProfileId != ''
-            && nextProps.data.doctorProfileId > -1) {
-
-            if (nextProps.data.doctorProfileId
-                == this.props.editAppointmentTempFields.doctorProfileId && this.state.month.month()
-                == appDate.month() && this.state.month.year() == appDate.year()) {
-
+        var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
+        if (doctorProfileId != undefined && doctorProfileId != ''
+            && doctorProfileId > -1) {
+            console.log('onDoctorOrMonthChange new doctor id not undefined!');
+            if (doctorProfileId
+                == this.props.editAppointmentTempFields.doctorProfileId && month.month()
+                == appDate.month() && month.year() == appDate.year()) {
+                console.log('onDoctorOrMonthChange original doctor and time chosen!');
                 var selectedTime = appDate.utc().format('HH:mm');
-
+                var hours = this.props.editAppointmentTempFields.currentCalendar[appDate.utc().format('DD')
+                - 1].spans;
+                tempWrongFields.startTime = false;
+                if (!this.props.isEditModule) {
+                    // console.log('Dispatching fields for new appointment,', tempFields, tempWrongFields);
+                    this.props.dispatch(setWrongFieldsInNewAppointment(tempWrongFields));
+                }
+                else {
+                    // console.log('Dispatching fields for edit appointment,', tempFields, tempWrongFields);
+                    this.props.dispatch(setWrongFieldsInEditAppointment(tempWrongFields));
+                }
+                console.log('Set original time:', selectedTime, hours);
                 this.setState({
+                    wrongFields: tempWrongFields,
                     schedule: this.props.editAppointmentTempFields.currentCalendar,
-                    selectedDate: appDate.utc().startOf("day"), selectedTime: selectedTime,
-                    hours: this.props.editAppointmentTempFields.currentCalendar[appDate.utc().format('DD')
-                    - 1].spans
+                    selectedDate: appDate.utc().startOf("day"),
+                    selectedTime: selectedTime,
+                    hours: hours
                 })
             }
             else {
-                this.getCalendarData(nextProps.data.doctorProfileId, this.state.month.month(),
-                    this.state.month.year());
-                this.setState({
-                    selectedDate: undefined, selectedTime: undefined
-                })
+                console.log('onDoctorOrMonthChange smth changed, requesting new schedule!');
+                this.getCalendarData(doctorProfileId, month.month(),
+                    month.year());
             }
         }
     },
@@ -131,17 +145,18 @@ var AppointmentAddAndEditShared = React.createClass({
             return;
         }
         var month = this.state.month.add(-1, "M");
-        this.getCalendarData(this.props.data.doctorProfileId, month.month(), month.year());
-        this.setState({month: month, hours: []});
+        this.onDoctorOrMonthChange(this.props.data.doctorProfileId, month);
+        this.setState({month: month});
     },
 
     nextMonth: function () {
+        console.log('nextMonth clicked ');
         if (this.state.isDisabled) {
             return;
         }
         var month = this.state.month.add(1, "M");
-        this.getCalendarData(this.props.data.doctorProfileId, month.month(), month.year());
-        this.setState({month: month, hours: []});
+        this.onDoctorOrMonthChange(this.props.data.doctorProfileId, month);
+        this.setState({month: month});
     },
 
     selectDate: function (day) {
@@ -191,10 +206,14 @@ var AppointmentAddAndEditShared = React.createClass({
             });
             return;
         }
+        var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
         if (doctorProfileId === '' || doctorProfileId === undefined || doctorProfileId === null) {
             this.setState({
-                schedule: EMPTY_SCHEDULE, hours: [], selectedTime: undefined,
-                selectedDate: undefined
+                schedule: EMPTY_SCHEDULE,
+                hours: [],
+                selectedTime: undefined,
+                selectedDate: undefined,
+
             });
             showMessage('fail', 'Please choose a doctor first',
                 []);
@@ -213,9 +232,11 @@ var AppointmentAddAndEditShared = React.createClass({
                         || monthNumber != appDate.month()) {
 
                         this.setState({
-                            schedule: data, hours: this.state.selectedDate == undefined ? [] :
+                            schedule: data,
+                            hours: this.state.selectedDate == undefined ? [] :
                                 data[this.state.selectedDate.date() - 1].spans,
-                            wrongFields: tempWrongFields, selectedDate: undefined,
+                            wrongFields: tempWrongFields,
+                            selectedDate: undefined,
                             selectedTime: undefined
                         });
                     }
@@ -225,7 +246,8 @@ var AppointmentAddAndEditShared = React.createClass({
 
                         this.setState({
                             schedule: this.props.editAppointmentTempFields.currentCalendar,
-                            selectedDate: appDate.startOf("day"), selectedTime: selectedTime,
+                            selectedDate: appDate.startOf("day"),
+                            selectedTime: selectedTime,
                             hours: this.props.editAppointmentTempFields.currentCalendar[appDate.format('DD')
                             - 1].spans
                         })
@@ -263,9 +285,11 @@ var AppointmentAddAndEditShared = React.createClass({
             if (fieldName === 'doctorProfileId') {
                 tempWrongFields.time = true;
                 this.setState({
-                    schedule: EMPTY_SCHEDULE, wrongFields: tempWrongFields, selectedDate: undefined,
+                    schedule: EMPTY_SCHEDULE,
+                    wrongFields: tempWrongFields,
+                    selectedDate: undefined,
                     selectedTime: undefined, hours: []
-                })
+                });
             }
             else {
                 this.setState({
@@ -274,7 +298,7 @@ var AppointmentAddAndEditShared = React.createClass({
             }
         }
         else {
-
+            this.onDoctorOrMonthChange(value, this.state.month);
             tempWrongFields[fieldName] = false;
             this.setState({
                 wrongFields: tempWrongFields
@@ -623,13 +647,13 @@ var AppointmentAddAndEditShared = React.createClass({
         <form className="form form--appointments-page">
             <button type="reset" className="cancel" onClick={this.props.handleAddClick}>
                 <i className="fa fa-close" aria-hidden="true"></i>
-                <span>Discard changes and hide the form</span>
+                <span>{this.state.isDisabled?'Hide the form':'Discard changes and hide the form'}</span>
             </button>
             <fieldset>
                 <legend className="form__header">
                     <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
-                    {this.props.isEditModule? <button type="button" className="edit edit--cancel"
-                       onClick={this.state.isDisabled?showMessage.bind(null,'fail', 'Error', ['You cannot alter cancelled or past appointment.']):showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
+                    {this.state.isDisabled?null:this.props.isEditModule? <button type="button" className="edit edit--cancel"
+                       onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
                         className="fa fa-trash"
                         aria-hidden="true"></i>De-marcar
                         consulta
@@ -856,12 +880,12 @@ var AppointmentAddAndEditShared = React.createClass({
                           editAppointmentTemp={this.props.editAppointment}/>
 
             </fieldset>
-
+            {this.state.isDisabled?null:
             <button className="btn form__btn"
                     onClick={this.handleSaveButtonClick}>
                 <span>{this.props.data.id === this.props.editAppointmentFlag ? 'Alterar' :
                     'Marcar'}</span>
-            </button>
+            </button>}
         </form>
       );
     }
