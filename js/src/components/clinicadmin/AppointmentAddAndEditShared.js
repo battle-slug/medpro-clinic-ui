@@ -15,6 +15,7 @@ var AppointmentAddAndEditShared = React.createClass({
 
     componentDidMount: function () {
         // If passed data is existing appointment, get its full details.
+        this.getInsuranceCompanies();
         if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
             this.getAppointmentDetails(this.getCalendarData);
             document.getElementById('confirm-button').addEventListener("click",
@@ -37,6 +38,29 @@ var AppointmentAddAndEditShared = React.createClass({
                 hideMessage('confirm');
                 showMessage('fail', 'Failed to cancel the appointment', ['Try again later']);
                 console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
+    },
+
+    getInsuranceCompanies: function () {
+
+        function option(value, label, color) {
+            this.value = value;
+            this.label = label;
+        }
+
+        $.ajax({
+            url: "/api/inscompanies?self=true", dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json'
+            }, type: 'GET', cache: false, success: function (data) {
+                var options = [];
+                for (var i = 0; i < data.length; i++) {
+                    options.push(new option(data[i].id, data[i].name))
+                }
+                ;
+                this.setState({optionsIns: options});
+            }.bind(this), error: function (xhr, status, err) {
+                console.error(xhr, status, err);
             }.bind(this)
         });
     },
@@ -106,11 +130,9 @@ var AppointmentAddAndEditShared = React.createClass({
         var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
         if (doctorProfileId != undefined && doctorProfileId != ''
             && doctorProfileId > -1) {
-            console.log('onDoctorOrMonthChange new doctor id not undefined!');
             if (doctorProfileId
                 == this.props.editAppointmentTempFields.doctorProfileId && month.month()
                 == appDate.month() && month.year() == appDate.year()) {
-                console.log('onDoctorOrMonthChange original doctor and time chosen!');
                 var selectedTime = appDate.utc().format('HH:mm');
                 var hours = this.props.editAppointmentTempFields.currentCalendar[appDate.utc().format('DD')
                 - 1].spans;
@@ -123,7 +145,6 @@ var AppointmentAddAndEditShared = React.createClass({
                     // console.log('Dispatching fields for edit appointment,', tempFields, tempWrongFields);
                     this.props.dispatch(setWrongFieldsInEditAppointment(tempWrongFields));
                 }
-                console.log('Set original time:', selectedTime, hours);
                 this.setState({
                     wrongFields: tempWrongFields,
                     schedule: this.props.editAppointmentTempFields.currentCalendar,
@@ -133,7 +154,6 @@ var AppointmentAddAndEditShared = React.createClass({
                 })
             }
             else {
-                console.log('onDoctorOrMonthChange smth changed, requesting new schedule!');
                 this.getCalendarData(doctorProfileId, month.month(),
                     month.year());
             }
@@ -298,7 +318,9 @@ var AppointmentAddAndEditShared = React.createClass({
             }
         }
         else {
-            this.onDoctorOrMonthChange(value, this.state.month);
+            if (fieldName === 'doctorProfileId') {
+                this.onDoctorOrMonthChange(value, this.state.month);
+            }
             tempWrongFields[fieldName] = false;
             this.setState({
                 wrongFields: tempWrongFields
@@ -537,9 +559,11 @@ var AppointmentAddAndEditShared = React.createClass({
                 hideSpinner();
                 showMessage('success', 'Appointment saved successfully',
                     ['You are going to receive tons' + ' of messages from us. Don\'t relax.']);
-                this.props.data.id == this.props.editAppointmentFlag ?
-                    this.updateExistingAppointmentAfterSaving(data) :
-                    this.addNewToListAfterSaving(data);
+                // Temporarily commenting as current save returns object which is incopatible with
+                // the list of appointments.
+                //this.props.data.id == this.props.editAppointmentFlag ?
+                //    this.updateExistingAppointmentAfterSaving(data) :
+                //    this.addNewToListAfterSaving(data);
 
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
@@ -602,6 +626,7 @@ var AppointmentAddAndEditShared = React.createClass({
                 break;
             }
         }
+        console.log('updateExistingAppointmentAfterSaving',tempAppointments );
         this.props.dispatch(setAppointments(tempAppointments));
     },
 
@@ -705,7 +730,7 @@ var AppointmentAddAndEditShared = React.createClass({
                     <label>Seguro subsistema<sup>*</sup></label>
 
                     <Select ref="stateSelect"
-                            options={this.props.optionsIns}
+                            options={this.state.optionsIns}
                             optionRenderer={renderOption.bind(this)}
                             value={this.props.data.insuranceCompanyId}
                             onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
@@ -777,7 +802,7 @@ var AppointmentAddAndEditShared = React.createClass({
                             <input disabled = {this.state.isDisabled}
                                    type="radio" id={'consult'+this.props.data.id+'n1'}
                                    name="appointment-form-radio"
-                                   checked={this.props.data.firstConsultation?true:false}
+                                   checked={this.props.data.firstConsultation}
                                    onChange={this.addBooleanField.bind(null, 'firstConsultation', null)}/>
                             <label htmlFor={'consult'+this.props.data.id+'n1'}>1º
                                 consulta</label>
@@ -787,7 +812,7 @@ var AppointmentAddAndEditShared = React.createClass({
                             <input disabled = {this.state.isDisabled}
                                    type="radio" id={'consult'+this.props.data.id+'n2'}
                                    name="appointment-form-radio"
-                                   checked={!this.props.data.firstConsultation?false:true}
+                                   checked={!this.props.data.firstConsultation}
                                    onChange={this.addBooleanField.bind(null, 'notFirstConsultation', null)}/>
                             <label
                                 htmlFor={'consult'+this.props.data.id+'n2'}>Subsequente</label>
