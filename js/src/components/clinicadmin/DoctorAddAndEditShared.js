@@ -245,7 +245,7 @@ var DoctorEditSharedComponent = React.createClass({
     },
 
     checkAndAddFieldToDoctor(fieldName, event) {
-        var value = event.target.value;
+        var value = String(event.target.value);
         // Validate value with a function of which name coincides with the field name.
         // Returns error message or undefined.
         var validationResult = Validator[fieldName](value);
@@ -347,10 +347,13 @@ var DoctorEditSharedComponent = React.createClass({
         var sanitizingErrors = [];
         for (var i = 0; i < fieldsToSanitize.length; i++) {
             var fieldName = fieldsToSanitize[i];
+            console.log('Sanitizing field ', fieldName);
             var value = this.props.data[fieldName];
             if (value) {
                 var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
-                var sanitizingError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+                console.log('value: ', value, 'sanitizedValue: ', sanitizedValue);
+                var sanitizingError = sanitizedValue != value ? SANITIZING_ERROR : false;
+                console.log('sanitizingError: ', sanitizingError);
                 if (sanitizingError) {
                     // console.log('sanitizing error for field ', fieldName,
                     //     this.props.data[fieldName]);
@@ -401,7 +404,7 @@ var DoctorEditSharedComponent = React.createClass({
 
         $.ajax({
             url: this.props.data.doctorprofile_id == undefined ? "/api/createDoctor" :
-                "/api/saveDoctor", dataType: 'json', headers: {
+                "/api/saveDoctor", headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify(this.props.data), cache: false,

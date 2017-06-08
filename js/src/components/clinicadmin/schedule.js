@@ -7,6 +7,8 @@ import Calendar from './Calendar.js'
 import {setServices,setSelectedSpecs,setDescription,setStartedWorking,setPrice, setAddDoctor, setNewDoctor, setDoctorEdit} from './Actions.js'
 import {EMPTY_SCHEDULE} from './constants.js'
 
+import {showMessage, hideMessage, showSpinner, hideSpinner} from './utils.js'
+
 var AddedDaySchedule = React.createClass({
     render: function () {
         return (
@@ -364,7 +366,6 @@ var Day = React.createClass({
             this.props.dispatch(setNewDoctor(tempDoctor))
         }
         this.setState({addedIntervals: newIntervals});
-
     },
 
 
@@ -496,12 +497,14 @@ var Horario = React.createClass({
     },
 
     componentWillReceiveProps: function (nextProps) {
-        // console.log("componentWillReceiveProps");
+         //console.log("componentWillReceiveProps");
         var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
-        // console.log("prevSchedule", prevSchedule);
+         //console.log("prevSchedule", prevSchedule);
         var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
-        // console.log("nextSchedule", nextSchedule);
-        if (prevSchedule != nextSchedule && nextSchedule.days.length>0) {
+         //console.log("nextSchedule", nextSchedule);
+        var prevVacations = JSON.parse(JSON.stringify(this.props.data.vacations));
+        var nextVacations = JSON.parse(JSON.stringify(nextProps.data.vacations));
+        if ((prevSchedule != nextSchedule && nextSchedule.days.length>0) || (prevVacations != nextVacations)) {
             // console.log("prevSchedule != nextSchedule");
             this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
         }
@@ -530,37 +533,17 @@ var Horario = React.createClass({
             return;
         }
         this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
-        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
-        tempData.startTime = null;
-        tempData.endTime = null;
-        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
     },
 
     selectTime: function (hour) {
-        if (this.props.isDisabled) {
-            return;
-        }
-        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-HH:mm Z");
 
-        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-HH:mm Z");
-
-        var tempData = (JSON.parse(JSON.stringify(this.props.data)));
-        tempData.startTime = startDate.toDate();
-        tempData.endTime = endDate.toDate();
-        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
-        tempWrongFields.time = false;
-        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
-        this.setState({selectedTime: hour.start, wrongFields: tempWrongFields})
     },
 
     getCalendarData: function (schedule, vacations, month, year) {
-        // console.log(month, year);
-        //var el = document.getElementById("spinner");
-        //el.classList.remove("invisible");
+        showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
         $.ajax({
             url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
-            dataType: 'json',
             headers: {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json',
@@ -572,23 +555,19 @@ var Horario = React.createClass({
             success: function (data) {
                 //el.classList.add("invisible");
                 // console.log("Received new schedule from the server", data);
-
+                hideSpinner();
                 this.setState({
                     schedule: data,
                     hours: this.state.selected == undefined ? [] : data[this.state.selected.date() - 1].spans
                 });
+                console.log('getCalendarData success');
             }.bind(this),
             error: function (xhr, status, err) {
                 //el.classList.add("invisible");
                 //for (var key in err) {
-                var node = document.createElement("LI");
-                var textnode = document.createTextNode("Error getting schedule");
-                node.appendChild(textnode);
-                document.getElementById("alert-fail-messages").appendChild(node);
-                //}
-                var alertElement = document.getElementById("alert-fail");
-                alertElement.classList.remove("invisible");
-                // console.error(this.props.url, status, err.toString());
+                //console.log('getCalendarData failure', xhr, status, err);
+                hideSpinner();
+                showMessage('fail', "Error getting schedule", ['Please try again']);
                 this.setState({schedule: [], hours: []});
             }.bind(this)
         });
