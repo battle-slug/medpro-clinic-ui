@@ -91,17 +91,30 @@ var DayList = React.createClass({
         var newDoctor = this.props.newDoctor;
         var doctorEdit = this.props.doctorEdit;
         var doctorData = this.props.data;
+        var updateCalendar=this.props.updateCalendar;
         if (!this.props.even) {
             for (var i = 1; i < 8; i++) {
-                dayNodes.push(<Day key={i} dayNumber={i} dayName={dayNames[i%7]} dispatch={dispatch}
+                dayNodes.push(<Day key={i}
+                                   dayNumber={i}
+                                   dayName={dayNames[i%7]}
+                                   dispatch={dispatch}
                                    isEditModule={isEditModule}
-                                   newDoctor={newDoctor} doctorEdit={doctorEdit} doctorData={doctorData}/>);
+                                   newDoctor={newDoctor}
+                                   doctorEdit={doctorEdit}
+                                   doctorData={doctorData}
+                                   updateCalendar={updateCalendar}/>);
             }
         } else {
             for (i = 8; i < 15; i++) {
-                dayNodes.push(<Day key={i} dayNumber={i} dayName={dayNames[i%7]} dispatch={dispatch}
+                dayNodes.push(<Day key={i}
+                                   dayNumber={i}
+                                   dayName={dayNames[i%7]}
+                                   dispatch={dispatch}
                                    isEditModule={isEditModule}
-                                   newDoctor={newDoctor} doctorEdit={doctorEdit} doctorData={doctorData}/>);
+                                   newDoctor={newDoctor}
+                                   doctorEdit={doctorEdit}
+                                   doctorData={doctorData}
+                                   updateCalendar={updateCalendar}/>);
             }
         }
         return (
@@ -365,6 +378,7 @@ var Day = React.createClass({
         else {
             this.props.dispatch(setNewDoctor(tempDoctor))
         }
+        this.props.updateCalendar(tempDoctor.schedule);
         this.setState({addedIntervals: newIntervals});
     },
 
@@ -496,81 +510,50 @@ var Horario = React.createClass({
         }
     },
 
-    componentWillReceiveProps: function (nextProps) {
-         //console.log("componentWillReceiveProps");
-        var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
-         //console.log("prevSchedule", prevSchedule);
-        var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
-         //console.log("nextSchedule", nextSchedule);
-        var prevVacations = JSON.parse(JSON.stringify(this.props.data.vacations));
-        var nextVacations = JSON.parse(JSON.stringify(nextProps.data.vacations));
-        if ((prevSchedule != nextSchedule && nextSchedule.days.length>0) || (prevVacations != nextVacations)) {
-            // console.log("prevSchedule != nextSchedule");
-            this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
-        }
+    //componentWillReceiveProps: function (nextProps) {
+    //     //console.log("componentWillReceiveProps");
+    //    var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
+    //     //console.log("prevSchedule", prevSchedule);
+    //    var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
+    //     //console.log("nextSchedule", nextSchedule);
+    //    var prevVacations = JSON.parse(JSON.stringify(this.props.data.vacations));
+    //    var nextVacations = JSON.parse(JSON.stringify(nextProps.data.vacations));
+    //    if ((prevSchedule != nextSchedule && nextSchedule.days.length>0) || (prevVacations != nextVacations)) {
+    //        // console.log("prevSchedule != nextSchedule");
+    //        this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
+    //    }
+    //},
+
+    updateCalendar: function(schedule) {
+        this.props.getCalendarData(schedule,this.props.data.vacations, this.props.month.month(), this.props.month.year());
     },
 
     previousMonth: function () {
         if (this.props.isDisabled) {
             return;
         }
-        var month = this.state.month.add(-1, "M");
-        this.getCalendarData(this.props.data.schedule,this.props.data.vacations, month.month(), month.year());
-        this.setState({month: month, hours: []});
+        var month = this.props.month.add(-1, "M");
+        this.props.getCalendarData(this.props.data.schedule,this.props.data.vacations, month.month(), month.year());
+        //this.setState({month: month, hours: []});
     },
 
     nextMonth: function () {
         if (this.props.isDisabled) {
             return;
         }
-        var month = this.state.month.add(1, "M");
-        this.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
-        this.setState({month: month, hours: []});
+        var month = this.props.month.add(1, "M");
+        this.props.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
+        //this.setState({month: month, hours: []});
     },
 
-    selectDate: function (day) {
-        if (this.props.isDisabled) {
-            return;
-        }
-        this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
-    },
+    //selectDate: function (day) {
+    //    if (this.props.isDisabled) {
+    //        return;
+    //    }
+    //    this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
+    //},
 
     selectTime: function (hour) {
-
-    },
-
-    getCalendarData: function (schedule, vacations, month, year) {
-        showSpinner();
-        var tokenValue = $("meta[name='_csrf']").attr("content");
-        $.ajax({
-            url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': tokenValue
-            },
-            type: 'POST',
-            data: JSON.stringify({schedule: schedule, vacations: vacations}),
-            cache: false,
-            success: function (data) {
-                //el.classList.add("invisible");
-                // console.log("Received new schedule from the server", data);
-                hideSpinner();
-                this.setState({
-                    schedule: data,
-                    hours: this.state.selected == undefined ? [] : data[this.state.selected.date() - 1].spans
-                });
-                console.log('getCalendarData success');
-            }.bind(this),
-            error: function (xhr, status, err) {
-                //el.classList.add("invisible");
-                //for (var key in err) {
-                //console.log('getCalendarData failure', xhr, status, err);
-                hideSpinner();
-                showMessage('fail', "Error getting schedule", ['Please try again']);
-                this.setState({schedule: [], hours: []});
-            }.bind(this)
-        });
 
     },
 
@@ -595,7 +578,10 @@ var Horario = React.createClass({
                         <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
                     </a></div>
                     <IntervalLabels/>
-                    <DayList even={true} {...this.props}/>
+                    <DayList
+                        even={true}
+                        updateCalendar={this.updateCalendar}
+                        {...this.props}/>
                 </div>
 
                 <div className="schedule__block schedule__block--right">
@@ -605,18 +591,20 @@ var Horario = React.createClass({
                         <span className="tip__text">A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.</span>
                     </a></div>
                     <IntervalLabels/>
-                    <DayList even={false} {...this.props}/>
+                    <DayList even={false}
+                             updateCalendar={this.updateCalendar}
+                             {...this.props}/>
                 </div>
 
-                <Calendar selectDate={this.selectDate}
+                <Calendar selectDate={this.props.selectDate}
                           nextMonth={this.nextMonth}
                           previousMonth={this.previousMonth}
                           selectTime={this.selectTime}
-                          selectedTime={this.state.selectedTime}
-                          schedule={this.state.schedule}
-                          hours={this.state.hours}
-                          month={this.state.month}
-                          selectedDate={this.state.selectedDate}
+                          selectedTime={this.props.selectedTime}
+                          schedule={this.props.schedule}
+                          hours={this.props.hours}
+                          month={this.props.month}
+                          selectedDate={this.props.selectedDate}
                           invalidInput={this.state.wrongFields.time}
                           forEdit={true}/>
 

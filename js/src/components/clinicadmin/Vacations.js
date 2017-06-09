@@ -27,6 +27,7 @@ var AddedVacation = React.createClass({
         else {
             this.props.dispatch(setNewDoctor(tempDoctor))
         }
+        this.props.updateCalendar();
     },
 
     render: function () {
@@ -55,13 +56,15 @@ var VacationsList = React.createClass({
         var isEditModule = this.props.isEditModule;
         var doctorEdit = this.props.doctorEdit;
         var newDoctor = this.props.newDoctor;
+        var updateCalendar = this.props.updateCalendar;
         var vacationNodes = this.props.data.vacations.map(function (vacation) {
             return (
                 <AddedVacation key={moment(vacation.startingdate).format("DD/MM/YYYY")}
                                data={vacation}
                                dispatch={dispatch}
                                doctorEdit={doctorEdit} newDoctor={newDoctor}
-                               isEditModule={isEditModule}>
+                               isEditModule={isEditModule}
+                               updateCalendar={updateCalendar}>
                 </AddedVacation>
             );
         });
@@ -104,6 +107,10 @@ var VacationsComponent = React.createClass({
     isVacationDateValid: function (current) {
         var yesterday = Datetime.moment().subtract(1, 'day');
         return current.isAfter(yesterday);
+    },
+
+    updateCalendar: function(vacations) {
+        this.props.getCalendarData(this.props.data.schedule, vacations, this.props.month.month(), this.props.month.year());
     },
 
     overlapping: function () {
@@ -222,6 +229,7 @@ var VacationsComponent = React.createClass({
             this.props.dispatch(setNewDoctor(tempDoctor))
         }
         this.setState({addedVacations: newVacations});
+        this.updateCalendar(newVacations);
 
     },
 
@@ -279,7 +287,8 @@ var VacationsComponent = React.createClass({
                         <a onClick={this.addVacation} className="schedule__btn">Adicionar</a>
                     </div>
 
-                    <VacationsList {...this.props}/>
+                    <VacationsList updateCalendar={this.updateCalendar}
+                                   {...this.props}/>
                 </div>
 
             </section>

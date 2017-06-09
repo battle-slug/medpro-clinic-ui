@@ -1,6 +1,8 @@
 var React = require('react');
 var Select = require('react-select');
 var DOMPurify = require('dompurify');
+var moment = require('moment');
+require('moment/locale/pt');
 
 import Horario from './Schedule.js'
 import VacationsComponent from './Vacations.js'
@@ -9,7 +11,7 @@ import {Validator} from './Validator.js';
 import {USER_PIC_PATH} from './EnvVariables.js'
 import {showSpinner, hideSpinner, showMessage, hideMessage, intersperse, charactersLeft} from './utils.js';
 import {SANITIZING_ERROR, NEW_DOCTOR_NAME_ERROR, NIF_ERROR, NOT_EMPTY_TEMPLATE, ARRAY_NOT_EMPTY_TEMPLATE} from './ValidationErrors.js';
-import {EMPTY_DOCTOR, TEXTAREA_MAX_VALUE} from './constants.js';
+import {EMPTY_DOCTOR, EMPTY_SCHEDULE, TEXTAREA_MAX_VALUE} from './constants.js';
 
 var ImageName = React.createClass({
     render: function () {
@@ -25,13 +27,57 @@ var DoctorEditSharedComponent = React.createClass({
 
     getInitialState: function () {
         return ({
-            searchable: true, multi: true, saveMessages: [], insuranceCompanies: [],
-            specialities: []
+            searchable: true,
+            multi: true,
+            saveMessages: [],
+            insuranceCompanies: [],
+            specialities: [],
+            schedule: EMPTY_SCHEDULE,
+            month: moment(),
+            selectedDate: moment().startOf("day"),
+            hours: []
         })
+    },
+
+    getCalendarData: function (schedule, vacations, month, year) {
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        $.ajax({
+            url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            },
+            type: 'POST',
+            data: JSON.stringify({schedule: schedule, vacations: vacations}),
+            cache: false,
+            success: function (data) {
+                //el.classList.add("invisible");
+                // console.log("Received new schedule from the server", data);
+                this.setState({
+                    schedule: data,
+                    hours: this.state.selected == undefined ? [] : data[this.state.selected.date() - 1].spans
+                });
+                console.log('getCalendarData success');
+            }.bind(this),
+            error: function (xhr, status, err) {
+                //el.classList.add("invisible");
+                //for (var key in err) {
+                //console.log('getCalendarData failure', xhr, status, err);
+                showMessage('fail', "Error getting schedule", ['Please try again']);
+                this.setState({schedule: [], hours: []});
+            }.bind(this)
+        });
+
+    },
+
+    selectDate: function (day) {
+        this.setState({month: day.date, selectedDate: day.date, hours: day.hours});
     },
 
     componentDidMount: function () {
         this.prepareSelects();
+        this.getCalendarData(this.props.data.schedule, this.props.data.vacations, this.state.month.month(), this.state.month.year())
     },
 
     renderSelectedOptions: function (mode, options) {
@@ -577,14 +623,23 @@ var DoctorEditSharedComponent = React.createClass({
                        className="show-input show-input--vacation"/>
                 <label htmlFor={'show-edit-vacation-1-'+this.props.data.doctorprofile_id}
                        className="show-label show-label--vacation"></label>
-                <VacationsComponent {...this.props}/>
+                <VacationsComponent
+                    getCalendarData = {this.getCalendarData}
+                    month={this.state.month}
+                    {...this.props}/>
 
                 <input type="checkbox" id={'show-edit-schedule-1-'+this.props.data.doctorprofile_id}
                        className="show-input show-input--schedule"/>
                 <label htmlFor={'show-edit-schedule-1-' + this.props.data.doctorprofile_id}
                        className="show-label show-label--schedule"></label>
-                <Horario
-                    {...this.props}/>
+                <Horario getCalendarData={this.getCalendarData}
+                         schedule={this.state.schedule}
+                         hours={this.state.hours}
+                         selected={this.state.selected}
+                         month={this.state.month}
+                         selectedDate={this.state.selectedDate}
+                         selectDate={this.selectDate}
+                         {...this.props}/>
 
                 <button className="btn form__btn"
                         onClick={this.handleSaveButtonClick}>
