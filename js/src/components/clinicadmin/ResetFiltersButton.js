@@ -5,7 +5,7 @@ var ResetFiltersButton = React.createClass({
     return (
       <button type='button' className='cancel' id='reset-filters' onClick={this.props.handleResetFilters}>
         <i className='fa fa-close' aria-hidden='true'></i>
-        <span>Reset filters</span>
+        <span>Redefinir os filtros</span>
       </button>
     )
   }

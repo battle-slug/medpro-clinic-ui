@@ -1352,11 +1352,11 @@ textarea {
   .show-label:hover:after {
     border-bottom: 1px dashed #2bb673; }
   .show-label--vacation:after {
-    content: "Choose vacation"; }
+    content: "Show de férias"; }
   .show-label--schedule:after {
     content: "Mostrar hórario"; }
   .show-label--map:after {
-    content: "Show map"; }
+    content: "Mostrar mapa"; }
   .show-label--question {
     width: 100%;
     color: #6d6e71;
@@ -1371,7 +1371,7 @@ textarea {
     display: -ms-flexbox;
     display: flex; }
   .show-input--vacation:checked ~ .show-label--vacation:after {
-    content: "Hide vacation"; }
+    content: "Ocultar férias"; }
   .show-input--schedule:checked ~ .schedule {
     display: -ms-flexbox;
     display: flex; }
@@ -1380,7 +1380,7 @@ textarea {
   .show-input--map:checked ~ .map {
     display: block; }
   .show-input--map:checked ~ .show-label--map:after {
-    content: "Hide map"; }
+    content: "Fechar mapa"; }
 
 .admin-list {
   margin-bottom: 10px; }

@@ -2367,11 +2367,11 @@ td.rdtMonth:hover, td.rdtYear:hover {
   .show-label:hover:after {
     border-bottom: 1px dashed #2bb673; }
   .show-label--vacation:after {
-    content: "Choose vacation"; }
+    content: "Show de férias"; }
   .show-label--schedule:after {
     content: "Mostrar hórario"; }
   .show-label--map:after {
-    content: "Show map"; }
+    content: "Mostrar mapa"; }
   .show-label--question {
     width: 100%;
     color: #6d6e71;
@@ -2386,7 +2386,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
     display: -ms-flexbox;
     display: flex; }
   .show-input--vacation:checked ~ .show-label--vacation:after {
-    content: "Hide vacation"; }
+    content: "Ocultar férias"; }
   .show-input--schedule:checked ~ .schedule {
     display: -ms-flexbox;
     display: flex; }
@@ -2395,7 +2395,7 @@ td.rdtMonth:hover, td.rdtYear:hover {
   .show-input--map:checked ~ .map {
     display: block; }
   .show-input--map:checked ~ .show-label--map:after {
-    content: "Hide map"; }
+    content: "Fechar mapa"; }
 
 .admin-list {
   margin-bottom: 10px; }
@@ -2999,6 +2999,15 @@ td.rdtMonth:hover, td.rdtYear:hover {
     color: #6d6e71; }
     .additional-page__feedback-link:hover {
       color: #2bb673; }
+  .additional-page__marked-list {
+    list-style: disc;
+    margin-bottom: 10px;
+    margin-left: 50px; }
+    .additional-page__marked-list-item {
+      color: #2bb673;
+      margin-bottom: 5px; }
+      .additional-page__marked-list-item span {
+        color: #6d6e71; }
 
 .price {
   font-weight: 500;

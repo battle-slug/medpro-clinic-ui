@@ -52,8 +52,7 @@ var InfoComponent = React.createClass({
                 callback(setOptionsIns(options));
             }.bind(this),
             error: function (xhr, status, err) {
-                showMessage('fail', 'Error', ['Error connecting to the server', 'Please try'
-                + ' again later']);
+                showMessage('fail', 'Erro', ['Erro ao obter dados do servidor', 'Por favor, tente novamente mais tarde.']);
             }.bind(this)
         });
     },
@@ -88,8 +87,7 @@ var InfoComponent = React.createClass({
                 callback(setOptionsRegions(optionsReg));
             }.bind(this),
             error: function (xhr, status, err) {
-                showMessage('fail', 'Error', ['Error connecting to the server', 'Please try'
-                + ' again later']);
+                showMessage('fail', 'Erro', ['Erro ao obter dados do servidor', 'Por favor, tente novamente mais tarde.']);
             }.bind(this)
         });
     },
@@ -114,8 +112,7 @@ var InfoComponent = React.createClass({
             }.bind(this),
             error: function (xhr, status, err) {
                 hideSpinner();
-                showMessage('fail', 'Error', ['Error connecting to the server', 'Please try'
-                + ' again later']);
+                showMessage('fail', 'Erro', ['Erro ao obter dados do servidor', 'Por favor, tente novamente mais tarde.']);
             }.bind(this)
         });
     },
@@ -155,7 +152,7 @@ var InfoShow = React.createClass({
         return (
             <section className="form form--info-page">
                 <section>
-                    <h2 className="form__header">General information</h2>
+                    <h2 className="form__header">Informação geral</h2>
 
                     <div className="form__item">
                         <span className="form__label">Nome</span>
@@ -266,7 +263,7 @@ var InfoEditForm = React.createClass({
                       onClick={deleteSelectedSpec.bind(null, id, mode)}></span>
             </div>);
         });
-        return <div className="chosen-specs">{nodes.length === 0 ? 'no options chosen' :
+        return <div className="chosen-specs">{nodes.length === 0 ? 'Nenhuma opção escolhida' :
             nodes}</div>;
     },
 
@@ -679,9 +676,9 @@ var InfoEditForm = React.createClass({
         });
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             return;
         }
@@ -703,18 +700,17 @@ var InfoEditForm = React.createClass({
             cache: false,
             success: function (data) {
                 hideSpinner();
-                showMessage('success', 'Success', ['Clinic saved successfully']);
+                showMessage('success', 'Sucesso', ['Informações sobre a clínica foram guardadas com sucesso']);
             }.bind(this),
             error: function (xhr, status, err) {
                 // console.log("Error", xhr, status, err);
                 hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', 'Error', ['Please login first']);
+                        showMessage('fail', 'Erro', ['Faça o login primeiro']);
                         break;
                     default:
-                        showMessage('fail', 'Error', ['Error saving clinic details', 'Please try'
-                        + ' again later']);
+                        showMessage('fail', 'Erro', ['Falha informações salvar sobre a clínica', 'Por favor, tente novamente mais tarde.']);
                 }
             }.bind(this)
         });
@@ -792,7 +788,7 @@ var InfoEditForm = React.createClass({
                 </div>
 
                 <div className={this.state.wrongFields.clinic.regions ? "form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
-                    <label>Region</label>
+                    <label>Região</label>
                     <Select ref="stateSelect"
                             value={this.state.clinic.clinic.regions.region_id}
                             options={this.props.optionsRegions}
@@ -835,8 +831,7 @@ var InfoEditForm = React.createClass({
                 <div
                     className={this.state.wrongFields.clinic.description?"form__item form__item--textarea invalid-input":"form__item form__item--textarea"}>
                     <div className="form__counter">
-                      <span className="form__characters">{charactersLeft(this.state.clinic.clinic.description)}</span>
-                      <span>characters left</span>
+                      <span>Pode inserir mais {charactersLeft(this.state.clinic.clinic.description)} caracteres</span>
                     </div>
                     <label htmlFor="info">Informação</label>
                     <textarea id="info"
@@ -886,7 +881,7 @@ var InfoEditForm = React.createClass({
                 </div>
 
                 <div className={this.state.wrongFields.user.currentPassword?"form__item invalid-input":"form__item"}>
-                    <label htmlFor="current-password">Current password</label>
+                    <label htmlFor="current-password">A sua senha atual</label>
                     <input type="password" id="current-password" placeholder="Do something"
                            onChange={this.addFieldToInfo.bind(this, 'currentPassword','user')}/>
                 </div>

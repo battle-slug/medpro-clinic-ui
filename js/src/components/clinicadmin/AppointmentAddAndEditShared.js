@@ -36,7 +36,7 @@ var AppointmentAddAndEditShared = React.createClass({
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 hideMessage('confirm');
-                showMessage('fail', 'Failed to cancel the appointment', ['Try again later']);
+                showMessage('fail', 'Falha a cancelar o compromisso', ['Por favor, tente novamente mais tarde']);
                 console.error(this.props.url, status, err.toString());
             }.bind(this)
         });
@@ -104,10 +104,10 @@ var AppointmentAddAndEditShared = React.createClass({
                 console.error(this.props.url, status, err.toString());
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', "Please login first", []);
+                        showMessage('fail', "Não iniciou sessão", ['Faça o login primeiro para concluir a operação']);
                         break;
                     default:
-                        showMessage('fail', "Error getting appointment details", []);
+                        showMessage('fail', "Erro ao obter detalhes do compromisso", []);
                 }
             }.bind(this)
         });
@@ -235,7 +235,7 @@ var AppointmentAddAndEditShared = React.createClass({
                 selectedDate: undefined,
 
             });
-            showMessage('fail', 'Please choose a doctor first',
+            showMessage('fail', 'Escolha primeiro um médico',
                 []);
         }
         else {
@@ -278,10 +278,10 @@ var AppointmentAddAndEditShared = React.createClass({
                     console.error(this.url, status, err.toString());
                     switch (err.toString) {
                         case 'Forbidden':
-                            showMessage('fail', "Please login first",[]);
+                            showMessage('fail', "Não iniciou sessão",['Faça o login primeiro para concluir a operação']);
                             break;
                         default:
-                            showMessage('fail', "Error getting schedule",[]);
+                            showMessage('fail', "Erro ao obter o cronograma",[]);
                     }
                     this.setState({
                         schedule: EMPTY_SCHEDULE, hours: [], selectedTime: undefined,
@@ -507,7 +507,7 @@ var AppointmentAddAndEditShared = React.createClass({
     handleSaveButtonClick: function (event) {
 
         if (this.state.isDisabled) {
-            showMessage('fail', 'Error', ['You cannot alter cancelled or past appointment.']);
+            showMessage('fail', 'Erro', ['Você não pode alterar o compromisso cancelado ou passado.']);
             return;
         }
 
@@ -538,9 +538,9 @@ var AppointmentAddAndEditShared = React.createClass({
         }
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             return;
         }
@@ -555,10 +555,10 @@ var AppointmentAddAndEditShared = React.createClass({
             }, type: 'POST',
             data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
             cache: false, success: function (data) {
-                console.log('Status 200!!!');
+                // console.log('Status 200!!!');
                 hideSpinner();
-                showMessage('success', 'Appointment saved successfully',
-                    ['You are going to receive tons' + ' of messages from us. Don\'t relax.']);
+                showMessage('success', 'O compromisso foi salvo com sucesso',
+                    ['A notificação de e-mail com data, hora, endereço e nome do médico' + ' foi enviada para o e-mail do paciente.']);
                 // Temporarily commenting as current save returns object which is incopatible with
                 // the list of appointments.
                 //this.props.data.id == this.props.editAppointmentFlag ?
@@ -569,12 +569,12 @@ var AppointmentAddAndEditShared = React.createClass({
                 hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', 'Not logged in', ['Please log in first you idiot.']);
+                        showMessage('fail', 'Não iniciou sessão', ['Faça o login primeiro para concluir a operação']);
                         break;
                     default:
-                        console.log('Error saving appointment,', err.toString, status, xhr);
-                        showMessage('fail', 'Failed saving appointment',
-                            ['Please try in a year, we' + ' have no' + ' idea what is going on']);
+                        // console.log('Error saving appointment,', err.toString, status, xhr);
+                        showMessage('fail', 'Nomeação salvar falhou',
+                            ['Por favor, tente novamente mais tarde.']);
                 }
             }.bind(this)
         });
@@ -585,7 +585,7 @@ var AppointmentAddAndEditShared = React.createClass({
         event.preventDefault();
 
         if (this.props.data.id == undefined) {
-            showMessage('fail', 'Please save the appointment before', []);
+            showMessage('fail', 'Por favor, salve a nomeação antes', []);
             return;
         }
 
@@ -600,20 +600,19 @@ var AppointmentAddAndEditShared = React.createClass({
             data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
             cache: false, success: function (data) {
                 hideSpinner();
-                showMessage('success', 'Appointment altered successfully',
-                    ['Message to the patient inviting to leave a review sent. It will be'
-                    + ' both populated in your dashboard and available online to your potential'
-                    + ' clients immediately after the patient completes it.']);
+                showMessage('success', 'O compromisso foi alterado com sucesso',
+                    ['Mensagem para o paciente convidando para deixar um comentário enviado.'
+                    + ' Será preenchido em seu painel de controle e disponível on-line para seus potenciais clientes imediatamente após a conclusão do paciente.']);
                 this.addBooleanField('occuredByClinic', null, null)
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', 'Not logged in', ['Please log in first you idiot.']);
+                        showMessage('fail', 'Não iniciou sessão', ['Faça o login primeiro para concluir a operação']);
                         break;
                     default:
-                        showMessage('fail', 'Failed altering appointment',
-                            ['Please try in a year, we' + ' have no' + ' idea what is going on']);
+                        showMessage('fail', 'Cancelamento do compromisso de alteração',
+                            ['Por favor, tente novamente mais tarde.']);
                 }
             }.bind(this)
         });
@@ -673,13 +672,13 @@ var AppointmentAddAndEditShared = React.createClass({
         <form className="form form--appointments-page">
             <button type="reset" className="cancel" onClick={this.props.handleAddClick}>
                 <i className="fa fa-close" aria-hidden="true"></i>
-                <span>{this.state.isDisabled?'Hide the form':'Discard changes and hide the form'}</span>
+                <span>{this.state.isDisabled?'Fechar formulário':'Descarte as alterações não guardadas e esconda o formulário'}</span>
             </button>
             <fieldset>
                 <legend className="form__header">
                     <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
                     {this.state.isDisabled?null:this.props.isEditModule? <button type="button" className="edit edit--cancel"
-                       onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?')}><i
+                       onClick={showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Você tem certeza?')}><i
                         className="fa fa-trash"
                         aria-hidden="true"></i>De-marcar
                         consulta
@@ -691,7 +690,7 @@ var AppointmentAddAndEditShared = React.createClass({
                     <p className="warning-text">
                         <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
                     <span>
-                      This is cancelled/past appointment. You cannot edit cancelled appointment or appointment that is already in the past.
+                      Isso é cancelado / compromisso passado. Você não pode editar o compromisso ou compromisso cancelado que já está no passado. Todos os controles e campos de entrada estão desativados. Você ainda pode enviar e enviar por e-mail convidando o paciente a deixar a revisão, se você não fez isso antes.
                     </span>
                     </p>
 
@@ -837,8 +836,7 @@ var AppointmentAddAndEditShared = React.createClass({
 
                 <div className={this.props.wrongFields.comments?'form__item form__item--textarea invalid-input':'form__item form__item--textarea'}>
                     <div className="form__counter">
-                      <span className="form__characters">{charactersLeft(this.props.data.comments)}</span>
-                      <span>characters left</span>
+                      <span>Pode inserir mais {charactersLeft(this.props.data.comments)} caracteres</span>
                     </div>
                     <label htmlFor="comment">Obcervações</label>
                     <textarea disabled = {this.state.isDisabled}
@@ -855,8 +853,7 @@ var AppointmentAddAndEditShared = React.createClass({
                   <p className="warning-text">
                     <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
                     <span>
-                      Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent.
-                      There is no way to cancel this operation.
+                      Uma vez que você escolheu um paciente, uma mensagem convidando-os a deixar uma revisão para um médico e sua clínica serão enviados automaticamente. Não há nenhuma maneira para cancelar esta operação. Essa mensagem pode ser enviada apenas uma vez.
                     </span>
                   </p>
 

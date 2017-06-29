@@ -24,7 +24,7 @@ var MyDoctor = React.createClass({
 
                         <div className="rating">
                             <div className="rating__block">
-                                <span className="rating__name">Rating</span>
+                                <span className="rating__name">Avaliação</span>
                                 <span className="rating__value">{this.props.data.rating}</span>
                                 <span className="rating__overall">5</span>
                             </div>
@@ -155,7 +155,7 @@ var MyDoctorContainer = React.createClass({
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 hideMessage('confirm');
-                showMessage('fail', 'Failed to delete the doctor', 'Try again later');
+                showMessage('fail', 'Falha a apagar o médico', 'Por favor, tente novamente mais tarde');
                 this.setState({
                     deletedError: true, justDeleted: true, deletedMessages: err
                 });
@@ -185,7 +185,7 @@ var MyDoctorContainer = React.createClass({
 
                         <div className="rating">
                             <div className="rating__block">
-                                <span className="rating__name">Rating</span>
+                                <span className="rating__name">Avaliação</span>
                                 <span className="rating__value">{this.props.data.rating}</span>
                                 <span className="rating__overall">5</span>
                             </div>

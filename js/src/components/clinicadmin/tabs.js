@@ -11,7 +11,7 @@ var Tabs = React.createClass({
         if (this.props.tab === URL_INFO && this.props.myInfoEditFlag) {
             document.getElementById('confirm-button').addEventListener("click",
                 this.onTabChange.bind(this, tab));
-            showMessage('confirm', 'Acabar mudancas?', 'Are you sure?');
+            showMessage('confirm', 'Acabar mudancas?', 'Você tem certeza?');
         } else {
             this.onTabChange(tab);
         }

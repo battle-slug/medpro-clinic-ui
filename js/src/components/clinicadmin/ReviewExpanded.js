@@ -18,13 +18,13 @@ var ReviewExpanded = React.createClass({
         }, type: 'POST', cache: false,
         success: function (data) {
             hideSpinner();
-            showMessage('success', 'Success', 'Your report was received');
+            showMessage('success', 'Sucesso', 'O seu relatório foi recebido');
             this.markComplained(id);
             this.props.handleShowReviewClick();
         }.bind(this),
         error: function (xhr, status, err) {
             hideSpinner();
-            showMessage('fail', 'Error', 'Your report could not be sent');
+            showMessage('fail', 'Erro', 'O seu relatório não pode ser enviado, tente novamente mais tarde');
         }.bind(this)
     });
   },
@@ -58,7 +58,7 @@ var ReviewExpanded = React.createClass({
             </p>
             <div className='rating'>
               <div className='rating__block'>
-                <span className='rating__item'>Rating</span>
+                <span className='rating__item'>Avaliação</span>
                 <span className='rating__value'>{this.props.data.doctorReview.score}</span>
                 <span className='rating__overall'>5</span>
               </div>
@@ -72,7 +72,7 @@ var ReviewExpanded = React.createClass({
             <form className='review-controls form'>
               <div className='rating'>
                 <div className='rating__block'>
-                  <span className='rating__item'>Rating</span>
+                  <span className='rating__item'>Avaliação</span>
                   <span className='rating__value'>{this.props.data.clinicReview.score}</span>
                   <span className='rating__overall'>5</span>
                 </div>

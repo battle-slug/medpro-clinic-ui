@@ -1054,6 +1054,15 @@ textarea {
     color: #6d6e71; }
     .additional-page__feedback-link:hover {
       color: #2bb673; }
+  .additional-page__marked-list {
+    list-style: disc;
+    margin-bottom: 10px;
+    margin-left: 50px; }
+    .additional-page__marked-list-item {
+      color: #2bb673;
+      margin-bottom: 5px; }
+      .additional-page__marked-list-item span {
+        color: #6d6e71; }
 
 .price {
   font-weight: 500;

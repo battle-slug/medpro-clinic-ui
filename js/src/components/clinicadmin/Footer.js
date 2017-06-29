@@ -14,7 +14,7 @@ var Footer = React.createClass({
               <span>(111) 111 1111, 10:00-19:00 em dias de semana</span>
             </li>
             <li className="page-footer__item">
-              <span>All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
+              <span>Todos os direitos são reservados. Copyright © 2016 — MedPRO LDA.</span>
             </li>
         </ul>
         <ul className="page-footer__block">

@@ -389,11 +389,11 @@ var DiscountExpanded = React.createClass({
     }
 
     if (errors.length > 0) {
-      showMessage('fail', 'Error', errors);
+      showMessage('fail', 'Erro', errors);
       this.setState({
           saveError: true,
           justSaved: true,
-          saveMessages: ['Error, please check entered data']
+          saveMessages: ['Verifique os dados inseridos']
       });
       return;
     }
@@ -417,7 +417,7 @@ var DiscountExpanded = React.createClass({
       cache: false,
       success: function (data) {
           hideSpinner();
-          showMessage('success', 'Success', ['Discount was saved successfully']);
+          showMessage('success', 'Sucesso', ['Desconto foi salvo com sucesso']);
           this.props.data.id == undefined ?
           this.updateDiscountsAfterSavingNew(data) : this.updateExistingDiscountAfterSaving(data);
           this.props.handleEditDiscount();
@@ -425,10 +425,10 @@ var DiscountExpanded = React.createClass({
           hideSpinner();
           switch (err.toString) {
             case 'Forbidden':
-              showMessage('fail', 'Error', ['Please login first']);
+              showMessage('fail', 'Erro', ['Faça o login primeiro']);
               break;
             default:
-              showMessage('fail', 'Error', ['Error saving discount details', 'Please try' + ' again later']);
+              showMessage('fail', 'Erro', ['Falha ao poupar detalhes de desconto', 'Por favor, tente novamente mais tarde.']);
           }
       }.bind(this)
     });
@@ -445,7 +445,7 @@ var DiscountExpanded = React.createClass({
           <legend className='form__header'>
             <span>Promoção</span>
             {this.props.isEditModule ? <button type='button' className='edit edit--cancel'
-             onClick={showMessage.bind(null, 'confirm', 'Cancelar promoção?', 'Are you sure?')}>
+             onClick={showMessage.bind(null, 'confirm', 'Cancelar promoção?', 'Você tem certeza?')}>
              <i className='fa fa-trash' aria-hidden='true'></i>De-marcar promoção</button> : null}
           </legend>
 
@@ -490,8 +490,7 @@ var DiscountExpanded = React.createClass({
 
           <div className={this.props.wrongFields.description ? 'form__item form__item--textarea invalid-input' : 'form__item form__item--textarea'}>
             <div className="form__counter">
-              <span className="form__characters">{charactersLeft(this.props.data.text)}</span>
-              <span>characters left</span>
+              <span>Pode inserir mais {charactersLeft(this.props.data.text)} caracteres</span>
             </div>
             <label htmlFor='info'>Informação</label>
             <textarea id='info'

@@ -18,7 +18,7 @@
     }
     &--vacation {
       &:after {
-        content: "Choose vacation";
+        content: "Show de férias";
       }
     }
     &--schedule {
@@ -28,7 +28,7 @@
     }
     &--map {
       &:after {
-        content: "Show map";
+        content: "Mostrar mapa";
       }
     }
     &--question {
@@ -55,7 +55,7 @@
         }
         & ~ .show-label--vacation {
           &:after {
-            content: "Hide vacation";
+            content: "Ocultar férias";
           }
         }
       }
@@ -79,7 +79,7 @@
         }
         & ~ .show-label--map {
           &:after {
-            content: "Hide map";
+            content: "Fechar mapa";
           }
         }
       }

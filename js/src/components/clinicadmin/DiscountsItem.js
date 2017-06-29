@@ -116,7 +116,7 @@ var DiscountsItem = React.createClass({
         error: function (xhr, status, err) {
           hideSpinner();
           hideMessage('confirm');
-          showMessage('fail', 'Failed to delete the discount', 'Try again later');
+          showMessage('fail', 'Falha a apagar o desconto', 'Por favor, tente novamente mais tarde.');
           this.setState({
             deletedError: true, justDeleted: true, deletedMessages: err
           });

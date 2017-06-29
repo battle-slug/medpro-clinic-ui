@@ -184,7 +184,7 @@ var SearchAppointmentsLine = React.createClass({
                       placeholder="Ordenar por"/>
           </div>
           <div className="select__period">
-            <span className="select__period-label">Choose period</span>
+            <span className="select__period-label">Escolha o período</span>
             <Datetime onChange={setSelectValueToState.bind(this, 'beginning')}
                       isValidDate={this.validDatesFrom}
                       timeFormat={false} value={this.state.beginning}

@@ -64,7 +64,7 @@ var DoctorEditSharedComponent = React.createClass({
                 //el.classList.add("invisible");
                 //for (var key in err) {
                 //console.log('getCalendarData failure', xhr, status, err);
-                showMessage('fail', "Error getting schedule", ['Please try again']);
+                showMessage('fail', "Falha na obtenção do cronograma", ['Por favor, tente novamente mais tarde.']);
                 this.setState({schedule: [], hours: []});
             }.bind(this)
         });
@@ -437,9 +437,9 @@ var DoctorEditSharedComponent = React.createClass({
         }
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             return;
         }
@@ -456,7 +456,7 @@ var DoctorEditSharedComponent = React.createClass({
             }, type: 'POST', data: JSON.stringify(this.props.data), cache: false,
             success: function (data) {
                 hideSpinner();
-                showMessage('success', 'Success', ['Doctor saved successfully']);
+                showMessage('success', 'Sucesso', ['Perfil do medico foi salvo com sucesso']);
                 if (this.props.data.doctorprofile_id == undefined) {
                     this.updateMyDoctorsAfterSavingNew(data);
                 }
@@ -464,11 +464,11 @@ var DoctorEditSharedComponent = React.createClass({
                 hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', 'Error', ['Please login first']);
+                        showMessage('fail', 'Erro', ['Faça o login primeiro para concluir a operação']);
                         break;
                     default:
-                        showMessage('fail', 'Error',
-                            ['Error saving doctor details', 'Please try' + ' again later']);
+                        showMessage('fail', 'Erro',
+                            ['Falha ao salvar o perfil do médico', 'Por favor, tente novamente mais tarde.']);
                 }
             }.bind(this)
         });
@@ -486,7 +486,7 @@ var DoctorEditSharedComponent = React.createClass({
                         <span>Doctor information</span>
                         {this.props.isEditModule ?
                             <button type="button" className="edit edit--cancel"
-                                    onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?')}>
+                                    onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Tem certeza de que deseja excluir esta médico?')}>
                                 <i className="fa fa-trash"
                                    aria-hidden="true"></i>Tirar
                                 médico
@@ -554,8 +554,7 @@ var DoctorEditSharedComponent = React.createClass({
 
                     <div className={this.props.wrongFields.description?"form__item form__item--textarea invalid-input":"form__item form__item--textarea"}>
                         <div className="form__counter">
-                          <span className="form__characters">{charactersLeft(this.props.data.description)}</span>
-                          <span>characters left</span>
+                          <span>Pode inserir mais {charactersLeft(this.props.data.description)} caracteres</span>
                         </div>
                         <label htmlFor="info">Informação</label>
                         <textarea id="info"

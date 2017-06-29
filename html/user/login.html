@@ -25,17 +25,21 @@
 					<h1 class="form__title">Entre na sua conta</h1>
 					<div class="form__item form__item--full-width">
 						<label for="1">Login<sup>*</sup></label>
-						<input type="text" id="1" placeholder="Enter your login">
+						<input type="text" id="1" placeholder="Insira o seu email">
 					</div>
 					<div class="form__item form__item--full-width">
 						<label for="2">Palavra-pass<sup>*</sup></label>
-						<input type="text" id="2" placeholder="Enter your password">
+						<input type="text" id="2" placeholder="Coloque a sua senha">
 					</div>
 					<div class="form__item">
 						<div class="captcha">CAPTCHA will be here</div>
 					</div>
 					<div class="form__error">
-						Your login or password are invalid
+						Informações de login são erradas
+					</div>
+					<!-- If the limit of attempts is reached -->
+					<div class="form__error">
+						A sua conta está bloqueada por 30 minutos após 5 tentativas de login mal sucedidas, aguarde até a próxima tentativa de login
 					</div>
 					<button class="btn form__btn">
 						<span>Entrar</span>
@@ -64,7 +68,7 @@
           </a>
         </li>
         <li class="page-footer__item">
-          <span>All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
+          <span>Todos os direitos são reservados. Copyright © 2016 — MedPRO LDA.</span>
         </li>
       </ul>
       <ul class="page-footer__block">
