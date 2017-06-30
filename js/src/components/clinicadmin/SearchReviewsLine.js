@@ -100,14 +100,14 @@ var SearchReviewsLine = React.createClass({
                   value={this.state.doctorprofileId}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder="Enter doctor name"/>
+                  placeholder=""/>
           <Select ref="stateSelect"
                   options={this.state.orderOptions}
                   onChange={setSelectValueToState.bind(this, 'orderBy')}
                   value={this.state.orderBy}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder="Order by"/>
+                  placeholder=""/>
         </div>
         <div className="select__period">
           <span className="select__period-label">Escolha o período</span>

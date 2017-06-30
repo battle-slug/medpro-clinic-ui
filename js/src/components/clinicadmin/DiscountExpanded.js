@@ -454,7 +454,7 @@ var DiscountExpanded = React.createClass({
             <input type='text'
                   id='name'
                   onChange={this.checkAndAddFieldToDiscount.bind(this, 'title')}
-                  placeholder='Write discount`s title'
+                  placeholder=''
                   value={this.props.data.title}/>
           </div>
 
@@ -494,7 +494,7 @@ var DiscountExpanded = React.createClass({
             </div>
             <label htmlFor='info'>Informação</label>
             <textarea id='info'
-                      placeholder='Describe the discount'
+                      placeholder=''
                       value={this.props.data.text}
                       onChange={this.checkAndAddFieldToDiscount.bind(this, 'text')}>
             </textarea>

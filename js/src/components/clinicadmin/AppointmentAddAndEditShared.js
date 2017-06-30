@@ -703,7 +703,7 @@ var AppointmentAddAndEditShared = React.createClass({
                            type="text" id="name"
                            value={this.props.data.patient.name?this.props.data.patient.name:''}
                            onChange={this.checkAndAddField.bind(null,'name', 'patient')}
-                           placeholder="Write your name and surname"/>
+                           placeholder=""/>
                 </div>
 
                 <div
@@ -713,7 +713,7 @@ var AppointmentAddAndEditShared = React.createClass({
                            type="text" id="address"
                            value={this.props.data.patient.address?this.props.data.patient.address:''}
                            onChange={this.checkAndAddField.bind(null, 'address', 'patient')}
-                           placeholder="Write your address"/>
+                           placeholder=""/>
                 </div>
                 <div
                     className={this.props.wrongFields.patient.nif?'form__item invalid-input':'form__item'}>
@@ -722,7 +722,7 @@ var AppointmentAddAndEditShared = React.createClass({
                            type="text" id="nif"
                            value={this.props.data.patient.nif?this.props.data.patient.nif:''}
                            onChange={this.checkAndAddField.bind(null, 'nif', 'patient')}
-                           placeholder="123456789"/>
+                           placeholder="XXXXXXXXX"/>
                 </div>
 
 
@@ -746,7 +746,7 @@ var AppointmentAddAndEditShared = React.createClass({
                     <input disabled = {this.state.isDisabled}
                            type="text" id="card-number"
                            value={this.props.data.patient.cardNumber?this.props.data.patient.cardNumber:''}
-                           onChange={this.checkAndAddField.bind(null, 'cardNumber','patient')} placeholder="Write your card number"/>
+                           onChange={this.checkAndAddField.bind(null, 'cardNumber','patient')} placeholder=""/>
                 </div>
 
                 <div
@@ -785,7 +785,7 @@ var AppointmentAddAndEditShared = React.createClass({
                            type="text" id="insurance-number"
                            value={this.props.data.patient.insuranceNumber?this.props.data.patient.insuranceNumber:''}
                            onChange={this.checkAndAddField.bind(null, 'insuranceNumber', 'patient')}
-                           placeholder="Write your I don't know how to translate"/>
+                           placeholder=""/>
                 </div>
             </fieldset>
 
@@ -844,7 +844,7 @@ var AppointmentAddAndEditShared = React.createClass({
                               value={this.props.data.comments?this.props.data.comments:''}
                               maxLength={TEXTAREA_MAX_VALUE}
                               onChange={this.checkAndAddField.bind(null, 'comments', null)}
-                              placeholder="Write your comment here">
+                              placeholder="">
                     </textarea>
                 </div>
 

@@ -1,17 +1,14 @@
-export const CURRENT_PASSWORD_ERROR = "Please enter your current password to change your"
-    + " credentials";
-export const REPEATE_PASSWORD_ERROR = "Password and repeat password fields don't coincide.";
-export const SANITIZING_ERROR = "HTML tags and special characters are not allowed.";
-export const NEW_DOCTOR_NAME_ERROR = "Please choose existing doctor to create a new profile for"
-    + " existing person or"
-    + " enter first name, last name and NIF to create a completely new doctor.";
-export const EMAIL_ERROR = "Email should be in format name@domain.zone.";
-export const PHONE_ERROR = "Phone number should contain 10 digits. No other characters allowed.";
-export const NIF_ERROR = "NIF should contain 10 digits. No other characters allowed.";
-export const NOT_EMPTY_TEMPLATE = " must not be empty. Please enter at least 5 characters.";
-export const ARRAY_NOT_EMPTY_TEMPLATE = " field must not be empty. Please select at lease one item.";
-export const DATE_INVALID_TEMPLATE = " date is invalid.";
-export const SELECT_MUST_BE_SELECTED = " must be selected.";
-export const PRICE_ERROR = "Price must be entered.";
-export const DOCTOR_NOT_SELECTED_ERROR = "Doctor must be selected.";
-export const TIME_NOT_SELECTED_ERROR = "Appointment time must be selected.";
+export const CURRENT_PASSWORD_ERROR = "Digite sua senha atual para alterar as suas credenciais";
+export const REPEATE_PASSWORD_ERROR = "Os campos de senha e senha repetida não coincidem";
+export const SANITIZING_ERROR = "HTML tags e caracteres especiais não são permitidos";
+export const NEW_DOCTOR_NAME_ERROR = "Escolha o médico existente para criar um novo perfil para a pessoa existente ou insira o primeiro nome, sobrenome e NIF para criar um médico completamente novo";
+export const EMAIL_ERROR = "O email deve ser no formato name@domain.zone";
+export const PHONE_ERROR = "O número de telefone deve conter 10 dígitos. Não há outros caracteres permitidos";
+export const NIF_ERROR = "O NIF deve conter 10 dígitos. Não há outros caracteres permitidos";
+export const NOT_EMPTY_TEMPLATE = " não deve estar vazio. Insira pelo menos 5 caracteres";
+export const ARRAY_NOT_EMPTY_TEMPLATE = " campo não deve estar vazio. Selecione pelo menos um item";
+export const DATE_INVALID_TEMPLATE = " data é inválida";
+export const SELECT_MUST_BE_SELECTED = " deve ser selecionado";
+export const PRICE_ERROR = "Preço deve ser digitado";
+export const DOCTOR_NOT_SELECTED_ERROR = "O médico deve ser selecionado";
+export const TIME_NOT_SELECTED_ERROR = "O tempo de compromisso deve ser selecionado";

@@ -95,7 +95,7 @@ var SearchDiscountsLine = React.createClass({
                   value={this.state.specialityId}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder='Enter speciality'/>
+                  placeholder=''/>
 
           <Select ref='stateSelect'
                   options={this.state.orderOptions}
@@ -103,7 +103,7 @@ var SearchDiscountsLine = React.createClass({
                   value={this.state.orderBy}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder='Order by'/>
+                  placeholder=''/>
         </div>
         <div className='select__period'>
           <span className='select__period-label'>Escolha o período</span>

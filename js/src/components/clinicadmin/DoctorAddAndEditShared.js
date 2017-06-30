@@ -483,7 +483,7 @@ var DoctorEditSharedComponent = React.createClass({
                 </button>
                 <fieldset>
                     <legend className="form__header">
-                        <span>Doctor information</span>
+                        <span>Informação do médico</span>
                         {this.props.isEditModule ?
                             <button type="button" className="edit edit--cancel"
                                     onClick={showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Tem certeza de que deseja excluir esta médico?')}>

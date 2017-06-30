@@ -179,7 +179,7 @@ var DoctorAddNew = React.createClass({
                             clearAllText="Clear value"
                             searchingText="searching text"
                             searchPromptText="start typing to search"
-                            placeholder="Start typing"
+                            placeholder=""
                             onChange={this.onChangeNewDoctorId}
                             cacheAsyncResults={true}/>
                     </div>
@@ -195,14 +195,14 @@ var DoctorAddNew = React.createClass({
                     <div className={this.props.wrongFieldsInNewDoctor.lastName?"form__item invalid-input":"form__item"}>
                         <label>Enter new last name</label>
                         <input type="text" value={this.props.newDoctor.lastName}
-                               placeholder="Enter new last name"
+                               placeholder=""
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'lastName')}/>
                     </div>
 
                     <div className={this.props.wrongFieldsInNewDoctor.nif?"form__item invalid-input":"form__item"}>
                         <label>Enter new NIF</label>
                         <input type="text" value={this.props.newDoctor.nif}
-                               placeholder="Enter new NIF"
+                               placeholder=""
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'nif')}/>
                     </div>
                 </DoctorAddAndEditShared> :

@@ -795,7 +795,7 @@ var InfoEditForm = React.createClass({
                             onChange={this.updateRegion}
                             searchable={true}
                             clearable={false}
-                            placeholder="Enter region"/>
+                            placeholder=""/>
                 </div>
 
                 <div className={this.state.wrongFields.clinic.specialities?"form__item invalid-input":"form__item"}>
@@ -806,7 +806,7 @@ var InfoEditForm = React.createClass({
                             options={this.state.specialities}
                             onChange={this.updateSelectedValues.bind(this, "specialities")}
                             searchable={true}
-                            placeholder="Enter speciality"/>
+                            placeholder=""/>
 
                     {this.renderSelectedOptions("specialities",
                         this.state.clinic.clinic.specialities)}
@@ -820,7 +820,7 @@ var InfoEditForm = React.createClass({
                             options={this.state.insuranceCompanies}
                             onChange={this.updateSelectedValues.bind(this, "insuranceCompanies")}
                             searchable={true}
-                            placeholder="Enter insurance company"/>
+                            placeholder=""/>
 
 
                     {this.renderSelectedOptions("insuranceCompanies",
@@ -838,7 +838,7 @@ var InfoEditForm = React.createClass({
                               value={this.state.clinic.clinic.description}
                               maxLength={TEXTAREA_MAX_VALUE}
                               onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}
-                              placeholder="Describe the clinic">
+                              placeholder="">
                     </textarea>
                 </div>
 
@@ -876,23 +876,23 @@ var InfoEditForm = React.createClass({
                 <div className={this.state.wrongFields.user.email?"form__item invalid-input":"form__item"}>
                     <label htmlFor="auth-email">Email<sup>*</sup></label>
                     <input type="text"
-                           id="auth-email" placeholder="Do something" value={this.state.clinic.user.email}
+                           id="auth-email" placeholder="" value={this.state.clinic.user.email}
                            onChange={this.addFieldToInfo.bind(this, 'email','user')}/>
                 </div>
 
                 <div className={this.state.wrongFields.user.currentPassword?"form__item invalid-input":"form__item"}>
                     <label htmlFor="current-password">A sua senha atual</label>
-                    <input type="password" id="current-password" placeholder="Do something"
+                    <input type="password" id="current-password" placeholder=""
                            onChange={this.addFieldToInfo.bind(this, 'currentPassword','user')}/>
                 </div>
                 <div className={this.state.wrongFields.user.passwordNew?"form__item invalid-input":"form__item"}>
                     <label htmlFor="repeat-password">Mudar o password<sup>*</sup></label>
-                    <input type="password" id="repeat-password" placeholder="Do something"
+                    <input type="password" id="repeat-password" placeholder=""
                            onChange={this.addFieldToInfo.bind(this, 'passwordNew','user')}/>
                 </div>
                 <div className={this.state.wrongFields.user.passwordNewRepeat?"form__item invalid-input":"form__item"}>
                     <label htmlFor="confirm-password">Confirme o password<sup>*</sup></label>
-                    <input type="password" id="confirm-password" placeholder="Do something"
+                    <input type="password" id="confirm-password" placeholder=""
                            onChange={this.addFieldToInfo.bind(this, 'passwordNewRepeat','user')}/>
                 </div>
 

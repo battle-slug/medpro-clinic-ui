@@ -151,7 +151,7 @@ var SearchAppointmentsLine = React.createClass({
                       clearAllText="Clear value"
                       searchingText="searching text"
                       searchPromptText="start typing to search"
-                      placeholder="Patient name"
+                      placeholder=""
                       cacheAsyncResults={true}/>
 
               <Select ref="stateSelect"
@@ -162,7 +162,7 @@ var SearchAppointmentsLine = React.createClass({
                       clearAllText="Clear value"
                       searchingText="searching text"
                       searchPromptText="start typing to search"
-                      placeholder="Patient phone"
+                      placeholder=""
                       cacheAsyncResults={true}/>
 
               <Select ref="stateSelect"
@@ -172,7 +172,7 @@ var SearchAppointmentsLine = React.createClass({
                       onChange={setSelectValueToState.bind(this, 'appointmentState')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder="State"/>
+                      placeholder=""/>
 
               <Select ref="stateSelect"
                       options={this.state.orderOptions}
