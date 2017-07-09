@@ -245,11 +245,11 @@ var VacationsComponent = React.createClass({
 
                 <div className="schedule__block">
                     <div className="schedule__block-title">
-                        <span>Choose your dates</span>
+                        <span>Escolha datas de férias</span>
 
                         <a className="tip" tabIndex="0">
                             <i className="fa fa-question-circle" aria-hidden="true"></i>
-                            <span className="tip__text">Write your tip here</span>
+                            <span className="tip__text">Escolha data de início e data de término para cada período de férias e clique em Adicionar</span>
                         </a>
                     </div>
 

@@ -165,13 +165,13 @@ var DoctorAddNew = React.createClass({
                     {...this.props}
                                    data={this.props.newDoctor}
                                    saveButtonName="Adicionar"
-                                   hideFormSign="Hide form"
+                                   hideFormSign="Esconda o formulário"
                                    isEditModule={false}
                                    wrongFields={this.props.wrongFieldsInNewDoctor}
                                    myDoctors={this.props.myDoctors}
                                    optionsDoctors={this.props.optionsDoctors}>
                     <div className={this.props.wrongFieldsInNewDoctor.doctor_id?"form__item invalid-input":"form__item"}>
-                        <label>Find nome or NIF</label>
+                        <label>Escolher nome ou NIF</label>
                         <Select
                             asyncOptions={this.getSearchResults}
                             value={this.props.newDoctor.doctor_id > -1? this.props.newDoctor.name:""}
@@ -185,22 +185,22 @@ var DoctorAddNew = React.createClass({
                     </div>
 
                     <div className="form__item">
-                        <label>OR</label>
+                        <label>OU</label>
                     </div>
                     <div className={this.props.wrongFieldsInNewDoctor.firstName?"form__item invalid-input":"form__item"}>
-                        <label>Enter new first name</label>
+                        <label>Escreve o nome</label>
                         <input type="text" value={this.props.newDoctor.firstName}
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'firstName')}/>
                     </div>
                     <div className={this.props.wrongFieldsInNewDoctor.lastName?"form__item invalid-input":"form__item"}>
-                        <label>Enter new last name</label>
+                        <label>Escreve o apelido</label>
                         <input type="text" value={this.props.newDoctor.lastName}
                                placeholder=""
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'lastName')}/>
                     </div>
 
                     <div className={this.props.wrongFieldsInNewDoctor.nif?"form__item invalid-input":"form__item"}>
-                        <label>Enter new NIF</label>
+                        <label>Escreve o NIF</label>
                         <input type="text" value={this.props.newDoctor.nif}
                                placeholder=""
                                onChange={this.checkAndAddFieldToDoctor.bind(this, 'nif')}/>

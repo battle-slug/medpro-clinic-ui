@@ -19,8 +19,8 @@ var SearchReviewsLine = React.createClass({
       filterCounter: this.props.reviewsFilter.filterCounter == undefined ? 0 : this.props.reviewsFilter.filterCounter,
 
       orderOptions: [
-        {value: 'date', label: 'by date'},
-        {value: 'doctor', label: 'by doctor'}
+        {value: 'date', label: 'data'},
+        {value: 'doctor', label: 'medico'}
       ]
     };
   },
@@ -100,14 +100,14 @@ var SearchReviewsLine = React.createClass({
                   value={this.state.doctorprofileId}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder=""/>
+                  placeholder="Medico"/>
           <Select ref="stateSelect"
                   options={this.state.orderOptions}
                   onChange={setSelectValueToState.bind(this, 'orderBy')}
                   value={this.state.orderBy}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder=""/>
+                  placeholder="Ordenar por"/>
         </div>
         <div className="select__period">
           <span className="select__period-label">Escolha o período</span>

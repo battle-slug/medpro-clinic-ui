@@ -20,8 +20,8 @@ var SearchDiscountsLine = React.createClass({
       filterCounter: this.props.discountsFilter.filterCounter == undefined ? 0 : this.props.discountsFilter.filterCounter,
 
       orderOptions: [
-        {value: 'validToAsc', label: 'valid to date ascending order'},
-        {value: 'validToDesc', label: 'valid to date descending order'}
+        {value: 'validToAsc', label: 'válido até à data, por ordem ascendente'},
+        {value: 'validToDesc', label: 'válido até à data, por ordem decrescente'}
       ]
     }
   },
@@ -95,7 +95,7 @@ var SearchDiscountsLine = React.createClass({
                   value={this.state.specialityId}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder=''/>
+                  placeholder='Especialidad'/>
 
           <Select ref='stateSelect'
                   options={this.state.orderOptions}
@@ -103,7 +103,7 @@ var SearchDiscountsLine = React.createClass({
                   value={this.state.orderBy}
                   valueRenderer={renderValue.bind(this)}
                   searchable={this.state.searchable}
-                  placeholder=''/>
+                  placeholder='Ordenar por'/>
         </div>
         <div className='select__period'>
           <span className='select__period-label'>Escolha o período</span>

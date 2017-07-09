@@ -94,7 +94,7 @@ var DoctorEditSharedComponent = React.createClass({
                       onClick={deleteSelectedSpec.bind(null, id, mode)}></span>
             </div>);
         });
-        return <div className="chosen-specs">{nodes.length === 0 ? 'no options chosen' :
+        return <div className="chosen-specs">{nodes.length === 0 ? 'Nada escolhida' :
             nodes}</div>;
     },
 
@@ -546,7 +546,7 @@ var DoctorEditSharedComponent = React.createClass({
                                 options={this.state.specialities}
                                 onChange={this.updateSelectedValues.bind(this, "specialities")}
                                 searchable={this.state.searchable}
-                                placeholder="enter speciality"/>
+                                placeholder="Comece a digitar para pesquisar"/>
 
                         {this.renderSelectedOptions("specialities", this.props.data.specialities)}
 

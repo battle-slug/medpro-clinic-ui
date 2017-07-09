@@ -29,20 +29,20 @@ export const Validator = {
         }
         return undefined;
     }, address: function (value) {
-        return this.notEmptyString(value) ? 'Address' + NOT_EMPTY_TEMPLATE : undefined;
+        return this.notEmptyString(value) ? 'Endereço' + NOT_EMPTY_TEMPLATE : undefined;
     }, schedule: function (value) {
-        return this.notEmptyString(value) ? 'Schedule' + NOT_EMPTY_TEMPLATE : undefined;
+        return this.notEmptyString(value) ? 'Cronograma' + NOT_EMPTY_TEMPLATE : undefined;
     }, commercial_name: function (value) {
-        return this.notEmptyString(value) ? 'Name of the clinic' + NOT_EMPTY_TEMPLATE : undefined;
+        return this.notEmptyString(value) ? 'Nome de clinica' + NOT_EMPTY_TEMPLATE : undefined;
     }, insuranceCompanies: function (value) {
-        return this.notEmptyArray(value) ? 'Insurance companies' + ARRAY_NOT_EMPTY_TEMPLATE :
+        return this.notEmptyArray(value) ? 'Companhia de seguros' + ARRAY_NOT_EMPTY_TEMPLATE :
             undefined;
     }, specialities: function (value) {
-        return this.notEmptyArray(value) ? 'Specialities field' + ARRAY_NOT_EMPTY_TEMPLATE :
+        return this.notEmptyArray(value) ? 'Especialidade' + ARRAY_NOT_EMPTY_TEMPLATE :
             undefined;
     }, regions: function (value) {
         if (!value || !value.region_id || value.region_id.length < 1) {
-            return 'Region' + SELECT_MUST_BE_SELECTED;
+            return 'Região' + SELECT_MUST_BE_SELECTED;
         }
         return undefined;
 
@@ -61,13 +61,13 @@ export const Validator = {
         var errors = [];
 
         if (value.length < 8) {
-            errors.push(' Your password must be at least 8 characters')
+            errors.push(' A sua senha deve ter no mínimo 8 caracteres')
         }
         if (value.search(/[a-z]/i) < 0) {
-            errors.push(' Your password must contain at least one letter.')
+            errors.push(' A sua senha deve conter pelo menos uma letra.')
         }
         if (value.search(/[0-9]/) < 0) {
-            errors.push(' Your password must contain at least one digit.')
+            errors.push(' A sua senha deve conter pelo menos um dígito.')
         }
         if (errors.length > 0) {
             return errors;
@@ -92,35 +92,35 @@ export const Validator = {
     },
 
     firstName: function (value) {
-        return this.notEmptyString(value)?'First name'+NOT_EMPTY_TEMPLATE:false;
+        return this.notEmptyString(value)?'Nome'+NOT_EMPTY_TEMPLATE:false;
     },
 
     lastName: function (value) {
-        return this.notEmptyString(value)?'Last name'+NOT_EMPTY_TEMPLATE:false;
+        return this.notEmptyString(value)?'Apelido'+NOT_EMPTY_TEMPLATE:false;
     },
 
     name: function (value) {
-        return this.notEmptyString(value)?'Name'+NOT_EMPTY_TEMPLATE:false;
+        return this.notEmptyString(value)?'Nome'+NOT_EMPTY_TEMPLATE:false;
     },
 
     insuranceNumber: function (value) {
-        return this.notEmptyString(value)?'Insurance number'+NOT_EMPTY_TEMPLATE:false;
+        return this.notEmptyString(value)?'Numero utente de saúde'+NOT_EMPTY_TEMPLATE:false;
     },
 
     cardNumber: function (value) {
-        return this.notEmptyString(value)?'Card number'+NOT_EMPTY_TEMPLATE:false;
+        return this.notEmptyString(value)?'Numero de cartão'+NOT_EMPTY_TEMPLATE:false;
     },
 
     startedWorking: function (value) {
         var parsedDate = moment.utc(value, 'YYYY', true);
         return parsedDate.isValid()&&parsedDate.isAfter('1940-01-01','year') ? false :
-        'Work starting'+ DATE_INVALID_TEMPLATE;
+        'Data de início do trabalho:'+ DATE_INVALID_TEMPLATE;
     },
 
     birthDate: function (value) {
         var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
         if (!parsedDate.isValid() || parsedDate.isAfter(moment())) {
-            return 'Birth'+DATE_INVALID_TEMPLATE;
+            return 'Data de nacimiento: '+DATE_INVALID_TEMPLATE;
         }
         return false;
     },
@@ -141,7 +141,7 @@ export const Validator = {
     validFrom: function (value) {
       var parsedDate = moment.utc(value, 'YYYY-MM-DD', true);
       if (!parsedDate.isValid()) {
-        return 'Beginning' + DATE_INVALID_TEMPLATE;
+        return 'Início' + DATE_INVALID_TEMPLATE;
       }
       return false;
     },
@@ -149,7 +149,7 @@ export const Validator = {
     validTo: function (value) {
       var parsedDate = moment.utc(value, 'YYYY-MM-DD', true);
       if (!parsedDate.isValid()) {
-        return 'Expiration' + DATE_INVALID_TEMPLATE;
+        return 'Expiração' + DATE_INVALID_TEMPLATE;
       }
       return false;
     }

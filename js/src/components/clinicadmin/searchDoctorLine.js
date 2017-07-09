@@ -24,23 +24,23 @@ var SearchDoctorLine = React.createClass({
         filterCounter: this.props.doctorsState.filterCounter == undefined ? 0 : this.props.doctorsState.filterCounter,
 
         showedInSearchOptions: [
-            {value: 'active', label: 'searchable'},
-            {value: 'inactive', label: 'not searchable'}
+            {value: 'active', label: 'activado'},
+            {value: 'inactive', label: 'inactivado'}
         ],
         kidsOptions: [
-            {value: 'true', label: 'for kids'},
-            {value: 'false', label: 'not for kids'}
+            {value: 'true', label: 'para crianças'},
+            {value: 'false', label: 'não para crianças'}
         ],
         homeOptions: [
-            {value: 'true', label: 'for home'},
-            {value: 'false', label: 'not for home'}
+            {value: 'true', label: 'para domicilio'},
+            {value: 'false', label: 'não para domicilio'}
         ],
         orderOptions: [
-            {value: 'price', label: 'by price'},
-            {value: 'rating', label: 'by rating'},
-            {value: 'reviewsNumber', label: 'by reviews'},
-            {value: 'firstname', label: 'by first name'},
-            {value: 'lastname', label: 'by last name'}
+            {value: 'price', label: 'preço'},
+            {value: 'rating', label: 'classificação'},
+            {value: 'reviewsNumber', label: 'número de avaliaçoes'},
+            {value: 'firstname', label: 'nome'},
+            {value: 'lastname', label: 'apellido'}
         ]
       };
     },
@@ -126,7 +126,7 @@ var SearchDoctorLine = React.createClass({
                       onChange={setSelectValueToState.bind(this, 'speciality_id')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder=""/>
+                      placeholder="Especialidad"/>
               <Select ref="stateSelect"
                       options={this.props.optionsDoctors}
                       optionRenderer={this.renderOption}
@@ -134,7 +134,7 @@ var SearchDoctorLine = React.createClass({
                       onChange={setSelectValueToState.bind(this, 'doctorprofile_id')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder=""/>
+                      placeholder="Medico"/>
               <Select ref="stateSelect"
                       options={this.state.showedInSearchOptions}
                       optionRenderer={this.renderOption}
@@ -142,7 +142,7 @@ var SearchDoctorLine = React.createClass({
                       onChange={setSelectValueToState.bind(this, 'showInSearch')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder=""/>
+                      placeholder="Mostrar em busca"/>
               <Select ref="stateSelect"
                       options={this.state.kidsOptions}
                       optionRenderer={this.renderOption}
@@ -166,7 +166,7 @@ var SearchDoctorLine = React.createClass({
                       onChange={setSelectValueToState.bind(this, 'orderBy')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder=""/>
+                      placeholder="Ordenar por"/>
           </div>
           <div className="select__period"></div>
           {this.state.filterCounter == 0 ? '' : <ResetFiltersButton handleResetFilters={this.handleResetFilters}/>}
