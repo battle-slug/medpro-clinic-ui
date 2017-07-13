@@ -94,7 +94,7 @@ var DoctorEditSharedComponent = React.createClass({
                       onClick={deleteSelectedSpec.bind(null, id, mode)}></span>
             </div>);
         });
-        return <div className="chosen-specs">{nodes.length === 0 ? 'Nada escolhida' :
+        return <div className="chosen-specs">{nodes.length === 0 ? 'Nenhuma opção escolhida' :
             nodes}</div>;
     },
 
@@ -275,7 +275,7 @@ var DoctorEditSharedComponent = React.createClass({
     onFileChange: function (e) {
         if (e.target.files[0].size > 200000) {
             this.setState({
-                logoName: "Sorry, file size should not exceed 200 kb"
+                logoName: "200 kb maximum!"
             })
         }
         else {

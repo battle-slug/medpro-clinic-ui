@@ -20,8 +20,8 @@ var SearchDiscountsLine = React.createClass({
       filterCounter: this.props.discountsFilter.filterCounter == undefined ? 0 : this.props.discountsFilter.filterCounter,
 
       orderOptions: [
-        {value: 'validToAsc', label: 'válido até à data, por ordem ascendente'},
-        {value: 'validToDesc', label: 'válido até à data, por ordem decrescente'}
+        {value: 'validToAsc', label: 'ordem ascendente válida até à data'},
+        {value: 'validToDesc', label: 'ordem descendente válida até à data'}
       ]
     }
   },

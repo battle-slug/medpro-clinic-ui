@@ -147,9 +147,8 @@ var SearchAppointmentsLine = React.createClass({
       , 'patientFound')}
                       value={this.state.patient}
                       onChange={setSelectValueToState.bind(this, 'patient')}
-                      noResultsText="No result found"
-                      clearAllText="Clear value"
-                      searchingText="searching text"
+                      noResultsText="Nenhum resultado encontrado"
+                      clearAllText="Limpar o valor"
                       searchPromptText="Comece a digitar para pesquisar"
                       placeholder="Paciente"
                       cacheAsyncResults={true}/>
@@ -158,9 +157,8 @@ var SearchAppointmentsLine = React.createClass({
                       asyncOptions={getAsyncSearchResults.bind(this, '/api/findPatientPhone?input=', 'phoneFound')}
                       value={this.state.phone}
                       onChange={setSelectValueToState.bind(this, 'phone')}
-                      noResultsText="No result found"
-                      clearAllText="Clear value"
-                      searchingText="searching text"
+                      noResultsText="Nenhum resultado encontrado"
+                      clearAllText="Limpar o valor"
                       searchPromptText="Comece a digitar para pesquisar"
                       placeholder="Telefone"
                       cacheAsyncResults={true}/>

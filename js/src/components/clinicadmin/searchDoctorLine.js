@@ -28,12 +28,12 @@ var SearchDoctorLine = React.createClass({
             {value: 'inactive', label: 'inactivado'}
         ],
         kidsOptions: [
-            {value: 'true', label: 'para crianças'},
-            {value: 'false', label: 'não para crianças'}
+            {value: 'true', label: 'para as crianças'},
+            {value: 'false', label: 'não para as crianças'}
         ],
         homeOptions: [
-            {value: 'true', label: 'para domicilio'},
-            {value: 'false', label: 'não para domicilio'}
+            {value: 'true', label: 'atendimento do domicilio'},
+            {value: 'false', label: 'não há atendimento do domicilio'}
         ],
         orderOptions: [
             {value: 'price', label: 'preço'},
@@ -142,7 +142,7 @@ var SearchDoctorLine = React.createClass({
                       onChange={setSelectValueToState.bind(this, 'showInSearch')}
                       valueRenderer={renderValue.bind(this)}
                       searchable={this.state.searchable}
-                      placeholder="Mostrar em busca"/>
+                      placeholder="Mostrar na pesquisa"/>
               <Select ref="stateSelect"
                       options={this.state.kidsOptions}
                       optionRenderer={this.renderOption}
