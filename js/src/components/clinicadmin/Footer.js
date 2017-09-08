@@ -11,7 +11,7 @@ var Footer = React.createClass({
             </li>
             <li className="page-footer__item">
               <i className="fa fa-phone" aria-hidden="true"></i>
-              <span>(111) 111 1111, 10:00-19:00 em dias de semana</span>
+              <span>+351 934 98 7560, 10:00-19:00 em dias de semana</span>
             </li>
             <li className="page-footer__item">
               <span>Todos os direitos são reservados. Copyright © 2016 — MedPRO LDA.</span>
