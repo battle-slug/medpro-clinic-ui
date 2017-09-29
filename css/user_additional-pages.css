@@ -1055,12 +1055,12 @@ textarea {
     .additional-page__feedback-link:hover {
       color: #2bb673; }
   .additional-page__marked-list {
-    list-style: disc;
     margin-bottom: 10px;
-    margin-left: 50px; }
+    margin-left: 50px;
+    list-style: disc; }
     .additional-page__marked-list-item {
-      color: #2bb673;
-      margin-bottom: 5px; }
+      margin-bottom: 5px;
+      color: #2bb673; }
       .additional-page__marked-list-item span {
         color: #6d6e71; }
 

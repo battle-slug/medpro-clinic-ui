@@ -32,12 +32,14 @@
     }
   }
   &__marked-list {
-    list-style: disc;
     margin-bottom: 10px;
     margin-left: 50px;
+
+    list-style: disc;
     &-item {
-      color: $green;
       margin-bottom: 5px;
+
+      color: $green;
       span {
         color: $dark-grey-text;
       }
