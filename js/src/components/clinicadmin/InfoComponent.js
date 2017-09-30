@@ -900,7 +900,6 @@ var InfoEditForm = React.createClass({
             <button className="btn form__btn" onClick={this.handleSaveButtonClick}>
                 <span>Guardar</span>
             </button>
-            <a className="terms">Termos e condições do MedPRO</a>
         </form>
       );
     }

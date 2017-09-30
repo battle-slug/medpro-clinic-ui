@@ -38,13 +38,13 @@
     background-repeat: no-repeat;
     background-size: contain;
     &--facebook {
-      background-image: url($INTERFACE_PIC_PATH ) "icon-facebook.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "icon-facebook.svg");
     }
     &--twitter {
-      background-image: url($INTERFACE_PIC_PATH ) "icon-twitter.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "icon-twitter.svg");
     }
     &--linkedin {
-      background-image: url($INTERFACE_PIC_PATH ) "icon-linkedin.svg";;
+      background-image: url($INTERFACE_PIC_PATH + "icon-linkedin.svg");
     }
   }
 }

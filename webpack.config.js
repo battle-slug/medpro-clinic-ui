@@ -1,6 +1,7 @@
 var path = require('path');
 
 var webpack = require('webpack');
+var WebpackStrip = require('strip-loader');
 
 var config = {
     entry: path.resolve(__dirname, 'js/src/clinic-admin.js'),
@@ -18,6 +19,12 @@ var config = {
 
             exclude: /node_modules/
         },
+            // Comment this module if you need console.logs.
+            {
+                test: /\.js$/,
+                loader: WebpackStrip.loader('debug', 'console.log')
+            },
+            // end of what you need to comment to see console.logs.
             {
                 test: /\.scss$/,
                 loader: 'style!css!sass'
